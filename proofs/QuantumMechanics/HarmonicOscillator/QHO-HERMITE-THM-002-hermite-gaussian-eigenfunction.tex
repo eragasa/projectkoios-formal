@@ -3,81 +3,491 @@
 % Author: Eugene Joseph M. Ragasa
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage[margin=1in]{geometry}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false,hypcap=false}
+\usepackage[backend=biber,style=authoryear,sorting=nyt]{biblatex}
+\addbibresource{proofs/QuantumMechanics/HarmonicOscillator/harmonic-oscillator-sources.bib}
+\DeclareFieldFormat{version}{Revision\addspace\nolinkurl{#1}}
+\AtBeginBibliography{\raggedright}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}{Worked example}
+\theoremstyle{plain}
+\input{proofs/fragments/theorem-style.tex}
+\tcolorboxenvironment{example}{koios statement,
+  colback=KoiosDefinition!3!white,colframe=KoiosDefinition!65!white,leftrule=1.2pt}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\formalid}[1]{\mbox{\textnormal{\texttt{#1}}}}
 \usepackage{listings}
 \lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,literate={•}{{$\mathbin{\bullet}$}}1}
-\title{Project Koios Formal Proof Dossier\\\large QHO-HERMITE-THM-002: Pointwise Hermite--Gaussian eigenfunction identity}
+\title{Localized Quantum Vibrations\\\large Wavefunction shapes, zero-point energy, and an exact oscillator benchmark\\[0.5em]\normalsize Project Koios proof companion: QHO-HERMITE-THM-002}
 \author{Eugene Joseph M. Ragasa}
-\date{Formal proof completed: 2026-10-20}
+\date{}
 \begin{document}
 \maketitle
 
-\section{Identity and status}
+\section{The scientific question: energy levels and spatial probability}
+For a quantum particle confined by a binding well, an energy value is only part of the physical
+answer. We also want to know where the particle is likely to be found, how excited states differ
+from the ground state, and what energy spacings a probe could resolve. The harmonic oscillator
+provides a model in which these questions can be studied together: its stationary shapes are
+polynomials times a Gaussian, and its characteristic length and energy scales remain explicit.
+This makes it a useful analytical reference for calculations of approximate states and densities.
+
+\subsection{A small-displacement model, not a model of every potential}
+Let $q$ denote displacement from an equilibrium $q_0$. If a sufficiently smooth potential has
+$V'(q_0)=0$ and positive curvature $V''(q_0)=k>0$, then
+\[
+ V(q_0+q)-V(q_0)=\frac12 kq^2+R(q),\qquad R(q)=O(q^3)
+\]
+when $V$ is $C^3$ nearby. For a particle of mass $m>0$, set $\omega=\sqrt{k/m}$. Neglecting
+$R$ defines the harmonic model. In his physical coordinate $x$, Zwiebach writes the stationary
+Schr\"odinger equation as follows.\footcite[equation (9.1.11); inspected PDF page 196]{Zwiebach2022Display}
+Tags prefixed by $Z$ below reproduce the \emph{source equation numbers}; plain equation numbers
+belong to this companion's derivations.
+\begin{equation*}\tag{Z\,9.1.11}\label{eq:scientific-physical-equation}
+ -\frac{\hbar^2}{2m}\frac{\mathrm{d}^2\varphi(x)}{\mathrm{d}x^2}
+ +\frac12m\omega^2x^2\varphi(x)=E\varphi(x).
+\end{equation*}
+Our displacement $q$ plays the role of this centered physical $x$, and our spatial wavefunction
+$\Psi(q)$ plays the role of $\varphi(x)$. Here $E$ is measured above the potential minimum. The quadratic approximation is useful only
+if the state samples a region where the omitted terms are acceptably small. A shallow flat minimum
+or an extended state need not meet that condition. This is the textbook's near-minimum model selection, not a model-error bound for a chosen physical potential.\footcite[section 9.1, equations (9.1.1)--(9.1.7); inspected PDF page 195]{Zwiebach2022Display}
+
+\subsection{What the length scale and the Gaussian mean}
+For $m,\omega,\hbar>0$, Zwiebach defines the unit-free coordinate, oscillator length, and
+unit-free energy by these equations.\footcite[equations (9.1.12), (9.1.14), (9.1.19), and (9.1.20); inspected PDF pages 196--197]{Zwiebach2022Display}
+\begin{align*}
+ u&=\frac{x}{L_0},\tag{Z\,9.1.12}\label{eq:z-coordinate}\\
+ L_0&=\sqrt{\frac{\hbar}{m\omega}},\tag{Z\,9.1.14}\label{eq:z-length}\\
+ \mathcal E&=\frac{2E}{\hbar\omega},\qquad E=\frac12\hbar\omega\mathcal E.
+ \tag{Z\,9.1.19}\label{eq:z-energy-convention}
+\end{align*}
+He then writes the dimensionless stationary equation as
+\begin{equation*}\tag{Z\,9.1.20}\label{eq:z-dimensionless-ode}
+ \frac{\mathrm{d}^2\varphi}{\mathrm{d}u^2}=(u^2-\mathcal E)\varphi.
+\end{equation*}
+\subsubsection*{Notation and units}
+\input{proofs/QuantumMechanics/HarmonicOscillator/fragments/hermite-notation.tex}
+Because $\mathrm{d}/\mathrm{d}q=\ell^{-1}\mathrm{d}/\mathrm{d}u$, the physical
+equation~\eqref{eq:scientific-physical-equation}, or equivalently
+\eqref{eq:z-dimensionless-ode} divided and rearranged by a factor of two, gives our equation
+\begin{equation}\label{eq:scientific-scaled-equation}
+ \left[-\frac12\frac{\mathrm{d}^2}{\mathrm{d}u^2}+\frac12u^2\right]\psi(u)=\varepsilon\psi(u).
+\end{equation}
+The two coefficients are $1/2$ because both physical energy scales reduce to $\hbar\omega$;
+no assertion that a measured $m$, $\omega$, or $\hbar$ equals one is being made.
+The table fixes the coordinate and factor-of-two energy conversion used throughout.
+
+\subsubsection*{Why localization suggests a Gaussian}
+At large $|u|$, Zwiebach retains the leading confining term:\footcite[equations (9.2.1)--(9.2.5); inspected PDF page 197]{Zwiebach2022Display}
+\begin{equation*}\tag{Z\,9.2.1}\label{eq:z-asymptotic-balance}
+ \varphi''(u)\simeq u^2\varphi(u).
+\end{equation*}
+\emph{Derived here:} $f_a(u)=e^{a u^2/2}$ satisfies
+$f_a''=(a+a^2u^2)f_a$, suggesting $a^2=1$ at leading order.
+For $a=1$, $|f_a|^2=e^{u^2}\geq1$ on an infinite interval, so this trial is not square-integrable.
+For $a=-1$, $|f_a|^2=e^{-u^2}\leq e^{-|u|}$ when $|u|\geq1$ and is bounded by $1$ on $[-1,1]$, so the decaying trial is square-integrable.
+This explains the choice of envelope; it does not classify every solution of the exact equation.
+
+Zwiebach gives the stationary time factor and the Hermite--Gaussian spatial shape as\footcite[equations (9.1.10) and (9.2.35); inspected PDF pages 196 and 201]{Zwiebach2022Display}
+\begin{align*}
+ \Psi(x,t)&=\varphi(x)e^{-iEt/\hbar},\tag{Z\,9.1.10}\label{eq:z-stationary-phase}\\
+ \varphi_n(u)&=N_nH_n(u)e^{-u^2/2}.\tag{Z\,9.2.35}\label{eq:z-normalized-shape}
+\end{align*}
+\emph{Derived here:} combining these statements with $q=\ell u$ and physical amplitude $C_n$ gives
+\begin{equation}\label{eq:scientific-mode}
+ \Psi_n(q,t)=C_n H_n(q/\ell)e^{-q^2/(2\ell^2)}e^{-iE_nt/\hbar}.
+\end{equation}
+The Gaussian provides confinement, the polynomial changes the spatial structure, and the time
+factor changes the phase without changing the probability density. In particular,
+\begin{equation}\label{eq:scientific-density}
+ \rho_n(q)=|\Psi_n(q,t)|^2
+   =|C_n|^2|H_n(q/\ell)|^2e^{-q^2/\ell^2}.
+\end{equation}
+For his real stationary spatial functions, Zwiebach imposes the physical-coordinate normalization
+condition\footcite[equation (9.2.37); inspected PDF page 201]{Zwiebach2022Display}
+\begin{equation*}\tag{Z\,9.2.37}\label{eq:z-normalization}
+ \langle\varphi_n,\varphi_n\rangle
+ =\int_{-\infty}^{\infty}\varphi_n(x)\varphi_n(x)\,\mathrm{d}x=1.
+\end{equation*}
+His real-function product is an absolute square in that convention. Our density also allows a
+constant complex phase. \emph{Derived here:} changing variables under the unit-probability condition gives
+\begin{equation}\label{eq:scientific-normalization}
+ \int_{\mathbb R}\rho_n(q)\,\mathrm{d}q
+   =|C_n|^2\ell\int_{\mathbb R}|H_n(u)|^2e^{-u^2}\,\mathrm{d}u=1.
+\end{equation}
+Thus a normalization constant cannot be dropped when predicting probabilities, even though it
+cancels from a linear homogeneous differential equation. Its physical units are length to the
+power $-1/2$. The theorem below intentionally checks the unnormalized, dimensionless product;
+it does not supply $C_n$.
+
+\subsection{Zero-point energy, nodes, and energy spacings}
+Zwiebach's energy spectrum for the ideal harmonic model is\footcite[equation (9.2.30); inspected PDF page 200]{Zwiebach2022Display}
+\begin{equation*}\tag{Z\,9.2.30}\label{eq:z-levels}
+ E_n=\hbar\omega\left(n+\frac12\right),\qquad n=0,1,2,\ldots.
+\end{equation*}
+The energy $E_0=\hbar\omega/2$ is measured above the classical potential minimum. It is the
+zero-point energy, not an arbitrary choice of that minimum's additive constant. The normalization
+part of Zwiebach's ground-state equation is\footcite[equation (9.2.40); inspected PDF page 201]{Zwiebach2022Display}
+\begin{equation*}\tag{Z\,9.2.40}\label{eq:z-ground-normalization}
+ N_0^2=\sqrt{\frac{m\omega}{\pi\hbar}}=\frac1{\sqrt\pi\,L_0}.
+\end{equation*}
+\emph{Derived here:} with $H_0=1$ and $L_0=\ell$, the probability density is
+\[
+ \rho_0(q)=\frac1{\sqrt\pi\,\ell}e^{-q^2/\ell^2}.
+\]
+It describes a state of finite
+spatial width, not a classical particle fixed at $q=0$. Since $H_1(u)=2u$, the first excited
+probability density instead vanishes at the equilibrium position. Such nodes are differences in
+spatial probability that a list of energies alone does not display.
+
+Adjacent levels have separation $E_{n+1}-E_n=\hbar\omega$. If an applied probe couples those
+states, that spacing determines its resonant energy; whether it does couple them requires the
+interaction matrix element, not just the energy formula. These familiar model predictions are the
+scientific reason to care about the precise polynomial, Gaussian, derivative signs, and units.
+The pointwise identity proved here verifies their differential-equation building block. It is not,
+by itself, a proof of spectral exhaustion, a transition selection rule, or an experimental test.
+
+Polynomial amplitude still needs a convention. The textbook chooses leading coefficient $2^n$\footcite[equation (9.2.31)]{Zwiebach2022Display}
+is distinct from the probability normalization set by $C_n$.
+
+\Needspace{13\baselineskip}
+\section{Exact mathematical statement}
+We use $\mathbb N=\{0,1,2,\ldots\}$. The coordinate is real and dimensionless.
+A prime on a real function denotes its ordinary real derivative; $D$ denotes formal
+polynomial differentiation and is not an operator on a Hilbert space. The implemented calculus
+uses the pinned real-function and polynomial APIs.\footcite{MathlibCalculusPinnedDisplay}
+
+\begin{definition}[Hermite--Gaussian functions and the differential expression]\label{def:hermite-gaussian}
+Let $H_n\in\mathbb R[X]$ be given by $H_0=1$ and
+$H_{n+1}=2XH_n-DH_n$. Define real functions
+\begin{equation}\label{eq:wavefunction}
+ h_n(x)=H_n(x),\qquad g(x)=\exp(-x^2/2),\qquad \psi_n(x)=h_n(x)g(x),
+\end{equation}
+where $H_n(x)$ means polynomial evaluation. For a twice differentiable real function $f$,
+write
+\begin{equation}\label{eq:dimensionless-expression}
+ (\mathcal L f)(x)=-\frac12 f''(x)+\frac{x^2}{2}f(x).
+\end{equation}
+Only the functions $\psi_n$, whose differentiability is proved below, are inserted in this
+classical expression.
+\end{definition}
+
+\begin{theorem}[Pointwise dimensionless Hermite--Gaussian equation]\label{thm:hermite-gaussian}
+For every $n\in\mathbb N$ and every $x\in\mathbb R$,
+\begin{equation}\label{eq:eigenfunction}
+ -\frac12\psi_n''(x)+\frac{x^2}{2}\psi_n(x)
+   =\left(n+\frac12\right)\psi_n(x).
+\end{equation}
+Equivalently, $(\mathcal L\psi_n)(x)=(n+1/2)\psi_n(x)$.
+No normalization factor is included in $\psi_n$.
+\end{theorem}
+
+\section{Proof schematic}
+\begin{center}\fbox{\parbox{0.88\textwidth}{\small\raggedright Gaussian/product derivative formulas $\Rightarrow$ explicit second derivative $\Rightarrow$ Hermite ODE $\Rightarrow$ pointwise eigenfunction identity}}\end{center}
+\section{Proof of the Hermite--Gaussian equation}
+We first establish the evaluated polynomial equation and the Gaussian derivatives, then apply
+the product rule and cancel the differential residual. The appendix gives the precise Lean correspondences.
+
+\subsection{Polynomial evaluation and the required Hermite equation}
+\begin{lemma}[Smooth evaluation and the Hermite differential identity]\label{lem:hermite-function-ode}
+For each $n\in\mathbb N$, the function $h_n$ is smooth and satisfies
+\begin{equation}\label{eq:function-ode}
+ h_n''(x)-2x h_n'(x)+2n h_n(x)=0\qquad(x\in\mathbb R).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write the finite polynomial as $H_n=\sum_{j=0}^{d}a_jX^j$. The power rule and finite-sum
+linearity give
+\[
+ h_n'(x)=\sum_{j=1}^{d}j a_jx^{j-1}=(DH_n)(x),\qquad
+ h_n''(x)=\sum_{j=2}^{d}j(j-1)a_jx^{j-2}=(D^2H_n)(x).
+\]
+Repeated differentiation is again a finite sum of powers, so $h_n$ is smooth at every
+real point, including zero. No convergence or interchange of infinite sums is involved.
+
+For completeness, the exact algebraic input to the differential identity is as follows.
+The integer-to-real coefficient map transports the pinned library's lowering formula to
+\begin{equation}\label{eq:polynomial-lowering}
+ DH_{n+1}=2(n+1)H_n\qquad(n\in\mathbb N).
+\end{equation}
+The complete coefficient calculation and lowering induction are proved in the companion
+\emph{Why Hermite Polynomials Describe Confined Quantum Motion}, in its subsections on coefficient
+mapping and lowering. The adopted public lowering identity is also cited explicitly.\footcite[section A; \textup{\texttt{Polynomial.}\allowbreak\texttt{derivative\_physHermite\_succ}}]{PhyslibHermitePinnedDisplay}
+Thus~\eqref{eq:polynomial-lowering} is an established input, not an additional hypothesis.
+
+Differentiate the preserved recurrence $H_{n+1}=2XH_n-DH_n$ and substitute
+\eqref{eq:polynomial-lowering}:
+\[
+ 2(n+1)H_n=DH_{n+1}=2H_n+2XDH_n-D^2H_n.
+\]
+Consequently
+\begin{align*}
+ D^2H_n-2XDH_n+2nH_n
+   &=2H_n-2(n+1)H_n+2nH_n\\
+   &=\bigl(2-2(n+1)+2n\bigr)H_n=0.
+\end{align*}
+Evaluate this polynomial equality at $x$, using that evaluation preserves addition and
+multiplication and sends $X$ to $x$. The first two displayed derivative formulas then give
+\eqref{eq:function-ode}. The argument includes $n=0$: lowering is applied at degree
+$n+1$, and no division by $n$ or a polynomial occurs.
+\end{proof}
+
+\subsection{The Gaussian and its first two derivatives}
+The elementary real-calculus inputs are the power rule, linearity, the product rule
+$(uv)'=u'v+uv'$, the chain rule, and $(\exp u)'=u'\exp u$ for differentiable $u$.
+Each is applied to an explicitly differentiable function below.
+
+\begin{lemma}[Gaussian derivatives]\label{lem:gaussian-derivatives}
+The function $g$ in~\eqref{eq:wavefunction} is smooth. For every $x\in\mathbb R$,
+\begin{equation}\label{eq:gaussian-derivatives}
+ g'(x)=-xg(x),\qquad g''(x)=(x^2-1)g(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $a(x)=-x^2/2$. This polynomial is smooth, with
+\[
+ a'(x)=-\tfrac12(2x)=-x,\qquad a''(x)=-1.
+\]
+The real exponential is smooth, so its composition $g=\exp\circ a$ is smooth.
+The chain rule yields
+\[
+ g'(x)=a'(x)\exp(a(x))=-xg(x).
+\]
+Differentiate this identity with the product rule. Since the derivative of $x$ is $1$,
+\[
+ g''(x)=-g(x)-xg'(x)=-g(x)+x^2g(x)=(x^2-1)g(x).
+\]
+In particular these are derivatives at every real point, not formulas on a punctured
+coordinate domain.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{Differentiating the Hermite--Gaussian product}
+\begin{lemma}[Explicit derivatives of the product]\label{lem:product-derivatives}
+For every $n\in\mathbb N$, the function $\psi_n$ is smooth and
+\begin{align}
+ \psi_n'(x)&=\bigl(h_n'(x)-x h_n(x)\bigr)g(x),\label{eq:psi-first}\\
+ \psi_n''(x)&=\bigl(h_n''(x)-2x h_n'(x)+(x^2-1)h_n(x)\bigr)g(x).
+ \label{eq:psi-second}
+\end{align}
+\end{lemma}
+\begin{proof}
+The product of the two smooth functions from Lemmas~\ref{lem:hermite-function-ode}
+and~\ref{lem:gaussian-derivatives} is smooth. The product rule and $g'=-xg$ give
+\[
+ \psi_n'=h_n'g+h_ng'=(h_n'-xh_n)g,
+\]
+where each equality is an equality of real functions. Differentiate the last expression.
+The derivative of its first factor is
+\[
+ (h_n'-x h_n)'=h_n''-(h_n+x h_n')=h_n''-h_n-xh_n'.
+\]
+Hence, at each real $x$,
+\begin{align*}
+ \psi_n''(x)
+   &=\bigl(h_n''(x)-h_n(x)-x h_n'(x)\bigr)g(x)
+       +\bigl(h_n'(x)-x h_n(x)\bigr)g'(x)\\
+   &=\bigl(h_n''(x)-h_n(x)-x h_n'(x)\bigr)g(x)
+       -x\bigl(h_n'(x)-x h_n(x)\bigr)g(x)\\
+   &=\bigl(h_n''(x)-2x h_n'(x)+(x^2-1)h_n(x)\bigr)g(x).
+\end{align*}
+\end{proof}
+
+\subsection{Proof of the pointwise eigenfunction identity}
+We now prove Theorem~\ref{thm:hermite-gaussian} by substituting the explicit second derivative
+and then applying the Hermite equation.
+\begin{proof}
+Fix $n\in\mathbb N$ and $x\in\mathbb R$. For readability, all occurrences of $h_n$, its
+derivatives, and $g$ in the following calculation are evaluated at this same $x$.
+Equations~\eqref{eq:dimensionless-expression} and~\eqref{eq:psi-second} give
+\begin{align*}
+ (\mathcal L\psi_n)(x)
+   &=-\frac12\bigl(h_n''-2x h_n'+(x^2-1)h_n\bigr)g
+       +\frac{x^2}{2}h_ng\\
+   &=\left(-\frac12h_n''+x h_n'
+       -\frac{x^2}{2}h_n+\frac12h_n+\frac{x^2}{2}h_n\right)g\\
+   &=\left(-\frac12\bigl(h_n''-2x h_n'\bigr)+\frac12h_n\right)g.
+\end{align*}
+Lemma~\ref{lem:hermite-function-ode} states that $h_n''-2x h_n'=-2n h_n$. Substitution yields
+\begin{align*}
+ (\mathcal L\psi_n)(x)
+   &=\left(-\frac12(-2n h_n)+\frac12h_n\right)g\\
+   &=\left(n+\frac12\right)h_ng
+     =\left(n+\frac12\right)\psi_n(x),
+\end{align*}
+which is~\eqref{eq:eigenfunction}. The cancellation of the two $x^2h_n/2$ terms is displayed
+explicitly. Neither $h_n(x)$ nor $\psi_n(x)$ is divided out, so zeros of a polynomial factor
+cause no exceptional case. The calculation also applies at $n=0$ and $x=0$. It uses no
+integral, normalization constant, spectral assertion, or Hamiltonian-domain assumption.
+\end{proof}
+
+
+\Needspace{10\baselineskip}
+\section{A worked mode: from shape to physical probability}
+The general proof becomes concrete at $n=0$. The following example adds a classical normalization
+calculation to the already proved shape identity; it is exposition only, not an additional Lean
+declaration or an identification with a bundled Hamiltonian-domain vector.
+
+\begin{example}[The normalized $n=0$ mode]\label{ex:normalized-ground-mode}
+Let $m,\omega,\hbar>0$, $\ell=\sqrt{\hbar/(m\omega)}$, and
+$C_0=\pi^{-1/4}\ell^{-1/2}>0$. Define
+\[
+ \Phi_0(q)=C_0e^{-q^2/(2\ell^2)},\qquad
+ \Psi_0(q,t)=\Phi_0(q)e^{-i\omega t/2}.
+\]
+Then, for every real $t$, $\int_{\mathbb R}|\Psi_0(q,t)|^2\,\mathrm{d}q=1$, and
+\[
+ -\frac{\hbar^2}{2m}\Phi_0''(q)+\frac12m\omega^2q^2\Phi_0(q)
+ =\frac{\hbar\omega}{2}\Phi_0(q).
+\]
+Its probability density is $\rho_0(q)=(\sqrt\pi\,\ell)^{-1}e^{-q^2/\ell^2}$.
+\end{example}
+\begin{proof}
+The analytic integral input is the Gaussian formula
+\[
+ \int_{\mathbb R}e^{-b u^2}\,\mathrm{d}u=\sqrt{\pi/b}\qquad(b>0),
+\]
+with an integrable integrand. These two inputs are imported from the pinned calculus library;
+their exact declarations and source module are recorded in the appendix.\footcite[Gaussian-integral formula and positive-parameter integrability]{MathlibCalculusPinnedDisplay}
+Since $|e^{-i\omega t/2}|=1$ and $\ell>0$, the change of variable $q=\ell u$ gives
+\[
+ \int_{\mathbb R}|\Psi_0(q,t)|^2\,\mathrm{d}q
+ =C_0^2\ell\int_{\mathbb R}e^{-u^2}\,\mathrm{d}u
+ =\frac{\ell\sqrt\pi}{\sqrt\pi\,\ell}=1.
+\]
+This also gives the stated density and displays its physical units $\text{length}^{-1}$.
+For the energy equation, $H_0=1$ and the two Gaussian derivatives give
+\[
+ \Phi_0'(q)=-\frac{q}{\ell^2}\Phi_0(q),\qquad
+ \Phi_0''(q)=\left(\frac{q^2}{\ell^4}-\frac1{\ell^2}\right)\Phi_0(q).
+\]
+Substitution yields
+\begin{align*}
+ -\frac{\hbar^2}{2m}\Phi_0''+\frac12m\omega^2q^2\Phi_0
+ &=\left[\left(\frac12m\omega^2-\frac{\hbar^2}{2m\ell^4}\right)q^2
+          +\frac{\hbar^2}{2m\ell^2}\right]\Phi_0\\
+ &=\frac{\hbar\omega}{2}\Phi_0,
+\end{align*}
+because $\ell^2=\hbar/(m\omega)$. Thus the quadratic terms cancel while the constant curvature
+term remains. The energy is measured above the classical potential minimum, as in the textbook's
+$n=0$ level, and the time factor is its stationary phase. No lowest-energy characterization is
+inferred from this calculation alone.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{Finite matrices: the working representation for reductions}
+The continuum construction fixes what the matrix represents. Let $K$ be the highest retained
+index, so the coefficient space has dimension $K+1$.
+
+\begin{lemma}[Exact compression in an eigenbasis]\label{lem:finite-matrix}
+Let $\phi_0,\ldots,\phi_K$ be orthonormal eigenvectors of a linear Hamiltonian $H$, whose domain
+contains their span, with $H\phi_n=\hbar\omega(n+1/2)\phi_n$.
+For $J_Kc=\sum_{n=0}^K c_n\phi_n$ and $\Omega=\hbar\omega/E_h$,
+\[
+ J_K^\dagger J_K=I,\qquad
+ \frac{J_K^\dagger HJ_K}{E_h}
+ =\Omega\,\operatorname{diag}_{0\leq n\leq K}\left(n+\frac12\right).
+\]
+\end{lemma}
+\begin{proof}
+Orthonormality gives $(J_K^\dagger J_K)_{mn}=\langle\phi_m,\phi_n\rangle=\delta_{mn}$.
+The domain condition makes $HJ_Kc$ defined for every coefficient vector. Its compressed matrix has
+entries
+\[
+ (J_K^\dagger HJ_K)_{mn}=\langle\phi_m,H\phi_n\rangle
+ =\hbar\omega\left(n+\frac12\right)\delta_{mn}.
+\]
+Division by the positive reference energy $E_h$ yields the displayed Hartree-valued matrix.
+\end{proof}
+The repository already checks the oscillator instantiation through its actual continuum closure and
+retained eigenstate embedding.\footnote{See \path{ProjectKoios/QuantumMechanics/HarmonicOscillator/FiniteSpectralCompression.lean},
+\textup{\texttt{retainedEigenstateHamiltonian\_action}} and
+\textup{\texttt{retainedEigenstateHamiltonian\_compression}}. This lemma explains those existing
+results; it adds no Lean declaration or stable ID.}
+This is an exact retained matrix because an eigenbasis span is invariant. A general KS basis need
+not be invariant: its overlap metric and omitted-space coupling must be retained separately.
+
+Figure~\ref{fig:oscillator-model} puts the energy scale and spatial shapes side by side.
+The curve amplitudes are the unnormalized functions of the theorem; the worked example shows
+separately how a physical probability is obtained.
+
+\input{proofs/QuantumMechanics/HarmonicOscillator/fragments/hermite-oscillator-figure.tex}
+
+The theorem checks that the proposed mode satisfies the exact kinetic-plus-confining-potential
+balance. Scientifically, this gives an analytic reference with known shapes and energy scales before
+one asks a finite representation to approximate a state. The relevant comparison is not just a list
+of matrix eigenvalues: one may also care about the wavefunction norm, its spatial probability
+density, or an occupation-weighted density built from several orbitals. These are different
+quantities, and normalization or occupation assumptions cannot be recovered from a pointwise
+eigenfunction equation alone.
+
+The repository's separate oscillator modules package Physlib's normalized eigenstates as a Hilbert
+basis, compare the existing finite diagonal Hamiltonian with its actual continuum closure, and
+transport finite residuals through a domain-safe isometry. Its density-approximation modules then
+control reconstructed densities under their stated completeness and regularity hypotheses. Those
+are the additional mathematical layers needed to turn analytic mode information into a controlled
+finite-basis reference. The present legacy function is not silently identified with those normalized
+Hilbert-space vectors.
+
+This separation helps pose useful scientific questions. Does increasing a basis cutoff improve the
+observable of interest, rather than only a coefficient table? Is an apparent energy discrepancy a
+units error, an omitted-tail effect, or a change in the physical potential? Is the harmonic model
+still appropriate over the occupied state's spatial extent? Exact formulas and checked conditional
+bounds can organize such comparisons, but numerical arrays must still be bound to the exact objects,
+and a model's adequacy for a molecule or material needs evidence beyond this proof. In particular,
+the oscillator is a controlled model, not an identification of a general Kohn--Sham eigenbasis.
+
+\appendix
+\Needspace{16\baselineskip}
+\section{Formal identity and status}
 \begin{tabularx}{\textwidth}{@{}lY@{}}\toprule
 Statement ID & \texttt{QHO-HERMITE-THM-002} \\
 Status & proved; no admissions \\
 Lean declaration & \path{ProjectKoios.QuantumMechanics.HarmonicOscillator.dimensionlessHarmonicOscillator_hermiteGaussianFunction} \\
-Owning module & \path{ProjectKoios.QuantumMechanics.HarmonicOscillator} \\
+Owning module & \path{ProjectKoios.QuantumMechanics.HarmonicOscillator.HermiteEigenfunction} \\
 Author & Eugene Joseph M. Ragasa \\
 License & Apache-2.0 \\
 Formal proof completed & 2026-10-20 \\
 \bottomrule\end{tabularx}
 Status concerns the exact Lean proposition only. It does not imply release, novelty,
-source fidelity, numerical validation, or physical applicability.
+source fidelity, numerical validation, or physical applicability. The near-equilibrium model,
+normalization condition, and observable interpretation in the opening section provide scientific
+context, not additional physical conclusions asserted by the Lean theorem.
 
-\section{Exact mathematical statement}
-\begin{quote}\textbf{Statement.} For every $n\in\mathbb N$ and $x\in\mathbb R$, if $\psi_n(x)=H_n(x)e^{-x^2/2}$, then $-\psi_n''(x)/2+x^2\psi_n(x)/2=(n+1/2)\psi_n(x)$.\end{quote}
-
-\section{Source provenance}
-\begin{tabularx}{\textwidth}{@{}lY@{}}\toprule
-Owner repository & \texttt{ksdft2effmass} \\
-Branch for navigation & \texttt{work/source-package-ownership-cleanup} \\
-Immutable commit & \texttt{2229777163882c3452b950b8b21db86c7ea43511} \\
-Formal module & \path{ProjectKoios/QuantumMechanics/HarmonicOscillator} \\
-Owner paths & See \path{docs/audit/source-audit.md} and the module README \\
-Dirty-state limitation & clean at read-only inspection; the commit is local-only \\
-\bottomrule\end{tabularx}
-The theorem is source-neutral mathematics selected to clarify the owner computation. It
-compares with the computational formulas; it does not authenticate execution or copy
-retained numerical evidence into Lean.
+\section{Sources and provenance}
+The physical model, equation comparison, and normalization context are cited in footnotes at their
+points of use. The supporting polynomial ODE reuses the pinned public Hermite API.\footcite[section A: Hermite construction and lowering identities]{PhyslibHermitePinnedDisplay}
+The historical computational-source comparison\footcite{KsdftQhoSourceInspectionDisplay} and the
+dated local errata\footcite{ZwiebachErrata20220527Display} are separate sources.
+Exact inspected versions, byte observations, page indices, and authority limits remain in the
+audit records.\footnote{See \path{docs/audit/source-literature.md}, \path{AUD-SRC-031}, and
+\path{docs/audit/source-audit.md}. The local \texttt{.bib} labels do not establish accepted
+References-owned identities or citation keys. The filename's 2023 is not a publication-year claim,
+and local PDF pagination is not print pagination. No completed governed crosswalk or runtime
+validation is claimed.}
 
 \section{Assumptions, conventions, and statement delta}
 \begin{tabularx}{\textwidth}{@{}YYY@{}}\toprule
 Convention & Lean encoding & Limitation \\
 \midrule
-Finite real coordinates & \texttt{Matrix} over \texttt{Real} & no complex phase or infinite operator is inferred \\
-Number-state cutoff & highest index $K$, dimension $K+1$ where applicable & owner dimension conventions require the documented index translation \\
+Pointwise real functions & $H_n(x)e^{-x^2/2}$ for arbitrary $n\in\mathbb N$ and $x\in\mathbb R$ & no finite matrix or quotient-space vector is constructed \\
+Scale and normalization & dimensionless differential expression, unnormalized Gaussian product & no identification with a normalized physical eigenstate or Hamiltonian-domain vector \\
 Exact equality & kernel-checked algebra and calculus & no floating-point, discretization, or runtime binding \\
 \bottomrule\end{tabularx}
 
-\section{Statement-specific prior art}
-\begin{tabularx}{\textwidth}{@{}lYYY@{}}\toprule
-Relation & Authority & Locator & Role and caveat \\
-\midrule
-compares-with & \path{ksdft2effmass@22297771} & paths in \path{docs/audit/source-audit.md} & computational convention only \\
-background-only & unresolved governed textbook identity & unverified & classical QHO mathematics; no novelty claim \\
-\bottomrule\end{tabularx}
-No governed textbook locator has been admitted for this statement. This dossier therefore
-makes no source-fidelity or priority claim.
-
-\section{Motivation and contribution boundary}
-The statement isolates an exact mechanism needed to interpret the finite harmonic-
-oscillator calculation. The contribution is methodological and formal: it makes the
-assumptions and exact algebra inspectable. The underlying mathematics is classical.
-
-\section{Proof schematic}
-\begin{center}\fbox{\parbox{0.88\textwidth}{\small\raggedright Gaussian/product derivative formulas $\Rightarrow$ explicit second derivative $\Rightarrow$ Hermite ODE $\Rightarrow$ pointwise eigenfunction identity}}\end{center}
-External numerical and applicability obligations do not enter this implication chain.
-
-\section{Human-readable mathematical argument}
-\paragraph{Proof status.} Complete for the exact Lean proposition.
-\paragraph{Argument.} Differentiate the product of the Hermite polynomial and Gaussian twice using the proved Gaussian derivative. Expand the dimensionless differential expression. The Gaussian factor is common to every term. The remaining polynomial expression is the evaluated Hermite differential equation, so substitution and ring normalization give the eigenvalue factor $n+1/2$.
-
+\Needspace{14\baselineskip}
 \section{Lean realization}
 The following is a short normalized rendering; the repository source is authoritative.
 \begin{lstlisting}
@@ -86,12 +496,28 @@ theorem dimensionlessHarmonicOscillator_hermiteGaussianFunction
   dimensionlessHarmonicOscillator (hermiteGaussianFunction n) x =
     (n + 1 / 2 : Real) * hermiteGaussianFunction n x
 \end{lstlisting}
+The following table preserves the initial validation context; it is not the current toolchain.
+
+\noindent
 \begin{tabularx}{\textwidth}{@{}lY@{}}\toprule
 Lean toolchain & Lean 4.35.0, commit \texttt{eb6cafb7290e8bd5f2937522d8d804f58f02bafc} \\
 Mathlib revision & \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679} \\
 Additional dependencies & none beyond the immutable Lake manifest \\
 Build & targeted module build and \texttt{lake build ProjectKoios.Audit}: passed \\
 \bottomrule\end{tabularx}
+
+\paragraph{Current upstream-reuse validation.}
+The subsequent pass is based at Formal commit
+\path{ac275efec23aa90905c0b67c02ab4361dc8f3bc5} on the review branch, initially clean.
+It uses Lean 4.36.0 (commit \path{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}),
+Mathlib \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}, and Physlib
+\path{101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd}. The package checkouts have clean tracked source
+and are detached; ignored/untracked build state is excluded. The supporting Hermite ODE now uses
+\texttt{QHO-HERMITE-LEM-012} and mapped upstream lowering. The pointwise theorem's statement,
+its ID, and all seven definitions are unchanged. Affected-target compilation and named reports
+are \texttt{AUD-VAL-108/109}; initial dossier rendering is \texttt{AUD-VAL-110}.
+The science, citation, and statement-formatting descendants are \texttt{AUD-VAL-112--114}
+in \path{docs/audit/trusted-base-audit.md}. No new full build or release attestation is implied.
 
 \section{Trusted base and axiom report}
 \begin{lstlisting}
@@ -112,12 +538,39 @@ Independent expert review & none recorded \\
 Remaining uncertainty & source attribution and scientific applicability require separate review \\
 \bottomrule\end{tabularx}
 
+\Needspace{8\baselineskip}
+\section{Mathematics-to-Lean correspondence}
+\begin{tabularx}{\textwidth}{@{}lY@{}}\toprule
+Mathematical statement & Existing declaration IDs \\
+\midrule
+Definition~\ref{def:hermite-gaussian} & \formalid{QHO-HERMITE-DEF-003}, \formalid{QHO-HERMITE-DEF-004}, \formalid{QHO-HERMITE-DEF-007} \\
+Theorem~\ref{thm:hermite-gaussian} & \formalid{QHO-HERMITE-THM-002} \\
+Lemma~\ref{lem:hermite-function-ode} & \formalid{QHO-HERMITE-LEM-006}; coefficient bridge \formalid{QHO-HERMITE-LEM-012} \\
+Lemma~\ref{lem:gaussian-derivatives}, first derivative & \formalid{QHO-HERMITE-LEM-007} \\
+Lemma~\ref{lem:product-derivatives} & \formalid{QHO-HERMITE-DEF-005/006}, \formalid{QHO-HERMITE-LEM-008/009}, \formalid{QHO-HERMITE-LEM-010/011} \\
+Worked example~\ref{ex:normalized-ground-mode} & exposition only; no exported Lean declaration \\
+\bottomrule\end{tabularx}
+The formal expression uses total \textup{\texttt{deriv}}; the proved derivatives justify its
+ordinary-calculus interpretation. The public lowering API is
+\textup{\texttt{Polynomial.}\allowbreak\texttt{derivative\_}\allowbreak\texttt{physHermite\_}\allowbreak\texttt{succ}}
+in section A of
+\path{Physlib/Mathematics/SpecialFunctions/PhysHermite.lean}.
+The worked example's positive-parameter Gaussian inputs are
+\textup{\texttt{integral\_gaussian}} and
+\textup{\texttt{integrable\_}\allowbreak\texttt{exp\_neg\_}\allowbreak\texttt{mul\_sq}} in
+\path{Mathlib/Analysis/SpecialFunctions/Gaussian/GaussianIntegral.lean} at the pinned Mathlib revision.
+They were inspected and checked separately; they are not new declarations in the Hermite module.
+
 \section{Scientific and evidence boundaries}
-The function is deliberately unnormalized. The theorem is pointwise and does not construct an $L^2$ vector, establish an operator domain, prove self-adjointness, orthogonality, completeness, or spectral completeness.
+The formal legacy function is deliberately unnormalized. The theorem is pointwise and does not
+construct an $L^2$ vector, establish an operator domain, or prove self-adjointness, orthogonality,
+or spectral completeness. Worked example~\ref{ex:normalized-ground-mode} is a separate classical
+calculation for a rescaled $n=0$ amplitude; it does not add a Lean normalization result or identify
+a bundled physical eigenstate.
 
 \section{Unresolved questions}
 \begin{itemize}
-\item Obtain a governed primary or textbook locator if publication-specific source fidelity is required.
+\item Ask References to resolve the canonical and authority IDs. Link the checked equations to accepted evidence before treating this as a completed crosswalk.
 \item Decide whether stronger analytical or numerical bridges are needed; they must receive separate statements and evidence.
 \item Record independent expert review if it occurs.
 \end{itemize}
@@ -127,5 +580,7 @@ The function is deliberately unnormalized. The theorem is pointwise and does not
 Date & Revision & Reviewer or process & Outcome and limitations \\
 \midrule
 2026-10-20 & initial & Lean kernel and repository audit & exact proposition checked; no independent expert review \\
+Current pass & upstream reuse & Lean kernel and bounded audit & supporting ODE reuse; pointwise statement and ID preserved; no independent expert review \\
 \bottomrule\end{tabularx}
+\printbibliography[title={References}]
 \end{document}

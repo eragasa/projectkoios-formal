@@ -9,6 +9,9 @@ This audit records the selected immutable Lean, Mathlib, and Physlib dependency 
 | [`AUD-DEP-003`](#aud-dep-003) | Physlib package adoption and compatibility boundary |
 | [`AUD-DEP-004`](#aud-dep-004) | Laurent-polynomial obstruction requires no new dependency |
 | [`AUD-DEP-005`](#aud-dep-005) | LeanCondensedMatter inspected as proof provenance, not adopted |
+| [`AUD-DEP-006`](#aud-dep-006) | selected FloatLib/LeanCert compatibility and proof probes; neither adopted |
+| [`AUD-DEP-007`](#aud-dep-007) | narrow source-only SciLean/LeanBLAS vendoring; no native linking or Git dependency change |
+| [`AUD-DEP-008`](#aud-dep-008) | selected pinned FloatLib decode and LeanCert bound APIs for the checked word-level dot product |
 
 <a id="aud-dep-001"></a>
 
@@ -272,7 +275,21 @@ names are private, not public adapter targets. A scratch kernel-checked coeffici
 identifies genuine legacy Hermite-polynomial duplication; no public definition/ID migration or new
 API adoption is performed. See [`AUD-VAL-096`](trusted-base-audit.md#aud-val-096) through
 [`AUD-VAL-098`](trusted-base-audit.md#aud-val-098) for the bounded source, probe, and documentation
-checks. This adds no package/dependency change or full-build claim.
+checks. That audit added no package/dependency change or full-build claim.
+
+A separately authorized legacy Hermite reuse pass now installs
+`physicistsHermitePolynomial_eq_map_physHermite` (`QHO-HERMITE-LEM-012`) in the existing
+`HermiteEigenfunction.lean` module. It maps Physlib's `Polynomial.physHermite : ℕ → Polynomial ℤ`
+through `Int.castRingHom ℝ`, reuses `derivative_physHermite` and `physHermite_succ'` for lowering and
+the three-term recurrence, and derives the ODE from lowering plus the differentiated preserved
+raising recurrence. All seven old definitions and all twenty old declaration statements, names,
+kinds, and IDs remain unchanged; the historical residual hypothesis is retained. This is reuse of
+public physicists'-convention APIs, not a new dependency or normalized-eigenstate identification.
+The two Hermite dossiers and source documentation record the boundary. See
+[`AUD-VAL-107`](trusted-base-audit.md#aud-val-107) through
+[`AUD-VAL-110`](trusted-base-audit.md#aud-val-110) for source, affected-target, audit, diagram, and
+bounded dossier-rendering evidence; no repository-wide build, pin change, upstream contribution,
+or scientific-validation claim is introduced.
 
 - **Validation:** see [`AUD-VAL-002`](trusted-base-audit.md#aud-val-002) through
   [`AUD-VAL-005`](trusted-base-audit.md#aud-val-005) for affected targets and
@@ -362,6 +379,110 @@ checks. This adds no package/dependency change or full-build claim.
 The previous Lean 4.35.0 probe of Physlib revision
 `adc97f054083132000567cb09ff8f7b1f073400d` remains historical evidence only. It is not the adopted
 revision.
+
+## Kohn–Sham 1965 local equations and finite weak operator binding
+
+The Section II.A tranche reuses the same immutable dependency identities. `LocalDensity.lean`
+uses Mathlib real derivatives, a.e. integral congruence, and
+`hasDerivAt_integral_of_dominated_loc_of_deriv_le` from
+`Mathlib.Analysis.Calculus.ParametricIntegral`. Its domination, measurability, neighborhood,
+and differentiability premises are retained in the public theorem.
+
+`AtomicOperator.lean` reuses Physlib `SpaceDHilbertSpace 3`, `SchwartzSubmodule`, momentum CLMs
+and momentum-square partial operator, maximal `mulOperator`, real-potential self-adjointness,
+and the existing local Schrödinger action/symmetry bridges. Its atomic kinetic coefficient is
+proved by explicit native-momentum-factor cancellation, not a new units/constants framework.
+`QuantumSystem.mkESA` packages exactly the closure only when essential self-adjointness is
+supplied explicitly. No general-density ESA proof is inferred from symmetry.
+
+`FiniteOperator.lean` constructs coefficients of that actual core operator on supplied
+domain-admissible trial functions. Mathlib inner products, finite sums, `EuclideanSpace`,
+`Matrix.IsHermitian`, and `mulVec` provide the machinery; no competing operator, state, basis,
+or matrix framework is added. The existing finite-ambient-matrix compression algebra is not
+silently identified with an unbounded continuum operator. Nonorthogonal overlap is explicit,
+and the generalized eigen-equation is only a weak residual condition without further hypotheses.
+
+Bounded module development builds passed, followed by the root-change full-build gate:
+`AUD-VAL-115` records 9,391 jobs, and `AUD-VAL-116` records pin/coverage/admission/axiom checks.
+All 23 new supporting lemmas have only `propext`, `Classical.choice`, and `Quot.sound`.
+No dependency source, pin, fork, external contribution, enclosure producer, or solver binding
+was introduced. See [the source and remaining obligations](../api-maps/kohn-sham-1965.md).
+
+## Shared-eigenstate and separated-coordinate support
+
+The [HK shared-state map](../api-maps/hohenberg-kohn-shared-eigenstate.md) records the new leaf
+modules without changing dependency identity. Source-neutral separated-coordinate rigidity uses
+Mathlib `Measure.pi`, `measurePreserving_piFinSuccAbove`, product swapping,
+`Measure.ae_ae_of_ae_prod`, and `Measure.ae_eq_pi`; no integral of the separated function is formed.
+The local missing bridge is the positive-count a.e. separated-sum implication and its exact
+count-times-constant identity, not another product-measure construction.
+
+The operator layer uses the adopted `SpaceDHilbertSpace`, maximal `mulOperator`, actual partial-sum
+domains, `mulOperator_apply_ae`, and Mathlib's direct `Lp.coeFn_sub` representative identity.
+It cancels a supplied common partial operator and only then uses explicit a.e. nonvanishing.
+The DFT binding adds a supplied quasi-measure-preserving coordinate map and separated-potential
+action identity; it does not define another Hamiltonian, state space, or operator wrapper.
+
+All eight new supporting lemmas have exactly `propext`, `Classical.choice`, and `Quot.sound`.
+Unique continuation, a concrete many-electron internal operator, physical phase identification,
+and the existing pointwise model-wide shared-ground-state condition remain separate obligations.
+The bounded inspection did not identify a ready-to-use nonvanishing/unique-continuation theorem
+for that realization in the searched pinned surface. No dependency adoption or source edit was
+used to bypass the obligation. Validation is recorded separately as affected-target evidence in
+`AUD-VAL-119` through `AUD-VAL-121`.
+
+## Original HK1964 proof-method leaves
+
+The [paper-method map](../api-maps/hohenberg-kohn-1964.md) records two leaves importing the existing
+variational and shared-state foundations. The first composes the actual domain-valued shared-state
+bridge with the strict variational contradiction, binding the eigenvalues to the model energies.
+The second constructs the original functional from the density's associated strict ground state;
+it imports no constrained-search module and forms no infimum.
+
+The only additional packaging API is Mathlib `IsMinOn` / `isMinOn_univ_iff` from
+`Mathlib/Order/Filter/Extr.lean`; ordinary subtype and existential-choice APIs implement the
+nondegenerate v-representable domain and associated-state selection. The selection's independence
+is proved, not assumed. Existing adopted operators and state/density variational data are reused
+without a competing carrier or dependency/source/pin change.
+
+All eleven new proved declarations have exactly `propext`, `Classical.choice`, `Quot.sound`.
+Those reports do not prove physical ray semantics, the density/energy pairing, Coulomb domains,
+nonvanishing or arbitrary-density representability. `AUD-VAL-122`–`124` records the bounded
+compilation, audit, contract and dossier evidence separately from prior repository-wide results.
+
+<a id="aud-dep-006"></a>
+
+## Optional numerical-library probes (`AUD-DEP-006`)
+
+This historical record covers the authorized [bounded probe](../tasks/numerics/library-probe.md), before the subsequent selected adoption in [`AUD-DEP-008`](#aud-dep-008). It tested FloatLib `7835e85cafd3cc9af7ebfe194fa36c51f5e7a97c` and LeanCert `9a8e32901dc4606b6cfc5769fc35a6801a5662a6` at the unchanged Lean/Mathlib/Physlib identities. Neither is added to the production Lake configuration or manifest.
+
+- **Source identity:** immutable archives, every materialized Git blob verified; shared dependencies reuse the existing populated clean checkouts. No candidate source patch, dependency update, new worktree or toolchain migration.
+- **Tested FloatLib profile:** Sterbenz, binary repeated-rounding tree/error APIs, logical native-float bridge and `float_decide`; a private real-component finite-hopping product/reduction error contract coexists with the existing BandGauge lattice least-squares consumer.
+- **Tested LeanCert profile:** `API.Bounds` with explicit kernel-only, white-box `Tactic.Verification` checks. Reciprocal/log bounds, false checks, invalid domains, unsupported backend and forced kernel-failure/no-native-fallback controls pass. The public router/root, root-finding, optimization and integration profiles are not qualified here.
+- **Evidence:** final warning-failing private target build passes (7,669 Lake jobs); 27 critical named axiom reports and a 14,651-loaded-declaration logical audit contain only standard axioms or none. The Li2 admitted interface and unchecked host-FPU module are absent. Both false-proof commands fail with their expected diagnostics.
+- **Decision boundary:** this establishes only the selected compatibility and logical proof profile. It does not complete per-file/transitive licence or compiler-replacement review, adopt a dependency, identify Python/NumPy/BLAS execution with the model, certify KSD outputs, prove a physical effective mass or replace existing physical mathematics. Current production Lean, manifest IDs and trust base are unchanged. A future production dependency change still requires its exact API/source review, integration evidence and repository-wide build gate.
+
+The [wider evaluation](../tasks/numerics/library-evaluation.md) separately records FloatSpec, SciLean and NumLean as unadopted candidates with different toolchain/trust/implementation limits. This candidate experiment is not a new repository-wide Formal build or either upstream test suite.
+
+<a id="aud-dep-007"></a>
+
+## Source-only SciLean / LeanBLAS vendoring (`AUD-DEP-007`)
+
+The authorized [vendored profile](../../vendor/README.md) selects SciLean `95f8119a2884e9c41f82136523bd5568ea7075c5` and LeanBLAS `926cd897a7d2f403d6a0e2c5600adcf573e22b42`. Five Lean modules expose only buffer conversions, the existing binary64 buffer and `ddot`/`dgemv`/`dgemm`; seven native source/header files are retained but not linked, loaded or executed. Both original Apache-2.0 licences are retained unchanged, modified files carry notices, and [the source inventory](../../vendor/upstream.json) records immutable original/local identities. Detailed selection and limits are in [`AUD-SRC-055`](source-library-provenance.md#aud-src-055).
+
+At this initial vendoring milestone, two narrow source-library profiles were added in `lakefile.toml`, not Git dependencies. Lean 4.36, Mathlib, Physlib/PhyslibAlpha/QuantumInfo, `lean-toolchain`, `lake-manifest.json`, the default target and the ProjectKoios mathematical import cone were unchanged. OpenBLAS code/headers were not vendored, installed or adopted. FloatLib and LeanCert were still probe-only; their later selected integration is recorded in [`AUD-DEP-008`](#aud-dep-008). The package-configuration change requires separate repository-wide build evidence in addition to selected-target/axiom checks.
+
+SciLean's Float-as-real and arbitrary proof/data assumptions, its AD cone, and LeanBLAS's high-level `Spec`/`CBLAS`/`Util.silentSorry` cones are excluded. Opaque data-valued interfaces and their logical fallback bodies are not native refinement proofs. Buffer extents, CBLAS integer/enum/stride limits, layout/ownership/aliasing, backend identity and numerical error remain obligations before native execution can be enabled; no KSD validator or numerical certificate is added.
+
+<a id="aud-dep-008"></a>
+
+## Selected checked-dot numerical APIs (`AUD-DEP-008`)
+
+The authorized [word-level dot-product integration](../tasks/numerics/dot-product.md) adds immutable direct dependencies `floatlib` at `7835e85cafd3cc9af7ebfe194fa36c51f5e7a97c` and `LeanCert` at `9a8e32901dc4606b6cfc5769fc35a6801a5662a6`. Lean 4.36 and all ten prior resolved revisions, including Mathlib and Physlib/PhyslibAlpha/QuantumInfo, are unchanged. The intentional named update was `MATHLIB_NO_CACHE_ON_UPDATE=1 lake --no-cache update floatlib LeanCert`; no bare update, toolchain migration or Mathlib cache download was performed. Newly materialized dependency sources are unchanged; their ignored build state reuses the populated private probe caches.
+
+Accepted entry points are FloatLib `Floats.Formats.BinaryInterchange.Model.RealSemantics` and `Format.Catalog`, and LeanCert `API.Bounds`. The local certificate constructs a genuine sum-of-products expression and calls the public lower/upper checker directly; synthetic acceptance/rejection proofs use `decide +kernel`, not the native/auto tactic router. The source inventory covers 39 FloatLib source modules, including the generated-documentation frontend helper, with MIT headers and 31 LeanCert modules with Apache-2.0 headers, plus original root licences/notices and the selected compiler-equality surfaces. These statements describe the selected source/import profile, not legal title or whole-package acceptance. Detailed source and logical-replacement evidence is [`AUD-SRC-056`](source-library-provenance.md#aud-src-056).
+
+The loaded accepted profile excludes library umbrellas, LeanCert's admitted `CertifiedBounds.Li2`, `Tactic.Verification`, unchecked host-FPU code, SciLean/LeanBLAS execution imports and Float-as-real assumptions. Proved compiler equalities are audited logically; generated constructor-index replacements are inventoried separately. Neither that audit nor the certificate proves compiler/hardware conformance. Native FFI remains disabled, and original-byte/native-buffer/parser/backend authentication and scientific data binding remain open. Targeted and dependency-change full-build gates are recorded separately in [`AUD-VAL-177`](trusted-base-audit.md#aud-val-177).
 
 ## Conclusion
 

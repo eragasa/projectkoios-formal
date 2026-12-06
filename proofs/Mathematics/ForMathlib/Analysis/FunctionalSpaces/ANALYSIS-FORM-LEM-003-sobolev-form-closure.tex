@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/FunctionalSpaces/sobolev-first-order-sources.bib}
+\title{Closing a nonnegative Sobolev form bound\\\large Guarded Fatou closure and convergence of weighted differences}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{ANALYSIS-FORM-LEM-001--003}\end{center}
+
+\section{The form-domain question}
+A rough potential term must have an actual finite integral before it can enter an energy
+calculation. A real-valued totalized integral can equal zero for a nonintegrable function;
+a displayed real inequality by itself does not prevent that fallback. Here a bound on actual
+integrable compact smooth tests is extended to H$^1$ using Fatou's lemma, after which its
+weighted squared differences are shown to converge to zero. This supplies part of the
+form-domain preparation for Garrigue's corrected Lemma 2.2(i), not the weak Schr\"odinger
+testing or the local-energy estimate itself.\footcite[\S2 Step 2, Lemma 2.2(i), pp. 5--6; corrected version 7]{GarrigueCorrectedDisplay}
+
+Let $E$ be a finite-dimensional real inner-product space with Lebesgue volume, and $F$ a
+complete complex inner-product space. Use the adopted Bessel H$^1$ space. Write $Pu$ for its
+original-function L$^2$ realization and $D_m^{(2)}u$ for its first weak-derivative L$^2$
+realization. Both maps are continuous by the proved closed-graph construction, not by
+identifying the native $J^1u$ representative with $u$. Fix a finite set $I$ of directions
+$b_i\in E$, an a.e.-measurable real weight $w\ge0$ a.e., and real coefficients $a,c$.
+Define
+\[
+ Q(u)=a\sum_{i\in I}\|D_{b_i}^{(2)}u\|_2^2+c\|Pu\|_2^2.
+\]
+No basis or sign assumption on $a,c$ is needed to transport the given bound. An application
+using a kinetic-energy form may choose an orthonormal basis and later impose $a<1,c>0$.
+
+\section{A guarded form of Fatou's lemma}
+The first lemma holds on an arbitrary measure space $(X,\mu)$.
+\begin{lemma}[Actual integral bound under an a.e. limit]
+Let $f_n\ge0$ a.e. be genuinely integrable, and suppose $f_n(x)\to g(x)$ a.e., where $g$ is
+strongly measurable a.e. and nonnegative a.e. Suppose $q_n\to Q\in\mathbb R$ and
+$\int f_n\,\mathrm d\mu\le q_n$ for every $n$. Then $g$ is integrable and
+$\int g\,\mathrm d\mu\le Q$.
+\end{lemma}
+\begin{proof}
+First use the supplied nonnegativity and actual integrability to identify each nonnegative
+extended integral with the coercion of its real integral. Fatou and continuity of the
+nonnegative-real coercion $\operatorname{ofReal}$ give
+\begin{align*}
+ \int^-\operatorname{ofReal}(g)\,\mathrm d\mu
+ &=\int^-\liminf_n\operatorname{ofReal}(f_n)\,\mathrm d\mu\\
+ &\le\liminf_n\int^-\operatorname{ofReal}(f_n)\,\mathrm d\mu\\
+ &\le\liminf_n\operatorname{ofReal}(q_n)
+ =\operatorname{ofReal}(Q)<\infty.
+\end{align*}
+The first equality is a.e., so it is valid for the nonnegative integral. This is a finiteness
+proof before any real integral of $g$ is used. A.e. strong measurability and nonnegativity now
+convert the finite nonnegative integral into actual Bochner integrability. Since
+$0\le\int f_n\le q_n$, taking the limit yields $Q\ge0$. Convert the finite integral of $g$
+back to its real value and use order reflection of $\operatorname{ofReal}$ with $Q\ge0$ to
+obtain the claimed bound. This is \texttt{ANALYSIS-FORM-LEM-001}.\footcite[
+\texttt{MeasureTheory/Integral/Lebesgue/Add.lean}, \texttt{lintegral\_liminf\_le'};
+\texttt{ofReal\_integral\_eq\_lintegral\_ofReal},
+\texttt{hasFiniteIntegral\_iff\_ofReal}]{MathlibSobolevDisplay}
+\end{proof}
+
+\section{Extension from compact smooth tests}
+Assume that every compactly supported $f\in\mathcal S(E,F)$ satisfies actual integrability
+of $w\|f\|^2$ and
+\begin{equation}\label{eq:test}
+ \int_E w(x)\|f(x)\|^2\,\mathrm dx
+ \le a\sum_{i\in I}\|\iota_2D_{b_i}f\|_2^2+c\|\iota_2f\|_2^2.
+\end{equation}
+Here $\iota_2$ is the ordinary Schwartz L$^2$ inclusion, and every term on the right is a real
+finite number.
+\begin{lemma}[Closure on H\texorpdfstring{$^1$}{1}]
+For every actual $u\in H^1$, the function $w\|Pu\|^2$ is genuinely integrable and
+\[
+ \int_E w(x)\|Pu(x)\|^2\,\mathrm dx\le Q(u).
+\]
+\end{lemma}
+\begin{proof}
+The proved \texttt{ANALYSIS-DENSITY-LEM-009} gives compactly supported Schwartz functions $f_n$
+with $T_1f_n\to u$ in H$^1$, $\iota_2f_n\to Pu$ in L$^2$, and
+$\iota_2D_{b_i}f_n\to D_{b_i}^{(2)}u$ in L$^2$ for each $i$. Consequently the right side
+of~\eqref{eq:test} converges to $Q(u)$, by norm continuity and the finite sum.
+
+L$^2$ convergence implies convergence in measure and hence an a.e.-convergent subsequence
+$(\iota_2f_{n_k})(x)\to Pu(x)$. For each $n$, the chosen representative of $\iota_2f_n$
+equals $f_n$ a.e. A countable intersection gives one full-measure set where these equalities
+hold simultaneously for all $n$. On that set $f_{n_k}(x)\to Pu(x)$, so
+\[
+ w(x)\|f_{n_k}(x)\|^2\longrightarrow w(x)\|Pu(x)\|^2.
+\]
+The limit is strongly measurable a.e. because $w$ and $Pu$ are. All terms are nonnegative
+on a common full-measure set. The preceding guarded Fatou lemma, applied to the subsequence
+and the convergent real quadratic bounds, proves both actual integrability and the claimed
+inequality. This is \texttt{ANALYSIS-FORM-LEM-002}. It neither chooses a pointwise weak
+derivative nor assumes finiteness of the desired weighted integral.\footcite[
+\texttt{MeasureTheory/Function/ConvergenceInMeasure.lean},
+\texttt{tendstoInMeasure\_of\_tendsto\_Lp} and
+\texttt{TendstoInMeasure.exists\_seq\_tendsto\_ae};
+\texttt{SchwartzMap.coeFn\_toLp}]{MathlibSobolevDisplay}
+\end{proof}
+
+\section{Weighted convergence of differences}
+\begin{lemma}[Difference-mass continuity]
+If $u_n\to u$ in the actual H$^1$ norm, then every $w\|P(u_n-u)\|^2$ is integrable and
+\[
+ \int_E w(x)\|P(u_n-u)(x)\|^2\,\mathrm dx\longrightarrow0.
+\]
+\end{lemma}
+\begin{proof}
+Set $v_n=u_n-u$. Then $v_n\to0$ in H$^1$. The proved form extension applies to every $v_n$
+and gives actual integrability and
+\[
+ 0\le\int_Ew\|Pv_n\|^2\,\mathrm dx\le
+ a\sum_i\|D_{b_i}^{(2)}v_n\|_2^2+c\|Pv_n\|_2^2.
+\]
+Continuity of $P$ and each $D_{b_i}^{(2)}$ makes every norm on the right tend to zero, so its
+finite quadratic expression tends to zero. Squeezing gives the conclusion, regardless of
+the signs of $a,c$: each actual upper bound is already at least the nonnegative integral.
+This is \texttt{ANALYSIS-FORM-LEM-003}. The statement concerns the L$^2$ class $P(v_n)$;
+linearity identifies it a.e. with $Pu_n-Pu$, without a pointwise representative convention.
+\end{proof}
+
+\appendix
+\section{Formal scope and remaining testing work}
+The owning Mathlib-only module is \texttt{Analysis/FunctionalSpaces/SobolevForm.lean} in the
+staging tree. The genuine source-facing consumer uses
+$w=\mathbf1_{B_1}|V|$ and independently discharges its compact-test integrability guard from
+local L$^1$ of $V$. The results above do not yet construct the complex potential pairing,
+prove its continuity, identify the compact-local weak-H$^1$ solution with a cutoff Bessel
+input, or justify all weak product/Green steps. They are not Caccioppoli, gradient flatness,
+Carleman or UCP. Exact targeted evidence, standard-axiom reports, preservation and rendering
+are recorded in \texttt{AUD-SRC-041} and \texttt{AUD-VAL-138--140}. AI-assisted proof and
+exposition were checked by Lean and bounded agent self-review, not independent expert or
+human scientific certification.
+\printbibliography
+\end{document}

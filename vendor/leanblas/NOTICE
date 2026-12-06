@@ -1,0 +1,23 @@
+Selected material derived from LeanBLAS
+https://github.com/lecopivo/LeanBLAS
+Upstream commit: 926cd897a7d2f403d6a0e2c5600adcf573e22b42
+Licence: Apache-2.0; the upstream LICENSE is reproduced unchanged here.
+
+Attribution: the LeanBLAS contributors. Original declaration names and external
+symbols are retained. No upstream endorsement or verified-backend claim is made.
+
+This is a downstream notice, not an upstream NOTICE file. No upstream NOTICE
+file was present in the inspected Git tree. vendor/upstream.json records each
+selected source path, original Git blob/SHA-256, local hash and adaptation.
+
+Project Koios changes: retained only the Float64 buffer, conversions, literal
+macro, ddot, dgemv, dgemm and their required native source; added provenance and
+scope comments; ported module/public visibility to Lean 4.36; omitted unused
+formats, operations, instances and options;
+adapted removed array-copy helpers to Lean 4.36's scalar-array ownership API.
+
+Spec, CBLAS high-level instances, BLAS/FFI umbrella roots and Util.silentSorry
+are not included. Native source is not linked or executed by this package.
+OpenBLAS, CBLAS headers and native runtime dependencies are not vendored or
+adopted. Native bounds, integer narrowing, ownership/layout, backend schedules
+and numerical accuracy remain separate obligations before execution is enabled.

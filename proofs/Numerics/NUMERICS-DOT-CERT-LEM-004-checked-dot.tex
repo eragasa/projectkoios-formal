@@ -1,0 +1,254 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{stmaryrd}
+\usepackage{needspace}
+\usepackage[backend=biber,style=authoryear,sorting=nyt]{biblatex}
+\addbibresource{proofs/Numerics/numerics.bib}
+\title{Checking a binary64 dot-product result\\\large Exact input words, strided views and an absolute error bound}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Question and exact reference}
+A numerical backend may return different floating-point dot products for different reduction
+orders, including when all inputs are finite. The question here is narrower than verifying that
+backend: given exact operand words, a proposed output word and an explicit tolerance, does a
+checked enclosure prove that the proposed value is close enough to the exact dot product?
+This is a source-neutral numerical acceptance problem. It does not establish a physical model,
+units, input representation error relative to independently specified data, or approximation and
+truncation errors. In particular, a future hopping-curvature use still needs its own weight,
+coefficient, derivative and omitted-tail bindings.
+
+A binary64 word is supplied as a natural number $w$. Let $M(w)$ be FloatLib's existing
+binary64 model obtained by \texttt{ofNatBits}; let $D(w)$ be its optional exact rational decode,
+and let $R(w)$ be its real denotation. The code checks $w<2^{64}$ rather than silently accepting
+modular reduction of an oversized word. The finite decoder's established properties are
+\[
+ D(w)=\operatorname{some}(q)\quad\Longrightarrow\quad
+ M(w)\text{ is finite},\qquad R(w)=q\in\mathbb R.
+\]
+These are imported FloatLib results, not assumptions identifying IEEE arithmetic with a
+field.\footcite[\texttt{Model.RealSemantics}, section ``Rational decoding'';
+\texttt{Format.Catalog}, binary64]{FloatLibPinned}
+Define $Q(w)=D(w).\operatorname{getD}(0)$. This is a total helper, not a validity check:
+only successful finite decoding permits its identification with $R(w)$.
+
+For $n\in\mathbb N$, the certificate supplies words $x_i,y_i$ for $i\in\operatorname{Fin}(n)$,
+a result word $r$, and a rational tolerance $\eta$. Its exact reference is the existing
+Mathlib dot product
+\[
+ S=\sum_{i\in\operatorname{Fin}(n)}R(x_i)R(y_i).
+\]
+The empty sum is zero. Neither this exact-real reference nor the expression association below
+asserts the reduction order of compiled BLAS.\footcite[\texttt{Data/Matrix/Mul.lean},
+\texttt{dotProduct}]{MathlibPinnedNumerics}
+
+\section{The checked expression}
+LeanCert supplies a syntax with rational constants, addition, multiplication and negation, with
+an exact real-valued evaluation $\llbracket e\rrbracket_\rho$. Its public checked bound API proves
+that a successful pair of bound checks encloses this evaluation.\footcite[\texttt{API/Bounds.lean},
+\texttt{checkBounds} and \texttt{verifyBounds}]{LeanCertPinned}
+For a list of expressions, define the reference sum by
+\[
+ \Sigma([])=\operatorname{const}(0),\qquad
+ \Sigma(e::L)=\operatorname{add}(e,\Sigma(L)).
+\]
+The certificate constructs the actual error expression
+\[
+ e_C=\operatorname{add}\!\left(\operatorname{const}(Q(r)),
+   \operatorname{neg}\Sigma\bigl([
+      \operatorname{mul}(\operatorname{const}(Q(x_i)),
+                         \operatorname{const}(Q(y_i))) ]_{i\in\operatorname{Fin}(n)}\bigr)\right).
+\]
+Thus the enclosure engine sees the sum of products, not a producer-supplied claim about the sum.
+The dummy environment interval is $[0,0]$; no variable occurs in $e_C$.
+The chosen Dyadic resolution is $-2200$. Soundness follows from the library's checked theorem
+at that resolution; completeness and execution speed are not asserted. All retained positive
+fixtures use kernel reduction to prove the Boolean certificate, with no native-decision axiom.
+
+\begin{definition}[Acceptance]
+A certificate is accepted when every operand word and $r$ is canonical and successfully decodes,
+$\eta\ge0$, and LeanCert's public checker verifies both bounds
+$-\eta\le\llbracket e_C\rrbracket_\rho\le\eta$ on $[0,0]$.
+The implementation checks Boolean conditions; the inequalities are conclusions of the imported
+checker-soundness theorem, not independently trusted inputs.
+\end{definition}
+
+\section{Complete certificate proof}
+\begin{lemma}[Canonical finite decoding; \texttt{NUMERICS-DOT-CERT-LEM-001}]
+A word accepted by \texttt{validWord} satisfies $w<2^{64}$, its model is finite, and
+$R(w)=Q(w)$ as real numbers.
+\end{lemma}
+\begin{proof}
+Split the accepted Boolean conjunction. Its first component gives $w<2^{64}$. The second says
+that $D(w)$ is present. It cannot be \texttt{none}, so write it as $\operatorname{some}(q)$.
+The imported finite-decoding result gives finiteness, and the imported rational-to-real result
+gives $R(w)=q$. The option default is unused in this branch, so $Q(w)=q$ as well.
+This proves all three conclusions. In particular, the total real denotation's exceptional-value
+fallback cannot turn an accepted NaN or infinity into zero.
+\end{proof}
+
+\begin{lemma}[Expression sum; \texttt{NUMERICS-DOT-CERT-LEM-002}]
+For every list $L$, $\llbracket\Sigma(L)\rrbracket_\rho
+=\sum_{e\in L}\llbracket e\rrbracket_\rho$, with list multiplicities retained.
+\end{lemma}
+\begin{proof}
+For the empty list, the constant zero evaluates to the real zero, which is the empty sum.
+If the identity holds for $L$, evaluation of the addition constructor gives
+\[
+ \llbracket\Sigma(e::L)\rrbracket_\rho
+ =\llbracket e\rrbracket_\rho+\llbracket\Sigma(L)\rrbracket_\rho
+ =\llbracket e\rrbracket_\rho+\sum_{u\in L}\llbracket u\rrbracket_\rho.
+\]
+The last expression is exactly the list sum for $e::L$, completing the induction.
+\end{proof}
+
+\begin{lemma}[Error-expression identity; \texttt{NUMERICS-DOT-CERT-LEM-003}]
+For every certificate and environment,
+\[
+ \llbracket e_C\rrbracket_\rho=Q(r)-\sum_{i\in\operatorname{Fin}(n)}Q(x_i)Q(y_i),
+\]
+where rationals on the right are cast into $\mathbb R$.
+\end{lemma}
+\begin{proof}
+Evaluate the outer addition, constant and negation. Apply the expression-sum lemma to the
+list constructed by \texttt{List.ofFn}. Each multiplication evaluates to $Q(x_i)Q(y_i)$.
+Mathlib's finite-list identity \texttt{List.sum\_ofFn} identifies that list sum with the
+finite sum over $\operatorname{Fin}(n)$. Addition of the negative of the sum is subtraction.
+This calculation needs no input validity premise because it is an identity for the total
+helper $Q$; validity is needed in the next lemma to identify $Q$ with the intended real values.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{lemma}[Certificate soundness; \texttt{NUMERICS-DOT-CERT-LEM-004}]
+Acceptance implies valid finite canonical operand/result words, $\eta\ge0$, and
+\[
+ \left|R(r)-\sum_{i\in\operatorname{Fin}(n)}R(x_i)R(y_i)\right|\le\eta.
+\]
+\end{lemma}
+\begin{proof}
+Split the acceptance conjunction. Retain the word-validity and nonnegative-tolerance components.
+Apply LeanCert's \texttt{verifyBounds} to the accepted lower/upper checker and choose the real
+number zero in the dummy singleton interval. This gives
+\[
+ -\eta\le\llbracket e_C\rrbracket_{0}\le\eta.
+\]
+Substitute the error-expression identity. Apply the finite-decoding lemma to each $x_i,y_i$
+and to $r$, replacing each $Q$ value by its equal real denotation $R$. The resulting inequalities
+are precisely $-\eta\le R(r)-S\le\eta$. In a linearly ordered field these are equivalent to
+$|R(r)-S|\le\eta$. For $n=0$ the same argument uses the empty sum, with no selected operands.
+No intermediate floating-point execution, reduction schedule, backend model or successful
+native call has been assumed.
+\end{proof}
+
+\section{Strided views and arithmetic guards}
+The concrete request supplies word lists $X,Y$, a shared count $n$, offsets $o_X,o_Y$, positive
+strides $s_X,s_Y$, the proposed result and tolerance. Offsets are zero based and strides count
+elements, following the selected LeanBLAS \texttt{ddot} interface.\footcite[
+\texttt{FFI/CBLASLevelOneFloat64.lean}, \texttt{ddot}, and \texttt{c/levelone.c}]{LeanBLASPinned}
+For a buffer with $\ell$ words, its arithmetic predicate requires
+\[
+\begin{gathered}
+ n\le2^{31}-1,\qquad o\le2^{64}-1,\qquad 0<s\le2^{31}-1,
+ \qquad 8\ell\le2^{64}-1,\\
+ \begin{cases}o\le\ell,&n=0,\\o+(n-1)s<\ell,&n>0.\end{cases}
+\end{gathered}
+\]
+These are necessary natural-number arithmetic conditions for the stated C-int32/index64
+profile, not detection of the running ABI or a proof of actual pointer validity. The checker
+also requires every stored word, including padding, to be below $2^{64}$. Canonical unused
+padding need not be finite. Selected operand words and the output are checked for finiteness
+by the certificate.
+
+\begin{lemma}[Selected indices; \texttt{NUMERICS-BLAS-DOT-LEM-001}]
+If the arithmetic predicate holds, then $o+is<\ell$ for every $i\in\operatorname{Fin}(n)$.
+\end{lemma}
+\begin{proof}
+If $n=0$, there is no such $i$. Otherwise $0\le i<n$ gives $i\le n-1$.
+Monotonicity of natural-number multiplication and addition gives
+\[
+ o+is\le o+(n-1)s<\ell,
+\]
+where the strict inequality is the checked last-index condition. This argument uses exact
+natural arithmetic, with no machine-integer wrapping.
+\end{proof}
+
+\begin{lemma}[Accepted view bounds; \texttt{NUMERICS-BLAS-DOT-LEM-002}]
+An accepted request satisfies both buffer arithmetic predicates.
+\end{lemma}
+\begin{proof}
+Request acceptance is the conjunction of the two decidable arithmetic guards, two word-width
+guards, and the selected certificate check. Project the first two components and apply the
+Boolean decision specification. This gives exactly the two predicates just displayed.
+\end{proof}
+
+\begin{lemma}[Actual selected words; \texttt{NUMERICS-BLAS-DOT-LEM-003}]
+For an accepted request, total list extraction at $o_X+is_X$ and $o_Y+is_Y$ equals the actual
+corresponding list entries; its default zero is never used.
+\end{lemma}
+\begin{proof}
+The previous lemma provides each view predicate. The selected-index lemma gives each required
+strict bound. Mathlib's \texttt{List.getD\_eq\_getElem} then identifies default-valued extraction
+with the actual indexed entry, separately for $X$ and $Y$.\footcite[
+\texttt{Data/List/GetD.lean}, \texttt{getD\_eq\_getElem}]{MathlibPinnedNumerics}
+No conclusion about an unprovided native memory block is drawn from this list identity.
+\end{proof}
+
+\begin{lemma}[Request error bound; \texttt{NUMERICS-BLAS-DOT-LEM-004}]
+An accepted request satisfies
+\[
+ \left|R(r)-\sum_{i\in\operatorname{Fin}(n)}R(X_{o_X+is_X})R(Y_{o_Y+is_Y})\right|\le\eta.
+\]
+The Lean conclusion is written with total list extraction; the displayed actual-entry notation
+is its equivalent formulation using the preceding selected-words lemma.
+\end{lemma}
+\begin{proof}
+Project the accepted selected-vector certificate. Its vectors are defined by total extraction
+from $X,Y$ at precisely the displayed indices, with the request's result and tolerance unchanged.
+Certificate soundness gives the error bound for those vectors. The actual-selected-words lemma
+identifies every extracted word with the corresponding supplied list entry, yielding the
+stated formula. Certificate soundness also gives finite canonical selected operands and output,
+and a nonnegative tolerance; the separate accepted-view-bounds lemma retains the arithmetic
+conditions. This establishes a word-level acceptance guarantee, not a native-call refinement.
+\end{proof}
+
+\section{Use and remaining boundary}
+The checker can reject a wrong result even when a floating-point implementation legitimately
+returns it under a different summation schedule. Conversely, a result within the requested
+absolute tolerance can be accepted without knowing that schedule. This is an a posteriori
+result check, not an a priori BLAS roundoff theorem. Tests include positive and negative errors,
+NaN/Inf, oversized words, malformed views, empty vectors, signed zero, subnormals (including an
+error of $2^{-2148}$), and cancellation. They use synthetic exact word data, not retained
+scientific calculation outputs.
+
+Before external execution can be enabled, exact source-byte/input/output binding, byte order,
+capacity/allocation, alignment, ownership/aliasing and pointer validity, compiler/runtime ABI,
+backend identity and the result-return boundary still need qualification. No FFI call, parser,
+external scientific calculation, physical mass, or scientific-acceptance claim is supplied here.
+A false check is not by itself scientific incompatibility: unsupported/inadequately resolved
+certificates can also reject a correct result.
+
+\appendix
+\section{Lean realization and audit scope}
+The core module is \path{ProjectKoios/Numerics/Certificates/DotProduct.lean}; the genuine
+non-Audit consumer is \path{ProjectKoios/Numerics/Blas/DotProduct.lean}.
+The eight supporting lemmas above retain \texttt{LEM} presentation; there is no promoted
+principal scientific theorem. All definitions and lemmas have manifest IDs, and all eight
+lemmas have named axiom reports. The source-defined proof schematics use fenced Mermaid
+in the owning Lean module docstrings. This dossier supplies the complete mathematical arguments,
+not a tactic transcript.
+
+The selected FloatLib/LeanCert imports and their loaded declaration/axiom/replacement inventory
+are checked by \path{tests/lean/CheckedDot.lean}. Only the ordinary Lean/Mathlib axioms are
+permitted. The admitted LeanCert logarithmic-integral interface, native verification router,
+unchecked host-FPU path, SciLean/LeanBLAS execution modules and arbitrary Float field assumptions
+are absent. Kernel checking does not prove compiler or hardware conformance. AI assisted the
+source inspection, statements, proof code, tests and exposition; compilation and agent review
+are not independent expert, human, scientific, publication or rights acceptance.
+
+\printbibliography
+\end{document}

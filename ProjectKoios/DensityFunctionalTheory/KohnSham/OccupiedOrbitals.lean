@@ -13,7 +13,7 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 # Finite occupied-orbital density reconstruction
 
 This module defines pointwise real densities from finite families of complex scalar orbitals.  The
-unit-occupation density is the finite-index adaptation of [Kohn1965], Section II.A, equation (2.9),
+unit-occupation density is the finite-index adaptation of [KohnSham1965], Section II.A, equation (2.9),
 `n(r) = ∑ᵢ |ψᵢ(r)|²`.  A separate weighted definition accepts explicit real occupation weights and
 proves nonnegativity only under an explicit nonnegativity hypothesis.
 
@@ -39,7 +39,7 @@ kinetic-energy, eigenproblem, or PAW representation.
 
 ## Reference
 
-* [Kohn1965] W. Kohn and L. J. Sham, “Self-Consistent Equations Including Exchange and
+* [KohnSham1965] W. Kohn and L. J. Sham, “Self-Consistent Equations Including Exchange and
   Correlation Effects,” *Physical Review* 140, A1133--A1138 (1965), DOI:
   `10.1103/PhysRev.140.A1133`; cited statement location: Section II.A, equation (2.9), with the
   paper's spin convention replaced here by an explicit arbitrary finite occupied-orbital index.
@@ -82,7 +82,7 @@ def FiniteOrbitalFamily.occupationWeightedDensity [Fintype Orbital]
 /--
 `DFT-KS-ORBITAL-DEF-004`: unit-occupation density `∑ᵢ |ψᵢ(r)|²`.
 
-This is the finite-index scalar-orbital adaptation of [Kohn1965], Section II.A, equation (2.9).
+This is the finite-index scalar-orbital adaptation of [KohnSham1965], Section II.A, equation (2.9).
 The source's spin convention is not inferred; the supplied finite index is exactly the set summed.
 -/
 def FiniteOrbitalFamily.occupiedDensity [Fintype Orbital]

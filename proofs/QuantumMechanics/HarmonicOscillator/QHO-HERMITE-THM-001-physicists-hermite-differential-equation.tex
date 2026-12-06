@@ -3,93 +3,447 @@
 % Author: Eugene Joseph M. Ragasa
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage[margin=1in]{geometry}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false,hypcap=false}
+\usepackage[backend=biber,style=authoryear,sorting=nyt]{biblatex}
+\addbibresource{proofs/QuantumMechanics/HarmonicOscillator/harmonic-oscillator-sources.bib}
+\DeclareFieldFormat{version}{Revision\addspace\nolinkurl{#1}}
+\AtBeginBibliography{\raggedright}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{plain}
+\input{proofs/fragments/theorem-style.tex}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\formalid}[1]{\mbox{\textnormal{\texttt{#1}}}}
 \usepackage{listings}
 \lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,literate={•}{{$\mathbin{\bullet}$}}1}
-\title{Project Koios Formal Proof Dossier\\\large QHO-HERMITE-THM-001: Physicists' Hermite differential equation}
+\title{Why Hermite Polynomials Describe Confined Quantum Motion\\\large From a near-equilibrium model to the oscillator equation\\[0.5em]\normalsize Project Koios proof companion: QHO-HERMITE-THM-001}
 \author{Eugene Joseph M. Ragasa}
-\date{Formal proof completed: 2026-10-20}
+\date{}
 \begin{document}
 \maketitle
 
-\section{Identity and status}
+\section{The scientific question: which modes can a binding well support?}
+A particle bound near a stable equilibrium does not behave like a free particle: its potential
+penalizes displacement, while its kinetic energy depends on the spatial variation of its wavefunction.
+The scientific problem is to determine the stationary wavefunction shapes and the associated energy
+scales. The harmonic oscillator is an exactly solvable reference for that competition, and a local
+model for a small vibrational displacement. Hermite polynomials appear because they describe the
+structure left over after the confining Gaussian envelope has been separated from a quantum mode.
+
+\subsection{Why a quadratic potential is a physically motivated model}
+Let $q$ be displacement from an equilibrium position $q_0$. Assume that $V$ is $C^3$ nearby and
+that the equilibrium is a \emph{nondegenerate} minimum:
+\[
+ V'(q_0)=0,\qquad k=V''(q_0)>0.
+\]
+Taylor expansion then gives
+\[
+ V(q_0+q)=V(q_0)+\frac12 kq^2+R(q),\qquad R(q)=O(q^3).
+\]
+Keeping the quadratic term is appropriate only over displacements where the neglected remainder
+is small compared with the retained energy scale. A flat minimum need not have $k>0$, and a
+wavefunction exploring a strongly anharmonic region need not be described accurately this way.
+For mass $m>0$ and positive reduced Planck constant $\hbar$, write $k=m\omega^2$ with
+$\omega=\sqrt{k/m}$; the harmonic model, with energy
+measured above $V(q_0)$, has the stationary Schr\"odinger differential equation
+\begin{equation}\label{eq:physical-motivation}
+ -\frac{\hbar^2}{2m}\frac{\mathrm{d}^2\Psi}{\mathrm{d}q^2}
+ +\frac12 m\omega^2q^2\Psi=E\Psi.
+\end{equation}
+Equation~\eqref{eq:physical-motivation} is Zwiebach's time-independent oscillator Schr\"odinger
+equation (9.1.11), rewritten in the displacement coordinate $q$ with energy measured above the
+well minimum.\footcite[equation (9.1.11)]{Zwiebach2022Display}
+This model selection follows the near-minimum argument in the textbook, with positive curvature
+stated explicitly here.\footcite[section 9.1, equations (9.1.1)--(9.1.7); inspected PDF page 195]{Zwiebach2022Display}
+Choosing the ideal quadratic model does not itself bound $R(q)$ for a particular physical system.
+
+\subsection{From physical units to the equation that needs a polynomial solution}
+The natural length and energy scales are
+\[
+ \ell=\sqrt{\frac{\hbar}{m\omega}},\qquad u=\frac q\ell,\qquad
+ \varepsilon=\frac E{\hbar\omega}.
+\]
+Write $\Psi(q)=A\psi(q/\ell)$ with a nonzero constant amplitude $A$, whose units and magnitude
+are fixed separately when normalizing a physical state. The chain rule gives
+$\mathrm{d}^2\Psi/\mathrm{d}q^2=A\psi''(u)/\ell^2$.
+Dividing~\eqref{eq:physical-motivation} by $A\hbar\omega$ therefore gives
+\begin{equation}\label{eq:motivating-dimensionless}
+ \mathcal L\psi=\varepsilon\psi,\qquad
+ \mathcal L\psi=-\frac12\psi''+\frac12u^2\psi.
+\end{equation}
+The parameter $\varepsilon$ is half of Zwiebach's $\mathcal E=2E/(\hbar\omega)$, not the same
+quantity. The physical coordinate $q$ and dimensionless coordinate $u$ are also distinct.\footcite[section 9.1, equations (9.1.12)--(9.1.21)]{Zwiebach2022Display}
+
+\subsubsection*{Notation and units}
+\input{proofs/QuantumMechanics/HarmonicOscillator/fragments/hermite-notation.tex}
+
+\subsubsection*{Why localization suggests a Gaussian}
+At large $|u|$, the confining term dominates a fixed energy parameter. Zwiebach's leading-order
+balance is\footcite[equations (9.2.1)--(9.2.5); inspected PDF page 197]{Zwiebach2022Display}
+\begin{equation*}\tag{Z\,9.2.1}\label{eq:z-asymptotic-balance}
+ \varphi''(u)\simeq u^2\varphi(u).
+\end{equation*}
+\emph{Derived here:} a trial $f_a(u)=e^{a u^2/2}$ has
+$f_a''=(a+a^2u^2)f_a$, so matching the leading $u^2$ coefficient suggests $a^2=1$.
+The growing choice $a=1$ is not square-integrable: its squared modulus is $e^{u^2}\geq1$ on
+an infinite interval. The decaying choice $a=-1$ gives $g(u)=e^{-u^2/2}$; indeed
+$e^{-u^2}\leq e^{-|u|}$ for $|u|\geq1$, and it is bounded by $1$ on $[-1,1]$, so $g$ is square-integrable.
+This motivates the envelope. The following exact polynomial argument, not the asymptotic
+comparison, verifies the proposed modes.
+
+\subsubsection*{The equations taken from Zwiebach}
+Zwiebach introduces the Gaussian-product substitution, obtains its equation for $h$, and then
+states the integer-indexed energy parameter and Hermite equation as follows.\footcite[equations (9.2.5), (9.2.6), (9.2.26), and (9.2.32); inspected PDF pages 197--200]{Zwiebach2022Display}
+A tag beginning with $Z$ is the \emph{textbook's equation number}, not this companion's local
+numbering. Primes and differential fractions below denote ordinary derivatives with respect to $u$.
+\begin{align*}
+ \varphi(u)&=h(u)e^{-u^2/2},\tag{Z\,9.2.5}\label{eq:z-gaussian-substitution}\\
+ h''(u)-2u h'(u)+(\mathcal E-1)h(u)&=0,\tag{Z\,9.2.6}\label{eq:z-reduced-hermite}\\
+ \mathcal E&=2n+1,\qquad n=0,1,2,\ldots,\tag{Z\,9.2.26}\label{eq:z-integer-energy}\\
+ \frac{\mathrm{d}^2H_n}{\mathrm{d}u^2}-2u\frac{\mathrm{d}H_n}{\mathrm{d}u}+2nH_n&=0.
+ \tag{Z\,9.2.32}\label{eq:z-hermite-equation}
+\end{align*}
+The evaluated equation~\eqref{eq:z-hermite-equation} is the specific source statement compared
+with the polynomial theorem below. Our notation has $\mathcal E=2\varepsilon$, so the coefficient
+$\mathcal E-1$ in~\eqref{eq:z-reduced-hermite} becomes $2\varepsilon-1$.
+\emph{Derived here:} the product-rule calculation gives the exact residual factorization below.
+
+For a localized oscillator mode, try $\psi(u)=h(u)g(u)$ with $g(u)=e^{-u^2/2}$.
+Since $g'=-ug$ and $g''=(u^2-1)g$, the product rule gives
+\[
+ (hg)'=(h'-uh)g,\qquad (hg)''=\bigl(h''-2uh'+(u^2-1)h\bigr)g.
+\]
+Substituting into the differential expression shows exactly what remains to be solved:
+\begin{equation}\label{eq:motivation-residual}
+ \mathcal L(hg)-\varepsilon hg
+ =-\frac12g\bigl[h''-2uh'+(2\varepsilon-1)h\bigr].
+\end{equation}
+If $h$ is a nonzero polynomial of degree $n$ with leading coefficient $a_n$, the coefficient of
+$u^n$ in the bracket is $(2\varepsilon-1-2n)a_n$. It can vanish only when
+$\varepsilon=n+1/2$. This is a necessary condition for this polynomial ansatz, not by itself a
+proof that these are all normalizable states.\footcite[section 9.2, equations (9.2.5)--(9.2.8), (9.2.30)--(9.2.32)]{Zwiebach2022Display} The theorem below supplies the required exact
+polynomial solution at each such index. In the subsequent formal statement $X$ is a polynomial
+indeterminate; evaluation at the real number $u$ produces the spatial shape used here.
+
+\subsection{Why the polynomial identity matters scientifically}
+The first shapes are $H_0(u)=1$, $H_1(u)=2u$, and $H_2(u)=4u^2-2$.\footcite[equation (9.2.33)]{Zwiebach2022Display} Multiplication by the same
+Gaussian gives different spatial structures: the first excited shape vanishes at the well center,
+while the ground-state shape does not. These zeros affect probability density, not just algebraic
+notation. The identity $H_n''-2uH_n'+2nH_n=0$ is the exact cancellation that makes those shapes
+stationary solutions with the correct energy scale. Its coefficients specify the physicists'
+coordinate convention, but the ODE is homogeneous: $cH_n$ satisfies it whenever $H_n$ does.
+The choice $H_0=1$ together with the raising recurrence fixes the polynomial amplitude; probability
+normalization of the complete wavefunction is a separate choice. These distinctions matter when
+analytic shapes are used as finite-basis references.
+
+The complete proof follows the physics reduction rather than replacing it with a software argument.
+Its implementation and source-audit details are collected in the appendices.
+
+\section{Exact mathematical statement}
+We use $\mathbb N=\{0,1,2,\ldots\}$. A real number is identified with its constant
+polynomial in $\mathbb R[X]$, so scalar multiplication $a\mathbin{\bullet}p$ in Lean
+is written as ordinary multiplication $ap$ below.
+
+We define the family by a raising recurrence and relate it to its integer-coefficient construction
+in the proof. This definition, unlike the $Z$-tagged source statements, is our chosen construction.
+
+\Needspace{10\baselineskip}
+\begin{definition}[Physicists' Hermite polynomials]\label{def:real-hermite}
+Let $D$ denote formal differentiation on $\mathbb R[X]$:
+\[
+ D\!\left(\sum_{j=0}^{d} a_jX^j\right)
+   =\sum_{j=1}^{d}j a_jX^{j-1}.
+\]
+Define $H_n\in\mathbb R[X]$ recursively by
+\begin{equation}\label{eq:real-raising}
+ H_0=1,\qquad H_{n+1}=2XH_n-DH_n\quad(n\in\mathbb N).
+\end{equation}
+Write $R_n=D^2H_n-2XDH_n+2nH_n$ for its differential residual.
+\end{definition}
+
+\begin{theorem}[Physicists' Hermite differential equation]\label{thm:hermite-ode}
+For every $n\in\mathbb N$, the polynomial in Definition~\ref{def:real-hermite} satisfies
+\begin{equation}\label{eq:polynomial-ode}
+ D^2H_n-2XDH_n+2nH_n=0\quad\text{in }\mathbb R[X].
+\end{equation}
+Equivalently, $R_n=0$.
+\end{theorem}
+
+The principal result is a formal-polynomial identity. Zwiebach's
+\eqref{eq:z-hermite-equation} is its real evaluated counterpart; the evaluation corollary below
+makes that comparison explicit. The full proof here follows the checked coefficient-map and lowering
+route, not a claim that every step reproduces the textbook's power-series argument.
+
+\section{Proof schematic}
+\begin{center}\fbox{\parbox{0.88\textwidth}{\small\raggedright preserved raising construction + Physlib coefficient-map bridge $\Rightarrow$ mapped lowering formula $\Rightarrow$ differentiated raising recurrence $\Rightarrow$ residual at arbitrary $n$ is zero}}\end{center}
+\section{Proof of the Hermite differential equation}
+The proof first relates the integer and real coefficient constructions, then derives lowering and
+uses it to cancel the differential residual. The appendix records the precise Lean correspondences.
+
+\subsection{Changing coefficients from integers to reals}
+Let $\iota:\mathbb Z\to\mathbb R$ be the canonical ring homomorphism, and define
+\begin{equation}\label{eq:coefficient-map}
+ \Phi:\mathbb Z[X]\longrightarrow\mathbb R[X],\qquad
+ \Phi\!\left(\sum_{j=0}^{d}a_jX^j\right)=\sum_{j=0}^{d}\iota(a_j)X^j.
+\end{equation}
+Let $D_{\mathbb Z}$ be formal differentiation in $\mathbb Z[X]$. The pinned library's integer
+physicists' Hermite polynomials $J_n$\footcite[section A; construction \textup{\texttt{Polynomial.physHermite}}]{PhyslibHermitePinnedDisplay} satisfy
+\begin{equation}\label{eq:integer-raising}
+ J_0=1,\qquad J_{n+1}=2XJ_n-D_{\mathbb Z}J_n.
+\end{equation}
+All natural numbers in integer or real polynomial expressions are interpreted through the
+corresponding canonical scalar map. No Gaussian or coordinate rescaling is part of $\Phi$.
+The formal differentiation rules used below follow directly from finite coefficients. In either
+polynomial ring, for $p=\sum_{j=0}^{d}a_jX^j$,
+\[
+ D_R(Xp)=\sum_{j=0}^{d}(j+1)a_jX^j
+        =p+\sum_{j=1}^{d}j a_jX^j=p+XD_Rp,
+\]
+where $D_R$ denotes $D_{\mathbb Z}$ or $D$ as appropriate. Likewise, for a constant scalar $c$,
+$D_R(cp)=cD_Rp$, and differentiation preserves sums and differences, by termwise linearity.
+These calculations justify every formal product and scalar rule used in the lowering and ODE proofs.
+The corresponding implementation uses the pinned coefficient-map and polynomial-calculus APIs.\footcite[polynomial coefficient maps and derivative mapping]{MathlibCalculusPinnedDisplay}
+
+\begin{lemma}[Coefficient mapping commutes with formal differentiation]\label{lem:map-derivative}
+The map $\Phi$ preserves sums, differences, products, constants, and $X$. For every
+$p\in\mathbb Z[X]$,
+\begin{equation}\label{eq:map-derivative}
+ D\Phi(p)=\Phi(D_{\mathbb Z}p).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Preservation of sums, differences, and constants follows coefficientwise because $\iota$ is
+a ring homomorphism. The coefficient of $X^k$ in a product is a finite sum
+$\sum_{i+j=k}a_i b_j$, and
+\[
+ \iota\!\left(\sum_{i+j=k}a_i b_j\right)
+   =\sum_{i+j=k}\iota(a_i)\iota(b_j).
+\]
+Thus $\Phi(pq)=\Phi(p)\Phi(q)$; also $\Phi(X)=X$ and $\Phi(1)=1$.
+For $p=\sum_{j=0}^{d}a_jX^j$, finiteness of the coefficient sum gives
+\begin{align*}
+ D\Phi(p)
+   &=\sum_{j=1}^{d}j\,\iota(a_j)X^{j-1}\\
+   &=\sum_{j=1}^{d}\iota(j a_j)X^{j-1}
+     =\Phi\!\left(\sum_{j=1}^{d}j a_jX^{j-1}\right)
+     =\Phi(D_{\mathbb Z}p).
+\end{align*}
+The equality in the second line uses $\iota(j)=j$. Constant polynomials are included: both
+empty derivative sums are zero.
+\end{proof}
+
+\begin{lemma}[Compatibility of integer and real Hermite polynomials]\label{lem:bridge}
+For every $n\in\mathbb N$,
+\begin{equation}\label{eq:hermite-bridge}
+ H_n=\Phi(J_n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We induct on $n$. At $n=0$, both sides are the constant polynomial $1$.
+Suppose $H_n=\Phi(J_n)$. Equations~\eqref{eq:real-raising} and
+\eqref{eq:integer-raising}, together with Lemma~\ref{lem:map-derivative}, give
+\begin{align*}
+ H_{n+1}
+   &=2XH_n-DH_n\\
+   &=2X\Phi(J_n)-D\Phi(J_n)\\
+   &=\Phi(2XJ_n)-\Phi(D_{\mathbb Z}J_n)\\
+   &=\Phi(2XJ_n-D_{\mathbb Z}J_n)=\Phi(J_{n+1}).
+\end{align*}
+This proves the induction step without using the Hermite differential equation.
+\end{proof}
+
+\subsection{The lowering identity, with its induction made explicit}
+\begin{lemma}[Integer lowering]\label{lem:integer-lowering}
+For every $n\in\mathbb N$,
+\begin{equation}\label{eq:integer-lowering}
+ D_{\mathbb Z}J_{n+1}=2(n+1)J_n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $n=0$, equation~\eqref{eq:integer-raising} gives $J_1=2X$, and hence
+$D_{\mathbb Z}J_1=2=2J_0$. Suppose now that
+$D_{\mathbb Z}J_{n+1}=2(n+1)J_n$. Differentiating this equality once gives
+$D_{\mathbb Z}^2J_{n+1}=2(n+1)D_{\mathbb Z}J_n$.
+Apply formal differentiation to the raising recurrence at index $n+1$ and use the product
+rule $D_{\mathbb Z}(Xp)=p+X D_{\mathbb Z}p$:
+\begin{align*}
+ D_{\mathbb Z}J_{n+2}
+   &=2J_{n+1}+2X D_{\mathbb Z}J_{n+1}-D_{\mathbb Z}^2J_{n+1}\\
+   &=2J_{n+1}+4(n+1)XJ_n-2(n+1)D_{\mathbb Z}J_n\\
+   &=2J_{n+1}+2(n+1)(2XJ_n-D_{\mathbb Z}J_n)\\
+   &=2J_{n+1}+2(n+1)J_{n+1}\\
+   &=2(n+2)J_{n+1}.
+\end{align*}
+The penultimate equality is precisely the raising recurrence at index $n$.
+Thus the formula holds at the next index. This proves~\eqref{eq:integer-lowering} for all $n$.
+This is the induction behind the imported lowering identity.\footcite[section A; \textup{\texttt{Polynomial.}\allowbreak\texttt{derivative\_physHermite\_succ}}]{PhyslibHermitePinnedDisplay}
+No differential-equation premise is used.
+\end{proof}
+
+\begin{corollary}[Real lowering, including degree zero]\label{cor:real-lowering}
+For every $n\in\mathbb N$,
+\begin{equation}\label{eq:real-lowering-successor}
+ DH_{n+1}=2(n+1)H_n.
+\end{equation}
+Equivalently, $DH_n=2nH_{n-1}$, with natural subtraction at $n=0$.
+\end{corollary}
+\begin{proof}
+Apply Lemmas~\ref{lem:map-derivative}, \ref{lem:bridge}, and
+\ref{lem:integer-lowering}:
+\[
+ DH_{n+1}=D\Phi(J_{n+1})=\Phi(D_{\mathbb Z}J_{n+1})
+ =\Phi(2(n+1)J_n)=2(n+1)H_n.
+\]
+For $n\geq1$, write $n=m+1$ in this identity to obtain $DH_n=2nH_{n-1}$.
+At $n=0$, $DH_0=D1=0$, while $2nH_{n-1}=0$ regardless of the totalized predecessor.
+Thus the stated all-degree formula has no omitted endpoint case.
+\end{proof}
+
+\subsection{Proof of the polynomial differential equation}
+We now prove Theorem~\ref{thm:hermite-ode} using the lowering identity, not an induction
+hypothesis about the differential residual.
+\begin{proof}
+Fix $n\in\mathbb N$. Differentiate~\eqref{eq:real-raising}. Since $D(Xp)=p+XDp$,
+\begin{equation}\label{eq:differentiated-raising}
+ DH_{n+1}=D(2XH_n-DH_n)=2H_n+2XDH_n-D^2H_n.
+\end{equation}
+Corollary~\ref{cor:real-lowering} identifies the left side with $2(n+1)H_n$.
+Solving this equality for the second derivative yields
+\[
+ D^2H_n=2H_n+2XDH_n-2(n+1)H_n.
+\]
+Substitute this expression into the residual and collect the scalar coefficient of $H_n$:
+\begin{align*}
+ R_n
+   &=D^2H_n-2XDH_n+2nH_n\\
+   &=2H_n+2XDH_n-2(n+1)H_n-2XDH_n+2nH_n\\
+   &=\bigl(2-2(n+1)+2n\bigr)H_n=0.
+\end{align*}
+Every equality takes place in $\mathbb R[X]$. No polynomial, degree, or scalar has been
+cancelled by division, and $n=0$ is covered by exactly the same calculation.
+\end{proof}
+
+\subsection{Evaluation and the ordinary differential equation}
+\begin{corollary}[The real pointwise Hermite equation]\label{cor:evaluated-ode}
+Put $h_n(x)=H_n(x)$, where the right side denotes polynomial evaluation. For every
+$n\in\mathbb N$ and $x\in\mathbb R$,
+\[
+ h_n''(x)-2x h_n'(x)+2n h_n(x)=0.
+\]
+\end{corollary}
+\begin{proof}
+For any finite polynomial expression $H_n=\sum_{j=0}^{d}a_jX^j$, ordinary differentiation
+of the finite sum of real monomials gives
+\[
+ h_n'(x)=\sum_{j=1}^{d}j a_jx^{j-1}=(DH_n)(x),\qquad
+ h_n''(x)=\sum_{j=2}^{d}j(j-1)a_jx^{j-2}=(D^2H_n)(x).
+\]
+These follow from the power rule and finite-sum linearity; no exchange with an infinite
+series is made. Evaluation at $x$ preserves sums and products and sends $X$ to $x$.
+Evaluating~\eqref{eq:polynomial-ode} therefore gives
+$(D^2H_n)(x)-2x(DH_n)(x)+2nH_n(x)=0$, which is exactly the displayed equation.
+\end{proof}
+
+
+\section{What this establishes for a scientific calculation}
+The polynomial theorem settles the bracket in~\eqref{eq:motivation-residual} exactly for the Hermite
+family at $\varepsilon=n+1/2$. It explains why a Gaussian envelope alone suffices at degree zero
+but polynomial structure is needed for the higher modes. The companion pointwise theorem then
+checks the kinetic-plus-potential equation for the entire product, not merely for its polynomial
+factor. This is a reference calculation with a definite physical meaning: the balance of curvature
+energy and quadratic confinement. Figure~\ref{fig:oscillator-model} shows how that balance
+organizes the first three energy levels and spatial shapes.
+
+\input{proofs/QuantumMechanics/HarmonicOscillator/fragments/hermite-oscillator-figure.tex}
+
+In computational work, these formulas supply analytic targets for state shapes and energy scales.
+They can help distinguish a convention mismatch from a basis-cutoff error once computed data have
+been independently bound to the same mathematical objects. They do not identify an arbitrary
+numerical basis with the Hermite basis. A finite calculation must still address normalization,
+coordinate units, the retained subspace, and the observable being approximated. A separate physical
+modeling question is whether the state's spatial extent stays within the region where the quadratic
+approximation is adequate. That question concerns $R(q)$, not whether the exact Hermite residual
+vanishes. Thus the proof supports a controlled benchmark without validating a material model or
+an eigensolver.
+
+\appendix
+\Needspace{16\baselineskip}
+\section{Formal identity and status}
 \begin{tabularx}{\textwidth}{@{}lY@{}}\toprule
 Statement ID & \texttt{QHO-HERMITE-THM-001} \\
 Status & proved; no admissions \\
 Lean declaration & \path{ProjectKoios.QuantumMechanics.HarmonicOscillator.physicistsHermiteDifferentialResidual_eq_zero} \\
-Owning module & \path{ProjectKoios.QuantumMechanics.HarmonicOscillator} \\
+Owning module & \path{ProjectKoios.QuantumMechanics.HarmonicOscillator.HermiteEigenfunction} \\
 Author & Eugene Joseph M. Ragasa \\
 License & Apache-2.0 \\
 Formal proof completed & 2026-10-20 \\
 \bottomrule\end{tabularx}
 Status concerns the exact Lean proposition only. It does not imply release, novelty,
-source fidelity, numerical validation, or physical applicability.
+source fidelity, numerical validation, or physical applicability. The physical model selection and
+interpretation in the opening section motivate this proposition; they are not additional hypotheses
+silently added to its Lean statement.
 
-\section{Exact mathematical statement}
-\begin{quote}\textbf{Statement.} For every $n\in\mathbb N$, the recursively defined physicists' Hermite polynomial $H_n$ satisfies $H_n''-2XH_n'+2nH_n=0$ as an identity in $\mathbb R[X]$.\end{quote}
-
-\section{Source provenance}
-\begin{tabularx}{\textwidth}{@{}lY@{}}\toprule
-Owner repository & \texttt{ksdft2effmass} \\
-Branch for navigation & \texttt{work/source-package-ownership-cleanup} \\
-Immutable commit & \texttt{2229777163882c3452b950b8b21db86c7ea43511} \\
-Formal module & \path{ProjectKoios/QuantumMechanics/HarmonicOscillator} \\
-Owner paths & See \path{docs/audit/source-audit.md} and the module README \\
-Dirty-state limitation & clean at read-only inspection; the commit is local-only \\
-\bottomrule\end{tabularx}
-The theorem is source-neutral mathematics selected to clarify the owner computation. It
-compares with the computational formulas; it does not authenticate execution or copy
-retained numerical evidence into Lean.
+\section{Sources and provenance}
+The physical motivation and equation comparison use the textbook cited at the points of use.
+The formal polynomial proof reuses the pinned public software sources cited above. The historical
+computational-convention comparison has a separate repository-source citation.\footcite{KsdftQhoSourceInspectionDisplay}
+The local errata is a dated companion source, not a claim to the latest correction list.\footcite{ZwiebachErrata20220527Display}
+Exact inspected asset versions, hashes, one-based PDF page indices, and unresolved identity status
+are retained in the source record.\footnote{See \path{docs/audit/source-literature.md},
+\path{AUD-SRC-031}, and \path{docs/audit/source-audit.md}. Bibliography keys in the dossier-local
+\texttt{.bib} file are display labels, not accepted References-owned work identities or citekeys.
+No completed authority-bound literature crosswalk or runtime validation is claimed.}
 
 \section{Assumptions, conventions, and statement delta}
 \begin{tabularx}{\textwidth}{@{}YYY@{}}\toprule
 Convention & Lean encoding & Limitation \\
 \midrule
-Finite real coordinates & \texttt{Matrix} over \texttt{Real} & no complex phase or infinite operator is inferred \\
-Number-state cutoff & highest index $K$, dimension $K+1$ where applicable & owner dimension conventions require the documented index translation \\
+Polynomial scalars & preserved $H_n\in\mathbb R[X]$, identified with Physlib's integer polynomial by coefficient mapping & physicists', not probabilists', convention \\
+Degree & arbitrary $n\in\mathbb N$, including zero & no finite number-state cutoff or matrix carrier occurs \\
 Exact equality & kernel-checked algebra and calculus & no floating-point, discretization, or runtime binding \\
 \bottomrule\end{tabularx}
 
-\section{Statement-specific prior art}
-\begin{tabularx}{\textwidth}{@{}lYYY@{}}\toprule
-Relation & Authority & Locator & Role and caveat \\
-\midrule
-compares-with & \path{ksdft2effmass@22297771} & paths in \path{docs/audit/source-audit.md} & computational convention only \\
-background-only & unresolved governed textbook identity & unverified & classical QHO mathematics; no novelty claim \\
-\bottomrule\end{tabularx}
-No governed textbook locator has been admitted for this statement. This dossier therefore
-makes no source-fidelity or priority claim.
-
-\section{Motivation and contribution boundary}
-The statement isolates an exact mechanism needed to interpret the finite harmonic-
-oscillator calculation. The contribution is methodological and formal: it makes the
-assumptions and exact algebra inspectable. The underlying mathematics is classical.
-
-\section{Proof schematic}
-\begin{center}\fbox{\parbox{0.88\textwidth}{\small\raggedright raising recurrence + residual at $n$ $\Rightarrow$ derivative recurrence $\Rightarrow$ differentiated identity $\Rightarrow$ residual at $n+1$ is zero}}\end{center}
-External numerical and applicability obligations do not enter this implication chain.
-
-\section{Human-readable mathematical argument}
-\paragraph{Proof status.} Complete for the exact Lean proposition.
-\paragraph{Argument.} Induct on $n$.  The base polynomial is constant.  For the step, differentiate the raising recurrence $H_{n+1}=2XH_n-H_n'$.  The induction hypothesis rewrites $H_n''$ and yields $H_{n+1}'=2(n+1)H_n$.  Differentiating that equality and substituting both identities into the next residual reduces it to zero by polynomial ring normalization.
-
+\Needspace{12\baselineskip}
 \section{Lean realization}
 The following is a short normalized rendering; the repository source is authoritative.
 \begin{lstlisting}
 theorem physicistsHermiteDifferentialResidual_eq_zero (n : Nat) :
   physicistsHermiteDifferentialResidual n = 0
 \end{lstlisting}
+The following table preserves the initial validation context; it is not the current toolchain.
+
+\noindent
 \begin{tabularx}{\textwidth}{@{}lY@{}}\toprule
 Lean toolchain & Lean 4.35.0, commit \texttt{eb6cafb7290e8bd5f2937522d8d804f58f02bafc} \\
 Mathlib revision & \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679} \\
 Additional dependencies & none beyond the immutable Lake manifest \\
 Build & targeted module build and \texttt{lake build ProjectKoios.Audit}: passed \\
 \bottomrule\end{tabularx}
+
+\paragraph{Current upstream-reuse validation.}
+The subsequent pass is based at Formal commit
+\path{ac275efec23aa90905c0b67c02ab4361dc8f3bc5} on the review branch, initially clean.
+It uses Lean 4.36.0 (commit \path{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}),
+Mathlib \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}, and Physlib
+\path{101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd}. The adopted package sources are inspected read-only;
+their tracked source is clean and their checkouts detached, excluding ignored/untracked build state.
+The coefficient bridge is \path{QHO-HERMITE-LEM-012}; all old definitions, statements,
+names, kinds, and IDs are preserved. The exact polynomial and bounded consumers/audit target
+are rechecked in \texttt{AUD-VAL-108/109}; initial dossier rendering is \texttt{AUD-VAL-110}.
+The science, citation, and statement-formatting descendants are \texttt{AUD-VAL-112--114}
+in \path{docs/audit/trusted-base-audit.md}. This is descendant development validation,
+not a new full-repository build or immutable release attestation.
 
 \section{Trusted base and axiom report}
 \begin{lstlisting}
@@ -110,12 +464,28 @@ Independent expert review & none recorded \\
 Remaining uncertainty & source attribution and scientific applicability require separate review \\
 \bottomrule\end{tabularx}
 
+\Needspace{8\baselineskip}
+\section{Mathematics-to-Lean correspondence}
+\begin{tabularx}{\textwidth}{@{}lY@{}}\toprule
+Mathematical statement & Existing declaration IDs \\
+\midrule
+Definition~\ref{def:real-hermite} & \formalid{QHO-HERMITE-DEF-001}, \formalid{QHO-HERMITE-DEF-002} \\
+Theorem~\ref{thm:hermite-ode} & \formalid{QHO-HERMITE-THM-001} \\
+Lemma~\ref{lem:bridge} & \formalid{QHO-HERMITE-LEM-012} \\
+Corollary~\ref{cor:real-lowering} & \formalid{QHO-HERMITE-LEM-004} \\
+Corollary~\ref{cor:evaluated-ode} & \formalid{QHO-HERMITE-LEM-006} \\
+\bottomrule\end{tabularx}
+The public integer lowering API is \textup{\texttt{Polynomial.}\allowbreak\texttt{derivative\_physHermite\_succ}}
+in section A of \path{Physlib/Mathematics/SpecialFunctions/PhysHermite.lean}. Coefficient transport
+uses \textup{\texttt{Polynomial.derivative\_map}}. These are source locators, not additional
+hypotheses of the mathematical statements.
+
 \section{Scientific and evidence boundaries}
-The polynomial convention is defined in this repository because Mathlib's named Hermite polynomial uses the probabilists' convention. No normalization, orthogonality, or completeness is asserted.
+The historical real-polynomial definition remains unchanged, but is now explicitly identified with Physlib's physicists' polynomial by an audited integer-to-real coefficient map. Mathlib's separate \texttt{Polynomial.hermite} uses the probabilists' convention. No Gaussian normalization, orthogonality, completeness, Hamiltonian-domain membership, or normalized physical-eigenstate identification is asserted for the legacy function.
 
 \section{Unresolved questions}
 \begin{itemize}
-\item Obtain a governed primary or textbook locator if publication-specific source fidelity is required.
+\item Ask References to resolve the canonical and authority IDs. Link the checked equations to accepted evidence before treating this as a completed crosswalk.
 \item Decide whether stronger analytical or numerical bridges are needed; they must receive separate statements and evidence.
 \item Record independent expert review if it occurs.
 \end{itemize}
@@ -125,5 +495,7 @@ The polynomial convention is defined in this repository because Mathlib's named 
 Date & Revision & Reviewer or process & Outcome and limitations \\
 \midrule
 2026-10-20 & initial & Lean kernel and repository audit & exact proposition checked; no independent expert review \\
+Current pass & upstream reuse & Lean kernel and bounded audit & coefficient-map/lowering route; original statement and ID preserved; no independent expert review \\
 \bottomrule\end{tabularx}
+\printbibliography[title={References}]
 \end{document}

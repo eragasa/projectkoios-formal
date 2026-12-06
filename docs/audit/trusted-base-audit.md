@@ -11,6 +11,7 @@ The trusted base is explicit and versioned.
 - Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 - Physlib package revision `101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd`, exposing the
   `Physlib`, `PhyslibAlpha`, and `QuantumInfo` Lean libraries.
+- Selected FloatLib `7835e85cafd3cc9af7ebfe194fa36c51f5e7a97c` binary64 decode/real-semantics APIs and LeanCert `9a8e32901dc4606b6cfc5769fc35a6801a5662a6` public checked-bound APIs; the accepted profile excludes admitted/unchecked/native-router surfaces and is not whole-library or backend acceptance.
 - All resolved transitive revisions in `lake-manifest.json`.
 - Repository Lean declarations under `ProjectKoios/`.
 - Audit scripts as evidence producers, not logical axioms.
@@ -37,6 +38,7 @@ Validation is proportional to the changed trust surface.
 | Repository-wide build | `lake build` only for toolchain/dependency, Lake/package, namespace-root, unbounded shared-foundation, ambiguous targeted-coverage, release/publication, or explicit-request gates |
 | Admissions and audit coverage | `./scripts/audit.sh` for Lean changes and any changed formal-status claim |
 | Named axioms | `ProjectKoios/Audit.lean` for new or changed proved declarations |
+| Vendored source-only FFI | `scripts/check-vendor.py`, selected `SciLean`/`LeanBLAS` builds and `tests/lean/VendorFFI.lean` through `scripts/audit.sh`; opaque logical bodies do not verify their native replacements |
 | Manifest | compare changed declarations with `docs/theorem-manifest.md` |
 | Crosswalk | compare changed source revision, statement, and assumptions |
 | Generated state | confirm build products remain ignored and untracked |
@@ -200,6 +202,14 @@ record establishes. A release or publication snapshot still requires immutable e
 | <a id="aud-val-104"></a>`AUD-VAL-104` | same aggregate milestone; all 19 candidate Lean source hashes below | `lake build ProjectKoios.QuantumMechanics ProjectKoios.DensityFunctionalTheory ProjectKoios.Audit` | affected-target build passed with 9,374 jobs; changed modules, bounded quantum-mechanics/DFT consumers, and audit target; reuses repository-wide evidence `AUD-VAL-093` with unchanged toolchain/dependencies rather than claiming another full build or immutable release tree |
 | <a id="aud-val-105"></a>`AUD-VAL-105` | same aggregate milestone | `bash scripts/audit.sh`; `python3 scripts/check-pins.py`; `python3 scripts/check-audit-coverage.py`; actual named-report inspection | passed; no repository-owned admission markers; 1,502 proved rows and 1,506 unique replayed named reports; all 217 new lemma reports use exactly `propext`, `Classical.choice`, and `Quot.sound`; 10 immutable revisions unchanged, with matching clean tracked-source/detached checkouts (untracked/ignored build state excluded) |
 | <a id="aud-val-106"></a>`AUD-VAL-106` | same 35-path milestone and bounded documentation descendants | 13 new substantive-module schematics and 3 documentation diagrams rendered with `mmdc`; 80 local Markdown path/anchor checks plus source-hash, whitespace, checklist, credential-pattern, generated-state, and local Git-scope checks | passed; all 35 paths are expected text sources/documents, with no symlinks, binary/generated candidate files, or credential-pattern matches; 185 Lean support files/checklist entries and 4 completed task entries retained; nothing staged, committed, fetched, or pushed; cached upstream comparison has 13 existing outgoing commits, not a fresh remote or server-policy attestation |
+| <a id="aud-val-107"></a>`AUD-VAL-107` | separately authorized Hermite reuse pass based at HEAD `ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, initially clean | pinned Physlib source inspection; scratch bridge/lowering/recurrence/ODE probe; old/new declaration and manifest comparison; full source-documentation review | adds only `QHO-HERMITE-LEM-012`; all seven old definition bodies and twenty old declaration names/kinds/statements/IDs preserved; public lowering and three-term recurrence reuse Physlib; ODE uses mapped lowering plus differentiated preserved raising recurrence; historical residual hypothesis retained; no normalized physical-eigenstate identification |
+| <a id="aud-val-108"></a>`AUD-VAL-108` | Hermite module and all bounded import-graph consumers, identified by source hashes below | `lake build ProjectKoios.QuantumMechanics.HarmonicOscillator.HermiteEigenfunction ProjectKoios.QuantumMechanics.HarmonicOscillator.TruncationDistortion ProjectKoios.QuantumMechanics.HarmonicOscillator ProjectKoios.QuantumMechanics ProjectKoios.Audit` | affected-target build passed with 9,372 jobs; exact five-module affected set checked; source proofs and current documentation compile; reuses repository-wide evidence `AUD-VAL-093` with unchanged toolchain/dependencies, not a new full build |
+| <a id="aud-val-109"></a>`AUD-VAL-109` | same Hermite reuse source and audit driver | `bash scripts/audit.sh`; pin/coverage checks; actual named-report inspection and package checkout identity checks | passed; 1,503 proved manifest rows / 1,507 unique replayed named reports; all 14 Hermite lemma/theorem reports use exactly `propext`, `Classical.choice`, and `Quot.sound`; no repository-owned admission marker; ten unchanged immutable revisions with matching clean tracked-source/detached checkouts, excluding untracked/ignored build state |
+| <a id="aud-val-110"></a>`AUD-VAL-110` | source schematic, two expanded Hermite dossiers, proof guidance/template/shared preamble, and source-doc task records | direct `mmdc` rendering; `latexmk` for two Hermite dossiers, the clearly unfilled template, and nine shared-preamble consumers (eight DFT wrappers plus their domain compendium); local paths/anchors, whitespace, checklist, source hashes, and generated-state checks | passed; complete textbook-style coefficient-map/lowering/ODE and Gaussian/product/eigenfunction arguments use literal `amsthm` environments; all twelve bounded TeX targets compile with no overfull boxes or undefined references; source checklist is 5/185, not whole-corpus migration; all generated artifacts remain under `/tmp`; no full-repository compendium, release, publication, commit, or push is performed |
+| <a id="aud-val-111"></a>`AUD-VAL-111` | separately operator-authorized temporary export of exactly the DLSU Zwiebach book and dated errata; candidate `AUD-SRC-031` | metadata-only placeholder preflight; authorized two-file local export; sizes/hashes and title/copyright/publisher comparison; visual equation check on local book PDF pages 196--201 and dated errata inspection; bounded dossier/source revalidation | inspected work identifies MIT Press 2022, not a 2023 edition inferred from a filename; exact source locators and coordinate/energy/normalization deltas recorded without copying source assets into Formal; `ℰ/2` is the local eigenvalue; Lean statements, definitions, and proof bodies remain unchanged by the citation descendant; References identity/authority/evidence IDs unresolved; no catalog mutation, source-content edit, public redistribution, or completed governed literature crosswalk |
+| <a id="aud-val-112"></a>`AUD-VAL-112` | operator-requested science-first revision of the Hermite pair, dossier guidance, and template; existing uncommitted work preserved | read-only inspection of Zwiebach §9.1 (9.1.1)--(9.1.7), local PDF page 195, and ground-state normalization (9.2.39)--(9.2.40), page 201; physics/convention rereview; before/after `amsthm` block and Lean-source comparisons | physics now precedes the statement/proof: explicit nondegenerate-equilibrium model, harmonic-validity regime, physical length/energy scales, Gaussian probability, zero-point energy, nodes, and controlled finite-basis use; audit metadata moved behind the argument; all original theorem/definition/lemma/corollary/proof blocks and all Lean bytes preserved; no new model-error bound, normalized-state identification, transition rule, or scientific-validation claim |
+| <a id="aud-val-113"></a>`AUD-VAL-113` | operator-requested `.bib`/footnote provenance and science-first presentation descendant | `latexmk`/`biber` on the two Hermite dossiers and clearly unfilled template; citation-label/resource checks; mathematical-block, source-hash, local-link, whitespace, generated-state, and scope checks; rendered-page inspection | passed; source citations resolve from the local non-authoritative five-entry display bibliography and appear in footnotes, with no hand-written citation metadata tables; no overfull boxes, undefined references/citations, or Biber warnings in the three changed TeX targets; prior nine byte-identical shared-preamble consumer renders reused; prior affected-target/axiom evidence retained without another Lean or full-compendium build; no References mutation, canonical promotion, staging, commit, or push |
+| <a id="aud-val-114"></a>`AUD-VAL-114` | operator-requested explicit Zwiebach-equation attribution, distinct statement formatting, and upright differentials | equation/notation comparison against the already inspected book pages 196--201; all twelve bounded TeX targets recompiled after shared-style adoption; bibliography, references, PDF destinations, preserved mathematical blocks/Lean bytes, dossier discovery, local links, whitespace, and exact twenty-path scope checks; rendered-page inspection | passed; central source equations are displayed with `Z`-prefixed book numbers and local transformations are distinguished; actual `amsthm` definitions/lemmas/corollaries/theorems retain their statements and counters while receiving restrained, labeled, breakable formatting; proofs stay plain; calculus differentials are upright, degree variables and formal `D` are unchanged; no overfull boxes, unresolved references/citations, duplicate PDF destinations, or Biber warnings; existing Lean/axiom evidence reused without a new Lean/full-compendium build; no owner mutation, canonical promotion, staging, commit, or push |
 
 Bounded source identity for `AUD-VAL-061` through `AUD-VAL-064` (SHA-256):
 
@@ -431,6 +441,75 @@ push after one further commit would include all 14, subject to fresh remote stat
 requirements that have not been verified. No repository-local CI workflow or active default-path
 pre-commit/pre-push hook was found; this does not establish the absence of server-side checks.
 
+Bounded Hermite-reuse source identity for `AUD-VAL-107` through `AUD-VAL-111` (SHA-256):
+
+- `ProjectKoios/QuantumMechanics/HarmonicOscillator/HermiteEigenfunction.lean`:
+  `136c5f1c277e26eb53242cf9d99d71df360d326ee6edab7dfeab1326d845c8ad`;
+- `ProjectKoios/Audit.lean`:
+  `720b596a6f1a16f683396fd3154f050235d40ed6b642022f68b143db7bbe4571`.
+
+This pass retains the same toolchain and dependency-manifest hashes recorded above. It implements
+the previously deferred public Hermite coefficient-map bridge without replacing the old construction,
+renaming a declaration, relabeling a historical `THM`, or strengthening a statement. Four polynomial
+proofs intentionally use the adopted lowering/recurrence route; redundant `all_goals` wrappers in
+three Gaussian/product derivative proofs are removed. All 21 public declarations have reviewed
+source documentation and the source-defined proof schematic renders. The two theorem dossiers
+retain their original validation context explicitly as historical evidence and record current
+Lean 4.36.0/Mathlib/Physlib reuse evidence separately. Their corrected conventions concern real
+polynomials and pointwise real functions, not finite matrices or a number-state cutoff.
+
+The operator additionally required full textbook-style exposition and literal `amsthm` use. That
+requirement is now mandatory in `proofs/README.md` and linked from `docs/lean-code-standards.md`;
+the template and shared preamble supply the actual environments. The polynomial dossier proves the
+coefficient-map/derivative calculation, construction bridge, lowering induction, residual equation,
+and evaluation identity explicitly. The function dossier states its exact imported Hermite input,
+proves the polynomial-evaluation and Gaussian/product derivative formulas, and displays every
+claim-specific substitution and cancellation in the eigenfunction calculation. Their mathematical
+statements and stable IDs remain unchanged. Exposition-only supporting claims do not create new
+Lean exports or imply additional audited formal status. Compilation of the nine older shared-preamble
+consumers checks formatting compatibility only; those dossiers are not thereby declared migrated to
+the textbook-proof requirement. Neither prose nor formatting establishes physical applicability,
+References-owned canonical textbook identity, independent expert review, or publication authority.
+
+The source/axiom evidence is affected-target descendant validation, not a new repository-wide build
+or an immutable release snapshot. No namespace root, pin, Lake configuration, owner source, or
+upstream repository is modified. Logs, probes, comparisons, diagrams, and twelve bounded TeX outputs
+remain under `/tmp`. The new pass is uncommitted and does not inherit the previous milestone's
+commit/push authorization. Its documentation-only source-reference descendant records Zwiebach's
+located candidate in `AUD-SRC-031`: the DLSU textbook title/copyright identifies the 2022 MIT Press
+work, exact §9.1/§9.2 equation locators were visually checked, and the dated local errata was read.
+Source PDFs and review images remain outside Formal under the separately authorized temporary
+export. The additional source header and dossier comparisons change no Lean proposition or proof;
+the current source hash above includes those citations. In particular `ℰ = 2E/(ℏω)` is translated
+to the local eigenvalue `ℰ/2`, the local real coordinate is the book's unit-free `u`, and no
+normalization factor or physical-domain identification is inferred. References authority and
+external evidence IDs remain unresolved; located equations are not a completed governed crosswalk.
+
+`AUD-VAL-112/113` record a later documentation-only correction requested by the operator: the
+proof companions must be motivated by science and their bibliographic provenance must use `.bib`
+and footnotes. They now begin with the physical question and model reduction, retain every existing
+`amsthm` mathematical block, and discuss energies, spatial probabilities, normalization, and the
+purpose/limits of an exact finite-basis reference. Detailed audit material follows in appendices.
+The science-facing template and guidance require the same reading order while forbidding invented
+physical interpretations of source-neutral algebra. Bibliographic sources are rendered through
+`biblatex`/`biber` from `harmonic-oscillator-sources.bib`; its five labels are explicitly local display
+labels, not canonical References identities or accepted citekeys. Point-of-use source citations and
+short provenance footnotes replace manual bibliography/provenance tables; exact asset observations
+remain in `AUD-SRC-031`. The new Taylor context explicitly assumes a nondegenerate minimum and a
+valid small-displacement regime; it does not follow from kernel checking that a real potential is
+harmonic. All Lean source bytes and dependency identities remain unchanged by this descendant,
+so its validation is document/citation-focused rather than another Lean compilation.
+
+`AUD-VAL-114` is a subsequent presentation-only descendant. Its source-numbered equations identify
+what comes from Zwiebach rather than leaving an equation-number footnote to stand in for the source
+statement. Local coordinate/energy rewrites and probability calculations remain explicitly distinct.
+The shared style lives under `proofs/fragments/`, so the existing dossier-discovery rule excludes it
+without changing the builder or compendium manifest. It preserves actual `amsthm` environments and
+all original mathematical blocks, and does not turn color or exposition into formal status. Because
+the shared presentation changed, all twelve bounded TeX targets were compiled for this descendant,
+rather than reusing the nine prior consumer renders as in `AUD-VAL-113`. No broader dossier-corpus
+migration, new mathematical statement, or new Lean validation result is asserted.
+
 The repository-wide results `AUD-VAL-009` and `AUD-VAL-027` remain historical and must not be
 represented as full builds of their later descendants. `AUD-VAL-033` is the repository-wide result
 for the exact current source tree at its recorded run. Historical tranche evidence is recorded separately in
@@ -449,3 +528,1761 @@ Cayley-transform domain-aware spectral measure, and evolved through the physical
 commutation. The oscillator eigenfunction Hilbert basis is not yet identified with that selected
 spectral measure. These results do not determine an exact singular Coulomb domain, a continuum or
 DFT spin-orbit Hamiltonian, or physical applicability.
+
+## Kohn–Sham 1965 local-equation tranche
+
+This is an uncommitted descendant of `ac275efec23aa90905c0b67c02ab4361dc8f3bc5`.
+The operator-requested scope is the KS paper, not further oscillator editorial work. The thirteen
+KS-touched paths share seven audit/inventory files with the pre-existing twenty-two-path candidate;
+the other fifteen pre-existing paths, including the oscillator Lean module and both TeX companions,
+remain byte-identical to the before-KS snapshot. The aggregate dirty scope is twenty-eight paths.
+Nothing is staged, committed, pushed, published, or released by these checks.
+
+| Validation ID | Exact scope | Command or review | Result |
+|---|---|---|---|
+| <a id="aud-val-115"></a>`AUD-VAL-115` | source-specific local-density calculus, atomic core/conditional selected closure, finite weak matrices, changed DFT namespace root, and all repository Lean consumers | `LEAN_NUM_THREADS=1 lake build` | repository-wide build passed, 9,391 jobs; root-change escalation gate; 23 replayed warnings in six unchanged repository modules, none in the new modules; exact pre-presentation source hashes below |
+| <a id="aud-val-116"></a>`AUD-VAL-116` | same mathematical tree and unchanged dependency/toolchain identity | `LEAN_NUM_THREADS=1 bash scripts/audit.sh`; `scripts/check-pins.py`; `scripts/check-audit-coverage.py`; direct inspection of all ten package checkout identities/branches/tracked state | passed: 1,534 proved manifest rows, 1,538 unique named reports, no repository admission markers; all reports standard-only and all 23 new lemmas use exactly `propext`, `Classical.choice`, `Quot.sound`; all ten immutable package revisions match clean tracked detached checkouts; ignored/untracked dependency state not audited |
+| <a id="aud-val-117"></a>`AUD-VAL-117` | portrait-schematic documentation descendant of the three new modules; DFT/root/audit consumers | `LEAN_NUM_THREADS=1 lake build ProjectKoios.DensityFunctionalTheory.KohnSham.LocalDensity ProjectKoios.DensityFunctionalTheory.KohnSham.AtomicOperator ProjectKoios.DensityFunctionalTheory.KohnSham.FiniteOperator ProjectKoios.DensityFunctionalTheory ProjectKoios ProjectKoios.Audit` | affected-target build passed, 9,391 jobs; **not** a second repository-wide build; comment-stripped non-comment code is identical to `AUD-VAL-115`; named reports replayed without nonstandard dependencies; no new-module warnings |
+| <a id="aud-val-118"></a>`AUD-VAL-118` | source/manifest/API/doc review, exact thirteen-path KS delta and preserved prior work, proof schematics, and edge contracts | exact source image review (`AUD-SRC-032`); declaration/docstring/manifest/report matching; historical manifest/report preservation; local import/cycle, link, pin-hash, generated-state and whitespace checks; four Mermaid renders, visual inspection of the three portrait module schematics; six kernel-checked scratch contract cases | passed: 17 definitions and 23 supporting lemmas, all forty attached IDs/kinds/names matched; 187 local Lean modules and 405 resolved acyclic local import edges; constant-XC, zero-density Hartree, and zero-trial-family overlap/Hamiltonian/reconstruction/weak-equation cases checked; a matrix equation does not establish nonzero reconstruction; no old dossier/PDF validation or full-paper completion is implied |
+
+The unchanged identities are Lean 4.36.0, commit
+`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`, Lake `5.0.0-src+611c117`, Mathlib
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, and Physlib
+`101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd`. Thread count is an execution setting, not a new
+dependency or proof primitive. The populated `.lake` state was reused; no update, dependency-source
+edit, rematerialization, or new integration worktree was used.
+
+| Identity | SHA-256 |
+|---|---|
+| `lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
+| `lake-manifest.json` | `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` |
+| `ProjectKoios/DensityFunctionalTheory.lean`, both build records | `284508d733a25a8c82a56dc72e85faafd2a09094b4b969cf2f53195b43ed5dbe` |
+| `ProjectKoios/Audit.lean`, both build records | `f5957da18d49ba7660b6ad894c488284b7eef51a539e3d5dfe986350e1a5fe9a` |
+| `LocalDensity.lean`, `AUD-VAL-115` full-build source | `779c652e13d8a04decd9136852878ba99b29b660fa7d64f3b0e776294928198b` |
+| `AtomicOperator.lean`, `AUD-VAL-115` full-build source | `1cc2cc008d38a48a81017fd20b7bd7e94a8d2da4f9f806d522e05cccaa84c212` |
+| `FiniteOperator.lean`, `AUD-VAL-115` full-build source | `207dd57da3ca4f2101327caf0f586b64fea41283e430cef86b12e4f40db4e5fa` |
+| `LocalDensity.lean`, final documentation/targeted descendant | `31590e569a480f269af63146ad3dde64d4ed722c0191bd8db95b8ee0e6975876` |
+| `AtomicOperator.lean`, final documentation/targeted descendant | `3e672b232cac552dc04b670c86048ed83ea7f1cc51d659f991cae67cc40f169b` |
+| `FiniteOperator.lean`, final documentation/targeted descendant | `47974b2ccc98985b72fa9617c86b712d4a1b80949b7504251c1eb1ce3460ce8e` |
+
+The replayed warnings concern existing tactic/section-variable lint or deprecated names in
+`FiniteDifference/CenteredDirichlet1D`, `Papers/Ragasa2026A/ConstructedFalsePositive`,
+`Fourier/Support/CyclicQuotientRadius`, `Fourier/Support/LatticeRadius`,
+`Alignment/PrincipalAngleBridge`, and `Decision/AlignedOperatorBudget` under their existing
+quantum-mechanics/BandGauge owners. Their source bytes match HEAD; they were not suppressed or
+silently described as a warning-free full build.
+
+These are conditional mathematical facts about actual source-specific objects, not a proof that
+all source analytic premises hold physically. Symmetry does not discharge essential
+self-adjointness; the packaged Hamiltonian selects exactly the closure only under the stated ESA
+hypothesis. The double-counting identity takes the spectral band balance as input. The full
+constrained Euler derivation, concrete general-density/Coulomb realization, solution existence,
+lowest-level filling, SCF convergence, later source sections, and appendix accuracy arguments
+remain open as detailed in [the source map](../api-maps/kohn-sham-1965.md). No scientific-validation
+claim, solver-data authentication, numerical convergence guarantee, canonical References promotion,
+or completion of the old oscillator editorial/PDF candidate follows from this ledger.
+
+## Hohenberg–Kohn shared-eigenstate support
+
+This operator-authorized milestone adds three leaf modules and eight supporting lemmas to the
+uncommitted descendant of `ac275efec23aa90905c0b67c02ab4361dc8f3bc5`. The exact theorem/source
+boundary is in [the dedicated map](../api-maps/hohenberg-kohn-shared-eigenstate.md) and
+[`AUD-SRC-034`](source-literature.md#aud-src-034). `HohenbergKohn.lean` and `Variational.lean`
+are byte-identical to the before-milestone source, including their established declarations and
+explicit hypotheses. Earlier dirty work is preserved outside the bounded shared ledgers.
+
+| Validation ID | Exact scope | Command or review | Result |
+|---|---|---|---|
+| <a id="aud-val-119"></a>`AUD-VAL-119` | `MeasureTheory/SeparatedCoordinates`, `QuantumMechanics/Operator/SharedEigenstate`, `DensityFunctionalTheory/Foundations/SharedEigenstate`, and their bounded `Audit` consumer | `LEAN_NUM_THREADS=1 lake build ProjectKoios.MeasureTheory.SeparatedCoordinates ProjectKoios.QuantumMechanics.Operator.SharedEigenstate ProjectKoios.DensityFunctionalTheory.Foundations.SharedEigenstate ProjectKoios.Audit` | affected-target build passed, 9,366 jobs; no new-module warnings; 23 warnings replayed from the same six unchanged modules listed above; no namespace initializer, package configuration, or dependency identity changed; **not a repository-wide build** |
+| <a id="aud-val-120"></a>`AUD-VAL-120` | admission markers, every proved declaration's report coverage, immutable pins, and all ten package checkout identities | `LEAN_NUM_THREADS=1 bash scripts/audit.sh`; `scripts/check-pins.py`; `scripts/check-audit-coverage.py`; read-only package HEAD/branch/tracked-state inspection | passed: 1,542 proved manifest rows, 1,546 unique named reports, all standard-only; each of the eight new lemmas has exactly `propext`, `Classical.choice`, `Quot.sound`; package revisions match detached tracked-clean checkouts; ignored/untracked package state not exhaustively audited |
+| <a id="aud-val-121"></a>`AUD-VAL-121` | exact source/ID/kind/doc/manifest/report agreement; preserved old source and prior dirty work; bounded local links/imports; source schematics; edge contracts | final source/assumption rereview; static preservation and generated-state checks; three portrait module and one module-layout Mermaid renders; eight kernel-checked scratch contract cases | passed: 190 local Lean modules, 410 resolved acyclic import edges; count-one and count-two cases, an empty-sum/nonconstant control, a unit-squared-mass vector with a zero component, uncancellable zero products, and a fully domain-valued two-coordinate constant-potential composition checked; no new state/operator carrier, hidden nonvanishing inference, pointwise conclusion, or physical HK-completion claim |
+
+These are targeted results for the exact source identities below. The earlier repository-wide
+`AUD-VAL-115` receipt remains evidence for its own tree under the unchanged Lean/toolchain/pin
+identity; it is not relabeled as a full build of this descendant. The populated `.lake` state was
+reused without `lake update`, dependency rematerialization, or another integration worktree.
+No staging, commit, push, publication, release, canonical reference acceptance, or source-owner
+mutation was performed.
+
+| Identity | SHA-256 |
+|---|---|
+| `lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
+| `lake-manifest.json` | `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` |
+| `MeasureTheory/SeparatedCoordinates.lean` | `be039bd6d77a5854ac1b3870081d4b2944dc61154ab4050483fb9a99c438ece0` |
+| `QuantumMechanics/Operator/SharedEigenstate.lean` | `440615ad9442ff95732c11b0b6817ce316d73b095c791ddf8fb1f6388c80299b` |
+| `DensityFunctionalTheory/Foundations/SharedEigenstate.lean` | `be9a4fc293b9a4a3678b768a2dce06ef7dbdbef469c8b04fbd2b827b16c3f715` |
+| `ProjectKoios/Audit.lean` | `fd2a4fb5667d440f16411b11d61e8f80e1f7c206d7ad92e43fb9b96c3f7f2eb9` |
+| preserved `Foundations/HohenbergKohn.lean` | `7eea26101420f82956cb5b98f22162b1a90d5b5c88eb0876ed2fee50651a1ffb` |
+| preserved `Foundations/Variational.lean` | `55fd3da9cf446a83701eac4817db44f676273747e203f4594d50c499e78e814d` |
+
+The last operator cancellation is conditional on a.e. nonvanishing. The separated-coordinate
+step retains positive count and the full-product a.e. identity. Geometric coordinate transport
+and separated potential action are supplied bindings. No concrete Coulomb realization, physical
+phase quotient, density-energy pairing, unique-continuation theorem, or upgrade of a.e. potential
+equality to the older pointwise model-wide hypothesis has been proved by this milestone.
+
+## Original HK1964 proof-method implementation
+
+The operator selected `DensityFunctionalTheory/HohenbergKohn1964/` and authorized the original
+paper-method proof chain with its remaining analytic obligations explicit. This uncommitted
+descendant of `ac275efec23aa90905c0b67c02ab4361dc8f3bc5` adds six definitions, nine supporting
+lemmas and two principal theorems to the audited surface. The
+[method/assumption map](../api-maps/hohenberg-kohn-1964.md) and
+[`AUD-SRC-035`](source-literature.md#aud-src-035) identify the source and exact adaptation.
+
+| Validation ID | Exact scope | Command or review | Result |
+|---|---|---|---|
+| <a id="aud-val-122"></a>`AUD-VAL-122` | `HohenbergKohn1964/DensityPotential`, `HohenbergKohn1964/DensityFunctional`, and their bounded `Audit` consumer | `LEAN_NUM_THREADS=1 lake build ProjectKoios.DensityFunctionalTheory.HohenbergKohn1964.DensityPotential ProjectKoios.DensityFunctionalTheory.HohenbergKohn1964.DensityFunctional ProjectKoios.Audit` | affected-target build passed, 9,370 jobs; no warnings from the new modules; 23 existing warnings replayed from the same six unchanged owners; **not a repository-wide build** |
+| <a id="aud-val-123"></a>`AUD-VAL-123` | admission markers, manifest/report coverage, named proof dependencies, immutable pins and all ten package checkout identities | `LEAN_NUM_THREADS=1 bash scripts/audit.sh`; pin and audit-coverage scripts; read-only package HEAD/branch/tracked-state inspection | passed: 1,553 proved rows and 1,557 unique named reports; all standard-only; each of the eleven new proved declarations has exactly `propext`, `Classical.choice`, `Quot.sound`; ten manifest revisions match detached tracked-clean checkouts; ignored/untracked package state not exhaustively audited |
+| <a id="aud-val-124"></a>`AUD-VAL-124` | exact source/ID/kind/docs/reports, source-method and dossier review, bounded contracts, diagrams, import/dossier/link coverage and prior-work preservation | nine kernel-checked scratch contracts; two portrait module and one layout renders; two standalone `latexmk`/`biber` checks with `-no-shell-escape`; static and source/assumption rereview | passed: 192 local Lean modules and 415 resolved acyclic import edges; 373 dossier entries pass discovery/ownership/contiguity checks without a global typesetting run; both new companions render to four pages with resolved citations, no overfull/underfull or unresolved-reference diagnostics; one expected `epstopdf` no-shell-escape warning in each companion; previous source/proofs/dirty work preserved outside the explicit shared-ledger additions |
+
+The nine contract cases check two distinct functional values, selected-state uniqueness, the
+minimum, a nontrivial strict trial comparison, the equality case, a state-representable density
+outside the original HK domain, an empty nondegenerate domain, and an actual domain-valued
+operator composition whose eigenvalues are the model energies. They are exact interface controls,
+not electronic Coulomb examples or numerical/scientific validation. All nine compile without
+warnings after bounded elaboration and arithmetic fixes in the scratch tests; no admission or
+new repository assumption was used.
+
+The EPS-converter warnings are retained, not suppressed: shell escape was intentionally disabled
+and neither companion has EPS inputs. They do not prevent these bounded typesetting checks;
+revisit conversion/input handling if EPS figures or a zero-diagnostic publication gate is introduced.
+The earlier oscillator editorial candidate and other dossiers are not typeset or certified by this
+pair's result.
+
+### Exact checked source identity
+
+The Lean source-tree digest is SHA-256 of sorted lines `repository-relative-path SHA256\n` for
+all `.lean` files under `ProjectKoios/` plus `ProjectKoios.lean`. It identifies the entire Lean
+source tree used by the bounded build; it does not turn that build into a repository-wide result.
+
+| Identity | SHA-256 |
+|---|---|
+| repository-owned Lean source tree | `44680d29e700c1cb97c4312921ddaff5b24ff662e2b74fc88989998c30ababb5` |
+| `lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
+| `lake-manifest.json` | `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` |
+| `HohenbergKohn1964/DensityPotential.lean` | `ca5ce276ca3d11db3a75fcf6ade7ed9a073df4fd96ce1598ce912606f124bddb` |
+| `HohenbergKohn1964/DensityFunctional.lean` | `7fce483b34534d0c3bc60f89ea661597eeee9ae1a51fba1a310db771bd64f22e` |
+| `ProjectKoios/Audit.lean` | `7d2dfc295601b1a6684191eab18956b09d84c95c929f4b546c626ac6dc28cadf` |
+
+The earlier repository-wide `AUD-VAL-115` remains evidence for its own tree with the unchanged
+Lean/toolchain/dependency identity. No dependency update/rematerialization, new integration
+worktree, namespace-initializer change, package configuration change, staging, commit, push,
+release, publication, source-owner mutation or canonical reference promotion was performed.
+The original HK foundation theorem and all established propositions remain unchanged; the later
+functional source adjustment only makes its proof schematic portrait-readable.
+
+These are proofs of the conditional encoded statements. They do not establish a concrete
+many-electron Coulomb operator/form realization, physical phase quotient, normalized density and
+external-energy pairing, nonvanishing from unique continuation, arbitrary-density potential
+representability, or a pointwise upgrade. The paper's original reductio and associated-state
+functional are retained rather than replaced by an assumed potential-uniqueness conclusion or a
+constrained-search construction.
+
+## Global Sobolev/Laplacian and localization milestone
+
+The operator authorized reusing the adopted forward/smooth APIs, proving the missing global
+converse and nonsmooth localization, and organizing new work as explicit promotion candidates
+in the appropriate upstream semantic space. This milestone adds eleven supporting lemmas across
+two generic ForMathlib-staged modules and their adopted Physlib carrier consumer. It adds no
+state/distribution/operator carrier, actual partial Laplacian or scientific input assumption.
+Provenance and intended destinations are in [`AUD-SRC-037`](source-library-provenance.md#aud-src-037).
+
+| Record | Scope | Validation | Result and limitation |
+|---|---|---|---|
+| <a id="aud-val-125"></a>`AUD-VAL-125` | three new modules and their bounded `Audit` consumer | `LEAN_NUM_THREADS=1 lake build ProjectKoios.Mathematics.ForMathlib.Analysis.Distribution.TemperedLocalization ProjectKoios.Mathematics.ForMathlib.Analysis.Distribution.SobolevLaplacian ProjectKoios.QuantumMechanics.HilbertSpaces.SpaceD.SobolevLaplacian ProjectKoios.Audit` | passed, 9,384 jobs; no new-module warnings; the same 23 existing warnings in six unchanged modules were replayed; affected-target evidence, **not a repository-wide build** |
+| <a id="aud-val-126"></a>`AUD-VAL-126` | admission markers, named reports, declaration coverage and immutable dependencies | `LEAN_NUM_THREADS=1 bash scripts/audit.sh`; `scripts/check-pins.py`; read-only package identity and tracked-state checks | passed: 1,564 proved lemma/theorem rows, 1,568 named reports, standard-only; all eleven new results use exactly `propext`, `Classical.choice`, `Quot.sound`; ten resolved revisions are commit IDs; relevant Mathlib/Physlib checkouts pinned, detached and tracked-clean |
+| <a id="aud-val-127"></a>`AUD-VAL-127` | semantic placement, manifest/ID/statement matching, contracts, source schematics, proof companions and earlier-work preservation | static import/cycle/ForMathlib boundary and real-consumer checks; nine scratch Lean contracts; three Mermaid renders; three `latexmk`/`biber` renders with shell escape disabled; bounded source/assumption rereview and byte/hash checks | passed: exact old APIs/IDs preserved; 195 local modules and 418 acyclic import edges including the narrow root; 78 local document links and 376 dossier ownership/discovery entries checked; no local physics/paper imports in the generic staging space; complete proof companions each render to three pages with resolved citations and no overfull/underfull or unresolved-reference diagnostics; one expected no-shell-escape `epstopdf` warning per companion; no full-corpus typesetting or upstream port is implied |
+
+The nine contracts cover the adopted three-dimensional characterization, the zero-dimensional
+case, the actual L∞-by-L² carrier product, use of the missing converse, a zero Schwartz multiplier,
+a genuinely singular Dirac-distribution input to the weak product rule, the factor-two second
+product rule, the explicit `2π` normalization and a pre-existing Schwartz/Sobolev control. They
+are analytic interface tests, not physical Coulomb or numerical validation. The only final
+zero-dimensional test correction was an explicit zero-preservation identity for the adopted
+L² distribution embedding; no statement or assumption was weakened.
+
+Biber's concurrent first-run shared extraction failed during development. Independent private
+`PAR_TMPDIR` directories resolved that tool-cache race without deleting shared state. The final
+standalone results above include actual bibliography resolution. Two long footnotes were given
+ragged-right layout to remove underfull boxes, and one mathematical PDF-bookmark heading was
+made explicit; these are presentation corrections, not proof validation. The retained `epstopdf`
+warning has disposition `SAFE_TO_DEFER`: no companion has EPS input; revisit if EPS conversion
+or a zero-warning frozen-publication gate is requested.
+
+### Exact source identity and promotion boundary
+
+| Identity | SHA-256 |
+|---|---|
+| repository-owned Lean source tree, sorted path/hash convention used above | `bd1b9f700113b49cf4f62067932ae929a3bc51d99f3314490354e3c9cb3dbbff` |
+| `lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
+| `lake-manifest.json` | `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` |
+
+The base is branch `review/conjugate-linear-coordinate-algebra`, HEAD
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, plus the byte-identified dirty source tree. Prior
+repository-wide evidence remains evidence for its own tree only; dependency identity is unchanged.
+The new generic files mirror `Mathematics/ForMathlib/Analysis/Distribution/`, with intended
+promotion into Mathlib's existing distribution/Sobolev files. The carrier binding mirrors
+Physlib's existing subject/namespace and targets its `SobolevSubmodule.lean`; no maturity label
+is inserted into semantic namespaces. Actual upstream toolchain/linter/human review certification
+is not supplied by the local import-boundary check.
+
+No established declaration, proposition, ID or initializer is renamed. No dependency checkout,
+reference owner, source PDF, or earlier dossier is mutated; no compatibility facade, workflow
+service, build product or private source asset is added to tracked source. The original 729-file
+baseline is preserved outside the explicitly edited policy/audit/manifest/index/map surface.
+No commit, push, external submission, publication or canonical reference promotion occurred.
+
+Review outcome for this bounded milestone: `NO_BLOCKING_FINDINGS`; operator request: `NONE`.
+This does not certify a physical operator, self-adjointness, source-defined local Sobolev
+regularity, local-energy/fractional/Carleman estimates, UCP, electronic HK, or upstream acceptance.
+Those obligations are explicit in the live map and are not encoded as new assumed conclusions.
+
+## Maintained pointwise and a.e. HK interface boundaries
+
+The operator authorized the concept-owned analytic foundation / independent HK core / separate
+concrete application split, including retention of the existing pointwise interface. This pass
+updates the two owning module docstrings, conventions, module layout and supplementary Garrigue
+map. No declaration, proof, hypothesis, import, stable ID or namespace initializer changes.
+The obsolete private wrapper-first Garrigue proposal is explicitly marked superseded, not executed.
+
+| Record | Scope | Validation | Result and limitation |
+|---|---|---|---|
+| <a id="aud-val-128"></a>`AUD-VAL-128` | pointwise/a.e. interface documentation, prospective import boundaries and prior-work preservation | affected build of both foundation leaves, their two HK1964 consumers, the DFT initializer and `ProjectKoios.Audit`; `scripts/audit.sh`; `scripts/check-pins.py`; five scratch interface contracts; comment-stripped source comparison; import/consumer/link checks; Mermaid rendering and inspection; owner-state and byte/mode checks | passed: targeted build, 9,386 jobs, no new-module warnings and the same 23 existing warnings in six unchanged modules; 1,564 proved rows / 1,568 named reports, standard-only; both changed Lean modules have identical noncomment tokens to their baseline; all HK1964 source, declaration manifests, audit reports, dependency configuration and earlier dossiers unchanged; 195 local modules / 418 acyclic import edges; no new module or dependency |
+
+The five private scratch contracts check the existing conditional pointwise API, the existing a.e.
+separated-sum API with its energy/count identity, a real singleton-spike function equal to zero a.e.,
+its failure to be a pointwise constant shift of zero, and a continuous-potential pointwise upgrade
+using the already pinned `Continuous.ae_eq_iff_eq`. Each reports exactly `propext`, `Classical.choice`,
+`Quot.sound`. The spike is an interface-separation control, not a physical ground-state example.
+The continuity contract is not added as a new public lemma or an automatic continuum assumption.
+
+The documentation retains both interfaces but gives continuum development one primary a.e. route.
+Any pointwise upgrade needs a separately justified representative/regularity argument. Garrigue's
+analytic proof does not become a hard dependency of the generic HK core, and no empty author-named
+module, second conditional HK endpoint or compulsory global operator construction is introduced.
+The schematic labels future analytic/application edges as planned, not implemented imports.
+
+| Current validation identity | SHA-256 |
+|---|---|
+| repository-owned Lean source tree, sorted path/hash convention | `0de90d847f1ad93d5bde63b1caabfe89ec4d59f811a3b5e707144cebf9026723` |
+| `lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
+| `lake-manifest.json` | `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` |
+
+The branch/HEAD remain `review/conjugate-linear-coordinate-algebra` /
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5` plus the identified dirty tree. The Lean fingerprint
+changes only because of the two module-comment edits. This is affected-target evidence, not a
+repository-wide build or a frozen publication snapshot. All ten resolved package checkouts remain
+pinned, detached and tracked-clean; ignored/untracked dependency content is not exhaustively audited.
+The other 730 baselined files/modes and the three inspected owner-repository states are preserved.
+No reference note, private source asset, publication crosswalk or proof companion changes.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`, bounded to interface organization
+and regression checks. No new mathematical or scientific-validation claim, UCP proof, concrete HK
+realization, upstream port, staging, commit, push, publication or owner contact results from this pass.
+
+## Ordinary weak-local Sobolev and guarded localization milestone
+
+The authorized analytic continuation adds a genuine concept-owned `LocalSobolev.lean` module and
+two bindings in the existing Physlib carrier consumer. Three predicates and twenty-one supporting
+lemmas are registered, including the nineteen generic lemmas. There is no new carrier, public
+multiplication operator, actual partial Laplacian, UCP premise/conclusion or HK endpoint.
+The owning Lean docstrings and complete `ANALYSIS-LOCAL-LEM-017` companion carry the mathematics;
+provenance and intended destinations are [`AUD-SRC-038`](source-library-provenance.md#aud-src-038).
+
+| Record | Scope | Validation | Result and limitation |
+|---|---|---|---|
+| <a id="aud-val-129"></a>`AUD-VAL-129` | new local-analysis module, existing adopted-carrier consumer and bounded audit consumer | `LEAN_NUM_THREADS=1 lake build ProjectKoios.Mathematics.ForMathlib.Analysis.Distribution.LocalSobolev ProjectKoios.QuantumMechanics.HilbertSpaces.SpaceD.SobolevLaplacian ProjectKoios.Audit` | passed, 9,394 jobs; no warnings in either mathematical module; the same 23 existing warnings in six unchanged modules replayed; targeted evidence, not a repository-wide build |
+| <a id="aud-val-130"></a>`AUD-VAL-130` | all new declarations, reports, admissions and immutable dependencies | `scripts/audit.sh`; `scripts/check-pins.py`; named reports including the three predicates; read-only checkout identity/state checks | passed: 1,585 proved rows / 1,592 named reports, standard-only; each of the twenty-four new named declarations reports exactly `propext`, `Classical.choice`, `Quot.sound`; all ten package checkouts pinned, detached and tracked-clean |
+| <a id="aud-val-131"></a>`AUD-VAL-131` | rough/local interfaces, semantic placement, dossier and preservation | eight scratch contracts; import/cycle/affected-consumer checks; manifest and old-report byte recovery; local-link checks; two Mermaid renders; complete `latexmk`/`biber` render; visual/assumption rereview; file/mode and source-owner-state checks | passed: 196 local modules / 419 acyclic import edges; three generic staging modules with actual outside consumers; 377 dossier discovery/ownership entries; one new five-page companion with resolved point-of-use citations and no final overfull/underfull/unresolved-reference or TeX warning diagnostics; all HK1964 and both HK-interface sources preserved |
+
+The eight controls exercise actual adopted H²-to-weak-local and rough-potential-product bindings;
+a genuine compact bump cutoff; a singular Dirac input to the ordinary product rule; zero dimension;
+guarded reflection of local L² through `ofFun`; its explicit nonintegrable totalization control;
+and local L² of the potential product derived from a weak H²-local equation. These are analytic
+interface controls, not a physical eigenstate or UCP validation. No extra normalization, operator
+domain or nonvanishing assumption is used to manufacture their conclusions.
+
+The scratch development corrected native test derivative/coercion elaboration, the real-to-complex
+test derivative, a.e. `MemLp` transport names and explicit finite-sum evaluation. No enlarged
+heartbeat limit, admitted result, assumption weakening or copied upstream proof was needed.
+The rendered complete proof separately displays the rough-product bound, transposed Leibniz
+calculation, mixed derivative expansion, finite trace, guarded reflection and compact-test transport.
+No full-corpus typesetting or external expert certification is implied by these bounded checks.
+
+| Exact validation identity | SHA-256 |
+|---|---|
+| repository-owned Lean source tree, sorted path/hash convention | `6b16c6341208591f8a671b3787f1db1365dd84bd5f40d063fa09e2f04bb23bbf` |
+| `lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
+| `lake-manifest.json` | `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` |
+
+The base remains branch `review/conjugate-linear-coordinate-algebra`, HEAD
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, plus the byte-identified dirty source tree. Dependency
+identity is unchanged. The other 723 of 736 baselined files and all original modes are preserved;
+there are only two new repository files (the owning generic module and its companion). The old
+manifest rows, audit reports and dossier-index bytes recover exactly by removing the new additions.
+The existing bibliography entries remain byte-identical before the appended noncanonical display
+entry. The three inspected source-owner repository identities, statuses and diffs are unchanged.
+Ignored/untracked package contents are not exhaustively audited; tracked-clean is the stated limit.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`, bounded to these supporting
+lemmas and checks. The converse local weak / compact-cutoff Bessel-H² equivalence, physical-domain
+regularity, quantitative/local-energy/fractional/Carleman estimates, continuation/nonvanishing and
+concrete electronic HK remain unproved. No Git promotion, dependency change, external port,
+publication, canonical reference acceptance, PF/GptLean integration or owner contact occurred.
+
+## First substantive Garrigue analytic slice
+
+The operator authorized progressively proved source-specific analytic steps, not a requirement to
+wait for full UCP before creating the source-facing module. `Analysis/UniqueContinuation/Garrigue.lean`
+now owns one predicate and two supporting lemmas for corrected §2 Step 2's weighted-finiteness
+implication. One generic weighted ball-mass lemma is staged separately with this source-facing
+leaf as its real outside consumer. Source scope and intended destinations are
+[`AUD-SRC-039`](source-library-provenance.md#aud-src-039).
+
+| Record | Scope | Validation | Result and limitation |
+|---|---|---|---|
+| <a id="aud-val-132"></a>`AUD-VAL-132` | generic weighted ball-mass module, source-facing Garrigue module and bounded audit consumer | `LEAN_NUM_THREADS=1 lake build ProjectKoios.Mathematics.ForMathlib.MeasureTheory.Integral.WeightedBallMass ProjectKoios.Analysis.UniqueContinuation.Garrigue ProjectKoios.Audit` | passed, 9,398 jobs; no new-module warnings; the same 23 existing warnings in six unchanged modules replayed; targeted evidence, not a repository-wide build |
+| <a id="aud-val-133"></a>`AUD-VAL-133` | new predicate and supporting lemmas, report/admission coverage and dependency pins | `scripts/audit.sh`; `scripts/check-pins.py`; four named reports; read-only resolved-checkout checks | passed: 1,588 proved rows / 1,596 named reports, standard-only; all four new declarations report exactly `propext`, `Classical.choice`, `Quot.sound`; ten package revisions pinned, detached and tracked-clean |
+| <a id="aud-val-134"></a>`AUD-VAL-134` | source/assumption match, center and exponent controls, placement, companion and preservation | six scratch controls; import/cycle/affected-consumer checks; declaration/old-ledger recovery; local-link and dossier ownership checks; two Mermaid renders; `latexmk`/`biber` render and visual review; byte/mode and source-owner-state checks | passed: 198 local modules / 421 acyclic edges; four generic staging modules with actual outside consumers; 378 dossier ownership/discovery entries; complete new three-page companion with resolved citations and no final TeX warnings, overfull/underfull boxes or unresolved references; no old API, proposition, ID, proof or namespace-root change |
+
+The six controls cover the adopted three-dimensional Physlib L² carrier, exponent zero, the real
+fractional order `5/2`, a translated center in the generic bound, a Dirac-at-center failure when
+the null-singleton premise is absent, and the actual zero state. Each accepted control reports
+exactly the three standard axioms. The Dirac example is a measure-theoretic guard control, not a
+physical eigenstate or UCP counterexample. Positive dimension/nontriviality in the source lemma
+must not be dropped merely because inverse powers are totalized at zero.
+
+The source unit scale and all nonnegative real exponents are retained. `IntegrableOn` supplies
+actual finiteness before weighted integrals are used as coefficients. The complete companion
+proves the generic a.e. comparison, restriction argument, complex L² specialization and positive
+radius-independent coefficient construction. Earlier development fixes made ball membership
+explicit and supplied the classical decidability required to evaluate restricted Dirac integrals;
+no theorem hypothesis was weakened, no admission or enlarged heartbeat was used.
+
+| Exact validation identity | SHA-256 |
+|---|---|
+| repository-owned Lean source tree, sorted path/hash convention | `153e2e9485e7e6ea52e2a40c7438625afbb116d7fe9f338d2df29cb304a55b30` |
+| `lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
+| `lake-manifest.json` | `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` |
+
+The base remains branch `review/conjugate-linear-coordinate-algebra`, HEAD
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, with the byte-identified dirty tree and unchanged
+Lean/dependency identity. All 738 pre-existing files/modes are baselined; the other 727 are
+preserved outside eleven intentional audit/index/map changes, with only four new source/companion
+files. The old declaration manifest, Audit reports/imports and dossier-index bytes recover by
+removing only the new additions. All prior Lean modules other than the mechanical Audit driver,
+including both HK interfaces, HK1964 and all local-Sobolev support, are byte-identical.
+The three source-owner Git identities/statuses/diffs are unchanged; ignored/untracked package
+contents are not exhaustively audited. No full-corpus rendering or frozen snapshot is implied.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`, bounded to this source-specific
+implication. The reverse equivalence, Lemma 2.2 derivative propagation, corrected Carleman and its
+extension, absorption, propagation, UCP/nonvanishing and electronic HK remain unproved and are
+not packaged as assumed endpoints. No staging, commit, push, dependency change, external port,
+publication, canonical reference promotion, PF/GptLean integration or owner contact occurred.
+
+## Garrigue opening weighted-finiteness equivalence
+
+The operator authorized the reverse implication on the existing complex L² carrier and assembly
+of the full opening §2 Step 2 equivalence. Four supporting lemmas are added: two source-neutral
+finite-measure/density estimates and two source-facing results. The old infinite-order-zero
+predicate, quantitative comparison, weighted-finiteness implication, IDs and proof bodies are
+unchanged. Provenance and the reciprocal-radius representation of the source's Tonelli argument
+are [`AUD-SRC-040`](source-library-provenance.md#aud-src-040).
+
+| Record | Scope | Validation | Result and limitation |
+|---|---|---|---|
+| <a id="aud-val-135"></a>`AUD-VAL-135` | new generic inverse-moment module, expanded Garrigue leaf and bounded audit consumer | `LEAN_NUM_THREADS=1 lake build ProjectKoios.Mathematics.ForMathlib.MeasureTheory.Integral.InverseMoments ProjectKoios.Analysis.UniqueContinuation.Garrigue ProjectKoios.Audit` | passed, 9,402 jobs; no mathematical-module warnings; the same 23 existing warnings in six unchanged modules replayed; targeted evidence, not a repository-wide build |
+| <a id="aud-val-136"></a>`AUD-VAL-136` | new proof reports, admissions, declaration coverage and pins | `scripts/audit.sh`; `scripts/check-pins.py`; four new named reports; read-only resolved-package checks | passed: 1,592 proved rows / 1,600 named reports, standard-only; all four new lemmas report exactly `propext`, `Classical.choice`, `Quot.sound`; ten package checkouts pinned, detached and tracked-clean |
+| <a id="aud-val-137"></a>`AUD-VAL-137` | source/assumption fit, boundary contracts, placement, companions and preservation | eight scratch controls; old declaration-token/ledger recovery; import/cycle/consumer and link checks; two Mermaid renders; two isolated-cache `latexmk`/`biber` renders with visual review; byte/mode and source-owner checks | passed: 199 local modules / 422 acyclic edges; five generic staging modules with real outside consumers; 379 dossier discovery/ownership entries; new complete four-page equivalence companion and updated three-page original implication companion, with resolved citations and no final TeX warnings, box or unresolved-reference diagnostics |
+
+The controls cover the actual three-dimensional Physlib carrier equivalence, real fractional
+order `5/2`, the order-zero endpoint, the reverse implication alone in zero dimension, a translated
+density for an arbitrary measure with only a.e. measurability supplied by integrability, a finite
+atomic off-center measure, a null density and compatibility with the original implication.
+Each reports exactly the three standard axioms. The reverse direction does not require null
+singletons; the full source equivalence retains its existing nontrivial-domain premise.
+
+The finite density measure is proved finite from actual integrability. The near-zero layer-cake
+kernel is integrable because k > 0, while decay at order k+1 gives the large-t kernel t⁻².
+Density-integral transport then establishes actual weighted Bochner integrability. Order zero
+uses L² directly. No Carleman/UCP premise or analytic-background package is introduced.
+Development corrected pinned multiplication/lintegral signatures and an explicit a.e. zero-density
+control; final proofs require neither an enlarged heartbeat allowance nor an admitted result.
+The new companion initially had a `tcolorbox` no-break warning at a page boundary; an explicit
+page break before the source-facing section resolved it without changing mathematics.
+
+| Exact validation identity | SHA-256 |
+|---|---|
+| repository-owned Lean source tree, sorted path/hash convention | `d03c308cb47d2a8b1d95f5fa06b9fc505a3bff2575539e2460010a6d9d6998f0` |
+| `lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
+| `lake-manifest.json` | `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` |
+
+The base remains branch `review/conjugate-linear-coordinate-algebra`, HEAD
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, plus the byte-identified dirty source tree. Dependency
+identity is unchanged. All 742 earlier files/modes are baselined; the other 729 are preserved
+outside thirteen intentional source/audit/index/companion changes, with only two new repository
+files. The original manifest, Audit and dossier-index bytes recover by removing the new additions.
+The old Garrigue declaration/proof tokens and the original companion's mathematical proof are
+preserved; its only change is the remaining-work appendix. Other mathematical Lean modules,
+HK1964, both HK interfaces, all bibliographic entries and source-reading notes are unchanged.
+The three source-owner repository identities/statuses/diffs are preserved. Ignored/untracked
+package contents are not exhaustively audited; full-corpus rendering is not implied.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`, bounded to the opening
+equivalence under its encoded hypotheses. Lemma 2.2 derivative flatness, local weak/Bessel
+converse, physical-domain regularity, local-energy/fractional/lifting/Carleman estimates and
+extension, absorption, propagation, UCP/nonvanishing and electronic HK remain unproved. No
+staging, commit, push, dependency change, external port, publication, canonical reference
+promotion, PF/GptLean reuse or owner contact occurs.
+
+## First-order approximation and potential-form preparation
+
+This bounded slice prepares corrected Garrigue §2 Step 2, Lemma 2.2(i), pp. 5–6. It does not
+complete the authorized weak-testing/local-energy target. Provenance, source attribution and
+assumption deltas are in [`AUD-SRC-041`](source-library-provenance.md#aud-src-041). Mathematical
+content is owned by the Lean modules and their three new complete companions.
+
+| Validation ID | Scope | Command / check | Result |
+|---|---|---|---|
+| <a id="aud-val-138"></a>`AUD-VAL-138` | four new generic modules, comment-only local-Sobolev update, source/carrier consumers and smallest audit target | affected-target `lake build` for eight named modules | passed, 9,414 jobs; no warnings from changed mathematical modules; 23 existing warnings in six unchanged modules replayed; targeted compilation, not a repository-wide build |
+| <a id="aud-val-139"></a>`AUD-VAL-139` | declaration reports, admission coverage and immutable dependency identity | `scripts/audit.sh`, `scripts/check-pins.py`, thirty new named reports and resolved-checkout inspection | passed: 1,614 proved rows / 1,630 named reports; twenty-two new supporting lemmas and eight constructions, all reports using only standard axioms; ten packages pinned, detached and tracked-clean |
+| <a id="aud-val-140"></a>`AUD-VAL-140` | source/assumption review, preservation, controls, imports, links and expositions | ten scratch controls; old proof-token/manifest/Audit recovery; DAG and outside-consumer checks; six Mermaid renders; three isolated-cache `latexmk`/`biber` renders and visual inspection | passed: 203 local modules / 428 acyclic import edges; nine generic staging modules with real outside consumers; 382 dossier discovery/ownership entries; complete approximation/form/source companions of four/three/four pages; citations resolved and no box or unresolved-reference diagnostics |
+
+The named constructions and lemmas are the appended `ANALYSIS-DENSITY-DEF-001`–`008`,
+`ANALYSIS-DENSITY-LEM-001`–`012`, `ANALYSIS-SOBOLEV-LEM-007/008`, `ANALYSIS-CUTOFF-LEM-001`,
+`ANALYSIS-FORM-LEM-001`–`003`, `GARRIGUE2018-UCP-LEM-005`–`007` and `QM-SOBOLEV-LEM-005`.
+The source-equivalence predicate and its four earlier lemmas, all earlier carrier propositions,
+HK1964 and the pointwise/a.e. HK interfaces retain their mathematical declaration/proof tokens.
+The existing ordinary local-Sobolev module changes only a scope comment acknowledging the later
+preparation; its executable tokens are unchanged.
+
+The checked controls cover the actual three-dimensional adopted H¹ carrier; strict unit-ball
+support at r = 1/2; zero-dimensional cutoffs; translated centers; negative-order Bessel density;
+fixed-cutoff support inside a supplied region; H¹ from first weak derivatives without H²;
+actual zero-weight form closure; zero-potential weighted convergence; and nonzero atomic-measure
+Fatou closure. All ten named reports use only `propext`, `Classical.choice`, `Quot.sound`.
+
+The Bessel isometry is native Mathlib; the local extensions do not create a competing carrier.
+Actual Bessel-norm density, first-derivative convergence and guarded Fatou closure are proved,
+not supplied as analytic packages. The source's real integral bound is used only after local L¹
+has supplied every compact-test integrability guard. Native `toLp` is not mistaken for the
+original function. No H² premise, global partial Laplacian or source kinetic/Fourier rescaling
+is introduced. The source-facing docstrings distinguish Garrigue's own Step 2 proof without a
+separate external citation, Step 1's Figueiredo–Gossez attribution, the introductory Georgescu
+credit and Step 3's separate sequel Carleman citation. No mathematical originality is claimed.
+
+The six source-defined Mermaid diagrams were rendered and inspected. A reserved Mermaid node
+identifier `graph` initially failed to parse; renaming only that node to `closedGraph` resolved
+it. The three new proof companions use literal lemma/proof environments, complete derivations
+and point-of-use bibliography citations. Each final TeX log has one expected `epstopdf` warning
+that shell escape is disabled; no EPS conversion is required or attempted. Shell escape remains
+disabled. There are no final overfull/underfull boxes, unresolved citations or references. This
+is a bounded three-dossier render, not a full-corpus or publication-snapshot render.
+
+| Exact validation identity | SHA-256 |
+|---|---|
+| repository-owned Lean source tree, sorted path/hash convention | `431628670dc5d5086153fde7c9aa0a3466191809dcd217a5282399e61f1897af` |
+| `lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
+| `lake-manifest.json` | `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` |
+
+The base remains branch `review/conjugate-linear-coordinate-algebra`, HEAD
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, plus the byte-identified dirty tree. Of 744 baseline
+files/modes, 730 are preserved outside fourteen intentional source/comment/audit/index changes;
+eight new source/companion/bibliography files are added. All prior companions and bibliography
+entries are unchanged. References, Ingestion and Obsidian repository identities/statuses/diffs
+remain unchanged; ignored/untracked package contents are not exhaustively audited. The source
+transcript remains a draft, not a new acceptance or canonical reference promotion.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`, for these exact precursor
+statements and their bounded agent self-review, not independent expert or scientific certification.
+Ordinary compact-local weak-H¹ transport, complex potential pairing, admissible weak testing,
+Laplacian-trace cutoff conversion, Caccioppoli, gradient flatness, Carleman, UCP and electronic HK
+remain open. No staging, commit, push, dependency edit, publication, port, submission, PF/GptLean
+reuse, source-owner mutation or contact occurs.
+
+## Weak-local first-derivative cutoff realization
+
+This slice closes the needed local-first-weak-derivative to cutoff global Bessel-H¹ direction,
+not the full weak-testing/local-energy target. The owning declarations are `ANALYSIS-LOCAL-LEM-020`
+through `023` and `GARRIGUE2018-UCP-LEM-008`. Source interpretation, exact guards and placement are
+in [`AUD-SRC-042`](source-library-provenance.md#aud-src-042). The complete new companion is
+`ANALYSIS-LOCAL-LEM-023-weak-local-h1-cutoff.tex`.
+
+| Validation ID | Scope | Command / check | Result |
+|---|---|---|---|
+| <a id="aud-val-141"></a>`AUD-VAL-141` | local-Sobolev extension, comment-only Bessel scope update, source/carrier consumers, form consumer and smallest audit target | six affected-target `lake build` modules | passed, 9,414 jobs; no changed-module warnings; 23 existing warnings in six unchanged modules replayed; targeted evidence, not a repository-wide build |
+| <a id="aud-val-142"></a>`AUD-VAL-142` | five new lemma reports, admission coverage and immutable dependency identity | `scripts/audit.sh`, `scripts/check-pins.py`, named reports and ten resolved-checkout inspections | passed: 1,619 proved rows / 1,635 named reports; all five new lemmas report exactly `propext`, `Classical.choice`, `Quot.sound`; ten packages pinned, detached and tracked-clean |
+| <a id="aud-val-143"></a>`AUD-VAL-143` | local/global and real/complex boundaries, preservation, imports, links and companion scope | seven scratch controls; old proof-token/manifest/Audit recovery; DAG and outside-consumer checks; two Mermaid renders; isolated-cache new/updated companion renders and visual inspection | passed: 203 local modules / 430 acyclic import edges; nine generic staging modules retain real outside consumers; 383 dossier discovery/ownership entries; complete four-page new bridge companion and updated four-page source-preparation companion; resolved citations and no box or unresolved-reference diagnostics |
+
+The controls check ordinary/tempered reflection against the earlier forward transport; actual
+three-dimensional cutoff regularity at r = 1/2 with strict unit-ball support; compatibility with
+the older global-H² interpretation; arbitrary replacement of all outside-open-set values without
+any measurability/integrability premise on that replacement, both for global L² products and for
+the full H¹ bridge; zero cutoffs; and zero dimension. The generic production statements themselves
+require no H² or global L² of the original local function. All seven final controls and named
+reports are admission-free and diagnostic-free, using only standard axioms.
+
+The existing ordinary distribution `ofFun` guard is established from compact-local L² before
+it is evaluated. Each local-to-global test is constructed with actual compact support inside
+the open set, and all derivative-integral splittings have genuine integrability proofs. Reflection
+uses real/imaginary decomposition plus density in the Schwartz topology, not merely L² density.
+Only a.e. equality of the constructed cutoff state with its function product is asserted. No
+new carrier, physical domain, global partial Laplacian, classical derivative or assumed analytic
+estimate is introduced.
+
+Both source-defined changed schematics were rendered and inspected, including the explicit
+compact-inside-open-set support premise and the existing first-order global characterization.
+The new companion gives complete proofs with actual lemma/proof environments and point-of-use
+citations. The earlier source-preparation companion changes only its remaining-work appendix,
+retaining all mathematical statement/proof bytes. Each of the two final TeX logs has the one
+expected `epstopdf` warning that shell escape is disabled; no EPS conversion is required or
+attempted. Shell escape stays disabled, with no final box/reference/citation diagnostics.
+Prior byte-identical companion renders and the completed precursor evidence are reused, not
+presented as a new full-corpus render or repository-wide build.
+
+| Exact validation identity | SHA-256 |
+|---|---|
+| repository-owned Lean source tree, sorted path/hash convention | `a5cc0b651e9a4d021ce10ced39b61c7b1a39bf29faae6d62826b7942abd9c654` |
+| `lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
+| `lake-manifest.json` | `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` |
+
+The checked base is branch `review/conjugate-linear-coordinate-algebra`, HEAD
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, plus precursor tree
+`431628670dc5d5086153fde7c9aa0a3466191809dcd217a5282399e61f1897af` and these byte-identified
+changes. Of 752 baseline files/modes, 737 are preserved outside fifteen intentional source/comment/
+audit/index/appendix changes; the new proof companion is the only new repository file. All earlier
+Lean propositions/proof tokens are preserved. No namespace root, Lake/toolchain identity, historical
+HK1964 or generic pointwise/a.e. HK interface changes. References, Ingestion and Obsidian repository
+identities/statuses/diffs remain unchanged; ignored/untracked package contents are not exhaustively
+audited. Source-reading assets, transcript draft status and canonical reference authority are unchanged.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`, bounded to these five supporting
+lemmas and agent self-review, not independent expert or human scientific acceptance. Complex
+potential pairing, η² conjugate ψ weak testing and energy identities, Laplacian-trace cutoff
+bounds, Caccioppoli, gradient flatness, corrected Carleman, UCP and electronic HK remain open.
+No staging/commit/push, dependency edit, external port/submission/publication, PF/GptLean reuse,
+source-owner mutation or contact occurs.
+
+## Actual complex potential pairing and its H¹ limit
+
+This slice proves actual complex potential-pairing integrability, weighted Cauchy–Schwarz and
+fixed-first-slot convergence, not admissible weak equation testing or an energy estimate.
+The four supporting declarations are `ANALYSIS-PAIRING-LEM-001/002` and
+`GARRIGUE2018-UCP-LEM-009/010`. Exact assumptions, placement and source deltas are recorded in
+[`AUD-SRC-043`](source-library-provenance.md#aud-src-043).
+
+| Validation ID | Scope | Command / check | Result |
+|---|---|---|---|
+| <a id="aud-val-144"></a>`AUD-VAL-144` | new generic integral module, actual Garrigue consumer and smallest audit target | three affected-target `lake build` modules | passed, 9,416 jobs; no changed-module warnings; 23 existing warnings in six unchanged modules; targeted evidence, not a repository-wide build |
+| <a id="aud-val-145"></a>`AUD-VAL-145` | four new lemma reports, admission/axiom coverage and immutable identity | `scripts/audit.sh`, `scripts/check-pins.py`, named reports and ten resolved-checkout inspections | passed: 1,623 proved rows / 1,639 named reports; each new report exactly `propext`, `Classical.choice`, `Quot.sound`; ten packages pinned, detached and tracked-clean |
+| <a id="aud-val-146"></a>`AUD-VAL-146` | complex coefficient/conjugation, representatives, degenerate boundaries, preservation and exposition | eight accepted scratch controls; old statement/proof-token and index recovery; import DAG/outside-consumer/link/dossier checks; two schematic renders; isolated-cache new/updated companion renders and inspection | passed: 204 modules / 431 acyclic import edges; ten generic staging modules with real outside consumers; 384 dossier discovery/ownership entries; complete four-page pairing companion and four-page earlier source-preparation companion with scope appendix updated only |
+
+The nonzero atomic controls check that I·2·conjugate(3I) integrates to 6, the complex norm bound,
+retention of an imaginary coefficient, and actual pairing convergence for a nonzero complex
+target perturbed by an arbitrary real sequence tending to zero. Other controls cover a.e.
+representative transport, zero coefficient on infinite Lebesgue volume without unweighted global
+L² premises, and zero-dimensional source integrability/convergence. All eight final controls
+are admission-free, diagnostic-free and standard-only. Their source-assembly zero-potential
+controls are not presented as nonzero physical Schrödinger models.
+
+Actual integrability is established before integral subtraction. The source bindings explicitly
+transport the L² class realization of v_n-v to differences of actual original-function values,
+not to native Bessel toLp fields. No a.e. sequence convergence, global H², smallness condition or
+unproved analytic endpoint is substituted. The generic statements permit complex V only for
+this supporting norm-controlled step, not as a generalization of the whole corrected source theorem.
+
+The new complete companion contains four literal lemma/proof derivations with bibliography-backed
+point-of-use references. The previous source-preparation companion retains all mathematical
+statements/proof bytes, changing its scope appendix only. Both render to four pages with resolved
+citations and no final box/reference/citation diagnostics. Each final TeX log has the expected
+`epstopdf` warning that shell escape is disabled; no EPS conversion is required. Shell escape
+remains disabled. Both source-defined Mermaid schematics were rendered and inspected; the source
+schematic explicitly displays the potential/test-bound and actual H¹ convergence inputs.
+
+| Exact validation identity | SHA-256 |
+|---|---|
+| repository-owned Lean source tree, sorted path/hash convention | `7f1b08739e8d77534185194a20eeb4cf4454cec94b26008ec92d0de8eef30b6c` |
+| `lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
+| `lake-manifest.json` | `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` |
+
+The base is branch `review/conjugate-linear-coordinate-algebra`, HEAD
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, plus checked predecessor Lean tree
+`a5cc0b651e9a4d021ce10ced39b61c7b1a39bf29faae6d62826b7942abd9c654`. Of 753 baseline files/modes,
+740 are unchanged; thirteen intentional source/audit/index/appendix files change, with one new
+generic module and one new companion. Older propositions, declaration kinds/IDs and proof tokens
+are preserved; one old manifest scope annotation now points to the separately proved pairing.
+Owner identities/statuses/diffs and pins remain unchanged. Ignored/untracked package contents
+are not exhaustively audited. No full-corpus rendering, new worktree, dependency rematerialization,
+repository-wide build or release/publication snapshot is claimed.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`, for bounded agent self-review,
+not independent expert or human scientific certification. Identification with the uncut weak-local
+solution on common supports, weak equation complexification/extension, admissible η² conjugate ψ
+testing, Green/energy identities, cutoff Laplacian bounds, Caccioppoli and gradient flatness remain
+open. Corrected Carleman, UCP and electronic HK remain further work. No source-owner mutation,
+Git promotion, dependency edit, external contact/port/submission/publication, canonical acceptance,
+scientific validation claim or PF/GptLean reuse occurs.
+
+## Mathlib-shaped generic helper path alignment
+
+This is a three-file source-path alignment with no new or changed mathematical declaration.
+[`AUD-SRC-044`](source-library-provenance.md#aud-src-044) records the exact old/new path map,
+pre-move placement review of the finite-product helper and pinned Mathlib subject ownership.
+All declaration namespaces remain semantic beneath `ProjectKoios.MeasureTheory`.
+
+| Validation ID | Scope | Command / check | Result |
+|---|---|---|---|
+| <a id="aud-val-147"></a>`AUD-VAL-147` | three relocated generic modules, Garrigue, the a.e. HK foundation, both bounded historical HK1964 consumers and Audit | eight affected-target `lake build` modules | passed, 9,416 jobs; no changed-module warnings; 23 existing warnings in six unchanged modules; targeted evidence, not a repository-wide build |
+| <a id="aud-val-148"></a>`AUD-VAL-148` | unchanged declaration/axiom coverage and immutable dependency identity | `scripts/audit.sh`, `scripts/check-pins.py`, ten resolved-checkout inspections, eight public API checks and six named helper reports | passed: unchanged 1,623 proved rows / 1,639 named reports; all six helper reports exactly `propext`, `Classical.choice`, `Quot.sound`; both HK interfaces remain available; ten packages pinned, detached and tracked-clean |
+| <a id="aud-val-149"></a>`AUD-VAL-149` | old/new path bijection, mathematical and unrelated-state preservation, retired active references, graph and exposition | move-aware baseline checks; exact code/proof/manifest/Audit recovery; import-graph isomorphism, staging consumers, links and dossier discovery; three isolated-cache companion renders and changed layout schematic inspection | passed: 204 modules / 431 acyclic edges; eleven generic staging modules with real outside consumers; unchanged 384 dossier discovery/ownership entries; three existing companions render to 3/4/4 pages, citations resolved with no box/reference/citation diagnostics |
+
+The ball-mass and inverse-moment modules move byte-for-byte to their already declared Mathlib
+subject/file paths. The finite-product module has only an overview addition recording its reviewed
+`MeasureTheory/Constructions/Pi.lean` destination and real a.e. HK consumer; all mathematical
+code/proof tokens remain identical. Consumers change imports and source-path prose only. No
+forwarding facade remains at an old source path, no native library file is copied and no carrier,
+kind, ID, proposition or mathematical proof is introduced or renamed.
+
+The theorem manifest, publication crosswalk and compendium manifest remain byte-identical.
+Historical source/validation receipts are preserved as prefixes and appended to, not rewritten:
+old path/hash evidence describes its recorded tree. Three existing companions change exactly one
+source path string each, preserving all other bytes including their complete mathematical proofs.
+Their final TeX logs each contain only the expected `epstopdf` warning that shell escape is disabled;
+shell escape stays disabled and no EPS conversion is required. The changed layout schematic's
+finite-product/HK region was rendered at readable resolution and inspected. Its other schematic
+and all three relocated modules' mathematical schematics are byte-identical and reuse earlier
+render evidence. No full-corpus render or new mathematical proof milestone is claimed.
+
+| Exact validation identity | SHA-256 |
+|---|---|
+| repository-owned Lean source tree, sorted path/hash convention | `fc3622594b7402378a63b95821624318050448e7cc87e2cda437c12b50a8e72c` |
+| `lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
+| `lake-manifest.json` | `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` |
+
+The checked base is branch `review/conjugate-linear-coordinate-algebra`, HEAD
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, plus predecessor Lean tree
+`7f1b08739e8d77534185194a20eeb4cf4454cec94b26008ec92d0de8eef30b6c`. Of 755 baseline files/modes,
+736 are unchanged in place; three are relocated (two byte-identical, one overview-only), and
+sixteen existing import/document/audit files intentionally change. There are no net new repository
+files. All source-owner identities/statuses/diffs, pins, roots and unrelated dirty work are
+preserved; ignored/untracked package contents are not exhaustively audited. Existing ignored
+retired-module `.olean` caches were not deleted, so source retirement is not presented as a claim
+that old imports cannot resolve from historical caches.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`, for bounded agent self-review,
+not independent expert, upstream maintainer or human scientific acceptance. This placement
+alignment does not establish port readiness or migrate every earlier staging path. All prior
+weak-testing, local-energy, Carleman, UCP/nonvanishing and concrete electronic-HK obligations
+remain unchanged. No staging/commit/push, dependency or namespace-root change, new worktree,
+owner mutation/contact, external port/submission/publication, canonical promotion, scientific
+validation claim or PF/GptLean reuse occurs.
+
+## Admissible cutoff testing in the first-order weak formulation
+
+<a id="aud-val-150"></a>
+### `AUD-VAL-150` — Affected-target compilation of actual weak-testing support
+
+The eight supporting lemmas recorded in `AUD-SRC-045` compile on Lean 4.36.0 / Lake
+`5.0.0-src+611c117`, with Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and Physlib/Alpha
+`101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd`. The exact sorted-path Lean tree SHA-256 is
+`6b9dd679bed9bb8a5ffa685aee7aa17e2d8d1ec5757d0122e5af6fb54b3d1e3b`, including `ProjectKoios.lean`.
+`lean-toolchain` remains `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a`;
+`lake-manifest.json` remains `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5`.
+
+`LEAN_NUM_THREADS=1 lake build` was supplied exactly these seven affected targets, derived from
+the complete current import graph:
+
+- `ProjectKoios.Mathematics.ForMathlib.Analysis.FunctionalSpaces.BesselPotentialSpace`;
+- `ProjectKoios.Mathematics.ForMathlib.Analysis.FunctionalSpaces.SobolevForm`;
+- `ProjectKoios.Mathematics.ForMathlib.Analysis.Distribution.LocalSobolev`;
+- `ProjectKoios.Mathematics.ForMathlib.Analysis.Distribution.SchwartzSpace.ScaledCutoff`;
+- `ProjectKoios.Analysis.UniqueContinuation.Garrigue`;
+- bounded unchanged consumer `ProjectKoios.QuantumMechanics.HilbertSpaces.SpaceD.SobolevLaplacian`;
+- `ProjectKoios.Audit`.
+
+Lake completed successfully, 9,416 jobs. The 23 existing warnings remain confined to the same six
+unchanged modules; the five changed mathematical modules have no diagnostics. This is targeted
+compilation, not a new repository-wide build. Toolchain/dependency/root identity is unchanged,
+and all import consumers are explicitly covered. Prior full-build evidence remains historical
+rather than being relabelled as a full build of this descendant tree. Populated .lake state is
+reused; nothing is updated, deleted or rematerialized.
+
+Evidence workspace: `/private/tmp/projectkoios-admissible-weak-testing.f0oOksgh/`, especially
+`commands.json`, `affected.json` and `targeted-build.log`. Exploratory failed probes and the
+resolved initial namespace ambiguity are not accepted final evidence.
+
+<a id="aud-val-151"></a>
+### `AUD-VAL-151` — Axioms, admissions, pins and eight weak-testing controls
+
+`LEAN_NUM_THREADS=1 bash scripts/audit.sh` passes: **1,631 proved manifest theorem/lemma rows and
+1,647 unique named reports**. All reports, including the eight additions, use only `propext`,
+`Classical.choice` and `Quot.sound`, or a subset thereof. The predecessor's entire named-report
+map is preserved, with exactly the eight new names. Admission/axiom-declaration scans cover
+repository-owned Lean sources including comments; accepted controls are also scanned. No
+scientific axiom, admission, placeholder endpoint, native-decision bypass or new carrier is used.
+
+`./scripts/check-pins.py` passes. All ten resolved dependencies remain pinned to their selected
+immutable revisions, detached and tracked-clean. Ignored/untracked dependency bytes are not
+exhaustively certified. Owner repository branches, HEADs, recorded status and diff hashes match
+the 755-file baseline, including References' pre-existing dirty bibliography.
+
+`lake env lean -j 1 …/Contracts.lean` passes without diagnostics. Its eight standard-axiom-only
+controls cover ordinary differentiation of a constant; complex weak multiplication; an auxiliary
+near-one compact cutoff; a genuinely nonzero imaginary constant local solution at r = 1/2;
+zero dimension; continuity with arbitrary L² coefficients not asserted to be gradients; arbitrary
+values outside B1 without measurability there; and conjugated scalar behavior in the kinetic
+slot. The nonzero local solution uses zero potential and no original global-L² premise; it is
+not advertised as a normalized physical ground state or a nonzero-potential electronic model.
+
+Accepted evidence: `audit.log`, `pins.log`, `final-contracts.log`, `records.json` and exact-tree
+`validation.json` in the workspace. The first-order complex compact-test equation is an explicit
+starting formulation; compatibility with an alternate second-order ordinary real-test encoding
+has not been certified by these controls.
+
+<a id="aud-val-152"></a>
+### `AUD-VAL-152` — Preservation, exposition and bounded self-review
+
+Against the 755-file baseline, **737 files and modes are unchanged, 18 files intentionally
+edited and one companion added**. Original declaration kinds, IDs, proposition/proof tokens and
+prior manifest rows are preserved; Audit appends eight reports. Historical HK1964 leaves, both
+reusable HK interfaces, namespace roots, package configuration, dependencies, source crosswalks
+and unrelated dirty work retain their baseline bytes. The two older companions change only
+remaining-work scope appendices; all prior mathematical exposition/proofs remain unchanged.
+Historical source/validation receipts are append-preserved at their original paths and trees.
+
+The import graph remains acyclic: **204 modules and 433 project-local edges**, exactly the two
+new staging edges needed for Bessel realization and weighted pairing. All eleven staging modules
+retain actual outside consumers; staging still imports only Mathlib or same-staging modules.
+Current relative document links/anchors and all **385 compendium entries** resolve with unique
+owning modules and contiguous ownership groups. No historical-path facade is created.
+
+The new complete eight-lemma/proof admissible-testing companion renders to **six pages**. The
+scope-updated source-preparation and complex-pairing companions render to **four pages each**.
+The final TeX logs have no missing citations, boxes or other diagnostics beyond one expected
+shell-escape-disabled epstopdf warning per document. The changed pages and all five source
+schematics were visually inspected. A schematic edge incorrectly suggesting reuse of the fixed
+quantitative bump for the qualitative auxiliary cutoff was removed; the latter has its own
+intermediate radii. The source graph was enlarged for readable inspection of its new testing
+region. These are bounded renders, not a full-corpus or compendium render.
+
+The complete companion proofs, ordinary weak/local integrability guards, actual L² representative
+transport, conjugation and source kinetic convention, strict compact support at the endpoint,
+real outside consumers, evidence identity, and remaining-work claims were reread against code
+and controls. The source slice proves actual η²ψ testing in the explicitly stated first-order
+complex weak formulation, without original global L²/H¹ or H² assumptions. It does not prove
+alternate-encoding equivalence, real energy, Caccioppoli, gradient flatness, corrected Carleman,
+UCP/nonvanishing or a concrete physical HK theorem.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`. This is bounded agent
+self-review, not independent expert review, human source/reference acceptance, upstream readiness,
+publication or scientific validation. The goal remains faithful implementation of the author's
+corrected v7 proof, with prerequisites and formulation obligations made explicit; Garrigue's
+non-strict/degenerate HK method is not rewritten as the original strict HK1964 method. No staging,
+commit/push, dependency/root change, new worktree, cleanup, owner mutation/contact, external
+submission/publication, canonical promotion or PF/GptLean reuse occurs.
+
+## Cited UCP proof-source intake
+
+<a id="aud-val-153"></a>
+### `AUD-VAL-153` — Source-only preservation and bounded acquisition/locator checks
+
+`AUD-SRC-046` records a **partial source inspection**, not a completed UCP proof or source-chain
+audit. The operator selected corrected Garrigue2018's cited mathematical route. New mathematical
+code is paused while exact source versions, locators and proof dependencies are checked.
+
+Source tree: branch `review/conjugate-linear-coordinate-algebra`, HEAD
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`; all owned Lean bytes remain at sorted-path tree SHA-256
+`6b9dd679bed9bb8a5ffa685aee7aa17e2d8d1ec5757d0122e5af6fb54b3d1e3b`. Lean 4.36.0 / Lake
+`5.0.0-src+611c117`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and Physlib/Alpha
+`101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd` are unchanged. `lean-toolchain` and
+`lake-manifest.json` retain SHA-256 values
+`582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` and
+`4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` respectively.
+
+Of the 756 baseline files, **752 files and modes are byte-identical and four documentation files
+are intentionally edited**, with no new repository file. All Lean declarations, assumptions,
+IDs/proof tokens, Audit, manifest, crosswalks, roots/configuration, proof companions and unrelated
+dirty work remain unchanged. The previous exact-tree build/audit receipts remain their own
+accepted evidence; no Lean build or axiom report is rerun or relabelled as new source-reading
+proof. Documentation inspection introduces no theorem-status, scientific axiom, toolchain or
+dependency change. Historical literature/validation receipts are append-preserved.
+
+In `/private/tmp/projectkoios-ucp-source-chain.RX9GqWOb/`, the References-owned API creates,
+round-trips and verifies three schema-4 acquisition manifests on an explicitly local private root.
+Their sizes/hashes match the independently read PDF observations. No canonical asset or accepted
+citekey is materialized, and no rights assertion is elevated to clearance. The apparent Georgescu
+PDF is rejected as a two-page crawler stub despite its valid PDF header. Its official public
+IIIF article manifest instead supplies sixteen actual page scans, pp. 655–670, with individually
+verified hashes, dimensions and ordered labels. OCR/native text is only machine aid; selected
+pages are visually checked, not accepted as complete transcripts or a full-paper proofread.
+
+Checked source locators include Georgescu §1 pp. 655–656, Lemma 1 p. 657 and Theorem 2/proof
+pp. 662–663; sequel v1 Theorem 1.1 p. 3/Corollary 1.2 p. 4 and selected §2 proof pages; published
+Theorem 2.1 p. 872/Corollary 2.2 p. 873 and §3 proof pages; and later v3 Theorem 1.1 p. 3,
+Corollary 1.2 p. 5 and §2 proof pages. Actual images—not just extracted text—support the observed
+numbering, α/δ/constant differences and printed radius mismatch. These are inspection facts,
+not verified replacements for the source statements. Additional Hardy/conjugation/coordinate
+steps still require proof-source checking and formal derivation.
+
+The original de Figueiredo–Gossez publisher endpoint denied access; its subscription reprint
+provides only preview/metadata/references. Reed–Simon IV has no inspected relevant book pages.
+Neither source's proof is called read merely because a DOI/ISBN or secondary quotation was found.
+No unverified theorem number is assigned to Garrigue's Reed–Simon citation. The actual complete
+source chain therefore remains **inconclusive for implementation readiness**. Lawful copies or
+explicit local paths for these source portions are the immediate resource clarification; no
+operator mathematical certification is requested.
+
+The exact four-file diff, all current relative links/anchors, retained receipt prefixes, primary
+asset hashes and owner repository branches/HEADs/recorded status/diff hashes pass the bounded
+validator. No private PDF, source page, extracted transcript or generated publication artifact
+is copied into Formal. No repository-wide build, staging/commit/push, dependency update/cleanup,
+source-owner mutation, new worktree, login/purchase/contact, external submission/publication,
+canonical promotion, scientific-validation claim or PF/GptLean reuse occurs.
+
+Review outcome: `REVIEW_INCONCLUSIVE` for closing the full UCP proof-source chain; operator
+request: `CLARIFICATION_REQUIRED` only for lawful missing-source access/paths. The bounded
+source-only preservation checks pass; this is not independent expert review, human source
+acceptance or a finding that the cited UCP theorem is false.
+
+<a id="aud-val-154"></a>
+### `AUD-VAL-154` — Supplied-copy inspection and source-only preservation
+
+The operator supplied a local Reed–Simon IV PDF and identified de Figueiredo–Gossez in Downloads.
+`AUD-SRC-047` records the resulting original-text inspection and its explicit applicability
+limits. This resolves the previous **access** request, not the entire UCP source-chain readiness.
+No new Lean theorem, energy estimate, source theorem acceptance or scientific-validation claim
+is introduced.
+
+Source identity remains branch `review/conjugate-linear-coordinate-algebra`, HEAD
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, owned Lean tree
+`6b9dd679bed9bb8a5ffa685aee7aa17e2d8d1ec5757d0122e5af6fb54b3d1e3b`. The toolchain,
+`lean-toolchain` SHA-256 `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a`
+and `lake-manifest.json` SHA-256
+`4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` are unchanged.
+No Lean build or axiom audit is rerun: this is documentation-only source inspection, not a
+change to formal theorem/assumption status, pins or reproducibility claims. Earlier compilation
+and audit receipts remain evidence for their exact trees and unchanged Lean bytes, not evidence
+that a newly read external proof has been formalized.
+
+The 756-file baseline in `/private/tmp/projectkoios-ucp-local-sources.EqrxejFI/` is preserved
+except for **four intentional documentation edits**; **752 files/modes are unchanged**, no
+repository file is added or removed, and all Lean/Audit/manifest/crosswalk/configuration/roots,
+proof companions and unrelated dirty work retain their bytes. Earlier source/validation records
+are exact append-preserved prefixes; source-map sections 1–16 remain unchanged. All relative
+links/anchors in the four changed documents, `git diff --check`, recorded owner repository
+branches/HEADs/status/diff hashes and unchanged empty index pass the private preservation
+validator. These checks do not stage, commit or mutate any owner repository.
+
+The two original PDFs retain their bytes, mode, size, device, inode, mtime and flags. Their private
+mode-0400 copies match independently recorded size/hash observations. The References-owned
+schema-4 two-entry acquisition manifest is canonically replayed and verified; candidate identities
+remain unaccepted and rights/manuscript status not-assessed. Ingestion's byte-owned native
+extraction bundles were semantically replayed, with every artifact hash/size checked. The article
+has nine PDF pages, including its cover; the 404-page book has **no native text**, despite the
+existence of machine page-marker artifacts.
+
+The native renderer supplies nine article and thirty selected book images. Thirty book OCR
+results strictly deserialize through the owner API and match their source/page frames, request,
+processor and image bytes; decoded image dimensions are independently checked. Rendering the
+book at 144 DPI was correctly refused by the unchanged 25-million-pixel cap; reducing to 48 DPI
+permits bounded rendering without weakening that cap. Failed profile/render/API attempts are
+kept as diagnostics, not accepted source or proof evidence. Successful acquisition, native
+extraction and selected-page reading logs are separately identified in the private README.
+No full-book OCR or manual transcript acceptance is claimed.
+
+All eight original article pages were visually inspected: Proposition 3 p. 343, Lemma 1
+pp. 343–344, and the density-point/Sobolev/dyadic proof pp. 344–345. Selected book images verify
+XIII.57 p. 226, XIII.63 p. 240, Appendix to XIII.13 pp. 239–244, especially local enlargement and
+compact-path/finite-ball propagation pp. 242–243. The book's operator-bound/bounded-coefficient
+hypotheses are not mistaken for Garrigue's rough form/fractional ones. The original article's
+N ≥ 3 and real-scalar setting, finite local masses, actual double-radius domain, complex/a.e.
+transport and translated propagation are recorded as implementation obligations. Reading them
+is not a kernel derivation; all new mathematical code remains paused.
+
+No private PDF, page image, OCR/native transcript or generated source artifact enters Formal;
+no canonical identity/citekey, rights clearance, CleanTranscript, publication, contact, purchase,
+login, dependency change, `.lake` cleanup, new worktree or PF/GptLean reuse is authorized or
+performed. The earlier `AUD-SRC-046` / `AUD-VAL-153` outcomes are not retroactively rewritten.
+
+Bounded local-copy inspection/preservation outcome: `NO_BLOCKING_FINDINGS`. Complete corrected
+UCP source-chain readiness: `REVIEW_INCONCLUSIVE`, with the sequel version/domain/Hardy/operator
+calculations still to check. Immediate operator request: `NONE`; the two lawful-copy resources
+have been supplied and no operator mathematical certification is required. This is bounded
+agent self-review, not independent expert or human source/scientific acceptance.
+
+## Exact weak real energy and uniform local gradient estimate
+
+<a id="aud-val-155"></a>
+### `AUD-VAL-155` — Affected-target production compilation
+
+`AUD-SRC-048` records six new supporting lemmas: the ordinary smooth-cutoff square-Laplacian
+formula and guarded integral, actual H¹ first-order Green, weak-local cutoff Green, exact source
+real energy/form rearrangement, and Garrigue's local gradient-energy estimate (a Caccioppoli
+estimate). The source is corrected arXiv:1804.07564v7, §2 Step 2, Lemma 2.2(i), proof p. 6;
+de Figueiredo–Gossez Lemma 1, equation (8), pp. 343–344 is a comparison, not a substituted proof.
+
+Source identity: branch `review/conjugate-linear-coordinate-algebra`, HEAD
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, owned Lean sorted-path tree SHA-256
+`a2b395a6fcc61e9b45b6fabf3758ad34dcb792658389af8a4a9384e63e972822`. Lean remains 4.36.0,
+Lake `5.0.0-src+611c117`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, Physlib/Alpha
+`101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd`. `lean-toolchain` and `lake-manifest.json` retain
+SHA-256 values `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` and
+`4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` respectively.
+
+Production validation uses the bounded reverse-import closure: Schwartz `Deriv`,
+`BesselPotentialSpace`, `LocalSobolev`, unchanged `SobolevForm`, Garrigue, unchanged SpaceD
+`SobolevLaplacian`, and Audit. `LEAN_NUM_THREADS=1 lake build` with these seven explicit targets
+succeeds (**9,418 jobs**). This is affected-target compilation, not a repository-wide build.
+The 23 replayed warnings occur only in the same six unchanged baseline modules; no changed module
+introduces a warning. No dependency/toolchain, root or package configuration changes require
+escalating to a repository-wide build. Prior full-build evidence is not relabelled as validation
+of this descendant or a publication snapshot.
+
+Workspace: `/private/tmp/projectkoios-garrigue-local-energy.monaWYk8/`. Accepted production
+logs are `targeted-build.log`, `audit.log` and `final-contracts.log`; `commands.json` records the
+actual command vectors and exit statuses. The earlier private `Caccioppoli2.lean` harness and
+development/attempt logs are diagnostic development evidence, not substituted production proof.
+An unused automatically included finite-dimensional section parameter in a new private smooth
+product helper was removed before this final build; the six public statements were unchanged.
+
+<a id="aud-val-156"></a>
+### `AUD-VAL-156` — Named axioms, analytic guards and boundary controls
+
+The admission scan, manifest coverage check and production Audit compilation pass:
+**1,637 proved theorem/lemma rows and 1,653 unique named axiom reports**, six additional reports.
+All reports are axiom-free or use only `propext`, `Classical.choice` and `Quot.sound`; every new
+lemma uses only those three standard axioms. The preceding 1,647-name axiom map is preserved.
+No admitted declaration marker, scientific axiom, native-decision bypass or unsafe implementation
+is introduced. The complete owned-Lean scan includes comments. All ten resolved dependency
+revisions remain pinned, detached and tracked-clean; ignored/untracked dependency bytes are not
+exhaustively certified. `pins.log` is reused across the final private-helper warning fix because
+the dependency/toolchain identity and configuration bytes were unchanged.
+
+Eight named private controls compile against the production modules and have standard-only
+axiom reports. They cover ordinary differentiation of a constant; Green with a nonreal phase;
+empty-basis/zero-dimensional square Laplacian; a nonzero imaginary constant local solution;
+the uniform gradient bound including r = 1/2; zero-dimensional exact energy with a = −2,c = 0;
+arbitrary, not globally measurable outside-B1 values; and conjugated scalar behavior in the
+kinetic test slot. These are analytic interface controls, not normalized physical-ground-state
+or nonzero-potential electronic examples.
+
+The exact identity and form rearrangement require no signs on a,c. Only the uniform bound uses
+a < 1,c > 0 and actual B1 squared-mass integrability, explicitly retained at r = 1/2. No a ≥ 0,
+original global L²/H¹/H² or classical derivative assumption is added. Actual integrability is
+proved before integral algebra and monotonicity; a.e. realizations are not promoted to pointwise
+equality. Native kinetic −Δ and Fourier 2π conventions are unchanged. The source-facing starting
+equation remains the explicit first-order complex compact-test equation, not a certified conversion
+from an alternate second-order ordinary real-test encoding.
+
+<a id="aud-val-157"></a>
+### `AUD-VAL-157` — Preservation, exposition and bounded self-review
+
+Against the 756-file baseline, **738 files and modes are unchanged, 18 files intentionally
+edited and two files added**: the narrow generic Schwartz derivative staging module and the
+complete local-energy companion. Original declaration kinds, stable IDs, outer variables and
+proposition/proof tokens in the extended modules are preserved. Removing the six appended rows
+and reports recovers the preceding manifest and Audit bytes; historical source/validation records
+are exact append-preserved prefixes. Historical HK1964 leaves, both reusable HK interfaces,
+publication crosswalks, roots/configuration and unrelated dirty work retain their baseline bytes.
+Recorded source-owner branches, revisions, status/diff hashes and the unchanged empty Formal index
+pass preservation checks. No owner repository is edited.
+
+The import graph is acyclic with **205 modules and 434 project-local edges**: the one new edge
+is Garrigue's actual import of the narrow Schwartz derivative module. All twelve generic staging
+modules have outside consumers and import only Mathlib or same-staging subjects. Relative document
+links/anchors and all **386 compendium entries** resolve with unique owning modules and contiguous
+ownership groups. There is no forwarding facade or broad new namespace root.
+
+The new six-lemma/proof textbook companion renders to **six pages**, with point-of-use source
+citations and all supporting Green, integrability, norm and absorption arguments. The scope-updated
+admissible-testing, preparation and pairing companions render to six, four and four pages. Their
+prior mathematical statements/proofs remain byte-identical. Final TeX logs have no unresolved
+citations, missing bibliography, box diagnostics or other warnings except one expected
+shell-escape-disabled epstopdf warning per document. The new companion, changed scope pages and
+four source schematics were visually inspected. These are bounded renders, not a full-corpus
+or compendium render. Local display bibliography metadata does not accept source identity,
+transcripts, rights or scientific correctness.
+
+The exact candidate, analytic hypotheses, complex/real factors, weak derivative carriers,
+radius-uniform constant order, strict support and mass guard at the endpoint, empty basis,
+arbitrary outside behavior, historical preservation and remaining-work boundaries were reread
+against code, companion and controls. A new private-helper linter warning was fixed and the
+production evidence replayed; exploratory failures remain diagnostics. The bounded validator
+records exact file hashes, all-three-library candidate hashes, import closure, links, ownership,
+render identities and preservation in `validation.json`.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`. This is bounded agent
+self-review, not independent expert review, human source/reference acceptance, upstream readiness,
+publication or scientific validation. Derivative infinite-order decay, Proposition 2.1,
+Lemma 2.2(ii), alternate equation-encoding compatibility, corrected Carleman, propagation,
+UCP/nonvanishing and concrete electronic HK remain unproved by this slice. The separately proved
+abstract strict-ground-state equality for equal densities remains independent of this continuum
+analysis. No staging/commit/push, dependency/root change, worktree creation, .lake cleanup,
+owner mutation/contact, external submission/publication, canonical promotion or PF/GptLean reuse
+is performed.
+
+## First-derivative infinite-order mass decay
+
+<a id="aud-val-158"></a>
+### `AUD-VAL-158` — Affected source/Audit compilation
+
+`AUD-SRC-049` records the single new supporting `GARRIGUE2018-UCP-LEM-014`: the proved uniform
+local gradient-energy bound transfers every nonnegative real original mass-decay order to first
+weak basis derivatives, choosing input order q+2. The direct source is corrected Garrigue v7,
+§2 Step 2, Lemma 2.2(i), final implication in the proof p. 6. No gradient-decay endpoint is assumed.
+
+Source identity remains branch `review/conjugate-linear-coordinate-algebra`, HEAD
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, with owned Lean sorted-path SHA-256
+`7cf019b54448eceaa54244b0de1c92e414f1996f8db41a2fe172fcca2d7bdb5d`. Lean 4.36.0 / Lake
+`5.0.0-src+611c117`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and Physlib/Alpha
+`101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd` are unchanged. `lean-toolchain` SHA-256 remains
+`582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a`; `lake-manifest.json`
+remains `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5`.
+
+The reverse-import closure of the changed Lean surface is Garrigue and Audit. The two explicit
+Lake targets compile successfully (**9,418 jobs**); the matching job count to the preceding
+tranche does not turn this into a repository-wide build. The same 23 warnings are replayed from
+six unchanged baseline modules; no new production warning is introduced. No dependency, root,
+package or broad-foundation change requires a full-build escalation. Workspace:
+`/private/tmp/projectkoios-garrigue-gradient-decay.f8x98wsj/`; accepted commands and logs are
+`commands.json`, `targeted-build.log`, `audit.log`, `pins.log` and `final-contracts.log`.
+Earlier scratch/development logs remain diagnostic, not substituted production evidence.
+
+<a id="aud-val-159"></a>
+### `AUD-VAL-159` — Named reports, radius controls and analytic boundaries
+
+The owned-Lean admission scan including comments, manifest coverage and production Audit pass:
+**1,638 proved theorem/lemma rows and 1,654 unique named reports**, exactly one additional
+report. The predecessor 1,653-name axiom map is preserved. Every report is axiom-free or uses
+only `propext`, `Classical.choice`, `Quot.sound`; the new lemma uses those three standard axioms.
+All ten dependencies remain immutable, detached and tracked-clean at the recorded revisions;
+ignored/untracked dependency bytes are not exhaustively certified.
+
+Four named private controls compile warning-free with standard-only reports: ordinary derivative
+of a constant; all real orders for a function zero inside B1 with arbitrary, not assumed measurable
+outside values; fractional output order 1/2 at radius 1/2; and empty basis/zero dimension with
+output order zero. The ordinary local function is actually constructed in the controls and
+passed through the production weak-equation interfaces. An unused named local let in the control
+statement was underscored, and only that changed control was recompiled; unchanged production
+build/audit/pin results are reused.
+
+The mass hypothesis is stated directly for the ordinary local ψ, without a new predicate or
+an original global-L²/H¹/H² premise. The established L²-class `HasInfiniteOrderZero` definition
+is unchanged. The conclusion returns actual inner gradient integrability and a positive constant
+before all 0 < r ≤ 1/2, for every real q ≥ 0. A half-unit neighborhood suffices for the local
+infinite-order conclusion; original gradient mass on all B1 is not claimed. The explicit B1
+original mass guard remains at the radius endpoint. No a ≥ 0, classical derivative, Carleman,
+UCP or alternate equation-encoding equivalence is assumed.
+
+<a id="aud-val-160"></a>
+### `AUD-VAL-160` — Preservation, exposition and bounded self-review
+
+Against the 758-file closed-energy baseline, **742 files and modes are unchanged, 16 files
+intentionally edited and one complete companion added**. The earlier Garrigue declarations,
+outer variables and proposition/proof tokens, all prior manifest rows and Audit reports,
+historical HK1964 proofs/IDs and both reusable HK interfaces are preserved. The four older
+companions change only scope appendices; all previous mathematical statements and proofs retain
+their bytes. Earlier source/validation receipts remain append-preserved and exact-tree-specific.
+Recorded owner branches/revisions/status/diff hashes, roots/configuration, crosswalks, unrelated
+dirty work and the unchanged empty Formal index pass preservation checks.
+
+The graph remains acyclic at **205 modules and 434 local edges**, with no new import or staging
+subject. All twelve staging modules retain real outside consumers. Current relative document
+links/anchors and **387 compendium entries** resolve with unique owning modules and contiguous
+ownership groups. Native real-power algebra is reused instead of introducing a wrapper framework.
+
+The new complete gradient-decay companion renders to **three pages**. Updated energy,
+admissible-testing, preparation and pairing companions render to six, six, four and four pages.
+All final logs are free of unresolved citations, empty bibliographies and box diagnostics;
+only one expected shell-escape-disabled epstopdf warning occurs per document. All three new pages,
+changed older scope pages and the updated source schematic were visually inspected. This is
+bounded rendering, not a full-corpus/compendium render. The selected source's existing page-6
+image was reread and its v7 PDF hash replayed, without another extraction/transcription pipeline.
+
+The real-order q+2 shift, constant/radius quantifiers, weak/local regularity, finite-mass guards,
+zero-dimensional and arbitrary-outside controls, unchanged native carriers, source fidelity,
+preservation and remaining claims were reread against code and companion. The private validator
+records exact candidate/evidence hashes, all-three-library candidate hashes, import closure,
+links, ownership, renders and preservation in `validation.json`.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`. This is bounded agent
+self-review, not independent expert review, human source/reference/transcript acceptance,
+scientific validation, publication authority or novelty evidence. The first-derivative mass-decay
+conclusion is proved for the explicitly stated first-order weak equation; alternate second-order
+ordinary real-test encoding compatibility remains unproved. Proposition 2.1, Lemma 2.2(ii),
+corrected Carleman, propagation/UCP/nonvanishing and concrete electronic HK remain further work.
+No staging/commit/push, dependency/root change, new worktree, cleanup, owner mutation/contact,
+external submission/publication, canonical promotion or PF/GptLean reuse is performed.
+
+## Critical Sobolev on actual H¹ local cutoffs
+
+<a id="aud-val-161"></a>
+### `AUD-VAL-161` — Affected-target production compilation
+
+`AUD-SRC-050` records four supporting lemmas: smooth basis-derivative L² comparison, native
+smooth critical GNS with actual power integrability, guarded actual-H¹ critical Lq closure,
+and the local weak cutoff assembly with nonnegative kinetic correction A−L. The critical
+estimate explicitly requires n > 2 and positive finite q with 1/q = 1/2−1/n. It is a
+Proposition 2.1 prerequisite, not the positive-measure reduction or an all-dimension claim.
+
+Source identity: branch `review/conjugate-linear-coordinate-algebra`, HEAD
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, owned Lean sorted-path SHA-256
+`390ec2a5fbfff5f4b78359ff7d62d5256b8658a3d8e12cf7d46366e11ad4bd29`. Lean remains 4.36.0,
+Lake `5.0.0-src+611c117`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, Physlib/Alpha
+`101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd`. `lean-toolchain` and `lake-manifest.json` retain
+SHA-256 `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` and
+`4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` respectively.
+
+The bounded reverse-import closure consists of the new generic `SobolevInequality`, Garrigue
+and Audit. The three explicit targets compile successfully (**9,434 jobs**). This is targeted
+compilation, not a repository-wide build; the increased job count reflects newly reached native
+imports, not dependency identity changes. The same 23 warnings occur only in six unchanged
+baseline modules; changed production modules and final controls have no warnings. No root,
+package, toolchain/dependency or broad-foundation change requires full-build escalation.
+
+Workspace: `/private/tmp/projectkoios-h1-critical-sobolev.oeci9r1k/`. Accepted commands and logs:
+`commands.json`, `targeted-build.log`, `audit.log`, `pins.log`, `final-contracts.log`. Earlier
+private smooth/H¹/cutoff harnesses and failed development elaborations are diagnostic evidence,
+not production acceptance. No full build is relabelled from an earlier tree.
+
+<a id="aud-val-162"></a>
+### `AUD-VAL-162` — Named reports, analytic guards and boundary controls
+
+The admission scan including comments, manifest coverage check and production Audit compilation
+pass: **1,642 proved theorem/lemma rows and 1,658 unique named axiom reports**, four additions.
+The preceding 1,654-name map is preserved. Every report is axiom-free or uses only `propext`,
+`Classical.choice`, `Quot.sound`; all four new lemmas use those standard axioms. Local operator-
+norm/integral subclaims are proof steps inside the audited first lemma, not unreported top-level
+proof declarations. All ten dependency revisions are immutable, detached and tracked-clean;
+ignored/untracked dependency bytes are not exhaustively certified.
+
+Seven named private controls compile warning-free and have standard-only reports: ordinary
+weak derivative of a constant; actual three-dimensional H¹ to L6/power bound; six-dimensional
+critical L3; noninteger exponent 10/3 in dimension five; rejection of a finite positive critical
+q under the two-dimensional critical relation; empty-basis smooth derivative comparison; and
+an actual nonzero imaginary constant inside B1 with arbitrary, not assumed measurable outside
+values. The last control constructs the existing scaled cutoff at r = 1/2 and verifies actual
+critical L6/power integrability without a global-L² premise on the original function. These
+are analytic controls, not normalized physical-state or concrete electronic-potential bindings.
+
+Native GNS is applied only to smooth compact approximants, with finite extended seminorms
+checked before real conversion. Actual q-power integrability of the rough original-function
+realization is established by nonnegative Fatou before Lq membership. Native Bessel J¹-valued
+toLp is not confused with Pu, a.e. identities are not promoted to pointwise equalities, and
+ordinary derivative/Fourier conventions are unchanged. The source cutoff result uses no potential
+or PDE, no original global H¹/H², and no zero boundary trace. Its signed correction A−L is
+proved nonnegative via the exact kinetic norm, not silently estimated with the wrong sign.
+
+<a id="aud-val-163"></a>
+### `AUD-VAL-163` — Preservation, exposition and bounded self-review
+
+Against the 759-file closed-gradient-decay baseline, **746 files and modes are unchanged,
+13 files intentionally edited and two files added**: the narrow generic Sobolev inequality
+module and the complete four-proof companion. Original Garrigue statements, IDs, outer variables
+and proposition/proof tokens, historical HK1964 and both reusable HK interfaces are preserved.
+Removing the four new manifest rows/Audit reports recovers their preceding bytes. Existing
+bibliography entries remain byte-identical; one noncanonical display entry is added. Every
+older companion remains unchanged. Historical source/validation receipts retain exact prefixes
+and tree identity. Owner branches/revisions/status/diff hashes, roots/configuration/crosswalks,
+unrelated dirty work and the unchanged empty Formal index pass preservation checks.
+
+The graph is acyclic at **206 modules and 436 project-local edges**, with exactly the two new
+edges needed for generic closure and its actual Garrigue consumer. All thirteen staging modules
+retain outside consumers and import only Mathlib/same staging. Relative document links/anchors
+and **388 compendium entries** resolve with unique owning modules and contiguous ownership groups.
+There is no forwarding facade, competing carrier or broad new initializer.
+
+The new four-lemma/proof textbook companion renders to **five pages**, with point-of-use native
+GNS/source citations, explicit operator-norm and guarded integral algebra, full a.e.-subsequence/
+Fatou closure, and the local kinetic correction. Final TeX has no unresolved references/citations,
+empty bibliography, box diagnostics or unexpected warnings beyond the expected shell-escape-
+disabled epstopdf warning. A math-bearing heading's PDF bookmark was made explicit before the
+accepted final render. The smooth-proof exposition says real inner-product space, not complete
+Hilbert space: codomain completeness is required only for the H¹ closure. All five pages and
+the two source schematics were visually inspected;
+this is not a full-corpus or compendium render. No duplicate source transcription is created.
+
+The finite-dimensional/critical-exponent hypotheses, native real view of the complex codomain,
+actual integrability and finite-seminorm guards, representative-safe limit, constant quantifiers,
+local cutoff support, nonnegative signed correction, real outside consumer, historical preservation
+and source/remaining-work boundaries were reread against code, controls and complete exposition.
+The bounded validator records exact candidate hashes, twelve native candidate-file hashes,
+imports/affected targets, ownership/links and render/preservation evidence in `validation.json`.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`. This is bounded agent
+self-review, not independent expert review, human source/reference/transcript acceptance,
+scientific validation, novelty evidence or publication authority. Quantitative cutoff kinetic
+control by doubled-ball mass, zero-set Hölder, density-point selection, translation and dyadic
+assembly remain open, as do lower-dimensional cases, alternate equation encoding, Lemma 2.2(ii),
+corrected Carleman, propagation/UCP/nonvanishing and concrete electronic HK. The separately
+proved abstract same-density strict-state equality remains independent. No Git promotion,
+dependency/root change, cleanup, worktree creation, owner mutation/contact, external submission,
+canonical promotion or PF/GptLean reuse is performed.
+
+## Cutoff kinetic control and critical a.e. zero-set Hölder
+
+`AUD-SRC-051` closes the kinetic and Hölder prerequisites left open at the preceding checkpoint,
+not Proposition 2.1 or its density-point/iteration conclusion. Four supporting `lemma` declarations
+were added: `ANALYSIS-HOLDER-LEM-001/002`, `GARRIGUE2018-UCP-LEM-016/017`. No old stable ID,
+proposition, proof, outer variables or declaration presentation kind is changed. The exact signed
+correction cancels, with fixed a < 1,c > 0 and actual B1 mass; original global regularity, a ≥ 0,
+L ≥ 0, pointwise zeros, assumed energy/Sobolev endpoints and zero boundary trace are not introduced.
+
+Identity: branch `review/conjugate-linear-coordinate-algebra`, HEAD
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`; Lean 4.36.0, Lake `5.0.0-src+611c117`.
+Accepted owned-Lean tree SHA-256:
+`f964951c58fcb384dbcddf4b92c1e40e435409bb06e7b4bd4b1f87c08e2a6b7a`.
+Recipe: SHA-256 of concatenated `relative-path + space + file-SHA256 + newline`, ordered by
+Python `sorted(Path)` over owned Lean modules and `ProjectKoios.lean`. `lean-toolchain` hash
+`582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` and manifest hash
+`4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` are unchanged.
+Mathlib remains `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`; Physlib/Alpha remain
+`101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd`. All ten dependencies are pinned/detached/tracked-clean;
+ignored/untracked dependency bytes are not exhaustively certified. No update/cleanup was run.
+
+Workspace: `/private/tmp/projectkoios-cutoff-kinetic-holder.u5l70ct5/`. Baseline/source snapshots,
+plan, candidate searches/hashes, production records, command logs, controls, render receipts and
+the new exact-tree preservation validator are retained there. Failed development/early-control
+logs remain diagnostic history, not accepted proof evidence. Historical validators were not
+executed as acceptance programs on this descendant; only four pure parsing helpers are reused.
+
+| ID | Scope | Exact command/evidence | Result |
+| --- | --- | --- | --- |
+| <a id="aud-val-164"></a>`AUD-VAL-164` | changed generic/source modules and bounded audit consumer | `LEAN_NUM_THREADS=1 lake build ProjectKoios.Analysis.UniqueContinuation.Garrigue ProjectKoios.Audit ProjectKoios.Mathematics.ForMathlib.MeasureTheory.Function.LpSeminorm.CompareExp` | passed, 9,436 jobs; three affected targets, not a repository-wide build; same 23 warnings in six unchanged modules, none in changed mathematical modules |
+| <a id="aud-val-165"></a>`AUD-VAL-165` | owned declarations/admissions, named axioms and pins | `LEAN_NUM_THREADS=1 bash scripts/audit.sh`; `./scripts/check-pins.py`; final seven-control `lake env lean -j 1` | passed: 1,646 proved rows/1,662 unique named reports, exactly four additions, old 1,658-name map preserved; all reports standard-only or axiom-free; all seven controls standard-only/warning-free; owned source scan includes comments and has no admissions |
+| <a id="aud-val-166"></a>`AUD-VAL-166` | exact-tree preservation, source/API/manifest, import/consumer graph, links, dossier ownership and bounded renders | `validation.json`, `records.json`, `commands.json`, `affected.json`; two no-shell-escape TeX/Biber renders and two Mermaid renders | passed: 761 baseline files, 747 unchanged files/modes, 14 reviewed edits/two additions; 207 modules/437 acyclic local edges, exactly one new edge; all fourteen staging subjects have outside consumers; 389 contiguous uniquely owned dossiers; new complete four-proof companion and prior scope-updated critical companion each five pages, all ten pages/two schematics inspected; only expected final epstopdf shell-escape-disabled warnings; no full-corpus/compendium PDF render |
+
+The seven controls exercise: ordinary constant weak derivatives; nonzero atomic q = 2; null-set
+q = 2 including 0^0; finite-set restriction under infinite ambient counting measure; a singleton
+spike equal to zero a.e. but nonzero pointwise; nonzero imaginary local constant with a = −2 in
+zero dimension; and the three-dimensional critical q = 6 mass comparison at r = 1/2 with nonzero
+imaginary constant inside B1 and arbitrary outside values. These are bounded interface/kernel
+controls, not independent proof review or scientific evidence. Initial controls' coercion,
+restricted-zero-filter and local-function simplification issues were fixed without changing the
+production mathematical tree. No linter suppression or native-decision bypass was used.
+
+The new helper imports only Mathlib; source assembly applies the already proved actual-H¹
+Sobolev estimate to the **same energy-produced v**, not independently chosen witnesses. Hölder
+requires actual Lq and finite set measure; square integrability precedes decomposition, and
+extended factors are finite before real conversion. A.e. zero transport is not pointwise promotion.
+Critical q is positive/finite with 1/q = 1/2−1/n, n > 2; q > 2 and 1−2/q = 2/n are derived.
+The positive constant precedes every zero set and radius. The exact comparison is
+M(r) ≤ C vol(Bᵣ minus Z)^(2/n) r⁻² M(2r), with unchanged radii r,2r and actual mass guards.
+
+Older companions are byte-preserved except the preceding critical companion's remaining-work
+appendix; its mathematical body is unchanged. New-companion citation placement and norm notation
+were polished after first render, then only that changed companion was rerendered/reread. Final
+TeX logs have resolved references/bibliographies and no overfull/underfull, missing-glyph or
+hyperref math-bookmark warnings. Initial automatic multipass citation warnings are not final
+warnings. New display bibliography does not modify old entries or confer canonical identity.
+
+The new validator checks preserved historical mathematical tokens/outer variables, prior manifest
+and audit rows, old bibliography entries and receipt prefixes; unchanged roots/configuration,
+HK1964 leaves/interfaces and all unrelated baseline bytes/modes; package pins and recorded owner
+Git states, with their dirty-state limits. It checks actual affected import coverage, staging
+boundaries/real outside consumers, links and complete-dossier discovery. No generated output
+enters the repository. Source images/pages and the selected v7 PDF identity were reread/replayed
+without new transcription, acquisition or owner mutation.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`. This is bounded agent self-review,
+not independent expert review, human source/reference/transcript acceptance, scientific validation,
+novelty or publication authority. Ball-volume scaling, fixed density-point choice, translated
+weak forms/domains, order-dependent radii/thresholds and finite dyadic iteration remain open.
+So do lower-dimensional cases, alternate equation encoding, Lemma 2.2(ii), corrected Carleman/
+sequel/Hardy obligations, propagation/UCP/nonvanishing and concrete electronic HK. Independently
+proved abstract equal-density strict-state equality and both potential-recovery interfaces remain
+unchanged. No Git promotion, dependency/root change, cleanup, worktree creation, owner contact,
+external submission, canonical promotion or PF/GptLean reuse is performed.
+
+## Volume normalization, fixed density point and origin mass contraction
+
+`AUD-SRC-052` records five supporting lemmas, closing native Haar normalization, selection of
+one fixed density point, uniform complement thresholds, relative mass control and every positive
+mass contraction at a supplied origin density point. It does not close actual selected-point
+weak-PDE/form transport, finite dyadic decay, full Proposition 2.1 or UCP. The critical PDE route
+is n > 2; generic volume has n > 0 and generic density includes zero dimension/infinite-measure
+sets. No old proposition/proof/ID/kind is changed, and no new carrier/predicate is introduced.
+
+Identity: branch `review/conjugate-linear-coordinate-algebra`, HEAD
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`; Lean 4.36.0 / Lake `5.0.0-src+611c117`.
+Accepted owned-Lean tree SHA-256:
+`febc026a38c37a3eff1a87753078b4612e335d4f3bd4a758bbd9d702ef6bb55a`.
+Recipe: SHA-256 of concatenated `relative-path + space + file-SHA256 + newline`, Python
+`sorted(Path)` over owned Lean modules and the narrow root. Toolchain hash
+`582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` and manifest hash
+`4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5` are unchanged.
+Mathlib remains `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, Physlib/Alpha
+`101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd`. Ten dependencies are pinned/detached/tracked-clean;
+ignored/untracked dependency bytes are not exhaustively certified. No update or cleanup occurred.
+
+Workspace `/private/tmp/projectkoios-density-volume-cjwd3qja/` contains the fresh 763-file baseline,
+source snapshots, frozen plan, all-three-library candidates/hashes, development history, accepted
+commands/logs, controls, exposition/render receipts and the new exact-tree validator. Historical
+acceptance programs were not replayed on this descendant; only four pure parser helpers are reused.
+
+| ID | Scope | Command/evidence | Result |
+| --- | --- | --- | --- |
+| <a id="aud-val-167"></a>`AUD-VAL-167` | changed source/new generic modules and bounded audit consumer | `LEAN_NUM_THREADS=1 lake build ProjectKoios.Analysis.UniqueContinuation.Garrigue ProjectKoios.Audit ProjectKoios.Mathematics.ForMathlib.MeasureTheory.Measure.Lebesgue.EqHaar ProjectKoios.Mathematics.ForMathlib.MeasureTheory.Covering.DensityTheorem` | passed, 9,444 jobs; four affected targets, not a repository-wide build; same 23 existing warnings/six unchanged modules, no changed-module warnings; extra imports/jobs are not changed pins |
+| <a id="aud-val-168"></a>`AUD-VAL-168` | declaration/admission/axiom coverage and pins | `LEAN_NUM_THREADS=1 bash scripts/audit.sh`; `./scripts/check-pins.py`; eight final `lake env lean -j 1` controls | passed: 1,651 proved rows/1,667 unique named reports, exactly five additions; predecessor 1,662-name map preserved; all standard-only or axiom-free; eight controls standard-only and warning-free; owned admission scan includes comments |
+| <a id="aud-val-169"></a>`AUD-VAL-169` | exact-tree/older-work preservation, source/API/manifest, graph/consumers, links/dossier ownership and bounded renders | `validation.json`, exact input/command/record hashes; two isolated no-shell-escape TeX/Biber renders and three Mermaid renders | passed: 763 baseline files, 749 unchanged files/modes, 14 reviewed edits/three additions; 209 modules/439 acyclic local edges, exactly two new edges; sixteen staging subjects have real outside consumers; 390 contiguous uniquely owned dossiers; new complete five-proof companion and prior scope-updated companion each five pages, all ten pages/three schematics inspected; final warnings only expected epstopdf shell-escape-disabled notices; not a full-corpus/compendium PDF render |
+
+Controls exercise ordinary weak constant derivatives, one point in a positive real interval,
+a zero set of infinite ambient measure, zero-dimensional density-point selection, zero geometric
+threshold, the noninteger critical volume exponent 2/5, a nonzero imaginary constant inside B1
+with arbitrary outside values at radius 1/2, and origin mass contraction for every κ > 0 with
+zero inside B1/arbitrary outside values. They are bounded interface/kernel controls, not
+independent proof or scientific acceptance. Early probe/control notation, coercion and finite-
+filter issues were fixed; a control-window timeout was isolated without increasing heartbeats
+or suppressing linters. Failed/partial logs are diagnostic, not accepted axiom evidence.
+
+Actual finite closed-ball/complement measures precede real monotonicity. Open complements are
+only majorized by closed complements; no boundary equality is assumed. Native Haar scaling
+cancels r⁻² with r > 0,n > 0. Native density is instantiated, not assumed as a custom package;
+nonzero restricted measure selects one fixed point before all thresholds. Real ratio conversion
+is continuous at one, ball denominators are positive/finite for tested r > 0, and real measurable
+intersection/complement decomposition is guarded. The threshold radius includes its upper
+endpoint via an Ioc right-neighborhood interval. No pointwise function zero is inferred.
+
+The source C = K ν^(2/n) > 0 precedes Z,ε,r. The same prior exact weak-local/energy/Sobolev state
+is reused through the proved mass estimate; original global L²/H¹/H²/measurability, zero trace,
+a ≥ 0 and a lower/absolute signed-correction bound are not added. Actual B1 mass remains explicit,
+including r = 1/2. At a supplied fixed origin density point, ε = (κ/C)^(n/2) yields each positive
+contraction uniformly below a chosen radius. No density point is reselected per κ, and no dyadic
+or infinite-order endpoint is assumed. Complex V remains only norm-controlled support.
+
+All older companions are byte-preserved except the preceding kinetic/Hölder remaining-work
+appendix; its mathematical body is unchanged. Old bibliography entries, prior manifest/Audit
+rows, source/API/validation prefixes, historical HK1964 declarations/proof tokens/outer variables,
+both HK interfaces, roots/configuration and unrelated baseline bytes/modes are preserved. All
+ten pins and the recorded References/Obsidian Git states are unchanged within stated dirty-state
+limits. During final closeout, read-only inspection observed Ingestion master advance externally
+from `968c917601dc5f8bd9fdf46e5c98935def31b41b` to
+`f12dd15b163a45b178d890e358a81fa2d4c63910`, with its tracked/status/diff state still clean.
+The starting baseline is not rewritten: a separate owner-advance receipt records the old/new
+identities, ancestry and read-only inspection. No actor or content acceptance is inferred.
+Ingestion is not a pinned Lean dependency, and changed tracked owner source was not a proof/render
+input. Formal's HEAD/tree and all twelve native candidate hashes remain unchanged; this session
+performed no owner mutation, restoration or contact. Owner-wide byte preservation is therefore
+not claimed for Ingestion.
+
+The initial bounded TeX window ended after first-pass PDFs, before Biber completed; this was
+not accepted. The same isolated output/cache state was resumed, without deletion/rematerialization,
+and both final renders completed with resolved citations/references, no overfull/underfull or
+missing-glyph diagnostics, and only the expected final no-shell-escape epstopdf warning each.
+Existing selected source images/extraction were reused and reread, and the v7 PDF hash replayed;
+no new transcript, acquisition or owner mutation/contact occurred.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`. Bounded agent self-review, not
+independent expert review, human source/reference/transcript acceptance, scientific validation,
+novelty or publication authority. Actual selected-point weak-function/domain/test/form transport
+with exact derivative norm preservation, finite dyadic decay/initial mass/monotonicity,
+lower-dimensional cases, alternate equation encoding, Lemma 2.2(ii), corrected Carleman/sequel/
+Hardy inputs, propagation/UCP/nonvanishing and concrete electronic HK remain unproved. Existing
+`HasInfiniteOrderZero` and independently proved strict-state equality remain unchanged. No Git
+promotion, dependency/root change, cleanup, worktree creation, owner contact, external submission,
+canonical promotion or PF/GptLean reuse is performed.
+
+## Centered norm mass and selected scalar positive-measure reduction
+
+The operator requested continuation of one coherent centered, spinor-ready mass/dyadic batch
+and selected scalar n>2 assembly. This closes that bounded implication under its explicit
+first-order weak interface, not the whole printed proposition in every dimension/encoding,
+Carleman/UCP/nonvanishing, coupled Pauli/SOC operators, matrix-potential uniqueness or physical HK.
+Five generic supporting lemmas, eight source supporting lemmas and one principal theorem have
+new stable IDs; established propositions/proofs/kinds and historical HK remain unchanged.
+Source/native fit and exact candidates are `AUD-SRC-053`; the living origin-interface manifest
+scope note is updated without changing its ID/name/kind/status/content or attached proposition.
+
+Private evidence workspace: `/private/tmp/projectkoios-centered-dyadic-h7glh0nm/`.
+Starting baseline: 766 files and the closed `febc026a…` owned-Lean tree, preserving unrelated
+uncommitted work. Current validated owned-Lean tree:
+`803d9ce84c15f387296a72a9b782504227c2b3ec9904ecba494571a6f669c9d6`.
+Recipe remains SHA-256 over relative path, space, file SHA-256 and newline, ordered by Python
+`sorted(Path)` over owned modules and root. Formal HEAD remains
+`ac275efec23aa90905c0b67c02ab4361dc8f3bc5`; branch `review/conjugate-linear-coordinate-algebra`.
+Lean 4.36.0 / Lake 5.0.0-src+611c117; `lean-toolchain` SHA-256
+`582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` and
+`lake-manifest.json` SHA-256 `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5`.
+Mathlib is `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`; Physlib/Alpha are
+`101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd`. Ten dependencies remain immutable, detached and
+tracked-clean. Ignored/untracked owner/dependency bytes are not exhaustively certified.
+
+| Record | Scope | Exact evidence | Result and limit |
+|---|---|---|---|
+| <a id="aud-val-170"></a>`AUD-VAL-170` | affected-target production compilation and immutable pins | `lean-identity.json`, `commands.json`, `targeted-build.log`, `pins.log`, `affected.json` | passed: seven exact affected modules/consumers including source, four changed/new generic subjects, bounded SpaceD consumer and Audit; 9,446 jobs; unchanged 23 warnings in six byte-preserved older modules, none in the new surface; populated .lake reused; not a repository-wide build |
+| <a id="aud-val-171"></a>`AUD-VAL-171` | named proof reports, admissions and typed boundary controls | `audit.log`, final `Controls.lean` / `final-contracts.log`, `records.json` | passed: 1,665 proved lemma/theorem rows, 1,681 unique named reports; old 1,667-name report map preserved, exactly fourteen additions; every report standard-only or axiom-free, new results and thirteen controls standard-only; owned admission-marker scan includes comments; no accepted placeholder or native-decision bypass |
+| <a id="aud-val-172"></a>`AUD-VAL-172` | exact-tree/old-work preservation, graph/real consumers, source/API/manifest, links/dossiers and bounded visuals | `validation.json`, `visual-review.json`, `render-results.json`, `diagram-results.json`, `tex/pages.json`, source/input/record hashes | passed: 766 baseline files, 748 unchanged files/modes, 18 reviewed edits and three additions; every old mathematical token/outer-variable context preserved in changed mathematical modules; old companion body/bibliography entries and historical receipt prefixes preserved; 210 modules/440 acyclic local edges, exactly one new edge; seventeen generic staging subjects have real non-Audit outside consumers; 392 unique contiguous owned dossiers; three bounded dossiers, 4/6/5 pages, and six schematics inspected; not a full-corpus/compendium PDF render |
+
+The finite core selects a positive contraction radius before the tested radius, checks every
+intermediate dyadic input and the actual terminal mass, and covers zero mass/order, fractional
+orders, exact dyadic scales and the rest of the unit interval. It is norm-valued, not an assumed
+decay endpoint. Native compact-test inclusion restricts the same ordinary weak derivatives; the
+larger original-coordinate form window replaces the API-induced translation detour. The same
+actual energy state supplies Sobolev/Hölder, and the signed correction cancels without a≥0/L≥0.
+The principal theorem constructs critical q and selects one native density point before all
+orders. Its actual centered unit mass comes from compact-local L² on the compact closed ball,
+not solely local data on an open unit ball or a totalized integral. No pointwise zero is inferred.
+
+The thirteen fresh controls cover a nonzero terminal profile; all real orders and fractional/
+exact dyadic endpoints; zero terminal mass/order zero; constructed critical q in dimension five;
+impossibility of a positive critical q in dimension two; atomic norm-mass monotonicity with the
+incomplete rational codomain; arbitrary-center native complex two-spinor mass with nonzero
+outside values and no original global L²; native weak restriction to a non-origin interval and
+an empty domain with spinor codomain; the principal real-potential theorem for an a.e.-zero spike
+whose point value is I; an actual larger source window with nonzero local imaginary solution,
+arbitrary possibly nonmeasurable outside values, arbitrary center and radius 1/2; and a=-2 in
+zero dimension for the centered kinetic source interface. The latter does not assert the
+critical endpoint in dimension zero. Control elaboration diagnostics are not accepted results.
+
+The new generic five-proof companion is four pages and the new source nine-proof companion six;
+the prior volume/density companion is five pages with only its scope appendix changed. All
+fifteen pages and six diagrams were inspected, with full-size reads of dense mathematical and
+updated regions. The new energy statement is kept together and the authority paragraph no
+longer orphans at a page boundary. Final logs have no overfull/underfull, missing-glyph,
+unresolved citation/reference or empty-bibliography diagnostics; each has only the expected
+epstopdf shell-escape-disabled warning. Rendering uses isolated output/Biber cache, no shell
+escape, and does not rematerialize dependencies or regenerate a source transcript.
+
+New exact-tree validation reuses only four pure parsing-function ASTs from a historical helper;
+no historical acceptance program is executed on this descendant. Prior full-build evidence is
+reused under unchanged toolchain/dependencies; all descendant affected modules are compiled.
+A publication/release freeze would still require a full build of its exact frozen tree. Formal
+HEAD, roots/configuration, all older work and the recorded References/Obsidian/Ingestion states
+are preserved. The Ingestion baseline is already the separately recorded f12dd15b… descendant;
+no owner is restored, mutated, contacted or newly accepted by this batch.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`. This is bounded agent
+self-review, not independent expert review, human transcript/reference acceptance, scientific
+validation, novelty, rights clearance or publication authority. Scalar energy does not prove
+coupled Pauli/SOC estimates or spin conservation/collinearity; AΨ=0 and Ψ≠0 do not imply a matrix
+A=0. Lower-dimensional/alternate-encoding cases, Lemma 2.2(ii), corrected Carleman/sequel/Hardy
+inputs, propagation/UCP/nonvanishing and concrete electronic HK remain separate. No Git staging,
+commit, push, dependency/root change, cleanup, worktree, external submission, canonical promotion,
+owner contact/mutation or PF/GptLean reuse is performed.
+
+## Actual weak-local H² derivative-mass transfer
+
+The operator authorized the recommended coherent corrected-v7 Lemma 2.2(ii) batch. This closes
+its selected **scalar real-potential ordinary weak-H² derivative-mass implication**, not the
+whole printed source in every encoding, an unbounded square-root/form-order bridge, corrected
+Carleman, UCP/nonvanishing, physical electronic HK or coupled Pauli/SOC recovery.
+[`AUD-SRC-054`](source-library-provenance.md#aud-src-054) records source identity, all-three-library
+fit and the two disclosed adaptations; the [living API map](../api-maps/garrigue-2018-scalar-ucp.md#25-actual-weak-local-h2-derivative-mass-transfer)
+records exact inputs and results. Three constructions and 31 supporting lemmas retain new
+`DEF`/`LEM` IDs and their exact presentation kinds; no supporting result is promoted to THM.
+
+Private evidence workspace: `/private/tmp/projectkoios-h2-laplacian-decay-s88pwkxk/`.
+Starting baseline: 769 inventory files and 210 owned Lean files, closed tree
+`803d9ce84c15f387296a72a9b782504227c2b3ec9904ecba494571a6f669c9d6`.
+Current validated owned-Lean tree, over 212 files:
+`000f166747ecc260c54925e5fbaa2ae284d84341d25e642fa6b0e232dc4e7a99`.
+Recipe is SHA-256 of relative path, space, file SHA-256 and newline in Python `sorted(Path)`
+order. Formal HEAD stays `ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, branch
+`review/conjugate-linear-coordinate-algebra`; all changes remain uncommitted.
+Lean is 4.36.0, commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`; Lake 5.0.0-src+611c117.
+`lean-toolchain` SHA-256 is
+`582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a`;
+`lake-manifest.json` SHA-256 is
+`4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5`.
+Mathlib remains `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`; Physlib/Alpha remains
+`101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd`. Ten dependencies are immutable, detached and
+tracked-clean. Ignored/untracked owner/dependency bytes are not exhaustively certified.
+
+| Record | Scope | Exact evidence | Result and limit |
+|---|---|---|---|
+| <a id="aud-val-173"></a>`AUD-VAL-173` | current-tree affected production compilation and immutable pins | `lean-identity.json`, `commands.json`, `affected.json`, `targeted-build.log`, `pins.log` | passed: eleven exact changed/affected modules and bounded consumers, 9,450 jobs; all six generic subjects, source, SobolevInequality/Bochner Set/physical SpaceD consumers and Audit; unchanged 23 warnings in six byte-preserved older modules, none in the new surface; populated .lake reused; **not** a repository-wide build |
+| <a id="aud-val-174"></a>`AUD-VAL-174` | named reports, admissions and fresh typed boundary controls | `audit.log`, final module-boundary `Controls.lean` / `contracts.log`, `records.json` | passed: 1,696 proved lemma/theorem rows, 1,715 unique named reports; predecessor 1,681-name map preserved exactly, 34 additions; all reports standard-only or axiom-free; 14 controls plus three named helpers; owned marker scan includes comments; no admitted endpoint, native-decision bypass, opacity change, raised heartbeat budget or linter suppression |
+| <a id="aud-val-175"></a>`AUD-VAL-175` | current-tree preservation, source/API/manifest, graph/consumers, links/dossiers and bounded visuals | `validate.py`, `validation.json`, `visual-review.json`, `render-results.json`, `diagram-results.json`, `tex/pages.json`, frozen evidence hashes | passed: 769 baseline files, 751 unchanged bytes/modes, 18 reviewed edits and seven additions; old mathematical tokens/proofs/kinds/outer contexts, manifest rows, named report map, companions/bibliography entries and historical receipt prefixes preserved; 212 modules / 442 acyclic local edges, two new source imports; 19 generic subjects have real non-Audit outside consumers; reviewed local links resolve and 397 uniquely owned contiguous dossiers are discovered; five dossiers, 22 pages and eight current schematics inspected; not a full-corpus/compendium render |
+
+The mathematical chain constructs actual original-function and ordinary Laplacian L² maps on
+native H², one compact-smooth H² sequence controlling both norms, actual same-cutoff H² product
+realization, exact H² Green and signed-a,c weighted closure with genuine integrability before
+its real bound. Original ψ,V,G,H and derivative coordinates stay fixed at x₀. The explicit
+compact closed unit ball inside Ω supplies actual terminal masses. No original global regularity,
+classical rough derivative, zero trace, outside measurability or pointwise zero is added.
+
+The gradient transfer uses proved H² interpolation, not an unimplemented unbounded operator-order
+bridge. Laplacian localization retains the source product/form/absorption mechanism with proved
+cross-error coefficient **eight**, not a certification of the printed four. The exact rational
+four-coefficient diagnostic is not a PDE/source-lemma counterexample. Source a remains signed:
+A=max(a,0)<1, positive Young parameter and strictly positive absorption denominator are derived
+before all radii. Every real nonnegative output order has positive constants before all 0<r≤1.
+These new supporting results impose no dimension restriction; the earlier n>2 theorem is unchanged.
+
+Fresh module/public-interface controls cover native complex two-spinor original/Laplacian
+realizations and simultaneous approximation; valid Young and signed remainder; exact printed-four
+arithmetic; nonzero terminal/fractional/unit/order-zero/signed-upper profiles; empty-basis Laplacian;
+arbitrary atomic spinor measure; empty-window real-Banach Hessian extraction; a=-2 in zero dimension;
+a nonzero centered H² cutoff at r=1/2 retaining its nonhomogeneous cutoff Laplacian and arbitrary
+possibly nonmeasurable outside values; and the final native derivative assembly on an a.e.-zero
+spike with ψ(x₀)=I and real V=1 inside, arbitrary outside ψ/V. A.e. conclusions do not force the
+chosen representative's point value to vanish. Failed elaborations remain diagnostics, not
+accepted proof evidence.
+
+All five new companions contain the full 31 supporting proofs and three constructions, with
+source-role/hypothesis exposition, actual amsthm statements, exact factors and authority appendices.
+Their final page counts are 4/4/3/4/7. Every page and all eight schematics were inspected; dense
+realization/Green, local upgrade, weighted Fatou, interpolation, signed absorption, native principal
+statement and source-delta regions were reread at full size. The principal statement and the
+printed-four diagnostic/qualification are each kept together. Final logs have no overfull/underfull
+boxes, missing glyphs, unresolved references/citations or empty bibliography diagnostics, only the expected
+shell-escape-disabled epstopdf notice. Isolated no-shell-escape TeX/Biber output stays outside Git.
+A reserved Mermaid node and misleading schematic role edges were corrected in comments, then the
+exact descendant affected Lean tree was replayed. No older companion mathematics is edited.
+
+This new validator reuses only the four pure `strip_comments`, `math_tokens`, `reports`,
+`bib_entries` function ASTs, recording their identity; no historical acceptance program is executed
+on a descendant. Historical full-build evidence is reused under unchanged dependency/toolchain
+identity, while all current affected targets are checked. A release/publication freeze still
+requires a full build of its exact frozen tree. Scratch and development receipts are not relabelled
+as final production evidence. The original References/Obsidian/Ingestion states, including the
+previously recorded Ingestion f12dd15b… advance, remain preserved, not newly accepted remediation.
+
+Review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`, for this bounded selected
+tranche only. This is AI-assisted agent self-review, not independent expert review, human
+transcript/reference acceptance, scientific validation, novelty, rights, upstream or publication
+authority. Corrected sequel/Carleman/Hardy/normalization/cutoff-limit reconciliation remains the
+next analytic gate; applicable UCP/nonvanishing and physical electronic HK remain unproved.
+Spinor-ready native analysis does not imply spin conservation/collinearity, coupled Pauli/SOC
+continuation, or matrix recovery from AΨ=0, Ψ≠0. Historical HK1964 state equality and both
+conditional HK interfaces remain unchanged. No Git staging/commit/push, dependency/root change,
+cleanup, worktree, owner contact/mutation, external submission/publication, canonical promotion
+or PF/GptLean reuse is performed.
+
+<a id="aud-val-176"></a>
+
+## `AUD-VAL-176` — Initial source-only SciLean / LeanBLAS vendoring
+
+This is bounded source/interface integration evidence for [`AUD-SRC-055`](source-library-provenance.md#aud-src-055) and [`AUD-DEP-007`](dependency-audit.md#aud-dep-007), not a verified native backend, numerical certificate or new mathematical theorem. Formal base: branch `review/conjugate-linear-coordinate-algebra`, HEAD `ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, dirty working tree with unrelated work preserved. The 212 existing ProjectKoios Lean files retain tree SHA-256 `000f166747ecc260c54925e5fbaa2ae284d84341d25e642fa6b0e232dc4e7a99`.
+
+Lean remains 4.36.0 (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), Lake `5.0.0-src+611c117`. `lean-toolchain` retains SHA-256 `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a`; `lake-manifest.json` retains `4854285512498c87dc59f0e4d675212f0afcb7b8b65eafc91fbf47a5bbd667c5`. The changed `lakefile.toml` has SHA-256 `bf8b371492c023d92a002ec9a7e72e96dbdf17d20ea2f82cb25e07475dbd3118`; it adds only the two narrow source-library profiles and keeps the default ProjectKoios target. The [vendored inventory](../../vendor/upstream.json) identifies all selected upstream/local bytes.
+
+| Check | Result and exact scope |
+|---|---|
+| Original source identity | All 605 SciLean and 31 LeanBLAS archive files matched their original Git blobs before selecting the 12-source-file slice; immutable commits and per-file provenance recorded |
+| `python3 -B scripts/check-vendor.py` | Passed: five Lean files, five C files and two headers; 36,640 bytes including the two unchanged upstream licences; exact imports/symbol inventory, notices, local hashes and source-only build policy |
+| Inventory controls | Ten `unittest` cases passed, including nine rejection controls for source tampering, unlisted source, floating identity, missing licence, a missing vendored-C ignore exception, a forbidden import with a refreshed hash, native-build settings, symlinks and FFI imports into the mathematical tree |
+| Selected Lean profiles | `lake --no-cache --wfail build SciLean LeanBLAS`: passed, 13 Lake jobs, no warnings; original namespaces/signatures/symbols retained with explicit Lean 4.36 module visibility |
+| Loaded vendored logical audit | `tests/lean/VendorFFI.lean`: exactly five modules / 29 loaded declarations; 27 axiom-free and two using only `propext` and/or `Quot.sound`; no custom, admitted or native-evaluation proof axiom |
+| Lean boundary controls | Empty-buffer size checked by kernel reduction; Float ring/field instances absent; proposed reflexive conversion-preservation and empty-dot-product proofs fail; all seven opaque data interfaces have non-propositional types; no FFI call evaluated |
+| Native-source compatibility | Five C files pass Apple Clang 21.0.0 `-std=c11 -Wall -Wextra -Werror -fsyntax-only` against the existing Lean/CBLAS headers; no object linking, library loading or numerical execution |
+| Repository-wide gate | `LEAN_NUM_THREADS=1 lake build`: passed, 9,481 jobs, 2026-12-01 17:18:52Z–17:19:04Z; 23 preserved warnings in the unchanged ProjectKoios sources. This default-target full build is separate from the five-module selected-profile build |
+| Full audit driver | `LEAN_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 bash scripts/audit.sh`: passed, 17:26:33Z–17:27:38Z, no warnings; now also runs the vendor integrity/build/logical-boundary checks; unchanged 1,696 proved rows / 1,715 unique named ProjectKoios axiom reports |
+| Pins / whitespace | Pin inspection passed with all ten unchanged resolved immutable Git revisions; `git diff --check` passed |
+
+The C syntax-check environment used `/opt/homebrew/opt/openblas/include/cblas.h` SHA-256 `81f7d936ebf24a06f8d4012db34d90df4dadec55fae598e208d20679491ef4ab` and `openblas_config.h` SHA-256 `042ee5cc45acbde929d92b5679bd86d553c2b2fd6899a0c2be64ab95dafb680c`. These identify available compile-time headers only; no OpenBLAS version, binary identity, ABI or backend behavior is adopted or certified. Logical fallback bodies of opaque external declarations are not proved equivalent to their C replacements, even when their logical axiom reports are empty.
+
+Final source-visibility review caught the pre-existing generated-`*.c` exclusion hiding the five retained native C files from ordinary Git inclusion. Exact path exceptions and a negative integrity test now prevent that omission; all 21 new files are visible to Git, while generated build output remains ignored. The earlier incomplete visibility receipt is retained as development history, not final acceptance evidence.
+
+Private evidence is retained at `/private/tmp/projectkoios-numerics-candidates.qzzqoYOj/vendoring/`: original archives/tree/source receipts, the pre-edit Formal baseline, development diagnostics, final full-build/audit logs, `vendor-axioms.json`, inventory controls, C syntax checks, pin and preservation evidence. The full-build log SHA-256 is `41ed71ebc014381f05292ad74af06bdcf86d0edd8f14b71d71dbc4259b43035f`. Generated build output remains in ignored `.lake` state; no source archives, binaries or runtime state are added to Git.
+
+Bounded author review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`, for the initial source-only profile. This is not independent/human/scientific acceptance. Native memory/ABI/numerical qualification and concrete certificate/input/output binding remain open before linking or execution; AD/specification vendoring remains a later consumer-specific selection, not an accepted clean SciLean cone. No existing mathematical status/ID, owner repository, runtime calculation or certificate is changed. No commit, remote, push, install, dependency update, new worktree, publication or release occurs.
+
+<a id="aud-val-177"></a>
+
+## `AUD-VAL-177` — Checked binary64 word-level dot product
+
+This record validates the authorized [checked-dot slice](../tasks/numerics/dot-product.md), [`AUD-SRC-056`](source-library-provenance.md#aud-src-056) and selected dependency adoption [`AUD-DEP-008`](dependency-audit.md#aud-dep-008). Scope: local word-level acceptance soundness, exact strided-view arithmetic/extraction, selected library compatibility and logical trust. It is not native BLAS refinement, original-byte/parser authentication, runtime scientific-certificate acceptance, a physical result or whole-library acceptance.
+
+Formal base: branch `review/conjugate-linear-coordinate-algebra`, HEAD `ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, dirty working tree with unrelated work preserved. The 214 owned Lean files have tree SHA-256 `6a88bc30567e4ff9d8766167c15f31acafccedaa675a6550eb43bfea457a4edf`: two new modules plus the explicit Audit import/reports, with all earlier mathematical modules unchanged. Lean remains 4.36.0 (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), Lake `5.0.0-src+611c117`. `lean-toolchain` remains SHA-256 `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a`; new `lakefile.toml` is `af37f36271abeccaa2d753e2b7ce5f4faf3e8855213eccd9e192ca2038833847`, and new `lake-manifest.json` is `fff35edf49c676528d86bf7de2b6a3f8825d2f9d751e887a3ebb4ed1ceb5b194`. Only the two recorded immutable numerical dependencies were added; all ten old resolved revisions are unchanged. All twelve dependency checkouts matched their locked commits and had clean tracked/visible-untracked status; ignored build state is excluded from that claim.
+
+| Check | Result and exact scope |
+|---|---|
+| Selected API/source qualification | FloatLib `Model.RealSemantics` + `Format.Catalog` and LeanCert `API.Bounds`; 39/31 own source modules, including the generated-documentation frontend helper, inventoried/hashed and selected MIT/Apache-2.0 headers, root notices and compiler-equation surfaces reviewed; not all upstream modules or legal title |
+| Named local reports | Eight supporting lemmas: seven use only `propext`, `Classical.choice`, `Quot.sound`; `spanBounds_index` uses only `propext`; thirteen definitions/constructions retain `DEF` IDs and no supporting lemma is relabelled `THM` |
+| Affected-target build | `lake --no-cache --wfail build ProjectKoios.Numerics.Blas.DotProduct`: passed, 5,999 jobs, both new modules and bounded imports; no warnings |
+| Kernel controls | `tests/lean/CheckedDot.lean`: 34 examples pass, including absence of Float ring/field instances, both error signs, nonfinite/noncanonical data, malformed arithmetic views, padding/strides, empty/signed-zero cases, subnormal errors down to `2^-2148`, cancellation and a derived real-error guarantee; no native verification tactic, scientific calculator or FFI call |
+| Loaded logical profile | Exactly 68 modules / 4,203 declarations: 35 FloatLib modules / 1,241 declarations, 31 LeanCert modules / 2,871 declarations, two new local modules / 91 declarations; 1,654 axiom-free / 2,549 standard-only; no `sorryAx` or native-evaluation proof axiom |
+| Replacement inventory | 29 proved compiler-equality declarations and nine generated constructor-index implementation replacements; audit rejects other replacement shapes. Logical equality/axiom checks do not prove compiler or processor behavior |
+| Excluded imports | No SciLean/LeanBLAS execution module, LeanCert umbrella/admitted `CertifiedBounds.Li2` or `Tactic.Verification`, or unchecked host-FPU path in the accepted profile |
+| Dependency-change repository-wide gate | `LEAN_NUM_THREADS=1 lake --no-cache build`: passed, 9,679 jobs, 2026-12-01 18:17:37Z–18:19:44Z; 23 preserved warnings in unchanged older modules. This is a default-target full build, distinct from the selected profile tests |
+| Full audit driver | `LEAN_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 bash scripts/audit.sh`: passed, 18:21:16Z–18:23:06Z, no warnings; includes both vendor and checked-dot profiles, existing admissions scan and unchanged old named reports plus the eight new ones |
+| Coverage / pins | 1,704 proved theorem/lemma rows / 1,723 unique named axiom reports; all twelve resolved Git revisions and four direct dependency declarations pinned to immutable commits |
+| Existing vendor integrity | Ten source-inventory unit tests passed; retained 12 source files / five Lean modules / seven opaque interfaces unchanged; no native linking or execution |
+| Preservation / documentation | 867-file baseline: 846 unchanged, 21 scoped changes, zero missing, six new Git-visible files; 293 local Markdown links checked with explicit HTML-anchor support; 398 discovered dossiers exactly match the manifest, not rebuilt as a corpus; all old Audit bytes recovered after removing only the new import/reports and their separator |
+| Proof companion | Five-page, bibliography-backed complete eight-lemma dossier compiled with no shell escape; no unresolved references/citations, empty bibliography, overfull/underfull boxes or missing glyphs; only expected shell-escape-disabled epstopdf warning. All pages visually inspected; a short split statement was kept together |
+| Schematics | Both source-defined Mermaid blocks rendered and visually checked using the existing Chrome executable; no browser installation; generated outputs remain private |
+
+The reconciled source inventory and loaded proof environment are different scopes: the 70-file source inventory includes the loaded `FloatLib.Util.Declaration` documentation-syntax helper and over-approximates the final loaded environment by four FloatLib source files; no claim is made that all four are kernel imports or serve a particular execution phase. Final reconciliation caught and added that MIT-licensed helper to the source/hash review; it defines documentation-comment syntax, not numerical operations or proof assumptions. Transitive axiom metadata covers the declarations actually loaded, including imported private-helper dependencies; no `import all` or logical audit of unused/unimported modules is claimed. Kernel-only closed checks prove their exact Boolean certificates, not correctness of compiled/native checker execution. The fixed Dyadic resolution is not a completeness or cost bound; no new heartbeat, linter suppression or native fallback was used.
+
+The only physical/runtime conclusion is that none is supplied: the mathematical guarantee is about exact supplied words. Original bytes, parsing, data/result provenance, buffer contents/capacity/allocation, memory/ownership/aliasing/alignment, ABI/conversions and backend identity remain open before enabling any call. The C-int32/index64 guard is a necessary arithmetic profile, not host detection or a full memory-safety theorem. No KSD calculation validator, scientific runtime certificate or effective-mass bound is introduced. These limits are `SAFE_TO_DEFER` for this disabled-native word-level milestone and must be revisited before execution or application acceptance.
+
+Private evidence: `/private/tmp/projectkoios-numerics-candidates.qzzqoYOj/checked-dot/`, including the exact pre-edit baseline, old manifest/config, selected-source profile, twelve dependency identities, development diagnostics, final controls/axiom/replacement profile, build/audit logs, complete dossier and both rendered diagrams, plus preservation/link/manifest checks. Full-build log SHA-256: `a2b61652a0df23169fc7af407f00299379dfc09d8693ca265eb7ec22eeeead60`; audit log SHA-256: `c73dc43fdbc1b99481e60290b0c43c1eb6801d1ea0dcf65420fdfba60e3ceb99`. These are local development receipts, not a release/archive or fresh-machine reproducibility attestation.
+
+Bounded author review outcome: `NO_BLOCKING_FINDINGS`; operator request: `NONE`. Review is not independent/human/scientific acceptance. Historical HK1964, its independent state equality, both conditional HK interfaces and all Garrigue/DFT progress remain unchanged. No existing theorem proposition or ID, source-owner checkout, runtime calculation or canonical/publication artifact is mutated. There is no Git staging/commit/push, repository remote change, new worktree, toolchain migration, OpenBLAS installation, scientific execution, publication or release. The one named dependency update and two new immutable dependency materializations are explicit above.
+
+<a id="aud-val-178"></a>
+
+## `AUD-VAL-178` — Adopted scalar Bloch/chain analytic curvature
+
+Scope: the authorized exact-model extension in [`AUD-SRC-058`](source-library-provenance.md#aud-src-058) and its [model/API map](../api-maps/tight-binding-curvature.md). It proves finite one-orbital Alpha symbol derivatives, separate real projection/exact-Hermitian reality, reciprocal scaling, and a genuine existing core/Alpha chain consumer. It adds no runtime certificate, numerical calculation, byte binding or scientific-validation result.
+
+Formal identity: branch `review/conjugate-linear-coordinate-algebra`, HEAD `ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, dirty source tree with unrelated work preserved. There are 216 owned Lean files with tree SHA-256 `e0e309ca7420b76f4e362d85d02d42d9ad17aa7d7c50c0277839e8a86be96187`. The only changes to the 214 old owned Lean files are the explicit Audit import/reports; two new subject leaves add the model extension. There is no package/namespace-root initializer change. Lean 4.36.0 (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), Lake `5.0.0-src+611c117`, all twelve resolved Git revisions and direct pins are unchanged. `lean-toolchain` remains SHA-256 `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a`; `lakefile.toml` remains `af37f36271abeccaa2d753e2b7ce5f4faf3e8855213eccd9e192ca2038833847`; `lake-manifest.json` remains `fff35edf49c676528d86bf7de2b6a3f8825d2f9d751e887a3ebb4ed1ceb5b194`.
+
+| Check | Evidence / scope |
+|---|---|
+| Smallest adopted API harness | Selected pinned Alpha `Bloch.PointSymmetry`, `Crystal.BrillouinCoordinates`, `Bloch.TightBindingChain` build passed, 6,201 jobs; no warning; existing populated dependency state reused, no update/rematerialization |
+| Affected production target | `LEAN_NUM_THREADS=1 lake --no-cache --wfail build ProjectKoios.CondensedMatter.TightBindingChain.Dispersion`: passed, 6,804 jobs; both new modules and their bounded imports, no warnings |
+| Named declarations | Five constructions, 23 supporting lemmas and two principal curvature theorems; all 25 proved named declarations have explicit reports using exactly `propext`, `Classical.choice`, `Quot.sound` |
+| Exact-model controls | `tests/lean/BlochCurvature.lean`: 20 examples pass without warnings; displacement signs, missing $2\pi$/wrong-sign rejection, complex versus real projection, empty support, negative/zero scale, core/Alpha eigenstate action and finite-grid representative aliasing |
+| Selected loaded profile | 431 declarations from the actually loaded condensed-matter modules: 90 axiom-free / 341 standard-only; 37 new local constants include 30 named declarations and seven generated proof helpers; all checked with transitive axiom metadata |
+| Profile boundaries | No SciLean, LeanBLAS, FloatLib or LeanCert import in the exact-model control environment. This is not a whole-Physlib audit, hardware/compiler proof, or an audit of unimported upstream declarations |
+| Full audit driver | `LEAN_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 bash scripts/audit.sh` passed 2026-12-02 11:29:03Z–11:30:17Z, no warnings. Includes the new 6,804-job target/control profile, legacy 13-job vendor and 5,999-job word-checker profiles, named reports, coverage and admissions scan |
+| Coverage / pins | 1,729 proved theorem/lemma rows / 1,748 unique named reports; immutable pin inspection passed; new supporting lemmas retain `LEM`, with the two genuinely principal results presented as `THM` |
+| Proof expositions | Two complete bibliography-backed companions, five plus four pages, no undefined citations/references, missing glyphs, empty bibliography, overfull/underfull boxes or unresolved layout issue; only expected no-shell-escape epstopdf warning |
+| Schematics | Both actual source-defined Mermaid diagrams rendered with the existing Chrome executable and visually inspected; generated files are private |
+| Repository-wide evidence reuse | No new full build was required or run. Reuse [`AUD-VAL-177`](#aud-val-177)'s dependency-change full build of its recorded 214-file source tree: 9,679 jobs, log SHA-256 `a2b61652a0df23169fc7af407f00299379dfc09d8693ca265eb7ec22eeeead60`. This descendant is validated through the two new leaves, bounded consumer and current audit, not represented as a full build of the 216-file tree |
+
+The earlier physical module selection exposed standard Lean 4.36 module visibility and a real/complex scalar-space inference mismatch; explicit public imports and Mathlib's existing `HasDerivAt.ofReal_comp` resolved them. No compatibility shim, new scalar instance, disabled linter, changed heartbeat, relaxed expectation or assumed endpoint was introduced. Prototype errors and diagnostics remain private development history, not accepted proof evidence. The admissions scanner also caught the ordinary prose verb “admit” in a header; that wording was changed without bypassing the scanner. The initial concurrent companion build encountered Biber's macOS extraction-cache/lipo error; serial bibliography replay and a forced complete LaTeX rule rerun after the failed cached state succeeded. Both final builds passed; the precise cache-error cause was not independently diagnosed. No `.lake` state was deleted or scientific calculation run.
+
+The companions explicitly distinguish: positive infinite-lattice character versus negative finite-Bloch convention; fixed integer lifts versus cyclic labels; scalar symbol versus multiorbital eigenvalue Hessian; real projection versus exact Hermitian pairing; continuous dispersion versus finite-chain quantized eigenvalues; inherited positive spacing/nonzero site count versus a supplied spectral structure; and exact coordinate identities versus actual units/calibration. No extra $N\ge3$ or hopping-sign premise is imposed. Total zero-scale algebra is documented, not interpreted as a physical reciprocal coordinate. The particular KSD coefficient/lift inventory and rounded data, byte/parser/execution binding, weight/representation errors, omitted-tail/solver/interpolation bounds, effective mass and scientific acceptance remain open.
+
+Private evidence is `/private/tmp/projectkoios-bloch-curvature.NT36yt/`: the 874-file original baseline, immutable source observations, smallest API harness/build, development/prototype logs, declarations and named reports, final selected profile and audit, complete rendered companions, both source schematics and scoped manifest/link/preservation receipts. Audit log SHA-256 is `cd4233aa94000a5ce76b7fdd166d4b4936e8f09a533354bf209f87a658fa7d9e`. These are development receipts, not a frozen release/publication or fresh-machine reproducibility attestation.
+
+Bounded author review outcome: `NO_BLOCKING_FINDINGS`; operator request for this completed analytic milestone: `NONE`. This is not independent/human/scientific acceptance. Original HK1964, its independently proved state equality, both conditional HK interfaces, Garrigue/DFT mathematics, prior tight-binding work and the stopped fixture remain unchanged. No owner source, original result or private/canonical/publication artifact is mutated. No scientific/native execution, fresh capture, dependency/toolchain update, install, new worktree, staging/commit/push, repository remote change, publication or release is performed. The separate prospective runtime capture remains unexecuted and is not authorized by this analytic task.
+
+<a id="aud-val-179"></a>
+
+## `AUD-VAL-179` — Finite curvature truncation and source inventory
+
+Scope: [`AUD-SRC-059`](source-owner-repositories.md#aud-src-059), extending the existing scalar dossier rather than creating a triangle-inequality dossier. The same-coefficient finite nested-support curvature bound is proved on the adopted Alpha carrier; a real Koios source consumer binds paired ordered positions, the actual range predicate and the inspected M1 fixed 64-label/range-one inventory. Exact coefficients remain supplied parameters. This is not a byte/parser/Float execution certificate, an infinite/continuum-tail estimate or scientific validation.
+
+Formal identity: branch `review/conjugate-linear-coordinate-algebra`, HEAD `ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, dirty source tree with unrelated work preserved. The 217 owned Lean files have tree SHA-256 `9aa54f8b69f91fb70e088a86de21f963bf56813308bb183dfe72cde552b32661`. Among the 216 baseline owned Lean files, only the scoped scalar module extension and explicit Audit import/reports changed; the sole new Lean module is `BandGauge/Bloch/ScalarHopping.lean`. Established propositions/IDs, namespace/package roots and Lake configuration are unchanged. Lean 4.36.0 (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), Lake `5.0.0-src+611c117`, all twelve dependency revisions and pin files are unchanged. `lean-toolchain` SHA-256 remains `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a`; `lake-manifest.json` remains `fff35edf49c676528d86bf7de2b6a3f8825d2f9d751e887a3ebb4ed1ceb5b194`; `lakefile.toml` remains `af37f36271abeccaa2d753e2b7ce5f4faf3e8855213eccd9e192ca2038833847`.
+
+| Check | Evidence / boundary |
+|---|---|
+| Smallest proof development | Private generic finite-filter proof and ordered consumer compiled against existing pins; native finite sum/filter/image/norm APIs reused; diagnostics retained, no theorem assumptions relaxed |
+| Affected warning-failing build | Scalar module, new `BandGauge.Bloch.ScalarHopping` consumer, bounded existing `CondensedMatter.TightBindingChain.Dispersion` consumer: passed, 6,806 jobs, no warnings; source-only comment clarification replayed through the final audit |
+| New presentation | 17 named declarations: three constructions, twelve supporting lemmas, two principal theorems; append-only IDs and exact manifest rows; no old theorem relabelled |
+| New named reports | All fourteen proved named constants standard-only: thirteen use `propext`, `Classical.choice`, `Quot.sound`; `coordinate_injective` uses only `propext` |
+| Selected loaded profile | 450 declarations: 92 axiom-free / 358 standard-only; three local modules own 56 constants, including 48 proved constants and nine generated proof helpers; all selected transitive axiom sets checked |
+| Controls | `tests/lean/BlochCurvature.lean` passes 35 exact examples: all twenty old controls plus finite empty/equal masks, inclusive range boundary, paired coefficient extraction, duplicate-label collision/injectivity failure, coefficient-position mismatch, squared-frequency scaling, nonreal projection, actual 64-label positions/formula, full-range selection and complex/real error-bound consumers |
+| Audit driver | `LEAN_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 bash scripts/audit.sh` passed, 2026-12-02 14:00:49Z–14:02:07Z, no warnings; includes 6,806-job affected targets, new controls/profile, old vendor/word-checker targets, named reports, admissions and coverage |
+| Coverage / pins | 1,743 proved theorem/lemma rows / 1,762 unique named reports; immutable pin check passed; no update/rematerialization |
+| Expanded existing dossier | Eight pages; full literal theorem/lemma/proof arguments for all new proved claims, resolved bibliography and source locators, author corrected to Eugene Joseph M. Ragasa as instructed; no undefined references/citations, missing glyphs or overfull/underfull boxes after shortening an overlong source footnote |
+| Source schematics | Both affected actual source-defined Mermaid diagrams rendered with existing Chrome and visually inspected; strict label order is explicit in the application diagram; no generated artifacts retained in Git |
+| Repository-wide reuse | No new full build required or run. The unchanged dependency/toolchain identity reuses `AUD-VAL-177`'s 9,679-job full build of its recorded 214-file tree, followed by `AUD-VAL-178` and this bounded descendant validation. It is not represented as a full build of the 217-file tree |
+
+The profile is bounded to the actually loaded condensed-matter sources and the three owning local modules; it is not a whole-library census or hardware/compiler verification. The exact-model environment rejects SciLean, LeanBLAS, FloatLib and LeanCert imports. The mathematical adapter uses corresponding source positions and supplied exact coefficients; it does not implement an authentic parser, certify historical coefficient values, recover missing weights/imaginary outputs or validate a native reduction schedule. Actual source nonempty contracts remain additional runtime-object requirements even though the exact mathematics covers empty masks.
+
+All seven observed owner files retain their pre-edit hashes; current source locators do not repair historical producer correlation. Both KSD display bibliography entries now name Eugene Joseph M. Ragasa, per the operator's correction, without changing canonical References entries or owner publications. Finite model truncation, source unweighted omitted-block norm, coefficient/weight representation, interpolation/solver, unrepresented infinite tails, units and mass conditioning remain distinct channels.
+
+Private receipt root is `/private/tmp/projectkoios-curvature-tail.7lejI8/`: 881-file baseline, source identities/hashes, retained development diagnostics, seventeen declaration records, selected loaded profile, final build/audit and source/render/link/preservation checks. Final audit log SHA-256 is `1fe354d1b45f71ab21951bcecea5745bd67a14311c68221258daaec19c84fdce`. The 400-dossier discovery/manifest check is not a corpus build; only the affected existing scalar dossier is rebuilt.
+
+Bounded author review: `NO_BLOCKING_FINDINGS`; operator request: `NONE`. This is not independent expert, human or scientific acceptance. All unrelated mathematics, old companions, the stopped fixture, toolchain/dependencies and inspected owner files remain preserved. No owner tests, numerical/scientific calculator, native FFI, new capture, install, update, worktree, stage/commit/push, remote change, publication or release is performed.
+
+<a id="aud-val-180"></a>
+
+## `AUD-VAL-180` — Direct Mathlib reuse in established frame-coordinate proofs
+
+Scope: [`AUD-SRC-060`](source-library-provenance.md#aud-src-060) and the [operator-reduction API map](../api-maps/operator-reduction.md). Existing `BG-ALIGNMENT-THM-001/006` directly invoke the matching native Mathlib matrix Hermiticity lemmas. No mathematical declaration, proposition, namespace, ID, definition, dependency or scientific assumption is added by this proof-reuse checkpoint. Later semantic `OperatorReduction` additions and further module documentation changes are separately validated under `AUD-VAL-181`; this record is not asserted to be a full build of that descendant.
+
+The exact Lean source checkpoint has 217 owned files, tree SHA-256 `10ef73f6106a09730a69a2c56968c86dd5e0fbea88c6ad36f272727e541791a0`, on dirty branch `review/conjugate-linear-coordinate-algebra`, HEAD `ac275efec23aa90905c0b67c02ab4361dc8f3bc5`. Only the established frame-coordinate module changed among the old Lean files. Toolchain and dependency pins are unchanged: Lean 4.36.0 (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), Lake `5.0.0-src+611c117`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. `lean-toolchain` remains SHA-256 `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` and `lake-manifest.json` remains `fff35edf49c676528d86bf7de2b6a3f8825d2f9d751e887a3ebb4ed1ceb5b194`.
+
+| Check | Evidence and boundary |
+|---|---|
+| Native API controls | 21 existing Mathlib declarations checked; Mathlib-only matrix representation of adjoint composition compiled; no ProjectKoios mathematical imports in that harness |
+| Existing signatures and reports | Four exact controls cover old public signatures and direct native proofs, including absence of orthonormality and unnecessary finite-index premises; both named before/after reports remain exactly `propext`, `Classical.choice`, `Quot.sound` |
+| Affected import cone | 16 owned reverse-import modules including Audit, computed from source imports; the cone is bounded, not guessed from namespace names |
+| Strict changed leaf | `lake --no-cache --wfail build ProjectKoios.BandGauge.Alignment.FiniteFrame` passed, 5,023 jobs, no warnings |
+| Strict Audit-root attempt | 2026-12-02 16:17:49Z–16:18:47Z: changed module and Audit elaborated, but `--wfail` returned failure for 23 pre-existing warnings replayed from six unchanged files; no new proof error. Failed log retained, not relabelled successful |
+| Escalation repository-wide build | As required after that strict-target failure, `LEAN_NUM_THREADS=1 lake --no-cache build` passed, 9,727 jobs, 16:19:34Z–16:19:43Z; the same 23 known warnings remain. Their source files were not edited and no linter was disabled |
+| Audit driver | Passed 16:22:21Z–16:23:16Z; 1,743 proved theorem/lemma rows / 1,762 unique named reports; existing admissions scan, vendor/checker/curvature controls and pin checks retained |
+| Proof companions | Both affected existing dossiers are revised to literal statement/proof environments with complete calculations and bibliography-backed native-source credit; two pages each, with all four final pages inspected. Final builds have no unresolved citations, missing glyphs or overfull/underfull boxes; the no-shell-escape epstopdf warning is expected |
+| Attribution and source limits | Mathematical identity is standard, implementation authorship is not discovery, and source-neutral does not mean novel. The native-code inspection is not a completed Saad transcript, Notes reading or canonical literature crosswalk |
+
+Full-build log SHA-256: `3d854dec64ad32173dcf810a383a37119110f69e3924cd92af9115c970921d81`; audit log SHA-256: `ef50e4c0e7820afc383165ce9d2d8f2602407793e2f96b7a18d57f1dc1dab57e`. Private development receipts are retained under `/private/tmp/projectkoios-mathlib-reuse.Twhk7t/`, including the original baseline, import cone, exact old source, native controls, failed strict attempt, full build/audit and companion renderings. This is neither a frozen release/publication nor a fresh-machine reproducibility claim. Book acquisition and Ingestion work have their own owners and acceptance limits. No DFT work, working `Ragasa2026A` code, runtime calculator, source asset, canonical identity or publication is changed by this checkpoint.
+
+<a id="aud-val-181"></a>
+
+## `AUD-VAL-181` — Retained-state frame and coordinate representation
+
+Scope: the actual `ProjectKoios/OperatorReduction/FiniteFrame.lean` and `FrameRepresentation.lean` modules, their [source/model binding `AUD-SRC-061`](source-owner-repositories.md#aud-src-061), exact controls and audit integration. The semantic frame is native isometric state synthesis with range exactly the independently selected subspace; its representation module is an actual non-Audit consumer, not an import-only facade. This implements the operator-selected domain root without migrating established APIs, adding a root initializer or introducing another state/Hilbert/operator framework. The old raw BandGauge `ComplexFrame` and all old ID/proposition attachments remain unchanged.
+
+The checked owned Lean tree has 219 files and SHA-256 `97771f017dabcf83435c8786fe456a8eb967bd548c4ce80739747fb0774d5ee2`. Identity is dirty branch `review/conjugate-linear-coordinate-algebra`, HEAD `ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, Lean 4.36.0 (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) / Lake `5.0.0-src+611c117`. `lean-toolchain` SHA-256 `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a`, `lakefile.toml` `af37f36271abeccaa2d753e2b7ce5f4faf3e8855213eccd9e192ca2038833847`, and `lake-manifest.json` `fff35edf49c676528d86bf7de2b6a3f8825d2f9d751e887a3ebb4ed1ceb5b194` are unchanged. All dependencies retain their immutable pins; no update, install or rematerialization is used.
+
+| Check | Evidence and limitation |
+|---|---|
+| Smallest current module build | `LEAN_NUM_THREADS=1 lake --no-cache --wfail build ProjectKoios.OperatorReduction.FrameRepresentation` passed, 5,053 jobs, covering both new production modules; native finite-target carrier was separately built before the controls |
+| Exact controls | `tests/lean/OperatorReduction.lean` passes: 15 examples, including real/complex models, actual Physlib finite-target states, rejection of raw-matrix substitution and wrong subspace binding, retained rank without ambient finite dimensionality, coordinate-dependent matrices for the same frame, old orthonormal-column/compression compatibility and empty inventory |
+| Named axioms | All ten new supporting lemmas report exactly `propext`, `Classical.choice`, `Quot.sound`; no new mathematical axiom, admission, native-decision bypass, linter suppression or heartbeat change |
+| Manifest and reports | Six construction rows / ten new proved lemma rows; coverage passes at 1,753 proved theorem/lemma rows / 1,772 unique named axiom reports. Existing propositions, IDs and presentation kinds are preserved |
+| Current repository-wide build | Required after adding the new namespace/path surface: `LEAN_NUM_THREADS=1 lake --no-cache build` passed 2026-12-02 17:09:11Z–17:10:11Z, 9,731 jobs. The same 23 pre-existing warnings in six unchanged files remain; this is not a warning-free or strict Audit-root pass |
+| Current audit driver | Passed 17:10:42Z–17:11:53Z, including newly integrated strict representation/native-carrier targets and frame controls, the existing admissions/coverage/pin/vendor/checked-dot/curvature controls and all named reports. Known strict Audit-root warning failure remains recorded separately in `AUD-VAL-180` |
+| Proof companions and diagrams | One complete five-page frame/representation companion covers all ten supporting proofs, with literal definition/lemma/proof environments, model motivation, native-source credit and explicit limits. Both existing two-page Hermiticity companions have complete calculations and native bibliography. All nine final pages and all three source-defined Mermaid diagrams were rendered and visually inspected |
+| TeX recovery | Initial new companion had long-code layout warnings; a first breakable-code repair failed because an unprotected URL macro occurred in a moving citation argument. The failed log is retained. A robust local code macro and breakable bibliography wording fix the actual defects; final no-shell-escape build passes with no missing glyphs, unresolved citations or overfull/underfull boxes. Only the expected epstopdf shell-escape warning remains |
+| Compendium scope | Discovery/ordered-manifest agreement is 401 dossiers and the new dossier resolves to its actual representation module. An exploratory whole-corpus ownership check fails on the unchanged `checkedDot_error` short-name collision between the two numerical modules (`NUMERICS-DOT-CERT-LEM-004`), reproduced with the old 400-entry set and unchanged resolver/source bytes. That existing defect is not repaired here; no whole-compendium render or complete owning-module validation is claimed |
+| Source and preservation boundary | Owner TeX is read-only, with exact primary/context hashes and dirty-state limits. Existing source results, deferred DFT work, checked-dot/Bloch/finite-tail mathematics, pins and source assets are preserved. New frame/model facts do not authenticate state selection, arrays, unbounded domains, runtime execution or scientific adequacy |
+
+Full-build log SHA-256: `d2ef3409f4293c5d74a2a6e91971892f4dce90fafd7a2b5ee9f1b100bfcc705f`; audit log SHA-256: `2fa2e53df60016b7effbffb1f218030dd460b8233de7b625965a56b4239168f1`; ten-report log SHA-256: `aa876d716062f8551e5017b91786db9d4e0d381d025c82fcf857053557d498f8`. Private receipts are `/private/tmp/projectkoios-operator-frame.kOCkEG/`: 890-file baseline, source identity, smallest prototypes and diagnostics, controls, exact declaration/axiom inventories, full build/audit, final companion/schematic renders and scoped preservation/link review. The baseline includes unrelated dirty state; previously deleted tracked documentation remains absent and is not reintroduced or counted as new files merely because `git ls-files` still lists its paths. `AUD-VAL-180` closes the older direct-native-proof receipt separately rather than treating its prior build as this source tree's full build.
+
+This is bounded AI-assisted author validation, not independent expert review, human acceptance, source-reading completeness, a frozen release or scientific/publication approval. The managed Saad reading chain remains incomplete and separate. Runtime scientific-certificate count remains zero. No source-owner mutation, scientific execution, native linking, DFT resumption, stage/commit/push, remote change, worktree, publication or release is performed.
+
+<a id="aud-val-182"></a>
+
+## `AUD-VAL-182` — Additive frame interoperability and general state matrix elements
+
+Scope: the operator-authorized follow-through on the two-file critique, with the explicit preservation decision to retain useful finite mathematics. [`AUD-SRC-062`](source-library-provenance.md#aud-src-062) records native-source adaptation and the existing BandGauge consumer. The three affected mathematical modules are `OperatorReduction/FiniteFrame.lean`, `OperatorReduction/FrameRepresentation.lean` and `BandGauge/Alignment/FiniteFrame.lean`; Audit and exact controls are updated. All 32 pre-existing declarations across those three modules retain their signatures, bodies and stable IDs. No mathematical declaration is removed, no frame carrier is replaced, and no `v2` facade or attic is introduced.
+
+Identity: dirty branch `review/conjugate-linear-coordinate-algebra`, HEAD `ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, Lean 4.36.0 (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), Lake `5.0.0-src+611c117`. The checked owned Lean tree remains 219 files, now SHA-256 `265d11b27e0fe439bd973a580581d4e7825793f5ab9896724c95cb07762509ee`. `lean-toolchain` remains `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a`; `lake-manifest.json` remains `fff35edf49c676528d86bf7de2b6a3f8825d2f9d751e887a3ebb4ed1ceb5b194`; Lake configuration and every dependency pin are unchanged. Populated `.lake` state is reused, without update, install or rematerialization.
+
+| Check | Result and boundary |
+|---|---|
+| Native basis interoperability | existing native bases construct exact selected-space frames; recovered bases preserve each state; both round trips and embedding extensionality are proved; retained finite-dimensionality is exposed as local evidence without assuming finite ambient dimension |
+| General and finite layers | `operatorMatrixElements` has no ambient basis/dimension/completeness hypothesis; total linear operator remains explicit. The existing finite adjoint definition and every old entry/Gram/compression proposition are preserved and connected by a new equality. No boundedness, continuity or partial-domain realization is inferred |
+| Production consumption | existing BandGauge coordinate module imports the representation module and proves `BG-ALIGNMENT-LEM-020`; the source import graph gives one new local edge and an 18-module bounded reverse-import cone, including actual alignment, projection, gauge/Fourier consumers and Audit |
+| Strict changed leaf | `LEAN_NUM_THREADS=1 lake --no-cache --wfail build ProjectKoios.BandGauge.Alignment.FiniteFrame` passed, 5,057 jobs, compiling both new-interface modules and the existing consumer; no new warnings or proof errors |
+| Current affected build | all 18 source-derived targets passed, 9,700 jobs, 2026-12-02 22:23:23Z–22:24:11Z. The same 23 pre-existing warnings in six byte-preserved older files remain; no linter is disabled |
+| Current exact controls | 26 examples pass, including the old 15 unchanged examples, native/empty-rank round trips, basis-derived ambient dimension evidence, generic clients without ambient finite dimension/completeness, and proper complex rank-one reduction in a two-dimensional parent rather than only full-space coordinate changes |
+| Named reports and audit | eight new supporting lemmas all report exactly `propext`, `Classical.choice`, `Quot.sound`. Audit passed 22:27:22Z–22:28:13Z, with 1,761 proved rows / 1,780 unique named reports and the existing admissions, pin, vendor, checked-dot and curvature controls retained |
+| Human proof and diagrams | existing complete companion extended to six pages, covering the native conversions/state identities/round trips, usable retained dimension, general intrinsic entries, finite agreement and existing production binding. All six pages, three source-defined proof schematics and the updated bounded direct-import mirror diagram are rendered and visually inspected; no missing glyphs, unresolved citations or overfull/underfull boxes; expected no-shell-escape epstopdf warning only |
+| Preservation and documentary scope | 897-file baseline; no new repository file or baseline deletion; unrelated dirty/deleted state, old proof companions, working `Ragasa2026A`, DFT/Garrigue, checked-dot/Bloch/finite-tail results, source assets and pins preserved. Generic frame prose now says labelled, not implicitly ordered. Workflow/upstream-intent commentary remains in existing task/audit documentation |
+
+This is **affected-target validation**, not a fresh repository-wide build. The last repository-wide evidence is `AUD-VAL-181` for the prior 219-file Lean tree `97771f017dabcf83435c8786fe456a8eb967bd548c4ce80739747fb0774d5ee2`, with the identical toolchain/dependency identity. No namespace root or package configuration changes here; the source-derived import cone is bounded and passing, so that evidence is reused under the stated validation policy. This is not a release/publication freeze or a warning-clean strict Audit-root claim. The previously recorded whole-compendium ownership resolver collision is not repaired; standalone companion compilation, discovery/manifest agreement and scoped ownership are not a whole-compendium render.
+
+Affected-build log SHA-256: `eece39d60597386d6ea289cc803c8c4ca1cd6ddb52efcd307cf606d1d2038cae`; audit log SHA-256: `9af1750efe961c9606d862441ba32c6c7c15711bd3fb0778c772fc503b3124d3`; eight-report log SHA-256: `f9da888791afd59e2ac1c19d6dfb7a59e8ecca5923cb998e613b0e1a334abde1`. Private development receipts are `/private/tmp/projectkoios-frame-interop.ZM9bHC/`, including baseline bytes for preservation, native API prototypes/retained diagnostics, hashes, affected graph/build, exact controls, reports, companion/diagram renders and bounded rereview.
+
+The full source-reading chain, subspace selection, unbounded-operator domain binding, actual arrays/runtime execution and scientific adequacy remain separate obligations; runtime scientific-certificate count stays zero. This is bounded AI-assisted author validation, not independent mathematical, human or scientific acceptance. No source-owner mutation, DFT resumption, native/scientific execution, stage/commit/push, remote, worktree, publication or release is performed.
+
+<a id="aud-val-183"></a>
+
+## `AUD-VAL-183` — Science-oriented retained-state definition dossier
+
+This is a documentation-only update to the existing frame/representation dossier, its local display bibliography, proof-directory description and the two relevant provenance/validation records. The physical opening now defines the selected quantum-state sector and its normalized orthogonal state vectors, explains amplitudes and the reconstruction map, and derives their normalization relation directly from the definition. Generic scalar/index/runtime-order bookkeeping is retained in a technical appendix. The title emphasizes the retained quantum states and frame definition, not an implementation tutorial. All ten existing literal textbook proof bodies remain intact; the added normalization calculation is expository and does not create a new named Lean theorem or alter any proposition.
+
+Source interpretation is [the science-exposition addendum to `AUD-SRC-062`](source-library-provenance.md#aud-src-062): exact working-monograph path, revision, bounded reading and SHA-256 are recorded there. The added quantum-state bibliography record is local display metadata only. A physical state convention is not a newly derived quantum postulate, a completed external-literature reading package or scientific acceptance. Subspace selection, dynamical closure, discarded-state relevance and actual numerical data remain separate.
+
+Preservation validation uses a fresh 897-file baseline: five scoped documentation/bibliography changes, 892 unchanged files, no new files, baseline deletions or mode changes. All 219 owned Lean files, tests, declaration manifest, audit driver, namespace roots, `lean-toolchain`, Lake configuration and `lake-manifest.json` remain byte-identical. The owned Lean tree stays `265d11b27e0fe439bd973a580581d4e7825793f5ab9896724c95cb07762509ee`; original proved declarations and axiom reports retain `AUD-VAL-182` status. Lean compilation is not repeated for this explanatory change; no new build or checker claim is made.
+
+The updated dossier compiles with `latexmk -pdf -no-shell-escape` and Biber into a private seven-page PDF. All seven final pages are rendered and visually inspected; no overfull/underfull boxes, missing glyphs or unresolved references/citations are reported. Only the expected epstopdf shell-escape warning remains. Existing dossier discovery/ordered-manifest agreement and the dossier's scoped owning-module identity are unchanged; no whole-compendium render or repaired global owner resolver is claimed. The updated PDF is reopened for the operator.
+
+Private evidence is `/private/tmp/projectkoios-frame-science.StFycj/`: the file baseline, original TeX, exact read-only science-source observation, typesetting log/PDF/page hashes, preservation/link checks and bounded author rereview. This is author/editorial validation, not independent expert, human, source-canonical, scientific or publication acceptance. No owner mutation, source asset copying, dependency update, native/scientific execution, DFT resumption, stage/commit/push, remote, worktree, publication or release is performed.
+
+An operator-requested editorial follow-up swaps the opening sections: physical states/amplitudes/normalization now precede the explicit retained-state frame definition. The introduction supplies the parent space, retained sector and orthonormal state family before using their symbols; the physical-source citation moves with that introduction. All literal lemma/proof bodies, remaining sections and formal source/status are preserved. The rebuilt seven-page PDF has no layout, glyph or unresolved-reference errors; the four changed page images are inspected and the remaining three are pixel-identical to the previously inspected version. Follow-up preservation/typesetting receipts are `/private/tmp/projectkoios-frame-order.AMXYg5/`; this remains documentation-only and does not replay Lean compilation.
+
+<a id="aud-val-184"></a>
+
+## `AUD-VAL-184` — Whole-pending-tree main-integration preflight
+
+The operator authorized committing all pending work and moving subsequent work to `main`. This preflight starts from dirty branch `review/conjugate-linear-coordinate-algebra`, HEAD `ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, with fetched `origin/main` at `5dd2dca`. The remote contributes two merge commits but no source delta from the common ancestor `c210b1d81511b318f23b7438e33d2a78871f0a1c`; integration preserves both histories without rebasing or force-pushing. Earlier temporary validation directories are no longer present, so the following executions are fresh evidence, not recovery of their historical logs.
+
+Identity: Lean 4.36.0 (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), Lake `5.0.0-src+611c117`; all 219 owned Lean files retain SHA-256 `265d11b27e0fe439bd973a580581d4e7825793f5ab9896724c95cb07762509ee`. Configuration hashes remain `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` for `lean-toolchain`, `af37f36271abeccaa2d753e2b7ce5f4faf3e8855213eccd9e192ca2038833847` for `lakefile.toml`, and `fff35edf49c676528d86bf7de2b6a3f8825d2f9d751e887a3ebb4ed1ceb5b194` for `lake-manifest.json`. No dependency source, pin, toolchain, Lean declaration, proposition or proof changes during preflight.
+
+| Check | Fresh evidence and limitation |
+| --- | --- |
+| Repository-wide compilation | `LEAN_NUM_THREADS=1 lake --no-cache build` passed 2026-12-06 17:32:31Z–17:34:00Z, 9,731 jobs, with the same 23 known warnings in six previously recorded files; not a warning-clean strict build |
+| Audit and exact controls | `LEAN_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 bash scripts/audit.sh` passed 17:34:32Z–17:35:14Z, including all four Lean control files, source-only FFI targets, vendor inventory, admissions scan and named reports; reported axioms remain within `propext`, `Classical.choice`, `Quot.sound` |
+| Pin and declaration coverage | Pin inspection passed for all 12 resolved immutable revisions; coverage passed for 1,761 proved lemma/theorem rows and 1,780 unique named axiom reports |
+| Python controls | Six new ownership tests and ten vendor-integrity tests passed; the reading-consumer suite ran 17 cases with five passing and twelve explicitly skipped because existing source-reading fixtures were not supplied. Existing Ingestion/References environments were used read-only, without installs, extraction or synthetic source fixtures |
+| Dossier metadata | All 401 standalone dossiers agree with the ordered manifest and resolve to 101 unique, contiguous owning-module groups after the bounded resolver fix; no whole-compendium PDF render or new visual acceptance is claimed |
+| Source hygiene | No private source-reading directory, generated PDF/build artifact or high-confidence credential marker enters the candidate. First-party whitespace checks remain separate from the verbatim upstream SciLean license, whose existing final blank line is preserved rather than changing licensed-source hashes |
+
+The first fresh full-build attempt failed because the ignored FloatLib and LeanCert `.lake` links pointed into deleted temporary build-output directories. Only those missing output directories were recreated at their existing link targets; the links, dependency checkouts, pins and remaining populated `.lake` state were preserved. The successful retry above rebuilds the required dependency outputs locally, without a dependency update, source rematerialization or network cache download. The failed run and cache-action record remain alongside the successful run; a missing old cache is not evidence that the earlier validation did not occur.
+
+The previously recorded compendium ambiguity is repaired in the [existing builder](../architecture/python/projectkoios/formal/documents/proofs/implementation.md): explicit `Project Koios declaration ID:` markers disambiguate equal short names before incidental dossier citations are considered. The actual shared short name in this tree is `check_sound`, from `Certificate.check_sound` and `Request.check_sound`; earlier receipt prose called the collision `checkedDot_error`. No Lean API is renamed. Six isolated regression controls cover explicit ownership, duplicate and unmatched markers, legacy fallback, unique declarations and absent manifest IDs. Ownership remains source-metadata resolution, not a full Lean namespace parser or a proof of dossier fidelity.
+
+Fresh private receipts are `/private/tmp/projectkoios-main-integration.ZhtUdg/`, including the 902-file starting baseline, failed and successful builds, cache repair, audit, pin/coverage and Python logs, source preservation and dossier ownership checks. Successful full-build log SHA-256 is `cf087ea99a6df63b63fa20d1447ec02e84982dbec941da78bea0f52c3850c001`; fresh audit log SHA-256 is `9af1750efe961c9606d862441ba32c6c7c15711bd3fb0778c772fc503b3124d3`. The audit output is byte-identical to the earlier recorded audit output; the new execution timestamps identify this replay separately.
+
+Bounded author preflight outcome is `NO_BLOCKING_FINDINGS` for the requested source integration, not independent, human or scientific acceptance. The 23 existing warnings are `SAFE_TO_DEFER` for ordinary integration, not hidden or suppressed. Runtime scientific-certificate count remains zero; benchmark execution, accepted external-source reading, scientific adequacy, release and publication remain separate and are not authorized by the commit/push request.

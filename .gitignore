@@ -2,6 +2,14 @@
 *.olean
 *.ilean
 *.c
+
+# Selected vendored C sources are not generated Lean output.
+!/vendor/leanblas/c/levelone.c
+!/vendor/leanblas/c/leveltwo.c
+!/vendor/leanblas/c/levelthree.c
+!/vendor/leanblas/c/util.c
+!/vendor/scilean/C/floatarray.c
+
 *.o
 .DS_Store
 
@@ -19,3 +27,6 @@ __pycache__/
 *.toc
 /proofs/**/*.pdf
 /papers/**/*.pdf
+
+# Private, operator-requested source-reading snapshots; never publication inputs
+/.koios/source-reading/

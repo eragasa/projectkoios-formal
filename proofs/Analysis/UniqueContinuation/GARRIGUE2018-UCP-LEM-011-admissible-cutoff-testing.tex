@@ -1,0 +1,323 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/FunctionalSpaces/sobolev-first-order-sources.bib}
+\title{Admissible cutoff testing for a weak Schr\"odinger equation\\\large Continuity, density and actual local Sobolev representatives}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{GARRIGUE2018-UCP-LEM-011}\end{center}
+
+\section{What the cutoff calculation requires}
+Garrigue's corrected Lemma 2.2(i) starts with a weak H$^1_{\mathrm{loc}}$ solution and tests a
+localized equation in its energy argument. The formal obligation is not to differentiate that
+rough function classically, or to strengthen it to H$^2$. It is to justify the cutoff solution as
+an admissible weak test. This companion proves that obligation in an explicit first-order complex
+weak formulation, using continuity and density as the analytic foundation of the source method,
+not a second continuation argument.
+\footcite[\S2 Step 2, Lemma 2.2(i) and cutoff/integration-by-parts proof, pp. 5--6; corrected
+arXiv version 7]{GarrigueCorrectedDisplay}
+The source gives that calculation without a separate external citation for this testing
+prerequisite. The supporting constructions below are established analysis newly formalized here,
+not separately printed source lemmas, new mathematics, an algorithm or a rate.
+
+Use the source's mathematical kinetic convention $-\Delta$; no SI or atomic-unit calibration is
+asserted. For a finite-dimensional real inner-product space $E$ with Lebesgue volume, write
+$\Omega=B(0,1)$. The original complex function $\psi$ and actual first weak basis derivative
+representatives $G_i$ are L$^2$ on every compact subset of $\Omega$. There is no global L$^2$ or
+H$^1$ premise on $\psi$, and its values outside $\Omega$ may be arbitrary.
+Ordinary first derivative identities use the native real compact-test distributions, with
+complex output. For the equation itself we explicitly choose the usual complex first-order
+compact-test convention stated in Section~\ref{sec:source}; we do not claim an already proved
+equivalence with every alternate second-order ordinary-distribution encoding.
+
+The proof uses native Mathlib Lp, Schwartz, distribution and Bessel carriers. Set
+$P:H^1(E;\mathbb C)\to L^2(E;\mathbb C)$ and
+$D_m^{(2)}:H^1\to L^2$ for the previously proved continuous original-function and first weak
+derivative realizations. The native Bessel \texttt{toLp} field stores $J^1u$, not $u$.
+Those realizations have the proved distribution identities $Pu=u$ and $D_m^{(2)}u=D_mu$.
+Their construction and actual Bessel-norm smooth density were proved in the earlier
+\texttt{ANALYSIS-DENSITY-LEM-009} companion; they are not inferred from ambient L$^2$ density.
+\footcite[\texttt{Analysis/FunctionalSpaces/BesselPotentialSpace.lean}, native carrier;
+\texttt{Analysis/Distribution/Sobolev.lean}, native weak regularity and derivative loss.
+The local realization/density API is recorded in \texttt{AUD-SRC-041}, not claimed upstream]{MathlibSobolevDisplay}
+
+\section{Actual weak multiplication identities}
+For these first two lemmas, the complete complex inner-product codomain may be any $F$.
+Let $M_g:H^1(E;F)\to H^1(E;F)$ be the already constructed continuous multiplication map for
+$g\in\mathcal S(E;\mathbb C)$.
+
+\begin{lemma}[Original-function product]
+For $u\in H^1(E;F)$,
+\[
+ P(M_gu)(x)=g(x)Pu(x)\quad\text{a.e.}
+\]
+\end{lemma}
+\begin{proof}
+Schwartz $g$ is bounded, so native L$^\infty$-by-L$^2$ multiplication constructs an actual
+L$^2$ class $w=gPu$. Its native distribution is the transposed multiplication of the distribution
+of $Pu$ by $g$. The proved realization and multiplier identities therefore give
+$w=g u=M_gu=P(M_gu)$ in distributions. The native L$^2$ embedding into tempered distributions is
+injective, hence these L$^2$ classes are equal. Native a.e. representatives for Lp multiplication
+and for the Schwartz L$^\infty$ class give the displayed formula. This is
+\texttt{ANALYSIS-DENSITY-LEM-013}; compact support of $g$ is not required.
+\footcite[\texttt{MeasureTheory/Function/Holder.lean}, actual Lp product and
+\texttt{Lp.coeFn\_lpSMul}; \texttt{Analysis/Distribution/TemperedDistribution.lean},
+\texttt{Lp.toTemperedDistribution\_smul\_eq} and injective Lp distribution embedding]{MathlibSobolevDisplay}
+\end{proof}
+
+\begin{lemma}[Actual weak Leibniz rule]
+For each real direction $m$,
+\[
+ D_m^{(2)}(M_gu)=gD_m^{(2)}u+(D_mg)Pu\quad\text{a.e.}
+\]
+\end{lemma}
+\begin{proof}
+Both products on the right are actual L$^2$ classes, because $g$ and $D_mg$ are bounded Schwartz
+functions. The earlier arbitrary-tempered-input Leibniz rule gives
+$D_m(gu)=gD_mu+(D_mg)u$ without any differentiability premise on $u$. Apply the realization
+identities and native Lp multiplication-to-distribution compatibility to identify the distribution
+of the right-hand L$^2$ sum with that of $D_m^{(2)}(M_gu)$. Injectivity identifies the classes;
+a.e. Lp addition and multiplication give the formula. This is
+\texttt{ANALYSIS-DENSITY-LEM-014}. The product is bilinear, with no conjugation; only $g$ is
+classically smooth.
+\end{proof}
+
+\section{Continuity of the actual weak residual}
+For this section take complex-valued functions, finitely many directions $b_i$, and real constants
+$a,c$. They need not satisfy sign or smallness conditions. Suppose $W:E\to\mathbb C$ is a.e.
+strongly measurable and every compactly supported complex Schwartz $f$ has an actually integrable
+weighted squared norm and the bound
+\begin{equation}\label{eq:globalform}
+ \int_E|W||f|^2\le a\sum_i\|D_{b_i}f\|_2^2+c\|f\|_2^2.
+\end{equation}
+The existing nonnegative form closure proves actual weighted integrability for all H$^1$ inputs,
+with the same bound on their realizations. It also proves vanishing weighted squared-difference
+mass under H$^1$ convergence. The previously proved measure pairing lemma turns that mass
+convergence into convergence of the actual complex pairing against a fixed H$^1$ input.
+
+\begin{lemma}[Actual potential-pairing continuity]
+For fixed $u\in H^1$, every $W(Pu)\overline{Pv}$ is integrable and
+$v\mapsto\int_E W(Pu)\overline{Pv}$ is continuous on H$^1$.
+\end{lemma}
+\begin{proof}
+Form closure supplies both actual weighted masses. The weighted Cauchy--Schwarz lemma gives
+integrability and the square-root product bound. If $v_n\to v$ in H$^1$, closure applied to
+differences gives integrable $|W||P(v_n-v)|^2$ with integral tending to zero. Linearity of $P$
+and native L$^2$ a.e. subtraction transport it to $|W||P(v_n)-Pv|^2$. The proved weighted
+pairing convergence then gives the desired sequential continuity. H$^1$ is metrizable, so
+sequential continuity implies continuity. This proves \texttt{ANALYSIS-FORM-LEM-004}; no
+pointwise sequence convergence or identification of a Bessel $J^1$ field is used.
+\footcite[\texttt{Topology/Sequences.lean}, \texttt{continuous\_iff\_seqContinuous};
+\texttt{Lp.coeFn\_sub}. Weighted closure and pairing derivations are separately recorded in
+\texttt{AUD-SRC-041/043}]{MathlibSobolevDisplay}
+\end{proof}
+
+Let $L_i\in L^2(E;\mathbb C)$ be any finite family. They need not yet be the gradient of $u$.
+Define, on the existing H$^1$ carrier,
+\[
+ R(v)=\sum_i\int_E L_i\overline{D_{b_i}^{(2)}v}
+       +\int_E W(Pu)\overline{Pv}.
+\]
+This is a proof-local residual function, not a new carrier or an abstract form framework.
+
+\begin{lemma}[Integrable continuous residual]
+Every displayed kinetic and potential term is genuinely integrable, and $R$ is continuous.
+\end{lemma}
+\begin{proof}
+For each $i$, actual L$^2$ multiplication makes $L_i\overline{D_{b_i}^{(2)}v}$ integrable. With
+Mathlib's inner product conjugate-linear in its first argument,
+\[
+ \int_E L_i\overline{D_{b_i}^{(2)}v}
+   =\langle D_{b_i}^{(2)}v,L_i\rangle_{L^2}.
+\]
+The derivative realization and inner product are continuous, hence so is this function of $v$.
+The preceding lemma supplies potential integrability and continuity. Finite sums and addition
+preserve continuity. This proves \texttt{ANALYSIS-FORM-LEM-005}. The test slot is conjugated;
+no complex-linear map in that slot is asserted.
+\footcite[\texttt{MeasureTheory/Function/L2Space.lean}, \texttt{L2.inner\_def};
+\texttt{Analysis/InnerProductSpace/Basic.lean}, \texttt{RCLike.inner\_apply} and inner-product
+continuity]{MathlibSobolevDisplay}
+\end{proof}
+
+\begin{lemma}[Density extends compact-smooth equations]
+Let $S\subset E$ and $g\in\mathcal S(E;\mathbb C)$ have compact topological support inside $S$.
+Suppose the compact-smooth equation $R(f)=0$ holds for every compactly supported Schwartz $f$
+whose topological support lies in $S$, interpreting its realizations as the usual smooth
+functions and derivatives. Then $R(M_gv)=0$ for every $v\in H^1$.
+\end{lemma}
+\begin{proof}
+The composite $R\circ M_g$ is continuous by the preceding lemma and continuous H$^1$ multiplication.
+The previously proved Schwartz-to-H$^1$ embedding has dense range in the actual Bessel norm.
+For every Schwartz $f$, the product $gf$ is Schwartz, compactly supported, with
+$\operatorname{tsupp}(gf)\subset\operatorname{tsupp}g\subset S$. Multiplication intertwines the
+Schwartz embedding with $M_g$. The smooth realization identities identify the original-function
+and weak-derivative L$^2$ classes with the smooth function and its derivatives, a.e.; integration
+respects those identities. Thus $R(M_gf)=R(gf)=0$ on the dense image. Native continuous-function
+extension from a dense set gives $R\circ M_g=0$ everywhere. This proves
+\texttt{ANALYSIS-FORM-LEM-006}. Residual continuity, actual integrability and density have been
+proved, not inserted as endpoint hypotheses; the supplied starting equation is only on smooth tests.
+\footcite[Native \texttt{Continuous.ext\_on}; \texttt{SchwartzSpace/CompactSupport.lean}
+supplies the native smooth-support ingredient used in the earlier Bessel-density construction.
+The actual Bessel embedding/density and multiplication API is local, documented in \texttt{AUD-SRC-041}]{MathlibSobolevDisplay}
+\end{proof}
+
+\section{Local cutoffs and weak derivative realizations}
+\begin{lemma}[Auxiliary cutoff inside a ball]
+If $K\subset B(a,R)$ is compact and $R>0$, there is a real Schwartz $\chi$ with compact topological
+support inside $B(a,R)$, values in $[0,1]$, and $\chi=1$ on a neighborhood of each point of $K$.
+\end{lemma}
+\begin{proof}
+In a finite-dimensional real space, native proper-space compactness gives
+$0<\rho<R$ with $K\subset B(a,\rho)$. Take the native smooth bump centered at $a$, with inner
+radius $\rho$ and outer radius $(\rho+R)/2$. Its topological support is the \emph{closed} outer
+ball, contained strictly in $B(a,R)$ because the outer radius is less than $R$. It is one on the
+inner closed ball and hence near every point of $K$, and has values in $[0,1]$. Compact support
+and smoothness give the native real Schwartz function. This proves
+\texttt{ANALYSIS-CUTOFF-LEM-002}, including the empty compact set and zero dimension. It is an
+auxiliary qualitative cutoff; no radius-uniform derivative bound for it is claimed or needed.
+\footcite[\texttt{Topology/MetricSpace/ProperSpace/Lemmas.lean},
+\texttt{exists\_pos\_lt\_subset\_ball}; \texttt{Analysis/Calculus/BumpFunction/Basic.lean},
+\texttt{ContDiffBump.tsupport\_eq}, \texttt{eventuallyEq\_one\_of\_mem\_ball}]{MathlibSobolevDisplay}
+\end{proof}
+
+Let now $\Omega\subset E$ be open, $(b_i)$ a finite real orthonormal basis, and $\psi,G_i$ be
+actual compact-locally L$^2$ functions on $\Omega$, with ordinary first weak identities
+$D_{b_i}\operatorname{ofFun}_\Omega\psi=\operatorname{ofFun}_\Omega G_i$.
+
+\begin{lemma}[Actual cutoff H\texorpdfstring{$^1$}{1} carrier from basis witnesses]
+For real Schwartz $\eta$ compactly supported inside $\Omega$, there is $v\in H^1$ with
+\[
+ Pv=\eta\psi,\qquad D_{b_i}^{(2)}v=\eta G_i+(D_{b_i}\eta)\psi\quad\text{a.e.}
+\]
+\end{lemma}
+\begin{proof}
+The earlier compact-product lemma gives global L$^2$ of $\eta\psi$, $\eta G_i$ and
+$(D_{b_i}\eta)\psi$. Indeed the derivative cutoff's support is contained in the original compact
+support. Let $v_0$ and $w_i$ be their actual L$^2$ class realizations, with their native a.e.
+identities. The guarded local-to-global test calculation already proved in
+\texttt{ANALYSIS-LOCAL-LEM-022} gives the ordinary global derivative equality for these classes.
+The real/imaginary compact-test reflection of \texttt{LEM-021} turns it into
+$D_{b_i}v_0=w_i$ in tempered distributions. Consequently $v_0$ and all first basis derivatives
+have actual L$^2$ representatives. The existing first-order characterization
+\texttt{ANALYSIS-SOBOLEV-LEM-007} gives $v_0\in H^1$ without H$^2$.
+Bundle its native Bessel element $v$. Injectivity of the L$^2$ distribution embedding identifies
+$Pv=v_0$ and $D_{b_i}^{(2)}v=w_i$. Transporting their a.e. function identities proves the formulas.
+This is \texttt{ANALYSIS-LOCAL-LEM-024}; only basis witnesses are needed, and the function outside
+$\Omega$ need not be measurable or globally L$^2$.
+\end{proof}
+
+\section{The source cutoff test}\label{sec:source}
+Take $\Omega=B_1$, $\psi,G_i$ and their weak derivative identities as above. Assume $V$ is
+locally L$^1$ and has the source compact-test bound
+\[
+ \int_{B_1}|V||f|^2\le a\sum_i\|D_{b_i}f\|_2^2+c\|f\|_2^2
+ \quad(f\in\mathcal S(E;\mathbb C)\text{ compactly supported}).
+\]
+Our exact starting weak-equation convention is
+\begin{equation}\label{eq:initialweak}
+ \sum_i\int_E G_i\overline{D_{b_i}f}+\int_E V\psi\overline f=0
+ \quad\text{for compact smooth complex }f\text{ with }\operatorname{tsupp}f\subset B_1.
+\end{equation}
+This is the first-order equation for source kinetic $-\Delta$. It is not an assumed identity on
+rough H$^1$ tests. Actual integrability for the tests used below is obtained by localization and
+form closure, so totalized integrals do not justify the passage. The potential may be complex
+for this norm-controlled supporting argument; no generalization of the entire source theorem
+is asserted. The source's $a<1,c>0$ are reserved for later absorption.
+
+\begin{lemma}[Admissible cutoff solution]
+For every real Schwartz $\eta$ compactly supported strictly in $B_1$, there is $t\in H^1$ with
+\[
+ Pt=\eta^2\psi,\qquad
+ D_{b_i}^{(2)}t=\eta^2G_i+2\eta(D_{b_i}\eta)\psi\quad\text{a.e.},
+\]
+such that every $G_i\overline{D_{b_i}^{(2)}t}$ and $V\psi\overline{Pt}$ is genuinely integrable and
+\[
+ \sum_i\int_E G_i\overline{D_{b_i}^{(2)}t}+\int_E V\psi\overline{Pt}=0.
+\]
+\end{lemma}
+\begin{proof}
+Put $K=\operatorname{tsupp}\eta$, compact and contained in $B_1$. Choose the preceding auxiliary
+$\chi=1$ near $K$, compactly supported in $B_1$. The local realization lemma constructs
+$u,v\in H^1$ with
+\[
+ Pu=\chi\psi,\qquad Pv=\eta\psi,\qquad
+ D_{b_i}^{(2)}v=\eta G_i+(D_{b_i}\eta)\psi\quad\text{a.e.}
+\]
+Also let $L_i$ be the actual global L$^2$ class of $\chi G_i$, obtained by the compact-product
+lemma. We do \emph{not} assert $L_i=D_{b_i}^{(2)}u$ everywhere, or that $\chi\psi$ solves a
+global homogeneous equation; only equality with the original local coefficients on the common
+test supports will be used.
+
+Set $W=\mathbf1_{B_1}V$. It is a.e. strongly measurable. For compact smooth $f$, local L$^1$ of
+$V$ on the compact closed unit ball, multiplied by continuous bounded $|f|^2$, gives actual
+integrability of $\mathbf1_{B_1}|V||f|^2=|W||f|^2$. Indicator integration turns the supplied
+source bound into \eqref{eq:globalform}, with the same $a,c,b_i$. Thus all residual integrability
+and continuity statements above apply to $L_i,W,u$.
+
+For every compact smooth $f$ with support in $K$, its derivative supports are also in $K$.
+On $K$, $\chi=1$ and $W=V$; outside $K$, $f$ and its first derivatives vanish. The a.e. identities
+for $L_i$ and $Pu$ therefore give
+\[
+ \int_E L_i\overline{D_{b_i}f}=\int_E G_i\overline{D_{b_i}f},\qquad
+ \int_E W(Pu)\overline f=\int_E V\psi\overline f.
+\]
+Their actual integrability also transfers from the already integrable global residual terms,
+using the smooth realization identities. Equation~\eqref{eq:initialweak} consequently says that
+this localized continuous residual vanishes on every such smooth test.
+
+Let $g$ be the complex Schwartz embedding of the real $\eta$ and put $t=M_gv$. Its support
+multiplier lies in $K$. Density extension gives
+\begin{equation}\label{eq:localizedtest}
+ \sum_i\int_E L_i\overline{D_{b_i}^{(2)}t}+\int_E W(Pu)\overline{Pt}=0,
+\end{equation}
+with all displayed terms genuinely integrable. The a.e. product formulas give
+\[
+ Pt=\eta(\eta\psi)=\eta^2\psi,
+\]
+and, because differentiation commutes with the real-to-complex smooth embedding,
+\[
+ D_{b_i}^{(2)}t
+ =\eta\bigl(\eta G_i+(D_{b_i}\eta)\psi\bigr)+(D_{b_i}\eta)(\eta\psi)
+ =\eta^2G_i+2\eta(D_{b_i}\eta)\psi\quad\text{a.e.}
+\]
+Outside $K$, both $\eta$ and $D_{b_i}\eta$ vanish; hence $Pt$ and its weak derivative
+realizations vanish there a.e. On $K$ the coefficient identities again give $L_i=G_i$ and
+$W(Pu)=V\psi$. Every integrand in \eqref{eq:localizedtest} is therefore a.e. equal to the
+corresponding original-coefficient integrand in the conclusion. Actual integrability and
+integral values transport through these identities. This proves
+\texttt{GARRIGUE2018-UCP-LEM-011}, with no global assumption on the uncut function.
+\end{proof}
+
+\appendix
+\section{Source scope, placement and evidence}
+The already constructed radius-uniform source cutoffs have compact topological support strictly
+inside $B_1$ for $0<r\le1/2$, including the endpoint. Each therefore satisfies the last lemma's
+cutoff premises. The auxiliary $\chi$ adds no radius-dependent constant to an estimate here:
+this milestone proves an exact identity, not an energy inequality. The sesquilinear test
+$\eta^2\psi$ corresponds to the source's bilinear test $\eta^2\overline\psi$.
+
+Generic work extends the existing Mathlib-shaped Bessel, Sobolev-form, local-Sobolev and
+Schwartz compact-support staging subjects, with unchanged semantic namespaces and native
+carriers; the actual outside consumer is Garrigue. There are eight new supporting Lean lemmas,
+not new definitions or scientific assumptions. Precise targets and source distinctions are in
+\texttt{AUD-SRC-045}; targeted compilation, named standard-axiom reports, admission checks,
+boundary controls, preservation and rendering are in \texttt{AUD-VAL-150--152}.
+
+Compatibility with an alternate second-order ordinary real-test Schr\"odinger encoding remains
+separate: the present source statement starts from the explicit first-order complex compact-test
+equation and actual ordinary first derivative identities. The subsequent companion under
+\texttt{GARRIGUE2018-UCP-LEM-012} and \texttt{AUD-SRC-048} proves actual H$^1$ Green,
+the literal half square-Laplacian correction, exact real energy, form absorption and the
+radius-uniform Caccioppoli estimate. Those are not consequences asserted by the present
+admissible-test lemma alone. The subsequent \texttt{GARRIGUE2018-UCP-LEM-014} companion
+and \texttt{AUD-SRC-049} prove the first-derivative infinite-order mass-decay consequence
+for this formulation. Proposition 2.1, Lemma 2.2(ii), corrected Carleman, UCP/nonvanishing
+and electronic HK remain further work. Historical HK1964, both HK interfaces, source versions and human/reference authority are
+unchanged. The source transcript remains an agent-proofread draft; AI-assisted kernel proofs
+and exposition are not independent expert review, novelty evidence, scientific validation or
+publication authority.
+\printbibliography
+\end{document}

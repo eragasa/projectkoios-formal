@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Distribution/distribution-sobolev-sources.bib}
+\title{The weak Laplacian product rule\\\large Schwartz localization of an arbitrary tempered distribution}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{ANALYSIS-TEMPERED-LEM-003}\end{center}
+
+\section{Mathematical setting and purpose}
+This is distributional calculus, not a physical Hamiltonian or unique-continuation result.
+Local energy arguments need product identities when the unknown function is not smooth. The
+identity proved here is valid even when the unknown is only a tempered distribution. The
+multiplier, by contrast, is a genuine Schwartz function; no rough-potential multiplication is
+being defined by a totalized formula.
+
+Let $E$ be a finite-dimensional real inner-product space, $F$ a complex normed vector space,
+and $b=(b_i)_{i\in I}$ a finite orthonormal basis of $E$. Completeness of $F$ is not required.
+Write $\mathcal S(E)$ for complex-valued Schwartz functions and $\mathcal S'(E;F)$ for the
+adopted continuous complex-linear maps from $\mathcal S(E)$ to $F$.
+For $T\in\mathcal S'(E;F)$ and $g\in\mathcal S(E)$, multiplication and weak differentiation mean
+\[
+ (gT)(\varphi)=T(g\varphi),\qquad
+ (D_mT)(\varphi)=-T(D_m\varphi),\qquad
+ \Delta T=\sum_{i\in I}D_{b_i}D_{b_i}T.
+\]
+These are the actual pinned library multiplication, transposition and Laplacian trace
+identities.\footcite[\texttt{TemperedDistribution.lean}: \texttt{smulLeftCLM},
+\texttt{lineDerivOp\_apply\_apply}, \texttt{laplacian\_eq\_sum};
+\texttt{SchwartzSpace/Deriv.lean}: Schwartz directional derivatives and Laplacian]{MathlibPinnedDisplay}
+All derivatives of $g$ remain Schwartz, so each product on the right below is defined.
+The pairing is bilinear in complex scalar multiplication; it is not the conjugate-linear
+Hilbert-space bra pairing.
+
+\section{Directional identities}
+\begin{lemma}[First directional product rule]
+For every $m\in E$, $D_m(gT)=gD_mT+(D_mg)T$.
+\end{lemma}
+\begin{proof}
+For an arbitrary Schwartz test $\varphi$, the classical product rule gives
+$D_m(g\varphi)=(D_mg)\varphi+gD_m\varphi$. Both summands are Schwartz.
+Consequently,
+\begin{align*}
+ \bigl(gD_mT+(D_mg)T\bigr)(\varphi)
+ &=-T(D_m(g\varphi))+T((D_mg)\varphi)\\
+ &=-T((D_mg)\varphi+gD_m\varphi)+T((D_mg)\varphi)\\
+ &=-T(gD_m\varphi)=D_m(gT)(\varphi).
+\end{align*}
+Equality on all tests proves the identity. No differentiability of $T$ as a classical function
+was used. This is the argument encoded by \texttt{ANALYSIS-TEMPERED-LEM-001}.
+\end{proof}
+
+\begin{lemma}[Second directional product rule]
+For every $m\in E$,
+\[
+ D_mD_m(gT)=gD_mD_mT+2(D_mg)D_mT+(D_mD_mg)T.
+\]
+\end{lemma}
+\begin{proof}
+Apply the first product rule to each summand of its own conclusion, using linearity of $D_m$:
+\begin{align*}
+ D_mD_m(gT)
+ &=D_m(gD_mT)+D_m((D_mg)T)\\
+ &=gD_mD_mT+(D_mg)D_mT+(D_mg)D_mT+(D_mD_mg)T.
+\end{align*}
+The middle summands are identical, and their sum is twice that distribution. This proves the
+formula and its exact factor two, as encoded by \texttt{ANALYSIS-TEMPERED-LEM-002}.
+\end{proof}
+
+\section{The audited Laplacian identity}
+\begin{lemma}[Weak Laplacian localization]
+For every $g\in\mathcal S(E)$ and every $T\in\mathcal S'(E;F)$,
+\[
+ \Delta(gT)=g\Delta T+
+ 2\sum_{i\in I}(D_{b_i}g)(D_{b_i}T)+(\Delta g)T.
+\]
+\end{lemma}
+\begin{proof}
+Sum the second directional identity over the finite basis:
+\begin{align*}
+ \Delta(gT)
+ &=\sum_{i\in I}\bigl(gD_{b_i}D_{b_i}T+
+      2(D_{b_i}g)D_{b_i}T+(D_{b_i}D_{b_i}g)T\bigr)\\
+ &=g\sum_{i\in I}D_{b_i}D_{b_i}T+
+   2\sum_{i\in I}(D_{b_i}g)D_{b_i}T+
+   \left(\sum_{i\in I}D_{b_i}D_{b_i}g\right)T.
+\end{align*}
+The first and last sums are precisely the distributional and Schwartz Laplacians in the same
+orthonormal basis. Linearity justifies each finite interchange. No integral or infinite series
+is interchanged. When $E$ has dimension zero, $I$ is empty, both Laplacians and the cross sum are
+zero, and the identity still holds.
+\end{proof}
+
+\section{Formal realization and limits}
+The exact checked declaration is
+\path{ProjectKoios.TemperedDistribution.laplacian_smulLeftCLM_schwartz}, in
+\path{ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/TemperedLocalization.lean}.
+The abstract multiplication notation above is the existing
+\texttt{TemperedDistribution.smulLeftCLM}; no new carrier or operation is introduced.
+A smooth compactly supported scalar cutoff can be regarded as Schwartz using the adopted
+library construction. Bounds on scaled cutoff derivatives and extensions of weak equations to
+nonsmooth test vectors remain separate estimates.
+
+\appendix
+\section{Audit and promotion boundary}
+This supporting lemma retains a \texttt{LEM} ID, even though it has a dossier.
+The named report contains only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Source and validation records are \texttt{AUD-SRC-037} and \texttt{AUD-VAL-125--127}.
+The module intentionally targets Mathlib's distribution API through a Physlib-shaped ForMathlib
+staging space; no upstream submission, acceptance or human mathematical certification is implied.
+AI assisted the derivation and exposition. Kernel checking concerns the encoded identity; this
+companion and its source-fit assessment have not received independent expert acceptance.
+\printbibliography
+\end{document}

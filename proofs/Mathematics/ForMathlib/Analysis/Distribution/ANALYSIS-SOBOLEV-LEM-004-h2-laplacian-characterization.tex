@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Distribution/distribution-sobolev-sources.bib}
+\title{Global H\texorpdfstring{$^2$}{2} from the weak Laplacian\\\large Compatibility on the adopted L\texorpdfstring{$^2$}{2} carrier}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{ANALYSIS-SOBOLEV-LEM-004}\end{center}
+
+\section{Setting and exact scope}
+Let $E$ be a finite-dimensional real inner-product space with Lebesgue volume and let $F$ be a
+complete complex inner-product space. We use the existing Bochner space $L^2(E;F)$ of a.e.
+equivalence classes and its injective embedding into tempered distributions. No pointwise
+second derivative of a chosen representative is assumed. The role of this result is to identify
+global Sobolev regularity, not to construct a physical kinetic operator or prove local elliptic
+regularity.
+
+Write $\widehat u=\mathcal Fu$ using the pinned convention for which
+\[
+ \mathcal F(\Delta u)(\xi)=-(2\pi)^2\|\xi\|^2\widehat u(\xi).
+\]
+This Fourier-symbol identity is an equality of tempered distributions, not an integral formula
+requiring an arbitrary distribution to be a function.\footcite[\texttt{FourierMultiplier.lean},
+\texttt{TemperedDistribution.laplacian\_eq\_fourierMultiplierCLM}]{MathlibPinnedDisplay}
+The Bessel operator $J^s$ has multiplier $(1+\|\xi\|^2)^{s/2}$. The adopted predicate
+$u\in H^{s,2}$ means that $J^su$ is represented by an actual $L^2$ class.
+In particular $H^{0,2}$ means L$^2$ representability.\footcite[\texttt{Sobolev.lean},
+\texttt{besselPotential}, \texttt{MemSobolev}, \texttt{memSobolev\_zero\_iff}]{MathlibPinnedDisplay}
+The bundled Bessel space's stored L$^2$ value represents $J^su$, not generally $u$ itself.
+
+\section{The normalization identity}
+\begin{lemma}[Order-two Bessel identity]
+Every tempered distribution $u$ satisfies
+\[
+ J^2u=u-c\Delta u,\qquad c=((2\pi)^2)^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+Since $2/2=1$, the symbol of $J^2$ is $1+\|\xi\|^2$. Multiplication of Schwartz tests by
+these polynomial symbols and Fourier transposition are linear, so the corresponding multiplier
+operator is the sum of the identity and the multiplier with symbol $\|\xi\|^2$.
+On the other hand, the displayed Laplacian identity shows that the multiplier of $-c\Delta$ is
+\[
+ -((2\pi)^2)^{-1}\bigl(-(2\pi)^2\|\xi\|^2\bigr)=\|\xi\|^2.
+\]
+Here $2\pi\ne0$, so the reciprocal cancellation is legitimate. The two symbols therefore agree
+on every test, proving the claimed identity. Completeness or L$^2$ membership of $u$ was not used.
+The exact coefficient is retained in \texttt{ANALYSIS-SOBOLEV-LEM-001}.
+\end{proof}
+
+\section{The characterization}
+\begin{lemma}[Global H$^2$ and the weak Laplacian]
+For $u\in L^2(E;F)$, the following are equivalent:
+\begin{enumerate}
+\item the tempered-distribution image of $u$ belongs to $H^{2,2}$;
+\item some $v\in L^2(E;F)$ represents its distributional Laplacian: $\Delta u=v$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose first that $u\in H^{2,2}$. The adopted Sobolev derivative theorem gives
+$\Delta u\in H^{2-2,2}=H^{0,2}$. Thus an actual L$^2$ representative $v$ exists by the
+order-zero characterization. This implication uses the pinned theorem, not a new proof of the
+Sobolev derivative estimate.\footcite[\texttt{Sobolev.lean}, \texttt{MemSobolev.laplacian}]{MathlibPinnedDisplay}
+
+Conversely, suppose $\Delta u=v$ for some $v\in L^2$. Because $u$ and $v$ are both actual L$^2$
+classes, $u-cv$ is also L$^2$, by closure under scalar multiplication and subtraction. Its
+embedded distribution is $u-c\Delta u=J^2u$ by the preceding lemma. This is precisely the
+existential L$^2$ witness in the definition of $u\in H^{2,2}$.
+
+Equivalently, on an arbitrary tempered distribution, the proof first establishes
+\[
+ u\in H^{2,2}\quad\Longleftrightarrow\quad
+ u\in H^{0,2}\ \text{and}\ \Delta u\in H^{0,2}.
+\]
+For its forward direction the additional order-zero membership of $u$ follows from the pinned
+order monotonicity theorem. For its reverse direction, the same subtraction of the two L$^2$
+witnesses proves the assertion. Specializing to an existing $L^2$ class makes the first
+order-zero premise automatic. Both formulations are encoded; neither omits the requirement
+that $u$ itself be L$^2$-representable.
+\end{proof}
+The argument includes $E$ of dimension zero: the Fourier symbol of the Laplacian then vanishes,
+and the same Bessel identity and proof apply without dividing by the dimension.
+
+\section{Carrier binding and nonclaims}
+The exact generic declaration is
+\path{ProjectKoios.TemperedDistribution.memSobolev_two_iff_exists_laplacian}.
+The additional binding \texttt{QM-SOBOLEV-LEM-001} unfolds Physlib's existing
+\texttt{SobolevSubmodule d 2} and applies this same result to
+\texttt{SpaceDHilbertSpace d}.\footcite[\texttt{SobolevSubmodule.lean},
+\texttt{mem\_sobolevSubmodule\_iff}]{PhyslibPinnedDisplay}
+No new Hilbert space, Sobolev quotient or differential operator is defined.
+In particular this is not an identification of Physlib's Schwartz-core momentum-square operator
+with the full weak Laplacian. An actual partial operator with H$^2$ domain, its scaling and
+self-adjointness require their own constructions and proofs. Local H$^2$, singular-potential
+regularity, fractional Sobolev estimates and UCP also remain separate.
+
+\appendix
+\section{Audit and intended promotion}
+The support chain has IDs \texttt{ANALYSIS-SOBOLEV-LEM-001--004}. Named reports use only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; no regularity conclusion is
+an added premise. See \texttt{AUD-SRC-037} and \texttt{AUD-VAL-125--127}.
+The generic source intentionally targets Mathlib's existing Sobolev file; the carrier binding
+targets Physlib's existing Sobolev-submodule file. These are local promotion candidates, not
+accepted contributions. AI assisted proof development and exposition. Compilation and this
+companion do not constitute independent expert or scientific acceptance.
+\printbibliography
+\end{document}

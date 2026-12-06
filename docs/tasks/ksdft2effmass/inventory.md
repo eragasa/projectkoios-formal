@@ -2,6 +2,8 @@
 
 This inventory identifies reusable exact mathematics near KSD calculations. It does not verify a calculation, runtime, artifact, numerical result, or scientific interpretation.
 
+For the current checkout's actual 25 calculation packages, numerical obligations and native Mathlib/Physlib/PhyslibAlpha bindings, use the [calculation numerics worklist](calculations/index.md). Historical family paths and snapshots below are preserved, not silently treated as the current directory inventory.
+
 ## Owner inspection
 
 The inventory used one read-only dirty worktree.
@@ -28,7 +30,7 @@ A later read-only inspection broadened the inventory from calculation documents 
 - Whole-worktree status count: 112
 - Access: read-only
 
-The specifically inspected implementation paths were clean relative to that commit, but the checkout as a whole was not clean. The immutable blob hashes and path-level scope are recorded in [`AUD-SRC-028`](audit/source-owner-repositories.md#aud-src-028). This inspection supports backlog discovery only: it does not authenticate dirty sibling files, runtime arrays, external artifacts, or source-specific theorem applicability.
+The specifically inspected implementation paths were clean relative to that commit, but the checkout as a whole was not clean. The immutable blob hashes and path-level scope are recorded in [`AUD-SRC-028`](../../audit/source-owner-repositories.md#aud-src-028). This inspection supports backlog discovery only: it does not authenticate dirty sibling files, runtime arrays, external artifacts, or source-specific theorem applicability.
 
 ## Historical Formal state
 

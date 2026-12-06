@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Analysis/UniqueContinuation/garrigue-sources.bib}
+\title{Infinite-order decay of first weak derivatives\\\large The final implication in Garrigue's local energy argument}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{GARRIGUE2018-UCP-LEM-014}\end{center}
+
+\section{Why the energy loss does not destroy infinite order}
+Garrigue's local gradient-energy estimate loses two powers of the radius. Infinite-order
+mass decay supplies arbitrarily many powers, so that fixed loss can be paid in advance.
+This is the final implication in corrected arXiv version 7, \S2 Step 2, Lemma 2.2(i),
+whose proof ends on page 6.
+\footcite[Lemma 2.2(i), statement pp. 5--6, proof p. 6; corrected arXiv version 7]{GarrigueCorrectedDisplay}
+The source displays the input exponent as $k$ and obtains $k-2$; for a prescribed output
+exponent $q\geq0$, the formal proof takes input exponent $q+2$. This is the same argument,
+not another unique-continuation proof.
+
+In a configuration-space application the two integrals below represent local wavefunction
+mass and the corresponding quadratic gradient contribution to kinetic energy. No physical
+state, normalization, potential class, particle sector or density-to-potential conclusion is
+bound here. The result is a local analytic consequence for actual weak representatives.
+
+Let $E$ be a finite-dimensional real inner-product space with its canonical Lebesgue volume,
+and let $(b_i)_{i\in I}$ be a finite orthonormal basis. The empty basis is allowed. Put
+$B_r=B(0,r)$. Let $\psi:E\to\mathbb C$ and $G_i:E\to\mathbb C$ be $L^2$ on each compact
+subset of $B_1$, with ordinary distributional derivative identities
+$D_{b_i}\operatorname{ofFun}\psi=\operatorname{ofFun}G_i$ on $B_1$. Compact-local $L^2$
+supplies the local integrability needed for these actual distributions; their totalized
+constructors are not used to erase nonintegrable coefficients.
+
+Let $V$ be locally integrable on the ambient space. Assume the same compact-smooth-test
+form bound and the same first-order complex weak equation as in the energy companion:
+\begin{align}
+ \int_{B_1}|V||f|^2&\leq a\sum_i\|D_{b_i}f\|_2^2+c\|f\|_2^2,
+   &&f\in C_c^\infty(E;\mathbb C),\label{eq:form}\\
+ \sum_i\int_E G_i\overline{D_{b_i}f}+\int_E V\psi\overline f&=0,
+   &&\operatorname{tsupport}f\subset B_1.\label{eq:weak}
+\end{align}
+Here $a<1,c>0$, and actual mass integrability $|\psi|^2\in L^1(B_1)$ is explicit.
+The original $\psi$ is not assumed globally $L^2$, globally $H^1$, $H^2$, or classically
+differentiable. Values outside $B_1$ can be arbitrary, even nonmeasurable. Complex potentials
+are allowed only in these norm-controlled supporting statements; no extension of the whole
+source UCP theorem is asserted.
+
+\section{The proved estimate and the decay implication}
+Define the actual local masses
+\[
+ M(r)=\int_{B_r}|\psi|^2,\qquad
+ A(r)=\sum_i\int_{B_r}|G_i|^2.
+\]
+The already proved \texttt{GARRIGUE2018-UCP-LEM-013} gives $K>0$, independent of $r$, such that
+for every $0<r\leq1/2$ each gradient integrand is integrable on $B_r$ and
+\begin{equation}
+ A(r)\leq Kr^{-2}M(2r).\label{eq:caccioppoli}
+\end{equation}
+Its complete companion proves the admissible weak test, Green correction, literal
+half-square-Laplacian energy identity and absorption; these are not assumed endpoints in
+place of those proofs. The B1 integrability guard supplies finite $M(2r)$ even at $r=1/2$.
+A bound on a totalized real integral alone would not supply that finiteness.
+
+\begin{lemma}[First-derivative infinite-order mass decay]
+In the preceding setting, suppose that for every real $s\geq0$ there is $B_s>0$ with
+\begin{equation}
+ M(t)\leq B_s t^s\qquad(0<t\leq1).\label{eq:flat}
+\end{equation}
+Then for every real $q\geq0$ there is $C_q>0$, chosen before the radius, such that every
+$|G_i|^2$ is integrable on $B_r$ and
+\[
+ A(r)\leq C_q r^q\qquad(0<r\leq1/2).
+\]
+One may take $C_q=K B_{q+2}2^{q+2}$.
+\end{lemma}
+\begin{proof}
+First fix the positive uniform constant $K$ in \eqref{eq:caccioppoli}. Let $q\geq0$ be
+arbitrary. Then $q+2\geq0$, so \eqref{eq:flat} provides a positive constant $B_{q+2}$,
+independent of its radius variable. Define
+\[
+ C_q=K B_{q+2}2^{q+2}>0.
+\]
+Only now choose $0<r\leq1/2$. The enlarged radius obeys $0<2r\leq1$, so the original decay
+bound applies there. Multiplication by the nonnegative number $Kr^{-2}$ preserves its
+inequality. Thus
+\begin{align*}
+ A(r)&\leq Kr^{-2}M(2r)\\
+     &\leq Kr^{-2} B_{q+2}(2r)^{q+2}\\
+     &=K B_{q+2}2^{q+2}r^{-2}r^{q+2}\\
+     &=K B_{q+2}2^{q+2}r^q=C_qr^q.
+\end{align*}
+For the last two equalities, positivity of $r$ permits
+$(2r)^{q+2}=2^{q+2}r^{q+2}$ and $r^{q+2}=r^q r^2$, followed by cancellation of $r^2$.
+These are native real-power identities, valid for real $q$, not just natural orders.
+\footcite[\texttt{Analysis/SpecialFunctions/Pow/Real.lean},
+\texttt{Real.mul\_rpow}, \texttt{Real.rpow\_add}, \texttt{Real.rpow\_two} and
+\texttt{Real.rpow\_pos\_of\_pos}; pinned byte identity in \texttt{AUD-SRC-049}]{MathlibEnergyDisplay}
+The integrability conclusions are retained from \eqref{eq:caccioppoli}, not inferred from
+an unguarded inequality of totalized integrals. This proves
+\texttt{GARRIGUE2018-UCP-LEM-014}. Order zero, noninteger orders and the endpoint $r=1/2$
+require no exceptional argument. With an empty basis the sum is zero, and the same positive
+constant construction remains valid.
+\end{proof}
+
+\appendix
+\section{Local meaning, evidence and unfinished work}
+The conclusion is infinite-order mass decay on a fixed half-unit neighborhood of the origin.
+That is the local vanishing conclusion in Lemma 2.2(i); it is not a claim that the original
+uncut derivative has finite mass on all of $B_1$. The original mass hypothesis is written
+explicitly for the ordinary local function. When that function is already an actual global
+$L^2$ class, the formula agrees with the existing \texttt{HasInfiniteOrderZero} predicate.
+Neither that predicate nor any native Schwartz, distribution, Sobolev or physical carrier
+is redefined. No global regularity premise is added merely to fit it.
+
+All three pinned libraries were searched before this ingredient. Native Mathlib real-power
+algebra suffices; Physlib's Sobolev submodule is compatible carrier infrastructure, not the
+rough-local decay result. Inspected Alpha classical Green and hyperbolic-energy APIs have
+stronger or different hypotheses and are not substituted. Exact revisions, candidate hashes,
+source assumptions and fit limits are in \texttt{AUD-SRC-049}; affected compilation, named
+axioms, controls, preservation and bounded renders are in \texttt{AUD-VAL-158--160}.
+
+This closes the first-derivative mass-decay conclusion for the explicit first-order weak
+formulation used here. Compatibility with an alternate second-order ordinary real-test
+encoding is still unproved. Proposition 2.1's density-point/Sobolev/dyadic assembly, Lemma
+2.2(ii), the corrected Carleman chain, propagation, UCP/nonvanishing and concrete electronic
+HK remain further work. The historical strict HK1964 argument, both reusable HK interfaces
+and the already proved abstract strict-state equality for equal densities are unchanged.
+AI-assisted kernel proofs and this exposition are not independent expert review, human
+source/transcript acceptance, scientific validation, publication authority or novelty evidence.
+\printbibliography
+\end{document}

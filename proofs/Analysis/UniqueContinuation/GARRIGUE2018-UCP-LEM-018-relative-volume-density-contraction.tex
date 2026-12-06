@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Analysis/UniqueContinuation/garrigue-sources.bib}
+\title{Volume normalization and a fixed density point\\\large From zero-set mass comparison to arbitrarily small mass doubling}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{GARRIGUE2018-UCP-LEM-018/019}\end{center}
+
+\section{The selected source mechanism and the remaining gap}
+The positive-measure reduction in corrected Garrigue v7 refers to the proof of de
+Figueiredo--Gossez Proposition 3. That proof fixes one density point, makes the relative
+complement measure small, obtains a small doubled-radius mass coefficient, and only then
+iterates over finitely many scales.\footcites[\S2 Step 1, Proposition 2.1, p. 5]{GarrigueCorrectedDisplay}
+[Proposition 3 proof p. 344, especially (10); the subsequent iteration continues pp. 344--345]{DeFigueiredoGossezEnergyDisplay}
+The comparison argument is real and $N\geq3$. Here the critical PDE assembly is explicitly
+$n>2$, while the supporting density statements also allow zero dimension.
+
+The preceding complete energy--Sobolev--H\"older companion proves, under its actual weak local
+hypotheses, a positive $K$ before the zero set and radius, such that
+\begin{equation}
+ M(r)\leq K\operatorname{vol}(B_r\setminus Z)^{2/n}r^{-2}M(2r),
+ \qquad 0<r\leq\tfrac12,\qquad M(t)=\int_{B_t}|\psi|^2.\label{eq:absolute}
+\end{equation}
+This is \texttt{GARRIGUE2018-UCP-LEM-017}, not an assumed endpoint. It was proved by applying
+actual H$^1$ Sobolev to the same actual cutoff state produced by exact weak energy.
+The signed correction cancels without $L\geq0$ or $a\geq0$.
+The direct energy source remains Garrigue's Lemma 2.2(i), proof p. 6, with fixed $a<1$.
+\footcite[\S2 Step 2, Lemma 2.2(i), proof p. 6]{GarrigueCorrectedDisplay}
+The small complement threshold below is not a replacement of $a$ by an arbitrarily small
+potential-form coefficient.
+
+This companion proves volume normalization, native selection of a fixed density point, and
+arbitrarily small mass doubling at a supplied origin density point. It does \emph{not} prove
+translation of the PDE/form data to the selected point, finite dyadic decay, Proposition 2.1,
+unique continuation or a physical electronic HK binding.
+
+\section{Haar scaling with an open-ball complement majorant}
+Let $E$ be a finite-dimensional real normed space, $\mu$ a Haar measure, and write
+$C_r(x)=\overline B(x,r)$. All these closed balls are compact and have finite measure.
+When a measure is used as a real number below, it is its native real conversion, and the
+needed finiteness guard is established first.
+
+\begin{lemma}[Critical volume-factor cancellation]
+Suppose $n=\dim_{\mathbb R}E>0$, $r>0$, $\varepsilon\geq0$, and
+\[
+ \mu(C_r(x)\setminus Z)\leq\varepsilon\mu(C_r(x)).
+\]
+Then
+\[
+ \mu(B(x,r)\setminus Z)^{2/n}r^{-2}
+ \leq\mu(C_1(0))^{2/n}\varepsilon^{2/n}.
+\]
+\end{lemma}
+\begin{proof}
+No measurability of $Z$ or equality of open and closed balls or their boundaries is assumed.
+The open complement is a subset of the closed complement. The latter lies in a finite-measure
+compact closed ball, so its measure is finite. Thus real conversion preserves this comparison.
+Native Haar scaling gives the exact real equality\footcite[
+\texttt{Measure.addHaar\_real\_closedBall'}, compact-ball finiteness,
+\texttt{ENNReal.toReal\_mono} and guarded real-power identities; exact pinned declarations/hashes
+in \texttt{AUD-SRC-052}]{MathlibDensityVolumeDisplay}
+\[
+ \mu(C_r(x))=r^n\mu(C_1(0)).
+\]
+Let $p=2/n>0$ and $\nu=\mu(C_1(0))\geq0$. The supplied bound and monotonicity of nonnegative
+real powers imply
+\[
+ \mu(B(x,r)\setminus Z)^p r^{-2}
+ \leq(\varepsilon r^n\nu)^p r^{-2}
+ =\varepsilon^p\nu^p r^{np}r^{-2}
+ =\nu^p\varepsilon^p.
+\]
+Each product-power identity has a nonnegative base; $np=2$ uses $n>0$, and radius cancellation
+uses $r>0$. This also covers $\varepsilon=0$, without division by the threshold or a set measure.
+There is no unsupported boundary identification. This is \texttt{ANALYSIS-VOLUME-LEM-001}.
+\end{proof}
+
+\section{Selecting one point before all thresholds}
+\begin{lemma}[One fixed native density point]
+For any measurable $Z$ with $\mu(Z)\ne0$, there exists one $x\in Z$ such that
+\begin{equation}
+ \frac{\mu(Z\cap C_r(x))}{\mu(C_r(x))}\longrightarrow1
+ \quad\text{as }r\longrightarrow0^+.\label{eq:density}
+\end{equation}
+The set may have infinite measure. Zero dimension is allowed. No function-value statement
+is included.
+\end{lemma}
+\begin{proof}
+In a finite-dimensional real normed Haar space, the native instances give uniform local
+doubling, second countability and local finiteness. Native Lebesgue density therefore gives
+its closed-ball ratio conclusion for almost every $x$ under $\mu|_Z$.
+\footcite[\texttt{IsUnifLocDoublingMeasure.ae\_tendsto\_measure\_inter\_div},
+Haar doubling from \texttt{EqHaar.lean}, and restricted-measure nonzero/a.e. membership;
+\texttt{AUD-SRC-052}]{MathlibDensityVolumeDisplay}
+Because $\mu(Z)\ne0$, the restricted measure is nonzero, so its a.e. filter is nontrivial.
+Intersect the native density event with a.e. membership in the measurable set $Z$, and extract
+one point $x$ satisfying both. No finiteness of $\mu(Z)$ was used.
+
+The native density theorem permits moving centers and arbitrary shrinking positive radii.
+Specialize its fixed factor to one, its centers to the constant $x$, and its radius function
+to the identity as $r\to0^+$. Eventually $r>0$ and $x\in C_r(x)$, so its center-membership
+premise holds. The resulting conclusion is exactly \eqref{eq:density}. The point was selected
+once, before all later thresholds and scales. This proves \texttt{ANALYSIS-DENSITYPOINT-LEM-001}.
+An a.e. zero-set premise on a separate function would not imply a pointwise zero value at this point.
+\end{proof}
+
+\begin{lemma}[A threshold has a uniform positive radius]
+At a fixed point satisfying \eqref{eq:density}, for every $\varepsilon>0$ there exists
+$0<\rho\leq1/2$ such that, for every $0<r\leq\rho$,
+\[
+ \mu(C_r(x)\setminus Z)\leq\varepsilon\mu(C_r(x)).
+\]
+The measures in this inequality are actual finite real values, and the ball measure is positive.
+Zero dimension is included.
+\end{lemma}
+\begin{proof}
+Real conversion is continuous at the extended-real value one. Apply it to the supplied density
+limit and use the native real-conversion formula for division, obtaining
+\[
+ \frac{\mu(Z\cap C_r(x))}{\mu(C_r(x))}\longrightarrow1
+ \quad\text{in real values}.
+\]
+Hence the displayed real ratio exceeds $1-\varepsilon$ throughout a sufficiently small right
+neighborhood of zero. Native right-neighborhood interval extraction supplies $\delta>0$ for
+which this holds for every $0<r\leq\delta$. Set $\rho=\min(\delta,1/2)>0$.
+\footcite[Continuous \texttt{ENNReal.toReal} at one and
+\texttt{mem\_nhdsGT\_iff\_exists\_Ioc\_subset}; \texttt{AUD-SRC-052}]{MathlibDensityVolumeDisplay}
+
+Now fix $0<r\leq\rho$. Its closed-ball measure is strictly positive by the Haar open-positive
+property and the contained open ball, and is finite by compactness. Its intersection with $Z$
+and its complement are finite by monotonicity. Measurability of $Z$ gives the exact guarded
+real decomposition
+\[
+ \mu(Z\cap C_r(x))+\mu(C_r(x)\setminus Z)=\mu(C_r(x)).
+\]
+Multiplying the strict ratio bound by the positive denominator and substituting this equality
+yields $\mu(C_r(x)\setminus Z)<\varepsilon\mu(C_r(x))$, hence the requested weak inequality.
+No zero denominator or infinite measure was canceled. This proves
+\texttt{ANALYSIS-DENSITYPOINT-LEM-002}; its elementary bridge does not need an additional Borel
+premise once measurability, Haar data and the density limit are supplied.
+\end{proof}
+
+\section{The relative mass coefficient for the actual weak local solution}
+Return to a finite-dimensional real inner-product domain, canonical volume, a finite
+orthonormal basis $(b_i)$, and ordinary local $\psi,G_i:E\to\mathbb C$. On each compact subset
+of $B_1$, these functions are actually $L^2$, with ordinary first weak derivative identities
+$D_i\psi=G_i$. For locally integrable complex $V$, assume
+\[
+ \int_{B_1}|V||f|^2\leq a\sum_i\|D_i f\|_2^2+c\|f\|_2^2
+ \quad(f\in C_c^\infty(E;\mathbb C)),
+\]
+and the explicit first-order compact-smooth complex weak equation
+\[
+ \sum_i\int_E G_i\overline{D_i f}+\int_E V\psi\overline f=0,
+ \qquad \operatorname{tsupport}f\subseteq B_1.
+\]
+Keep $a<1,c>0$ and actual $|\psi|^2\in L^1(B_1)$, including the endpoint $2r=1$.
+Assume $n>2$ and positive finite critical $q$ with $1/q=1/2-1/n$. The original function need
+not be globally measurable or in global $L^2/H^1/H^2$, and has no imposed zero boundary trace.
+Complex potentials are allowed here only for these norm-controlled supporting statements,
+not as a claimed generalization of the entire source UCP theorem.
+
+\begin{lemma}[Uniform relative-volume mass comparison]
+There is $C>0$, chosen before $Z$, $\varepsilon$ and $r$, such that measurable $Z$ with
+$\psi=0$ a.e. on $Z$, $\varepsilon\geq0$, $0<r\leq1/2$, and
+$\operatorname{vol}(C_r(0)\setminus Z)\leq\varepsilon\operatorname{vol}(C_r(0))$ imply
+\[
+ M(r)\leq C\varepsilon^{2/n}M(2r).
+\]
+Actual inner mass integrability is returned. One may take
+$C=K\operatorname{vol}(C_1(0))^{2/n}$ with the proved $K$ from \eqref{eq:absolute}.
+\end{lemma}
+\begin{proof}
+Select the proved uniform $K>0$ in \eqref{eq:absolute}. The unit closed ball has finite and
+strictly positive volume, so $C=K\operatorname{vol}(C_1(0))^{2/n}>0$. Only then fix the zero set,
+threshold and radius. The volume-factor lemma applies because $n>2$ implies $n>0$.
+Multiplying its inequality by the nonnegative $K M(2r)$ and using \eqref{eq:absolute} gives
+\[
+ M(r)\leq K\bigl(\operatorname{vol}(B_r\setminus Z)^{2/n}r^{-2}\bigr)M(2r)
+ \leq K\operatorname{vol}(C_1(0))^{2/n}\varepsilon^{2/n}M(2r).
+\]
+All original masses are genuine: $B_{2r}\subseteq B_1$ and the explicit $B_1$ mass premise
+applies. The prior estimate already returns actual inner integrability. The same cutoff state
+used in its energy/Sobolev proof has not been replaced by an independent existential witness.
+This proves \texttt{GARRIGUE2018-UCP-LEM-018}, with radii exactly $r,2r$ and unchanged weak-local
+hypotheses, including $r=1/2$. No ball-boundary equality or new sign of $a$ is needed.
+\end{proof}
+
+\section{Every desired positive contraction at a supplied origin density point}
+\begin{lemma}[Arbitrarily small mass doubling]
+In the preceding weak-local situation, suppose the measurable a.e. zero set has closed-ball
+density one at the fixed origin. For every $\kappa>0$ there exists $0<\rho\leq1/2$, before
+all $0<r\leq\rho$, such that actual inner mass integrability holds and
+\[
+ M(r)\leq\kappa M(2r).
+\]
+\end{lemma}
+\begin{proof}
+Take the uniform $C>0$ from the relative-volume lemma. Put $p=2/n>0$. After the desired
+$\kappa>0$ is fixed, choose
+\[
+ \varepsilon=(\kappa/C)^{1/p}>0.
+\]
+The positive-base real-power identity and $p\ne0$ give
+$C\varepsilon^p=C(\kappa/C)=\kappa$. This cancellation divides neither a mass nor a set measure.
+Apply the proved threshold-radius lemma at the supplied fixed origin with this $\varepsilon$,
+obtaining $0<\rho\leq1/2$ before every tested $r$. For $0<r\leq\rho$, its actual complement bound
+is precisely the premise of the relative-volume lemma. Therefore
+\[
+ M(r)\leq C\varepsilon^pM(2r)=\kappa M(2r),
+\]
+with its actual inner integrability. This proves \texttt{GARRIGUE2018-UCP-LEM-019}. The origin
+was fixed before $\kappa$; the proof has not chosen a different density point for each order,
+asserted a pointwise zero, or assumed an infinite-order/dyadic endpoint.
+\end{proof}
+
+\appendix
+\section{Ownership, evidence and unfinished implications}
+The volume and density helpers occupy the matching Mathlib-shaped \texttt{EqHaar.lean} and
+\texttt{DensityTheorem.lean} subjects, in semantic \texttt{ProjectKoios.MeasureTheory}, importing
+only Mathlib with genuine Garrigue consumers. Staging does not certify an upstream port or its
+import-layer placement. Source assembly remains in Garrigue; no new measure, density predicate,
+wavefunction or Sobolev framework is introduced. All five results are supporting \texttt{LEM}
+declarations with Lean \texttt{lemma}, not principal theorem promotions.
+
+Fresh Mathlib/Physlib/Alpha candidate inspection and exact hashes are \texttt{AUD-SRC-052}.
+Mathlib supplies Haar scaling/doubling and the native density theorem; inspected Physlib solid-
+sphere and unit-ball volume calculations, and Alpha polar-coordinate volume, do not supply the
+rough weak-PDE endpoint. Separate affected compilation, named axiom/admission coverage, eight
+controls, pins, preservation and bounded rendering are \texttt{AUD-VAL-167--169}. Only the
+preceding companion's remaining-work appendix changes; all its mathematical exposition is preserved.
+
+At the recorded \texttt{AUD-SRC-052} tree, native selection supplied a fixed $x$ but the
+selected-point assembly and finite iteration remained open. The later coherent
+\texttt{AUD-SRC-053} batch now proves guarded norm-valued mass monotonicity and finite dyadic
+iteration, then assembles the selected scalar $n>2$ implication at that same fixed point.
+Its complete new centered positive-measure companion covers
+\texttt{GARRIGUE2018-UCP-LEM-020--027} and \texttt{THM-001}; the separate centered norm-mass
+companion proves the five generic ingredients. The original functions and coordinates are
+kept: a larger origin form window contains the centered unit ball, and native compact-test
+inclusion restricts the weak derivatives. No PDE translation or $a\geq0$ premise is needed.
+Actual terminal mass, every intermediate scale, order zero and all real nonnegative orders
+are proved, not inferred from contraction alone. This companion's five mathematical proofs
+remain unchanged. Lower dimensions/alternate encodings of the full printed proposition,
+Lemma 2.2(ii), corrected Carleman/sequel/Hardy inputs, propagation/UCP/nonvanishing and concrete
+electronic HK remain separate. The mass core accepts native spin Hilbert codomains, but the
+scalar PDE proof does not supply coupled Pauli/SOC estimates or matrix-potential uniqueness. The existing ordinary-function/global-$L^2$ distinction
+and \texttt{HasInfiniteOrderZero} definition are unchanged, as are historical HK1964 and both
+reusable HK interfaces. AI-assisted kernel proofs and bounded self-review are not independent
+expert/human/reference/scientific acceptance, novelty or publication authority. Bibliography
+labels are noncanonical.
+\printbibliography
+\end{document}

@@ -1,0 +1,35 @@
+% Shared presentation for actual amsthm statement environments.
+% Load only after theorem, lemma, corollary, and definition have been declared.
+% Formatting does not alter counters, statements, proofs, or formal status.
+\usepackage{tcolorbox}
+\usepackage{needspace}
+\tcbuselibrary{skins,breakable}
+
+\definecolor{KoiosDefinition}{HTML}{475569}
+\definecolor{KoiosLemma}{HTML}{1D4ED8}
+\definecolor{KoiosCorollary}{HTML}{0F766E}
+\definecolor{KoiosTheorem}{HTML}{312E81}
+
+\tcbset{koios statement/.style={
+  enhanced,
+  breakable,
+  lines before break=4,
+  sharp corners,
+  before upper={\raggedright},
+  boxrule=0.35pt,
+  left=6pt,
+  right=6pt,
+  top=3pt,
+  bottom=3pt,
+  before skip=8pt,
+  after skip=8pt
+}}
+\tcolorboxenvironment{definition}{koios statement,
+  colback=KoiosDefinition!3!white,colframe=KoiosDefinition!65!white,leftrule=1.2pt}
+\tcolorboxenvironment{lemma}{koios statement,
+  colback=KoiosLemma!2!white,colframe=KoiosLemma!65!white,leftrule=1.2pt}
+\tcolorboxenvironment{corollary}{koios statement,
+  colback=KoiosCorollary!3!white,colframe=KoiosCorollary!70!white,leftrule=1.2pt}
+\tcolorboxenvironment{theorem}{koios statement,
+  colback=KoiosTheorem!4!white,colframe=KoiosTheorem!85!white,leftrule=2pt,boxrule=0.5pt}
+% Proofs remain ordinary amsthm proof environments, deliberately unboxed.

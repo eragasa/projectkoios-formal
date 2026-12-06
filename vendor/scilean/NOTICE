@@ -1,0 +1,18 @@
+Selected material derived from SciLean
+https://github.com/lecopivo/SciLean
+Upstream commit: 95f8119a2884e9c41f82136523bd5568ea7075c5
+Licence: Apache-2.0; the upstream LICENSE is reproduced unchanged here.
+
+Attribution: the SciLean contributors. Original declaration names and external
+symbols are retained. No upstream endorsement or verified-backend claim is made.
+
+This is a downstream notice, not an upstream NOTICE file. No upstream NOTICE
+file was present in the inspected Git tree. vendor/upstream.json records each
+selected source path, original Git blob/SHA-256, local hash and adaptation.
+
+Project Koios changes: provenance/scope comments, Lean 4.36 module/public
+visibility and a bounded native array-helper adaptation. Only the FloatArray/ByteArray conversion interface and
+its native source are retained. The native source is not linked or executed by
+this package. Numerical correctness and representation preservation are not
+assumed. Other SciLean modules, including its Float-as-real and AD cones, are
+not included.

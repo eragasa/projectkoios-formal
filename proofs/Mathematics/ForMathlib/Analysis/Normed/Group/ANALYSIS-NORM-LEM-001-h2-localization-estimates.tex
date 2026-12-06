@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Analysis/UniqueContinuation/garrigue-sources.bib}
+\title{Norm, actual L\texorpdfstring{$^2$}{2} and real-profile estimates\\\large Nine supporting proofs for honest weak localization}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\small
+\texttt{ANALYSIS-NORM-LEM-001--004}; \texttt{ANALYSIS-L2-LEM-001--003}\\
+\texttt{ANALYSIS-ASYMPTOTIC-LEM-001--002}
+\end{center}
+
+\section{Role and exact boundaries}
+A localized second-order equation contains a main term, a cutoff-Laplacian error and twice a
+first-derivative error. Controlling those terms requires quantitative norm inequalities, actual
+L$^2$ representative integrals and guarded real-power comparisons. The nine results here prove
+those ingredients independently of any equation, potential or continuation conclusion.
+Their application to the selected scalar Garrigue argument is separate.
+\footcite[corrected version 7, Lemma 2.2(ii), proof p. 6; the source's product mechanism,
+not a claim that its displayed constants are reproduced]{GarrigueCorrectedDisplay}
+
+The norm statements use native normed additive groups, with a real normed scalar action only
+where $2\mathbin\cdot z$ occurs. The L$^2$ statements use any measure $\mu$ on any measurable
+space $X$ and a complex inner-product codomain $F$; completeness is unnecessary. The profile
+statements use ordinary real functions and prove upper bounds, not absolute-value vanishing
+of arbitrary signed functions. No new wavefunction, mass or asymptotic carrier is defined.
+\footcite[\texttt{Analysis/Normed/Group/Basic.lean};
+\texttt{Algebra/Order/BigOperators/Ring/Finset.lean}, finite Cauchy--Schwarz;
+\texttt{MeasureTheory/Function/L2Space.lean};
+\texttt{Analysis/SpecialFunctions/Pow/Real.lean}; exact candidates in \texttt{AUD-SRC-054}]{MathlibH2LocalizationDisplay}
+
+\section{Quantitative norm inequalities}
+\begin{lemma}[Two-term Young; \texttt{ANALYSIS-NORM-LEM-001}]
+In any normed additive group, for $\alpha>0$,
+\begin{equation}\label{eq:young}
+ \|x+y\|^2\le(1+\alpha)\|x\|^2+(1+\alpha^{-1})\|y\|^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $a=\|x\|$ and $b=\|y\|$, both nonnegative. The exact real identity
+\[
+ \alpha\bigl((1+\alpha)a^2+(1+\alpha^{-1})b^2-(a+b)^2\bigr)
+ =(\alpha a-b)^2\ge0
+\]
+and $\alpha>0$ imply $(a+b)^2\le(1+\alpha)a^2+(1+\alpha^{-1})b^2$.
+The triangle inequality gives $\|x+y\|\le a+b$. Both sides are nonnegative, so squaring
+preserves that inequality. Combining the two bounds proves \eqref{eq:young}.
+\end{proof}
+
+\begin{lemma}[Three terms; \texttt{ANALYSIS-NORM-LEM-002}]
+In a real normed space, for $\alpha>0$,
+\begin{equation}\label{eq:three}
+ \|x+y+2z\|^2\le(1+\alpha)\|x\|^2
+       +2(1+\alpha^{-1})\|y\|^2+8(1+\alpha^{-1})\|z\|^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:young} to $x$ and $y+2z$. Its second term is
+$(1+\alpha^{-1})\|y+2z\|^2$. Apply the parameter-one instance of \eqref{eq:young} to $y$ and
+$2z$ to obtain $\|y+2z\|^2\le2\|y\|^2+2\|2z\|^2=2\|y\|^2+8\|z\|^2$.
+The factor $1+\alpha^{-1}$ is nonnegative, so multiplication preserves this bound.
+Substitution proves the assertion. In particular the coefficient eight is justified by a
+proof; replacing it by four is not a consequence of this argument.
+\end{proof}
+
+\begin{lemma}[Finite sum; \texttt{ANALYSIS-NORM-LEM-003}]
+For a finite index $I$ of cardinality $N$ and any normed additive codomain,
+\[
+ \left\|\sum_{i\in I}x_i\right\|^2\le N\sum_{i\in I}\|x_i\|^2.
+\]
+\end{lemma}
+\begin{proof}
+The triangle inequality bounds the norm by $\sum_i\|x_i\|$, a nonnegative real number.
+Finite real Cauchy--Schwarz, applied to $(1)_i$ and $(\|x_i\|)_i$, gives
+\[
+ \left(\sum_i\|x_i\|\right)^2
+ \le\left(\sum_i1^2\right)\left(\sum_i\|x_i\|^2\right)
+ =N\sum_i\|x_i\|^2.
+\]
+Squaring the first bound and combining proves the result. For $I=\varnothing$, both sides
+are zero; no positivity of $N$ or completeness was used.
+\end{proof}
+
+\begin{lemma}[Relative error; \texttt{ANALYSIS-NORM-LEM-004}]
+Suppose $0\le a\le1$, $\alpha>0$, $b\in\mathbb R$ is arbitrary and
+$\|x\|^2\le a\|x+y+2z\|^2+b$. Then
+\begin{equation}\label{eq:relative}
+ (1-a(1+\alpha))\|x\|^2
+ \le2(1+\alpha^{-1})\|y\|^2+8(1+\alpha^{-1})\|z\|^2+b.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $R=2(1+\alpha^{-1})\|y\|^2+8(1+\alpha^{-1})\|z\|^2\ge0$.
+Multiply \eqref{eq:three} by $a\ge0$ and use the relative hypothesis to obtain
+$\|x\|^2\le a(1+\alpha)\|x\|^2+aR+b$. Rearranging gives the left side of
+\eqref{eq:relative} at most $aR+b$. Since $a\le1$ and $R\ge0$, $aR\le R$.
+This proves the assertion without requiring a sign for $b$ or for $1-a(1+\alpha)$.
+Strict absorption must be proved by a consumer before division.
+\end{proof}
+
+\section{Actual L\texorpdfstring{$^2$}{2} classes and their masses}
+We use the native L$^2(\mu;F)$ quotient and write the same letter for a chosen representative.
+The assertions concern a.e. equality, not values forced at individual points.
+\begin{lemma}[Norm square; \texttt{ANALYSIS-L2-LEM-001}]
+For an actual $u\in L^2(\mu;F)$,
+\begin{equation}\label{eq:L2norm}
+ \|u\|_2^2=\int_X\|u(x)\|^2\,d\mu(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The native L$^2$ inner product is
+$\langle u,u\rangle_{L^2}=\int\langle u(x),u(x)\rangle_F\,d\mu$,
+and its integrand is genuinely integrable. Taking real parts commutes with this Bochner
+integral. The inner-product norm identity on the quotient and pointwise on $F$ therefore gives
+\[
+ \|u\|_2^2=\operatorname{Re}\langle u,u\rangle_{L^2}
+ =\int\operatorname{Re}\langle u(x),u(x)\rangle_F\,d\mu
+ =\int\|u(x)\|^2\,d\mu.
+\]
+No completeness of $F$ is used: the scalar integrands take values in the complete field
+$\mathbb C$, and actual L$^2$ membership provides their integrability.
+\end{proof}
+
+\begin{lemma}[Supported multiplier; \texttt{ANALYSIS-L2-LEM-002}]
+Let $S$ be measurable, $u\in L^2(\mu;F)$, and suppose
+$u=\eta\psi$ a.e., where $\eta:X\to\mathbb R$ vanishes outside $S$,
+$|\eta(x)|\le B$ on $S$ and $B\ge0$. If $\|\psi\|^2$ is genuinely integrable on $S$, then
+\[
+ \|u\|_2^2\le B^2\int_S\|\psi(x)\|^2\,d\mu.
+\]
+\end{lemma}
+\begin{proof}
+Actual L$^2$ membership and the given a.e. equality make $\|\eta\psi\|^2$ integrable on $X$.
+It vanishes outside $S$, so \eqref{eq:L2norm} gives
+$\|u\|_2^2=\int_S\|\eta(x)\psi(x)\|^2\,d\mu$.
+On $S$, the native scalar-norm identity and $|\eta|\le B$ yield
+$\|\eta\psi\|^2=|\eta|^2\|\psi\|^2\le B^2\|\psi\|^2$.
+Both integrands are integrable, so set-integral monotonicity and extraction of the constant
+prove the bound. No measurability or integrability of $\psi$ outside $S$ is required.
+\end{proof}
+
+\begin{lemma}[Restricted representative; \texttt{ANALYSIS-L2-LEM-003}]
+For any set $S$, if $u\in L^2(\mu;F)$ and $u=f$ a.e. for the native restricted measure
+$\mu|_S$, then $\|f\|^2$ is genuinely integrable for that restricted measure and
+\[
+ \int_S\|f\|^2\,d\mu\le\|u\|_2^2.
+\]
+\end{lemma}
+\begin{proof}
+Actual L$^2$ membership gives integrability of $\|u\|^2$ for $\mu$, hence for the smaller
+restricted measure. The supplied a.e. equality transfers that integrability and the integral
+to $\|f\|^2$. Nonnegativity of $\|u\|^2$ gives
+$\int_S\|u\|^2\le\int_X\|u\|^2$. Use \eqref{eq:L2norm} for the last integral.
+The proof invokes no measurable-set or finite-ambient-measure premise.
+\end{proof}
+
+\section{Real-profile upper bounds}
+The profiles in the next two statements can be signed. Their conclusions say $f(r)\le Cr^k$,
+not $|f(r)|\le Cr^k$. For example the constant profile $-1$ has every such upper decay bound
+while its absolute value stays one; a fresh typed control records this distinction.
+
+\begin{lemma}[Half-to-unit extension; \texttt{ANALYSIS-ASYMPTOTIC-LEM-001}]
+Suppose $B\ge0$, $f(r)\le B$ for all $0<r\le1$, and for each real $k\ge0$ there is $C_k>0$
+with $f(r)\le C_kr^k$ on $0<r\le1/2$. Then the same all-order upper-bound property holds
+on $0<r\le1$.
+\end{lemma}
+\begin{proof}
+Fix $k\ge0$ and its half-radius constant $C_k$. Set $C'_k=C_k+B2^k+1>0$.
+For $r\le1/2$, $C'_k\ge C_k$ and $r^k\ge0$ give the required bound.
+For $1/2<r\le1$, $2r\ge1$ and nonnegative exponent give
+$2^kr^k=(2r)^k\ge1$. Hence
+$f(r)\le B\le B2^kr^k\le C'_kr^k$.
+The reasoning includes $k=0$, $B=0$ and $r=1$, with native real-power conventions.
+\end{proof}
+
+\begin{lemma}[Young interpolation; \texttt{ANALYSIS-ASYMPTOTIC-LEM-002}]
+Let $A,B\ge0$ and let $f,g:\mathbb R\to\mathbb R$. Suppose $f$ has every nonnegative real
+upper decay order on $0<r\le1$ and, for every $0<r\le1/2$ and every $\alpha>0$,
+\[
+ g(r)\le\alpha f(2r)+A\alpha^{-1}r^{-4}+Br^{-2}f(2r).
+\]
+Then $g$ has every nonnegative real upper decay order on $0<r\le1/2$.
+\end{lemma}
+\begin{proof}
+Fix $k\ge0$. Choose $D>0$ with $f(s)\le Ds^{2k+4}$ for $0<s\le1$.
+For a tested $r$, choose the allowed positive parameter $\alpha=r^{-(k+4)}$.
+Since $0<2r\le1$, the assumed inequality and nonnegative coefficients give
+\[
+ g(r)\le D\alpha(2r)^{2k+4}+A\alpha^{-1}r^{-4}
+                      +BD r^{-2}(2r)^{2k+4}.
+\]
+Guarded real-power multiplication and addition give the exact identities
+\[
+ \alpha(2r)^{2k+4}=2^{2k+4}r^k,\quad
+ \alpha^{-1}r^{-4}=r^k,\quad
+ r^{-2}(2r)^{2k+4}=2^{2k+4}r^{2k+2}.
+\]
+Because $0<r\le1$ and $2k+2\ge k$, $r^{2k+2}\le r^k$. Therefore
+\[
+ g(r)\le\bigl(D2^{2k+4}+A+BD2^{2k+4}\bigr)r^k
+       \le C_kr^k,
+ \quad C_k=D2^{2k+4}+A+BD2^{2k+4}+1>0.
+\]
+This constant was chosen before the tested radius. No limit, infinite iteration, sign of a
+profile, or original-function regularity premise was inserted.
+\end{proof}
+
+\appendix
+\section{Implementation and evidence boundary}
+The norm results live in the native-shaped normed-group staging subject; the actual L$^2$
+results in its separate measure-theoretic subject; and the profile results in the existing
+real-power asymptotics subject. Their real non-Audit source consumer is the centered weak-H$^2$
+assembly. No physics is attached to an arbitrary normed group merely by this downstream use.
+All exact declaration names and assumptions are in the manifest under the nine IDs above.
+
+The immutable-source identities, fresh three-library comparisons and source discrepancy are
+recorded in \texttt{AUD-SRC-054}; targeted, report and preservation evidence is separate in
+\texttt{AUD-VAL-173--175}. Named reports use only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. AI assistance, kernel checking, rendering and bounded agent self-review
+do not constitute independent expert, scientific, canonical-reference, rights, upstream or
+publication acceptance. No repository-wide build is implied by targeted compilation.
+\printbibliography
+\end{document}

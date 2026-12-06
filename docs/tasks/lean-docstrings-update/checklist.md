@@ -4,7 +4,7 @@ This inventory tracks every current repository-owned `.lean` file. It began with
 task-creation baseline and appends new files as they are added. Check an item only after applying all
 applicable criteria in [README.md](README.md) and recording validation for the wave that changed it.
 
-**Progress:** 4 / 185 modules and Lean support files
+**Progress:** 5 / 185 modules and Lean support files
 
 ## Lake package root (1)
 
@@ -255,7 +255,7 @@ applicable criteria in [README.md](README.md) and recording validation for the w
 - [ ] `ProjectKoios/QuantumMechanics/HarmonicOscillator/FiniteResidualCertificate.lean`
 - [ ] `ProjectKoios/QuantumMechanics/HarmonicOscillator/FiniteSpectralCompression.lean`
 - [ ] `ProjectKoios/QuantumMechanics/HarmonicOscillator/FiniteSpectralResidual.lean`
-- [ ] `ProjectKoios/QuantumMechanics/HarmonicOscillator/HermiteEigenfunction.lean`
+- [x] `ProjectKoios/QuantumMechanics/HarmonicOscillator/HermiteEigenfunction.lean`
 - [ ] `ProjectKoios/QuantumMechanics/HarmonicOscillator/HilbertBasis.lean`
 - [ ] `ProjectKoios/QuantumMechanics/HarmonicOscillator/QuantumSystem.lean`
 - [ ] `ProjectKoios/QuantumMechanics/HarmonicOscillator/SpectralEvolution.lean`

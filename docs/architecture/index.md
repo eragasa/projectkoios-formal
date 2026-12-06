@@ -4,6 +4,12 @@ This directory records the repository-level architecture of `projectkoios-formal
 It complements the mathematical module inventory and certificate contracts; it does not change a
 Lean theorem's status or make an external artifact admissible evidence.
 
+## Scientific semantics and attribution
+
+The operator-authorized [scientific layer cake](scientific-layers.md) separates reusable mathematics, continuum and lattice/finite physical models, exact representations and approximation bridges, numerical mathematics, finite-precision semantics, and application/evidence bindings. This is a different axis from implementation language: a matrix is not automatically a numerical approximation, and a finite orbital family may still live on continuum space.
+
+The repository-wide [`ProjectKoios/Papers/<Work>/`](../../ProjectKoios/Papers/README.md) is the common work-specific argument layer for all authors, including prospective `KohnSham1965/` and `Ragasa2026a/` leaves. Authorship, argument fidelity/adaptations and original contributions are provenance, not a duplicate `Publications/` Lean hierarchy. Only root directory documentation is introduced: no work-specific Lean module, publication artifact or declaration migration. [Operator reduction is the current architecture slice](scientific-layers.md#current-operator-reduction-slice). [Kohn–Sham is a deferred future example](scientific-layers.md#kohnsham-worked-example): the reusable theory/model family remains separate from the original 1965 source and later analytical/numerical extensions. Existing names, IDs, propositions and source authorities are preserved. This authorization does not start the separately gated native checker implementation below.
+
 ## Architecture decision
 
 Decision status: operator-authorized for planning on 2026-11-04; implementation, toolchain
@@ -41,8 +47,11 @@ browsers and documentation tooling.
 
 ## Governing documents
 
+- [Scientific layer cake and Kohn–Sham role map](scientific-layers.md)
+- [Work-specific arguments and attribution](../../ProjectKoios/Papers/README.md)
 - [Repository layout](repo-layout.md)
-- [Lean architecture](lean/index.md)
+- [Lean source documentation — mirrored](lean/index.md)
+- [Lean verification architecture](lean-verification.md)
 - [Rust architecture](rust/index.md)
 - [Mojo architecture](mojo/index.md)
 - [Python architecture](python/index.md)

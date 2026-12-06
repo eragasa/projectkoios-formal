@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "profile": "source-only Float64 FFI; native implementation is not linked or trusted",
+  "upstreams": [
+    {
+      "package": "SciLean",
+      "repository": "https://github.com/lecopivo/SciLean",
+      "commit": "95f8119a2884e9c41f82136523bd5568ea7075c5",
+      "license": "Apache-2.0",
+      "upstream_notice_files": []
+    },
+    {
+      "package": "LeanBLAS",
+      "repository": "https://github.com/lecopivo/LeanBLAS",
+      "commit": "926cd897a7d2f403d6a0e2c5600adcf573e22b42",
+      "license": "Apache-2.0",
+      "upstream_notice_files": []
+    }
+  ],
+  "licenses": [
+    {
+      "package": "SciLean",
+      "path": "vendor/scilean/LICENSE",
+      "sha256": "bea1b4266f1499fa4bbb16d6e7577e6b5b53d1ef010835a9d460876022cc8722"
+    },
+    {
+      "package": "LeanBLAS",
+      "path": "vendor/leanblas/LICENSE",
+      "sha256": "00cba483f6e0422ed8ab30c9d395d5b52075696c39fe02b22ddf57d2a63b11ff"
+    }
+  ],
+  "files": [
+    {
+      "package": "SciLean",
+      "path": "vendor/scilean/SciLean/FFI/FloatArray.lean",
+      "upstream_path": "SciLean/FFI/FloatArray.lean",
+      "upstream_git_blob": "7f00eca11879ccaca19d607ebf2acedb981852ca",
+      "upstream_sha256": "8db9fd9a6816784bcf51c5fcc92a3b16a7612a1ba4b243794b9459747c200f58",
+      "retained_lines": null,
+      "changes": "Ported module/public visibility to Lean 4.36. Added provenance and scope comments; declarations unchanged. These are opaque external conversions, not proved byte-preserving maps.",
+      "sha256": "4d30fcc35c7d6029beb131144e34d7e49bf0a068f67b4ba8058f95575c1a4266"
+    },
+    {
+      "package": "LeanBLAS",
+      "path": "vendor/leanblas/LeanBLAS/FFI/FloatArray.lean",
+      "upstream_path": "LeanBLAS/FFI/FloatArray.lean",
+      "upstream_git_blob": "24962b74f83816b10c32f1fad5bc2f9120d94e70",
+      "upstream_sha256": "1a44017fb7f584fc0b734c439204bd9db94b93ca08de2a8f2ef30b150935d13f",
+      "retained_lines": null,
+      "changes": "Ported module/public visibility to Lean 4.36. Retained only the existing binary64 carrier, its size, conversions and literal macro; omitted unused scalar formats and the linter option. Added scope documentation; retained API bodies unchanged.",
+      "sha256": "3dbe5e6757e59d9a103114247a09a1a3bf38979aa4493d14c4a990275236399d"
+    },
+    {
+      "package": "LeanBLAS",
+      "path": "vendor/leanblas/LeanBLAS/FFI/CBLASLevelOneFloat64.lean",
+      "upstream_path": "LeanBLAS/FFI/CBLASLevelOneFloat64.lean",
+      "upstream_git_blob": "bb17f71893c5ded306f669549085b36f4048c21c",
+      "upstream_sha256": "40a0394e1b9311106c1e59899294e762d656dae12c578973a2a074764c19a9cc",
+      "retained_lines": null,
+      "changes": "Ported module/public visibility to Lean 4.36. Retained only the first operation (dot, matrix-vector or matrix-matrix product), with its original signature and symbol. Omitted other operations and unused instances/options; added explicit namespace closure. Raw arguments do not enforce native bounds, ABI limits or error bounds.",
+      "sha256": "abc23acdae070dce1d6cae8107619d4d664f80e1c3be10d6d7e3cb1c2298c315"
+    },
+    {
+      "package": "LeanBLAS",
+      "path": "vendor/leanblas/LeanBLAS/FFI/CBLASLevelTwoFloat64.lean",
+      "upstream_path": "LeanBLAS/FFI/CBLASLevelTwoFloat64.lean",
+      "upstream_git_blob": "0590a4dfc4363e07af7f7f1264758a89c7244c2c",
+      "upstream_sha256": "7492d025aa88fb18b04b799ac1e09d6e1d1ad26317f982f4fad563e9314dfc54",
+      "retained_lines": null,
+      "changes": "Ported module/public visibility to Lean 4.36. Retained only the first operation (dot, matrix-vector or matrix-matrix product), with its original signature and symbol. Omitted other operations and unused instances/options; added explicit namespace closure. Raw arguments do not enforce native bounds, ABI limits or error bounds.",
+      "sha256": "d91b72bf8b65f85eed1ccf77bd9d8a57e60a238f925725195cd4b623f802a54a"
+    },
+    {
+      "package": "LeanBLAS",
+      "path": "vendor/leanblas/LeanBLAS/FFI/CBLASLevelThreeFloat64.lean",
+      "upstream_path": "LeanBLAS/FFI/CBLASLevelThreeFloat64.lean",
+      "upstream_git_blob": "5d03c2353b74e33285fdaecfd312a53a2af6fdcc",
+      "upstream_sha256": "ec2779cd1894004fc849654ec92f875e1d3c206b8267c38ee14a0891d092f4aa",
+      "retained_lines": null,
+      "changes": "Ported module/public visibility to Lean 4.36. Retained only the first operation (dot, matrix-vector or matrix-matrix product), with its original signature and symbol. Omitted other operations and unused instances/options; added explicit namespace closure. Raw arguments do not enforce native bounds, ABI limits or error bounds.",
+      "sha256": "266fc46f615d1dccb1313ae67921fc368a84c8ef83b9db48404455c741fe48f6"
+    },
+    {
+      "package": "LeanBLAS",
+      "path": "vendor/leanblas/c/levelone.c",
+      "upstream_path": "c/levelone.c",
+      "upstream_git_blob": "bc522617fe075170282f5f9b866991660ec4caaf",
+      "upstream_sha256": "21844e55ae6d42c28fa717ea2a90bace048c02cab851ac2f096de1fad122f972",
+      "retained_lines": [
+        [
+          1,
+          26
+        ]
+      ],
+      "changes": "Retained only the first exported operation and its includes; other operations omitted. Not linked or executed by the formal package.",
+      "sha256": "9e4912a42faf3968b0031c3f324e87ee00c694cfd0d8589a6bd50109a6ce341f"
+    },
+    {
+      "package": "LeanBLAS",
+      "path": "vendor/leanblas/c/leveltwo.c",
+      "upstream_path": "c/leveltwo.c",
+      "upstream_git_blob": "10479cd58184f4ae20724feae366b3743c341cd1",
+      "upstream_sha256": "d116893b945a872858447bece915482b486a39ef520f6c460ef85b2eb511ba67",
+      "retained_lines": [
+        [
+          1,
+          41
+        ]
+      ],
+      "changes": "Retained only the first exported operation and its includes; other operations omitted. Not linked or executed by the formal package.",
+      "sha256": "e1dd00ec7561c1f38e0f8dd9efad49864d5c3d5572bc2d45782c4e0abf304036"
+    },
+    {
+      "package": "LeanBLAS",
+      "path": "vendor/leanblas/c/levelthree.c",
+      "upstream_path": "c/levelthree.c",
+      "upstream_git_blob": "008bd03d4df171d5e62de23b34f1573c4a72c1d1",
+      "upstream_sha256": "7ad3c4a9a45d10f0091550fd413fe43784f0a42cf8f8de2c0530d4b9d0f31714",
+      "retained_lines": [
+        [
+          1,
+          44
+        ]
+      ],
+      "changes": "Retained only the first exported operation and its includes; other operations omitted. Not linked or executed by the formal package.",
+      "sha256": "8c8fc14fdc6508c8ba32da0d05009640d48aaf6d499656848e8354fc29fa82ce"
+    },
+    {
+      "package": "LeanBLAS",
+      "path": "vendor/leanblas/c/util.c",
+      "upstream_path": "c/util.c",
+      "upstream_git_blob": "852cde43632fa6741dadb272b5cd799cf424d6e8",
+      "upstream_sha256": "0727a1102a77e79aa395dd677c7425f1d89e8b7dec0377c105b5d592fd195866",
+      "retained_lines": null,
+      "changes": "Retained only helpers required by the selected operations/conversions. Replaced removed array-copy helpers with Lean 4.36 lean_sarray_ensure_exclusive; no compatibility facade added. Native ownership/layout refinement remains unproved.",
+      "sha256": "75b83168f4982f776c98798f45c49606f72b7dc7ec15abdcd1205fdcb63c8a0b"
+    },
+    {
+      "package": "LeanBLAS",
+      "path": "vendor/leanblas/c/util.h",
+      "upstream_path": "c/util.h",
+      "upstream_git_blob": "1ef0e84d2ad3a3d04784886b0660061097205331",
+      "upstream_sha256": "91693d1dc9112e6ab643c83694c3a1781bff2106fdac27b050dc2316ce241cfc",
+      "retained_lines": null,
+      "changes": "Retained only includes and declarations required by the selected operations.",
+      "sha256": "c77ccf3a6e703814b5c4f47dc4b35cd243323aa3c05b93ba4a52725f85357434"
+    },
+    {
+      "package": "SciLean",
+      "path": "vendor/scilean/C/floatarray.c",
+      "upstream_path": "C/floatarray.c",
+      "upstream_git_blob": "4e883090eae7cd264d68384be20e3f85a59cf84e",
+      "upstream_sha256": "cb2d32f983b5530816cbc7b04d787e408bf8be0337b14e60586973de9421217e",
+      "retained_lines": null,
+      "changes": "Replaced removed array-copy helpers with Lean 4.36 lean_sarray_ensure_exclusive; retained conversion symbols and byte/element rescaling. Not linked or executed by the formal package.",
+      "sha256": "33f9a02c5f6a0e9745ef264faa6342999cf30ee987dbc281f8c60b21de00d3e5"
+    },
+    {
+      "package": "SciLean",
+      "path": "vendor/scilean/C/util.h",
+      "upstream_path": "C/util.h",
+      "upstream_git_blob": "5a47b478de348068d5f4fa7d2b4c27c674b9124f",
+      "upstream_sha256": "2074ca2b654abca558367abdcee98ecf5e2ab7270a9d53c55ee24694774fd0d4",
+      "retained_lines": null,
+      "changes": "Added provenance only.",
+      "sha256": "db8dbf43b6cce2f8575fd03f89913bdccb9a4c6525d8aa614cfc9f63cfb767aa"
+    }
+  ]
+}

@@ -7,6 +7,21 @@ Unless noted otherwise, source locations refer to `ksdft2effmass`, branch `work/
 - Supporting quantum, solid-state, Bloch, trace, and unitary results carry no novelty claim.
 - Each row states its own implemented and unresolved boundary.
 
+## Corrected Garrigue v7 — selected centered scalar implication
+
+This row has its own source identity, not the owner-manuscript default above: Garrigue,
+arXiv:1804.07564v7 (29 January 2019), DOI `10.1007/s11040-018-9287-z`, selected PDF SHA-256
+`c5f0959d01a3a4f4c564f84d714fa500a3b64d2b50790249dc109b06ac56bd29`.
+
+| Publication declaration/location | Source status | Lean status |
+|---|---|---|
+| §2 Step 1, Proposition 2.1, p. 5; cited de Figueiredo–Gossez Prop. 3 proof pp. 344–345, (10)–(12); direct energy Lemma 2.2(i), proof p. 6 | source fixes a density point before finite iteration; origin convention follows Proposition 2.1; geometric small complement is not an arbitrarily small replacement for fixed energy a<1 | principal `GARRIGUE2018-UCP-THM-001` proves the selected real-V scalar n>2 positive-measure-to-all-real-mass-orders implication under the explicit first-order complex compact-smooth equation and actual local derivative representatives; eight new supporting LEMs and five generic LEMs discharge window/testing/energy, centered estimates, q construction, actual monotonicity and finite iteration; not all printed dimensions/weak encodings, Carleman/UCP/nonvanishing, Pauli/SOC or electronic HK |
+
+Exact declaration/native/source delta is [`AUD-SRC-053`](audit/source-library-provenance.md#aud-src-053)
+and the [centered API map](api-maps/garrigue-2018-scalar-ucp.md#24-centered-norm-mass-finite-iteration-and-the-selected-scalar-reduction).
+This is a qualified formalization crosswalk, not source/transcript/scientific/rights acceptance,
+new publication authority or a change to historical HK1964 and its independent strict-state result.
+
 ## Ragasa2026A ↔ `Ragasa2026a/v3`
 
 Primary audit ledger: `claim-and-commitment-inventory.md`, especially analytic entries A01–A12 and numerical entries N01–N23. Aggregate formal status: `ProjectKoios.BandGauge.Papers.Ragasa2026A.summary`. Six modules under `ProjectKoios.BandGauge.Papers.Ragasa2026A` record twenty-nine proved conditional statements and eight exact source-specific construction statements. The latter establish three analytic conclusions and one exact checked analytic certificate for the two-observation false positive; they do not establish a calculated four-state-parent result, runtime evidence, material validation, or publication completion. The proposed scientific plan is [`BandGauge/Papers/Ragasa2026A/paper-and-proof-plan.md`](BandGauge/Papers/Ragasa2026A/paper-and-proof-plan.md), and the prospective mathematical and computational study of every diagnostic family is [`BandGauge/Papers/Ragasa2026A/diagnostic-usefulness-study-plan.md`](BandGauge/Papers/Ragasa2026A/diagnostic-usefulness-study-plan.md), with proposed exact formulas in [`BandGauge/Papers/Ragasa2026A/diagnostic-mathematical-specification.md`](BandGauge/Papers/Ragasa2026A/diagnostic-mathematical-specification.md) and owner-side naming/signature recommendations in [`BandGauge/Papers/Ragasa2026A/diagnostic-python-interface-recommendation.md`](BandGauge/Papers/Ragasa2026A/diagnostic-python-interface-recommendation.md). The corrected unnormalized rank-two Frobenius band bound and exhaustive first-pass semantics are reusable supporting results `BG-FOUNDATION-THM-012` and `BG-DECISION-THM-014--016`; they do not bind or repair the immutable owner producer. These plans do not change source-specific declaration status.
@@ -100,6 +115,113 @@ methodology infrastructure, not an adopted PIAB1D or Ragasa-series claim. See
 observed convergence order, runtime eigensolver claim, continuum spectral completeness claim,
 constrained scattering-amplitude solution, flux probability, scattering coefficient,
 infinite-barrier limit, novelty claim, or publication status follows.
+
+## Zwiebach — located candidate textbook comparison
+
+This section refers to Barton Zwiebach, *Mastering Quantum Mechanics: Essentials, Theory, and
+Applications* (The MIT Press, 2022), not the default `ksdft2effmass` source revision above.
+The exact operator-supplied DLSU book and dated errata, local PDF page indices, hashes, source
+revision, and authority limits are recorded in [`AUD-SRC-031`](audit/source-literature.md#aud-src-031).
+Canonical References identity and authority/evidence IDs remain unresolved: these are located
+`compares-with` candidates, not completed governed literature crosswalks or publication claims.
+
+| Formal declaration | Inspected textbook locator | Exact comparison and excluded inference |
+|---|---|---|
+| `QHO-HERMITE-THM-001`; evaluated `QHO-HERMITE-LEM-006` | §9.2, (9.2.31)--(9.2.32), local PDF page 200 | real-polynomial Hermite identity versus the physicists'-convention evaluated ODE; the formal construction is preserved and separately identified with pinned Physlib by `QHO-HERMITE-LEM-012` |
+| `QHO-HERMITE-THM-002` | §9.1, (9.1.18)--(9.1.21), and §9.2, (9.2.28), (9.2.30), (9.2.32), (9.2.35)--(9.2.37), local PDF pages 197, 200--201 | local coordinate is the book's dimensionless `u`, local eigenvalue is `ℰ/2 = n+1/2`, and the local function omits the book's normalization factor `Nₙ`; no physical-coordinate normalized eigenstate, operator-domain, or spectrum-exhaustion identification follows |
+
+The source equations were visually checked because the local PDF text layer omits many equation
+images. Neither the filename's 2023 nor the 810-page local pagination is taken as a publication year,
+edition claim, or print-page locator. The complete dossier derivations remain independent mathematical
+arguments; citing this textbook does not replace their Lean proofs or promote their scientific scope.
+
+## Kohn–Sham 1965 — partial local-equation formalization
+
+Source: Kohn and Sham, Physical Review 140, A1133–A1138 (1965),
+DOI `10.1103/PhysRev.140.A1133`; exact scan identity and visual source limits are in
+`AUD-SRC-030/032` in [`source-literature.md`](audit/source-literature.md).
+This is not a completed-paper or accepted References-authority claim. The full API and open
+obligations are in [`kohn-sham-1965.md`](api-maps/kohn-sham-1965.md).
+
+| Source location | Implemented/proved relation | Explicit remaining boundary |
+|---|---|---|
+| II.A (2.3), (2.7) | chosen local XC energy/chemical potential; product rule and dominated local integral directional derivative, `DFT-KS-LDA-DEF-001/002/005`, `LEM-001/002/007` | ordinary differentiability and analytic domination supplied; not the exact general XC remainder |
+| (2.4) | integrable zero-mass density directions preserve the integral, `DFT-KS-LDA-LEM-008` | nonnegative-path admissibility and the full constrained Euler equation (2.5) remain open |
+| (2.6)–(2.8) | explicit potentials, actual atomic Schwartz-core operator, exact domain, a.e. differential action, symmetry and representative invariance, `DFT-KS-LDA-DEF-003/004/006/007/008` and `DFT-KS-OPERATOR` families | general Coulomb finiteness and essential self-adjointness are not derived; upstream packaging selects exactly the closure under a supplied ESA proof |
+| (2.8)–(2.9) | supplied selected-closure self-consistency equations and their normalized particle count | no existence, lowest-level occupation, ground-state minimality, or SCF convergence theorem |
+| (2.10) | conditional exact double-counting energy formula, `DFT-KS-LDA-LEM-006` | band-sum identity is an explicit spectral input; no claim of deriving it or physical finiteness |
+| locally derived from the source operator | actual core Hamiltonian/overlap matrices and exact weak generalized eigen-equations, `DFT-KS-MATRIX` family | no basis prescription attributed to the paper, no overlap invertibility or continuum eigenstate/error conclusion from a matrix solution |
+
+The exact-remainder and occupied-density families retain their earlier propositions and source
+boundaries. Later gradient/nonlocal/finite-temperature/spin sections and appendix approximation
+claims are not established by this tranche, nor are scientific or numerical applicability claims.
+
+## Hohenberg–Kohn 1964 — conditional shared-eigenstate reduction
+
+This section uses Hohenberg and Kohn, Physical Review 136, B864–B871 (1964),
+DOI `10.1103/PhysRev.136.B864`, not the default source repository at the top of this document.
+The candidate scan and owner limits are in [`AUD-SRC-034`](audit/source-literature.md#aud-src-034);
+canonical reference/authority/evidence identity remains unresolved.
+
+| Source location or mathematical role | Implemented relation | Remaining boundary |
+|---|---|---|
+| Part I §1, B865/PDF2, shared-state argument immediately before the strict variational inequalities | `DFT-HK-SHARED-LEM-001/002` conditionally reduce one-body potential uniqueness to an actual common-domain shared eigenstate, explicit a.e. nonvanishing, coordinate a.e. transfer, and separated potential action; conclude one shift a.e. and `E₁ - E₂ = N c` | no concrete many-electron/Coulomb Hamiltonian, phase quotient, density-energy pairing, ground-state existence, or unique-continuation proof; not a discharge of the older pointwise model-wide premise |
+| source-neutral support, not a separately numbered publication claim | `MEASURE-SEPARATED-LEM-001`–`003` and `QM-SHARED-EIGENSTATE-LEM-001`–`003` supply finite-product a.e. rigidity and actual partial-map/multiplication cancellation | no integral finiteness inferred from totalization, no pointwise conclusion from an a.e. equality, and no identification of a partial sum with a closure or form sum |
+
+The established `DFT-HK-THM-001` name, ID, proposition, proof, and explicit premise are unchanged.
+These new declarations are supporting lemmas, not a claim that the complete continuum theorem or
+any response-kernel/partial-summation approximation has been formalized. The
+[dedicated map](api-maps/hohenberg-kohn-shared-eigenstate.md) gives the proof, exact reused APIs,
+and the remaining model bindings.
+
+## Hohenberg–Kohn 1964 — original proof-method leaves
+
+This linkage uses the same 1964 publication, not the default repository source at the top of this
+file. [`AUD-SRC-035`](audit/source-literature.md#aud-src-035) binds its inspected version and exact
+locators. The relations below are provisional `adapts` links: canonical References identity,
+authority, evidence and statement-revision acceptance remain unresolved.
+
+| Source locator | Implemented declaration | Exact adaptation boundary |
+|---|---|---|
+| Part I §1, B865/PDF2, shared-state assertion followed by (5)–(8) | `DFT-HK1964-THM-001`, with `LEM-001` state determination and existing operator/measure helpers | original reductio with actual partial-sum eigenvalue equations, eigenvalues equal to model energies, explicit domains, nonvanishing, coordinate/action bindings and positive count; one-body potential equality is a.e.; no old model-wide uniqueness premise, concrete Coulomb realization or pointwise upgrade |
+| Part I §2, B865/PDF2, (9)–(13), footnote 12 | `DFT-HK1964-DEF-001`–`006`, `LEM-002`–`009`, `THM-002` | original associated-ground-state functional on the nondegenerate v-representable subtype; trial-state Rayleigh–Ritz comparison, value and equality case; supplied abstract finite energies and state/density carrier, not a proved particle-number/physical-ray/energy-pairing realization or extension to arbitrary densities |
+
+The [source-method map](api-maps/hohenberg-kohn-1964.md) and two standalone proof companions
+separate the paper's own arguments from the additional formalization obligations. Kernel proof,
+source fidelity, scientific applicability and publication acceptance are not identified. The older
+`DFT-HK-THM-001` proposition and all established foundation declarations remain unchanged.
+
+## Garrigue corrected v7 — selected second-order derivative-mass step
+
+These are provisional `adapts` links to the existing 2018 work, DOI
+`10.1007/s11040-018-9287-z`, corrected arXiv:1804.07564v7 (29 January 2019), not a new
+work identity, canonical References assertion, UCP/HK claim or publication authorization.
+[`AUD-SRC-054`](audit/source-library-provenance.md#aud-src-054) records the exact PDF identity,
+three-library candidates and both disclosed source deltas.
+
+| Exact source locator | Formal surface | Adaptation and authority boundary |
+|---|---|---|
+| §2 Step 2, Lemma 2.2(ii), statement pp. 5–6; gradient implication, proof p. 6 | `GARRIGUE2018-UCP-LEM-028`–`031`, actual Bessel/local/L²/profile prerequisites | selected actual ordinary weak-H² interface, arbitrary fixed center and compact closed unit ball inside Ω; proved Green/Young interpolation replaces reliance on an unproved unbounded form-order bridge; no potential/PDE needed for this gradient transfer |
+| Same lemma, squared-potential cutoff/product and absorption, p. 6 | `GARRIGUE2018-UCP-LEM-032`–`036`, `ANALYSIS-FORM-LEM-007`, native norm/product prerequisites | actual same-state H² approximation/weighted integrability, guarded trace=Vψ a.e. and strictly positive signed-a absorption; proved cross-error coefficient eight, not printed four; all real orders and 0<r≤1; no added original global regularity/outside measurability, pointwise zero or dimension restriction |
+
+The [API/proof map](api-maps/garrigue-2018-scalar-ucp.md#25-actual-weak-local-h2-derivative-mass-transfer)
+and [complete nine-proof companion](../proofs/Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-036-centered-derivative-decay.tex)
+keep those adaptations visible. The exact scalar four-coefficient diagnostic is not a PDE
+counterexample or rejection of the source lemma. Native spinor-ready prerequisites do not prove
+coupled SOC continuation or matrix-potential recovery. Full printed dimensions/alternate weak
+encodings, fractional/configuration bindings, corrected Carleman/Hardy/cutoff limits,
+UCP/nonvanishing and electronic HK remain separate. Historical HK1964 and both reusable
+conditional HK interfaces are unchanged; proof compilation is not scientific validation.
+
+## Adopted scalar Bloch/chain curvature
+
+KSD working-source `chapters/isolated-band-fourier-reduction.tex:581–599`, labels `eq:training-isolated-reduced-curvature` / `eq:training-isolated-physical-curvature`, maps to the [adopted scalar Bloch/chain extension](api-maps/tight-binding-curvature.md). `CM-BLOCH-SCALAR-THM-001` proves the finite one-orbital zone-center formula for the supplied exact Alpha hopping carrier; its supporting lemmas give first/second derivatives, separate real projection/exact Hermitian reality and one-dimensional reciprocal scaling. `CM-TB-DISP-THM-001` proves $2ta^2$ for the existing core chain, with supporting actual Alpha finite hopping/quantized-eigenstate action. These are a local exact-model extension and an existing-model benchmark, not a newly attributed published theorem or a completed KSD runtime/physical-mass claim. The particular coefficient/lift/data binding, omitted tail, multidimensional band Hessian, scales/conditioning and scientific acceptance remain open. Existing publication IDs and propositions are unchanged.
+
+The finite-model extension `CM-BLOCH-SCALAR-THM-002` derives the nested-mask omitted-coefficient curvature bound from the displayed derivative formula and finite triangle inequality; it is a local corollary, not a quoted monograph error theorem. `BG-KSD-SCALAR-THM-001` binds it to the inspected ordered source inventory and actual `|m| ≤ R` truncation predicate, with separate real-projection and fixed 64-label/range-one lemmas. Current KSD `solid_state/hopping_transforms.py:118–160,279–315,399–499` and `analysis/hopping_diagnostics.py:312–328` are source-contract locators, not historical runtime authentication. The existing scalar dossier is extended. Its source display author is corrected to Eugene Joseph M. Ragasa as instructed by the operator; this is not canonical References promotion. Actual coefficient bytes/results, coefficient perturbations and infinite/continuum tails remain open.
+
+## Source-neutral checked numerical results
+
+The [binary64 word-level dot-product slice](tasks/numerics/dot-product.md), `NUMERICS-DOT-CERT-LEM-001`–`004` and `NUMERICS-BLAS-DOT-LEM-001`–`004`, is a local certificate/API binding with software provenance, not an attributed theorem from a source publication. It proves acceptance soundness for supplied finite words, exact Mathlib dot products and checked strided arithmetic views. No source publication statement is marked complete, no KSD runtime output is certified, and no physical mass, numerical convergence, backend correctness or scientific acceptance follows. Its complete [proof companion](../proofs/Numerics/NUMERICS-DOT-CERT-LEM-004-checked-dot.tex) keeps those boundaries explicit.
 
 ## Series planning beyond the current crosswalk
 

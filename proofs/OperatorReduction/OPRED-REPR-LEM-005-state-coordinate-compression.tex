@@ -1,0 +1,247 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\DeclareFieldFormat{version}{\newline Version\addspace\nolinkurl{#1}}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\addbibresource{proofs/OperatorReduction/operator-reduction.bib}
+\addbibresource{proofs/BandGauge/Alignment/alignment-sources.bib}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\input{proofs/fragments/theorem-style.tex}
+\title{Retained Quantum States:\\Frame Definition and Operator Representation}
+\author{Eugene Joseph M. Ragasa}
+\date{2026-12-02}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareRobustCommand{\nativecode}[1]{\nolinkurl{#1}}
+\begin{document}\maketitle
+
+\section{Physical states, amplitudes and normalization}
+Consider a quantum system with parent state space $\mathcal H$ and a selected retained sector $S\subseteq\mathcal H$. Choose normalized, mutually orthogonal state vectors $\{|\psi_a\rangle\}_{a=1}^{M}$ spanning $S$. A state in this sector is described by its complex amplitudes $c_a$ in that state basis.\footcite[\nativecode{quantum-states-and-operators.tex}, state spaces and Dirac notation, inspected lines 27--59]{KoiosQuantumStatesWorking}
+\[
+ |\Psi\rangle=\sum_{a=1}^{M}c_a|\psi_a\rangle.
+\]
+Orthonormality gives
+\[
+\begin{aligned}
+ \langle\Psi|\Psi\rangle
+ &=\sum_{a,b}\overline{c_a}c_b\langle\psi_a|\psi_b\rangle\\
+ &=\sum_{a=1}^{M}|c_a|^2.
+\end{aligned}
+\]
+Consequently, normalized amplitudes describe a normalized parent-space state. This is why exact orthonormality belongs to the frame definition: it fixes the relation between amplitudes and state normalization, rather than being a numerical quality label attached to an array. The displayed normalization calculation unpacks the definition; it is not a new independently named Lean result.
+
+Collecting the amplitudes into a vector $c$, the synthesis map reconstructs the physical state:
+\[
+ J:c\longmapsto |\Psi\rangle=\sum_a c_a|\psi_a\rangle,
+ \qquad \operatorname{Ran}J=S.
+\]
+It preserves the state norm, so the precise mathematical encoding is an isometric state embedding onto the selected sector. In the proofs below, $I$ denotes the labels of the retained states, $E$ their amplitude space, and $e_i$ the amplitude vector with unit amplitude on state $i$ and zero on the other states. Thus $Je_i=\psi_i$. The physical discussion uses complex amplitudes; the supporting geometry also permits the real mathematical specialization described in the technical appendix.
+
+Selecting $S$ determines which states the model can represent. Choosing a frame fixes their amplitude representation; it does not by itself justify the selected sector, establish dynamical closure or show that discarded states are negligible. Finite $M$ limits the number of retained states, not necessarily the number of spatial positions or the dimension of the parent state space.
+
+\section{Which quantum states does the reduced model retain?}
+A reduced description retains the selected sector $S$ rather than every parent state. Selecting this sector is a physical modeling choice. The normalized state vectors and amplitude representation just introduced are recorded precisely by a frame. The parent state and its amplitudes are different objects: the former belongs to the quantum model, while the latter depend on the chosen state basis.
+
+\begin{definition}[Retained-state frame]
+A retained-state frame of the selected sector $S$ is a family of normalized, mutually orthogonal state vectors $\{|\psi_a\rangle\}_{a=1}^{M}$ that spans exactly $S$:
+\[
+ \langle\psi_a|\psi_b\rangle=\delta_{ab},\qquad
+ S=\operatorname{span}_{\mathbb C}\{|\psi_a\rangle:a=1,\ldots,M\}.
+\]
+\end{definition}
+
+Thus the frame is not merely a rectangular array: its vectors are states in the parent model, and their span is the independently selected retained sector. The working reduction model makes the same distinction between a retained subspace, an orthonormal state family and the matrix storing its coordinates.\footcite[\nativecode{projection-and-retained-spaces.tex}, orthogonal projection and compression sections, inspected lines 41--108; \nativecode{finite-dimensional-foundations.tex}, opening retained-frame convention]{KoiosRetainedFramesWorking}
+
+\section{Consequences of the isometric state definition}
+The following proofs unpack the equivalent isometric presentation used in Lean. Here $\mathbb K$ denotes the complex field of the physical discussion, or the real field when that mathematical specialization is chosen. The proofs do not derive the frame's orthonormality or the physical adequacy of $S$ from a parent Hamiltonian.
+\begin{lemma}[Membership, orthonormality and normalization]
+For every label $i$, $\psi_i\in S$ and $\|\psi_i\|=1$. Moreover,
+\[
+ \ip{\psi_i}{\psi_j}=\delta_{ij}.
+\]
+These are \texttt{OPRED-FRAME-LEM-001}--\texttt{003}.
+\end{lemma}
+\begin{proof}
+The vector $Je_i$ belongs to $\operatorname{Ran}J$ by its explicit preimage $e_i$, and the supplied range binding identifies that range with $S$. A linear isometry preserves inner products, so
+\[
+ \ip{Je_i}{Je_j}=\ip{e_i}{e_j}=\delta_{ij}.
+\]
+This is exactly orthonormality of the labelled state family. Taking $i=j$ gives $\|\psi_i\|^2=1$; since a norm is nonnegative, $\|\psi_i\|=1$. Equivalently, native orthonormality transport and its norm consequence supply the last two conclusions directly. When $I$ is empty there is no label, so these pointwise statements are vacuous.
+\end{proof}
+
+\begin{lemma}[Exact retained span]
+The states span precisely $S$:
+\[
+ \operatorname{span}_{\mathbb K}\{\psi_i:i\in I\}=S.
+\]
+This is \texttt{OPRED-FRAME-LEM-004}.
+\end{lemma}
+\begin{proof}
+For a linear map, the span of the image of a set is the image of its span. The canonical basis spans all of $E$; hence
+\[
+\begin{aligned}
+ \operatorname{span}\{Je_i:i\in I\}
+ &=J\bigl(\operatorname{span}\{e_i:i\in I\}\bigr)\\
+ &=J(E)=\operatorname{Ran}J=S.
+\end{aligned}
+\]
+The native proof uses \path{Submodule.map_span}, the basis span identity and \path{Submodule.map_top}.\footcite[\nativecode{LinearAlgebra/Span/Basic.lean}, \nativecode{Submodule.map_span}; native basis span and range identities]{MathlibPinnedOperatorReduction}
+Thus orthonormality does not substitute for the independently required range binding. With an empty inventory the canonical coordinate space is zero, and the same argument yields the zero subspace.
+\end{proof}
+
+\begin{lemma}[Retained dimension]
+The retained subspace has dimension $M$. This is \texttt{OPRED-FRAME-LEM-005}.
+\end{lemma}
+\begin{proof}
+A linear isometry is injective, so $J$ gives a linear isomorphism from $E$ onto its range. Therefore
+\[
+ \dim S=\dim\operatorname{Ran}J=\dim E=M.
+\]
+Mathlib's \path{LinearMap.finrank_range_of_inj} supplies the middle equality and \path{finrank_euclideanSpace} supplies the last.\footcite[\nativecode{LinearAlgebra/Dimension/Finrank.lean}, injective-map range dimension; \nativecode{Analysis/InnerProductSpace/PiL2.lean}, finite Euclidean dimension]{MathlibPinnedOperatorReduction}
+No finiteness assumption on $\mathcal H$ was used.
+\end{proof}
+
+\section{Native basis interoperability}
+The retained-state interface is another presentation of existing native basis data, not a new kind of Hilbert space. If $b$ is an orthonormal basis of the specified subspace $S$, its coordinate isometry is $r_b:S\to E$. Write $\iota:S\hookrightarrow\mathcal H$ for the subspace inclusion.
+
+\begin{definition}[The two native conversions]
+Define $J_b=\iota\circ r_b^{-1}$. Conversely, for a frame $J$, let $\bar J:E\to S$ be its isometric bijection onto the supplied range $S$ and let $b_J$ have coordinate isometry $\bar J^{-1}$. These are \path{OPRED-FRAME-DEF-005} and \path{006}.
+\end{definition}
+The native operations are \path{OrthonormalBasis.repr}, the native isometric subspace inclusion and \path{LinearIsometry.equivRange}; the range equality transports the latter to the already selected $S$.\footcite[\nativecode{Analysis/InnerProductSpace/PiL2.lean}, native basis coordinate isometry; \nativecode{Analysis/Normed/Operator/LinearIsometry.lean}, equivalence to range]{MathlibPinnedOperatorReduction}
+
+\begin{lemma}[Frame equality and usable retained dimension]
+Frames of the same $S$ agree when their embeddings agree, and $S$ is finite dimensional without an ambient finite-dimensionality assumption. These are \path{OPRED-FRAME-LEM-006} and \path{007}.
+\end{lemma}
+\begin{proof}
+The embedding is the only data field of the frame. The other field proves the fixed range equality, so proof irrelevance identifies its witnesses once the embeddings agree. For dimension, $E$ is finite dimensional and its linear image $\operatorname{Ran}J$ is finite dimensional. The supplied equality with $S$ transports this property to $S$. Equivalently, $\bar J$ is a linear isomorphism from the finite-dimensional $E$ to $S$. This supplies native finite-dimensionality evidence, not merely an equality involving a natural-valued dimension function. No ambient completeness or global instance is required.
+\end{proof}
+
+\begin{lemma}[Preserved states and both round trips]
+The frame constructed from $b$ has states $\iota(b_i)$; the recovered $b_J$ has ambient states $Je_i$. Moreover $b_{J_b}=b$ and $J_{b_J}=J$, with the original range proof understood propositionally. These are \path{OPRED-FRAME-LEM-008}--\path{011}.
+\end{lemma}
+\begin{proof}
+Native coordinates give $r_b^{-1}e_i=b_i$, hence $J_be_i=\iota(b_i)$. By definition of the inverse coordinate map of $b_J$, its $i$th basis vector is $\bar J e_i$ and its ambient inclusion is $Je_i$. These prove both state identities. Starting with $b$, every recovered basis vector therefore equals $b_i$; extensionality of the native indexed basis gives $b_{J_b}=b$. Starting with $J$, the reconstructed embedding agrees with $J$ on every $e_i$. Since these vectors form a basis of $E$, linear-map extensionality makes the embeddings equal everywhere. The preceding frame-equality result then identifies the whole frames. This argument also holds for the empty inventory: its zero coordinate space has one linear map, and there are no basis-vector cases.
+\end{proof}
+
+\section{A separately chosen ambient representation}
+For this section choose a finite ambient orthonormal basis $b=(b_a)_{a\in A}$ of $\mathcal H$. The finite ambient coordinate representation is additional data; it need not exist for a general infinite-dimensional ambient space. Define
+\[
+ F=[J]_{e,b},\qquad F_{ai}=\ip{b_a}{\psi_i}.
+\]
+The coordinate construction is \texttt{OPRED-REPR-DEF-001}.
+
+\begin{lemma}[State columns and synthesis]
+The $i$th column is exactly the ambient coordinate vector of $\psi_i$, and converting $F$ back to a linear map in bases $e,b$ gives $J$. These are \texttt{OPRED-REPR-LEM-001} and \texttt{002}.
+\end{lemma}
+\begin{proof}
+The matrix of a linear map has as its $i$th column the target-basis coordinates of the image of the $i$th source-basis vector. Since $Je_i=\psi_i$, that column is $b^{-1}(\psi_i)$; orthonormal coordinates give its entry $\ip{b_a}{\psi_i}$. For arbitrary $c\in E$,
+\[
+ Jc=\sum_i c_i\psi_i
+    =\sum_a\left(\sum_i F_{ai}c_i\right)b_a.
+\]
+This is precisely the action of the linear map synthesized from $F$ in bases $e,b$. Thus synthesis recovers $J$ on every vector. The Lean proof uses native \path{LinearMap.toMatrix_apply} and \path{Matrix.toLin_toMatrix}.\footcite[\nativecode{LinearAlgebra/Matrix/ToLin.lean}, matrix entries and matrix/linear-map inverse]{MathlibPinnedOperatorReduction}
+\end{proof}
+
+\begin{lemma}[Orthonormal coordinate columns]
+$F^\dagger F=I_M$. This is \texttt{OPRED-REPR-LEM-003}.
+\end{lemma}
+\begin{proof}
+An isometry satisfies $J^*J=1_E$. Matrix representation in orthonormal bases takes an adjoint to a conjugate transpose and a composition to a product. Therefore
+\[
+ F^\dagger F=[J^*]_{b,e}[J]_{e,b}
+ =[J^*J]_{e,e}=[1_E]_{e,e}=I_M.
+\]
+These are direct applications of \path{LinearIsometry.adjoint_comp_self'}, \path{LinearMap.toMatrix_adjoint}, \path{toMatrix_comp} and \path{toMatrix_id}.\footcite[\nativecode{Analysis/InnerProductSpace/Adjoint.lean}, native adjoint/isometry and matrix-adjoint identities; \nativecode{LinearAlgebra/Matrix/ToLin.lean}, composition and identity representations]{MathlibPinnedOperatorReduction}
+This conclusion is not a numerical orthogonality test on a supplied array.
+\end{proof}
+
+\section{Intrinsic state matrix elements in any ambient dimension}
+For an everywhere-defined linear map $T:\mathcal H\to\mathcal H$, define the finite retained matrix
+\[
+ K_{\mathrm{st}}(T)_{ij}=\ip{\psi_i}{T\psi_j}.
+\]
+This is \path{OPRED-REPR-DEF-003}. The scalar pairings exist without an ambient coordinate basis, ambient finite dimensionality or completeness. The retained labels determine the matrix indices. In the generic interface these are labels, not an unstated linear order; an ordered source inventory must be supplied explicitly, for example by $I=\operatorname{Fin}(M)$. An everywhere-defined map does not establish correspondence with a partial unbounded operator or its domain.
+
+\section{Preserved finite adjoint construction and compatible compression}
+For the following existing adjoint construction the ambient space is finite dimensional and $T:\mathcal H\to\mathcal H$ is an everywhere-defined linear operator. Define
+\[
+ K=[J^*TJ]_{e,e},\qquad A_T=[T]_{b,b}.
+\]
+The construction $K$ is \texttt{OPRED-REPR-DEF-002}. No Hermiticity or invariance of $S$ is assumed.
+
+\begin{lemma}[State-pairing meaning of retained entries]
+$K_{ij}=\ip{\psi_i}{T\psi_j}$. This is \texttt{OPRED-REPR-LEM-004}.
+\end{lemma}
+\begin{proof}
+The native orthonormal-basis matrix-entry formula and the adjoint identity yield
+\[
+ K_{ij}=\ip{e_i}{J^*TJ e_j}
+       =\ip{Je_i}{TJ e_j}
+       =\ip{\psi_i}{T\psi_j}.
+\]
+The second equality is the defining adjoint pairing, implemented by \path{LinearMap.adjoint_inner_right}.\footcite[\nativecode{Analysis/InnerProductSpace/Adjoint.lean}, \nativecode{toMatrixOrthonormal_apply_apply} and \nativecode{adjoint_inner_right}]{MathlibPinnedOperatorReduction}
+\end{proof}
+
+\begin{lemma}[Compatible matrix compression]
+The retained state matrix is
+\[
+ K=F^\dagger A_T F.
+\]
+This is \texttt{OPRED-REPR-LEM-005}.
+\end{lemma}
+\begin{proof}
+Using the same intermediate ambient basis on both occurrences, native composition and adjoint representation give
+\[
+\begin{aligned}
+ K&=[J^*TJ]_{e,e}\\
+  &=[J^*]_{b,e}[T]_{b,b}[J]_{e,b}\\
+  &=[J]_{e,b}^\dagger A_T[J]_{e,b}\\
+  &=F^\dagger A_T F.
+\end{aligned}
+\]
+The finite matrix reassociation is valid under the stated finite contraction inventories. No new projection theorem is postulated: the proof composes existing native basis laws.\footcite[\nativecode{LinearAlgebra/Matrix/ToLin.lean}, \nativecode{toMatrix_comp}; \nativecode{Analysis/InnerProductSpace/Adjoint.lean}, \nativecode{toMatrix_adjoint}]{MathlibPinnedOperatorReduction}
+A matrix for a different ambient basis would not be $A_T$ in this formula without an additional change-of-coordinates binding.
+\end{proof}
+
+\begin{lemma}[Intrinsic agreement and the existing BandGauge consumer]
+The preserved finite adjoint matrix satisfies $K=K_{\mathrm{st}}(T)$. In compatible finite ambient coordinates, the existing BandGauge compression API also returns $K_{\mathrm{st}}(T)$. These are \path{OPRED-REPR-LEM-006} and \path{BG-ALIGNMENT-LEM-020}.
+\end{lemma}
+\begin{proof}
+For every $i,j$, the already proved state-pairing formula gives $K_{ij}=\ip{\psi_i}{T\psi_j}=K_{\mathrm{st}}(T)_{ij}$. Matrix extensionality gives the first equality. For the second, the existing API is the definition $\operatorname{compressOperator}(F,A_T)=F^\dagger A_TF$. The proved compatible matrix-compression identity therefore gives
+\[
+ \operatorname{compressOperator}(F,A_T)
+ =F^\dagger A_TF=K=K_{\mathrm{st}}(T).
+\]
+The supplied finite ambient basis already implies finite ambient dimension, so its native finite-dimensionality evidence is introduced locally to apply the preserved adjoint theorem. This does not weaken or replace any existing finite-case proposition. It binds an existing production coordinate interface to explicitly supplied state, basis and operator data; it is not an inference of those data from an arbitrary matrix.
+\end{proof}
+
+\section{Interpretation and limits}
+The object is the labelled family of states tied to $S$, while $F$ depends additionally on $b$. An ordered source inventory requires its explicit indexing convention. Exact controls include a changed ambient basis producing a different matrix for the same semantic frame, an instance using Physlib's existing finite-target Hilbert-space carrier, native conversion round trips including empty rank, and a proper rank-one complex subspace in a two-dimensional parent. In that last fixture the state is $i e_0$, the parent matrix is $\bigl(\begin{smallmatrix}2&i\\-i&3\end{smallmatrix}\bigr)$, and the retained entry is exactly $2$ through the existing BandGauge interface. It is genuine rectangular compression rather than only a full-space basis change. These controls do not authenticate scientific data. If $T$ represents a Hamiltonian, the retained entries have its energy units, but no unit calibration is encoded by the generic scalar field. Nothing here selects a physically adequate $S$, proves it is spectral or invariant under $T$, handles a partial unbounded-operator domain, authenticates runtime arrays, or supplies Bloch smoothness, sewing, localization or a continuum convergence result.
+
+\section*{Technical appendix: formal notation and scope}
+Let $\mathbb K$ be $\mathbb R$ or $\mathbb C$, let $\mathcal H$ be the model's ambient inner-product state space, and let $S\leq\mathcal H$ be an independently supplied retained subspace. Let $I$ be a finite label inventory, of cardinality $M$, and write $E=\mathbb K^I$ with its Euclidean inner product and canonical orthonormal basis $(e_i)_{i\in I}$. Inner products are conjugate-linear in the first slot. The source's ordering is represented by the supplied labels; no runtime order is authenticated by a finite-type instance. In the physical opening $\mathbb K=\mathbb C$; in the supporting proofs $\mathbb K$ denotes that field or its real mathematical specialization.
+
+The exact \path{FiniteFrame} encoding is a native linear isometry $J:E\to\mathcal H$ together with the supplied equality $\operatorname{Ran}J=S$. Its states are $\psi_i=Je_i$. This reuses Mathlib's existing isometry, Euclidean basis and submodule range.\footcite[\nativecode{Analysis/InnerProductSpace/PiL2.lean}, \nativecode{EuclideanSpace.basisFun}; \nativecode{Analysis/InnerProductSpace/Orthonormal.lean}, orthonormality transport through a linear isometry]{MathlibPinnedOperatorReduction}
+Ambient finite dimensionality is unnecessary for the frame. Completeness comes from the physical Hilbert-space model when needed but is not required by these finite-family identities. Empty $I$ is allowed mathematically and forces $S=\{0\}$; it cannot describe a normalized nonzero state, and applications requiring positive rank must supply that condition. The real specialization is not a physical real-state reduction of every complex quantum system.
+
+The source/model citation in the opening is the owner's working quantum-state convention, not a new derivation of quantum postulates. This revision changes exposition only: the normalization calculation follows directly from the frame definition, while all existing Lean definitions, propositions, IDs and axiom reports remain unchanged. The source and rendering observation for this presentation is \path{AUD-VAL-183}. Standard state/basis conventions are not mathematical discoveries claimed by this implementation; the local working-source bibliography does not establish canonical References identity, publication status or completed external-literature reading.
+
+\section*{Audit appendix}
+Nine named constructions and seventeen supporting lemmas are owned by the two \path{ProjectKoios/OperatorReduction/} source modules; the existing BandGauge module owns one further state-binding lemma covered here. Their stable ID families are:
+\begin{itemize}
+ \item \path{OPRED-FRAME-DEF-001}--\path{006} and \path{OPRED-FRAME-LEM-001}--\path{011};
+ \item \path{OPRED-REPR-DEF-001}--\path{003} and \path{OPRED-REPR-LEM-001}--\path{006};
+ \item \path{BG-ALIGNMENT-LEM-020}.
+\end{itemize}
+There is no new principal-theorem or novelty claim. Existing BandGauge names, statements and IDs remain unchanged. Initial source/model adaptation and exact byte limits are in \texttt{AUD-SRC-061}; the additive native interoperability and general matrix elements are \texttt{AUD-SRC-062}. Initial validation is \texttt{AUD-VAL-181}; the current additive revision is \texttt{AUD-VAL-182}. Canonical reference identity, external-literature reading acceptance, independent mathematical review and scientific acceptance are separate and are not established by this dossier. The proof and exposition are AI-assisted; generated artifacts remain private.
+\printbibliography
+\end{document}

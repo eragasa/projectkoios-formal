@@ -21,6 +21,8 @@ manifest. It excludes templates, shared preambles, domain compendia, and reusabl
 Each statement ID must resolve to exactly one owning Lean module, and all entries for that module
 must form one contiguous manifest group.
 
+When short declaration names collide, explicit `Project Koios declaration ID:` markers take precedence over incidental stable-ID citations, including references to shared dossiers. Without explicit markers, the existing stable-ID documentation fallback remains available. Conflicting or unmatched ownership markers fail closed rather than selecting the first candidate. These checks identify source ownership; they are not a full Lean namespace parser or a mathematical validation of the dossier.
+
 ## Build
 
 From the repository root:

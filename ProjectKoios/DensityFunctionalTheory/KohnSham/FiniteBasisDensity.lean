@@ -39,7 +39,7 @@ only for the second line above. The finite basis expansion in the first line is 
 representation algebra and is not attributed to Kohn and Sham.
 
 The inspected scan was checked against the rendered page image; OCR was used only for discovery.
-Proposed citekey: `Kohn1965`. The References-owned canonical identity remains unresolved.
+Proposed citekey: `KohnSham1965`. The References-owned canonical identity remains unresolved.
 
 ## Formal scope
 

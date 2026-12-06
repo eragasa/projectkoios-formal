@@ -18,12 +18,12 @@ existence theorem, or Kohn--Sham approximation is asserted here.
 
 The central result is the strict-ground-state contradiction: two distinct strict minimizers for two
 external potentials cannot have the same density.  This is the exact inequality mechanism used in
-[Hohenberg1964], Part I, section 1, equations (5)--(8).  The declaration is an adaptation to an
+[HohenbergKohn1964], Part I, section 1, equations (5)--(8).  The declaration is an adaptation to an
 explicit abstract variational interface, not a formalization of their continuum electron-gas model.
 
 ## References
 
-* [Hohenberg1964] P. Hohenberg and W. Kohn, “Inhomogeneous Electron Gas,” *Physical Review*
+* [HohenbergKohn1964] P. Hohenberg and W. Kohn, “Inhomogeneous Electron Gas,” *Physical Review*
   136, B864--B871 (1964), DOI: `10.1103/PhysRev.136.B864`; cited statement location: Part I,
   section 1, equations (5)--(8).
 -/
@@ -87,7 +87,7 @@ densities.
 
 When equal densities are assumed, both external-energy terms cancel from the two strict
 variational inequalities.  The remaining inequalities say simultaneously that each internal energy
-is strictly smaller than the other.  This proof adapts [Hohenberg1964], Part I, section 1,
+is strictly smaller than the other.  This proof adapts [HohenbergKohn1964], Part I, section 1,
 equations (5)--(8), while leaving its continuum-model hypotheses outside this declaration.
 -/
 theorem VariationalDensityModel.density_ne_of_strictGroundStates

@@ -45,6 +45,13 @@ must show conceptual mathematical dependencies rather than tactic traces.
 Schematic requirements are based on module ownership and proof structure, not on whether declarations
 happen to use the Lean `theorem` keyword.
 
+## Markdown formatting
+
+- Use `$...$` for inline mathematics and `$$...$$` for display mathematics in `.md` files; do not substitute `\(...\)` or `\[...\]`.
+- Keep each prose paragraph on one source line, with blank lines separating paragraphs. Obsidian renders source newlines visibly; do not hard-wrap or insert semantic line breaks within paragraphs.
+- Keep each list item's prose on one source line while preserving genuinely nested lists, code blocks and display mathematics.
+- Preserve existing code, tables, links, metadata and mathematical content. Use scoped source-preserving patches; do not run Markdown autofix/reflow or an AST-to-Markdown serializer over existing files.
+
 ## Declaration presentation
 
 Follow `docs/lean-code-standards.md` for module and declaration docstrings. New or materially changed
@@ -79,6 +86,18 @@ Keep formal, computational, scientific, and publication authority separate.
 - Do not mutate, clean, stage, or commit inspected owner repositories.
 - Do not add workflow engines, daemons, registries, telemetry, credentials, runtime state, generated build output, compatibility facades, or broad catch-all modules.
 - Keep package initializers and namespace roots narrow.
+
+## Upstream-shaped semantic placement
+
+New reusable work must intentionally target the appropriate Mathlib, Physlib or PhyslibAlpha
+semantic space. Follow `docs/conventions.md`: mirror subject paths beneath `ProjectKoios`, keep
+namespaces semantic, and record the target library, source file and namespace in the module
+overview. Generic mathematics belongs in `Mathematics/ForMathlib` staging, importing Mathlib and
+its foundations or same-staging local utilities, with a real consumer outside that space and no
+local physics/paper dependency. Keep paper bindings and
+Koios audit metadata local. Apply this prospectively; do not mass-rename established APIs or add
+forwarding facades. Promotion intent does not authorize changes to `.lake/packages`, external
+ports, commits, pushes, maintainer contact or contribution submission.
 
 ## Dependencies
 

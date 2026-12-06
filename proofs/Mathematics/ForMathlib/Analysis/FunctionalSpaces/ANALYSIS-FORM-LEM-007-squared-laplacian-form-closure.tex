@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Analysis/UniqueContinuation/garrigue-sources.bib}
+\title{A squared-Laplacian form bound on actual H\texorpdfstring{$^2$}{2}\\\large Genuine weighted integrability before the inequality}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{ANALYSIS-FORM-LEM-007}\end{center}
+
+\section{The form-testing prerequisite}
+The squared-potential hypothesis in Garrigue's Lemma 2.2(ii) is initially a statement on
+compact smooth functions. Its localization proof needs the bound on an actual nonsmooth
+H$^2$ cutoff. Simply assigning a totalized integral to that cutoff would not prove that the
+weighted mass is integrable. The supporting result below proves both that guard and the same
+inequality by actual H$^2$ approximation.
+\footcite[corrected version 7, Lemma 2.2(ii), statement pp. 5--6 and proof p. 6]{GarrigueCorrectedDisplay}
+Here ``form-bound closure'' means this extension of the inequality. It does not assert an
+unbounded operator realization, a new closed-form operator theorem or square-root operator
+monotonicity.
+
+Let $E$ be a finite-dimensional real inner-product Borel space with native volume and let $F$
+be a complete complex inner-product space. Use the native H$^2(E,F)$ carrier. Write
+$P_2:H^2\to L^2$ for its continuous actual original-function realization and
+$\mathcal L:H^2\to L^2$ for its continuous actual ordinary Laplacian realization.
+The native field named \texttt{toLp} instead represents $J^2u$ and is not used as $P_2u$.
+The realizations and simultaneous compact-smooth approximation were proved in
+\texttt{ANALYSIS-DENSITY-LEM-016--023}.
+
+\begin{lemma}[Actual H$^2$ form-bound extension]
+Let $w:E\to\mathbb R$ be a.e. strongly measurable and nonnegative a.e. Let $a,c\in\mathbb R$
+be arbitrary signed constants. Suppose that for every compactly supported Schwartz function
+$f\in\mathcal S(E,F)$ the function $w\|f\|^2$ is genuinely integrable and
+\begin{equation}\label{eq:smooth}
+ \int_Ew(x)\|f(x)\|^2\,dx
+ \le a\|\Delta f\|_2^2+c\|f\|_2^2.
+\end{equation}
+Then, for every actual $u\in H^2$, $w\|P_2u\|^2$ is genuinely integrable and
+\begin{equation}\label{eq:closed}
+ \int_Ew(x)\|P_2u(x)\|^2\,dx
+ \le a\|\mathcal Lu\|_2^2+c\|P_2u\|_2^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose the one compact-smooth sequence from \texttt{ANALYSIS-DENSITY-LEM-021}:
+\[
+ T_2f_n\to u\text{ in }H^2,\qquad
+ f_n\to P_2u\text{ in }L^2,\qquad
+ \Delta f_n\to\mathcal Lu\text{ in }L^2.
+\]
+Thus the real sequence
+\[
+ q_n=a\|\Delta f_n\|_2^2+c\|f_n\|_2^2
+ \longrightarrow q=a\|\mathcal Lu\|_2^2+c\|P_2u\|_2^2
+\]
+converges. This is continuity of norms, squaring, real scalar multiplication and addition;
+it requires no sign for $a$ or $c$.
+
+Actual L$^2$ norm convergence gives convergence in measure, hence a strictly indexed subsequence
+$n_j$ with a.e. convergence of the chosen L$^2$ representatives to $P_2u$.
+For each $n$, the native Schwartz L$^2$ representative equals the actual function $f_n$ a.e.
+Take the countable intersection of these full-measure equalities, and intersect with the
+subsequence convergence set. On that common full-measure set we have actual function
+convergence $f_{n_j}(x)\to P_2u(x)$. This does not assert pointwise convergence of the original
+whole sequence.
+\footcite[\texttt{MeasureTheory/Function/ConvergenceInMeasure.lean},
+L$^p$ norm convergence to convergence in measure and a.e. subsequence;
+\texttt{SchwartzMap.coeFn\_toLp}]{MathlibH2LocalizationDisplay}
+
+Set $g_j(x)=w(x)\|f_{n_j}(x)\|^2$ and $g(x)=w(x)\|P_2u(x)\|^2$.
+By hypothesis each $g_j$ is genuinely integrable. All are nonnegative a.e.; $g$ is a.e.
+strongly measurable and nonnegative a.e. because $w$ has those properties and $P_2u$ is an
+actual L$^2$ class. Continuity of squared norm and multiplication by the finite real number
+$w(x)$ gives $g_j(x)\to g(x)$ on the same full-measure set. The smooth estimate gives
+$\int g_j\le q_{n_j}$, and $q_{n_j}\to q$.
+
+Apply the already proved guarded nonnegative Fatou result
+\texttt{ANALYSIS-FORM-LEM-001}. Its proof first bounds the nonnegative extended integral of
+the limit by the limiting real upper bound, proving finiteness, and only then concludes
+Bochner integrability and the real inequality. Equivalently its decisive estimate is
+\[
+ \int g\le\liminf_j\int g_j\le q.
+\]
+The finiteness and measurability just described are essential here: this is not an inference
+from a totalized value of an unproved integral. Substituting the definition of $q$ proves
+\eqref{eq:closed} together with its actual integrability assertion.
+\footcite[\texttt{MeasureTheory/Integral/Lebesgue/Add.lean}, nonnegative Fatou;
+the guarded native-to-real passage is recorded in \texttt{AUD-SRC-054}]{MathlibH2LocalizationDisplay}
+\end{proof}
+
+\section{How a squared potential supplies the weight}
+For the separate source application, a real potential is compact-local L$^2$ on an open
+window containing $\overline B(x_0,1)$. Its restriction to that compact ball is genuinely
+L$^2$, hence so is $1_{B(x_0,1)}V$. Therefore
+\[
+ w(x)=\|1_{B(x_0,1)}(x)V(x)\|^2
+\]
+is a.e. strongly measurable and nonnegative. A Schwartz test is bounded; L$^2$--L$^\infty$
+H\"older makes $(1_BV)f$ actually L$^2$, so $w\|f\|^2$ is genuinely integrable before
+\eqref{eq:smooth} is used. The weighted global integral equals
+$\int_B|V|^2\|f\|^2$. This proves the source consumer's guards without requiring any
+measurability of the original $V$ outside the window. Its completed realization is
+\texttt{GARRIGUE2018-UCP-LEM-032}; it is not an extra premise of the lemma above.
+
+\appendix
+\section{Lean and authority boundary}
+The exact declaration is
+\begin{quote}\small
+\texttt{ProjectKoios.BesselPotentialSpace.}\allowbreak
+\texttt{integral\_weight\_mul\_sq\_norm\_le\_of\_compactlySupported\_laplacian\_bound}.
+\end{quote}
+It has presentation kind \texttt{lemma}, stable ID \texttt{ANALYSIS-FORM-LEM-007} and a named
+standard-only report using \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Exact source/pin comparisons and qualified evidence are separate in \texttt{AUD-SRC-054} and
+\texttt{AUD-VAL-173--175}. No difference-mass continuity theorem, potential-pairing endpoint,
+first-order potential bound, UCP or physical Hamiltonian domain is claimed by this extension.
+
+AI assisted the implementation and exposition. Kernel checking, targeted compilation,
+source comparison, rendering and bounded self-review do not establish independent expert,
+human transcript, scientific, canonical-reference, rights, upstream or publication acceptance.
+The source test-space assumption and a.e. weight guards remain explicit mathematical inputs.
+\printbibliography
+\end{document}

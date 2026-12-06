@@ -9,17 +9,80 @@ module
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.LinearAlgebra.UnitaryGroup
+public import ProjectKoios.OperatorReduction.FrameRepresentation
 
 /-!
-# Finite orthonormal-frame algebra
+# Finite frame-coordinate algebra
 
-This module records exact finite-dimensional algebra for a rectangular complex frame. A frame maps
-retained coordinates into an ambient space, its retained projector is `frame * frameᴴ`, and ambient
-operators compress as `frameᴴ * operator * frame`.
+Exact matrix identities used after a scientific retained-state frame has been represented in coordinates.
 
-Right multiplication by a square unitary changes retained coordinates without changing the ambient
-projector or reconstructed compressed operator. These identities do not bind runtime arrays, verify
-numerical orthonormality, select a gauge family, or establish physical adequacy.
+## i. Overview
+
+`ComplexFrame` is the established local name for rectangular complex matrix data. It does not by
+itself identify model states, an independently selected subspace, or a frame of that subspace.
+The semantic object now lives in `ProjectKoios.OperatorReduction.FiniteFrame`; its separate
+coordinate consumer binds that object to a matrix. Existing names, source paths, propositions
+and IDs here are preserved rather than silently converting the raw-matrix API into that object.
+
+The matrix product `frame * frameᴴ` is Hermitian without orthonormality and is idempotent when
+`frameᴴ * frame = 1`. Matrix compression is `frameᴴ * operator * frame`. Right multiplication
+by a retained unitary changes coordinates while preserving the matrix projector product and
+reconstructed operator. Physical meaning and actual array correspondence remain separate bindings.
+
+## ii. Key results
+
+- `frameProjector_isHermitian`, `compressOperator_isHermitian`: direct reuse of exact native
+  Mathlib Hermiticity lemmas, not new mathematical discoveries.
+- `frameProjector_mul_self`, `frameProjector_mul_frame`: consequences of exact column orthonormality.
+- `compressOperator_rightUnitaryFrame`: right-action covariance of coordinate compression.
+- `reconstructCompressedOperator_eq_projector_sandwich`: exact matrix reconstruction identity.
+- `compressOperator_coordinateMatrix_eq_matrixElements`: actual state-frame/basis/operator inputs
+  bind the existing matrix compression to intrinsic retained state matrix elements.
+
+## iii. Table of contents
+
+- A. Formal-library reuse and representation boundary
+- B. Proof schematic
+
+## iv. References
+
+- Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`,
+  `LinearAlgebra/Matrix/Hermitian.lean`, `LinearAlgebra/UnitaryGroup.lean` and
+  `Analysis/Matrix/Normed.lean`. The generic matrix mathematics is already Mathlib's semantic space;
+  these established local conventions are not a competing projection framework or an upstream port.
+
+## A. Formal-library reuse and representation boundary
+
+`Matrix.isHermitian_mul_conjTranspose_self` and `Matrix.isHermitian_conjTranspose_mul_mul` already
+prove the two required Hermiticity propositions without an orthonormality premise. The local
+proofs only unfold notation and invoke them. The remaining identities use imported matrix and
+unitary operations. Local implementation authorship does not assert originality of the mathematics.
+No runtime array, numerical orthogonality, gauge selection, physical subspace or full spectral
+claim is authenticated. Complete native-reuse companions remain under `BG-ALIGNMENT-THM-001`
+and `BG-ALIGNMENT-THM-006`.
+
+## B. Proof schematic
+
+```mermaid
+flowchart TD
+    matrices["Legacy coordinate matrices F, H<br/>not scientific frame objects"]
+    native["Mathlib product/adjoint identities<br/>Hermiticity reused directly"]
+    ortho["Supplied exact FᴴF = I"]
+    unitary["Supplied retained unitary U"]
+    products["BG-ALIGNMENT-THM-001, 006, 007<br/>Hermiticity and reconstruction"]
+    projector["BG-ALIGNMENT-THM-002, 009, 010<br/>idempotence and retained identities"]
+    covariance["BG-ALIGNMENT-THM-003 to 005, 008<br/>right-action coordinate identities"]
+    states["Actual state frame, finite ambient basis<br/>and everywhere-defined operator"]
+    binding["BG-ALIGNMENT-LEM-020<br/>coordinate compression = state matrix elements"]
+    states --> binding
+    matrices --> native
+    native --> products
+    ortho --> projector
+    matrices --> projector
+    matrices --> covariance
+    unitary --> covariance
+    ortho --> covariance
+```
 -/
 
 @[expose] public section
@@ -63,7 +126,7 @@ omit [Fintype Ambient] [DecidableEq Ambient] [DecidableEq Retained] in
 premise. -/
 theorem frameProjector_isHermitian (frame : ComplexFrame Ambient Retained) :
     (frameProjector frame).IsHermitian := by
-  simp [frameProjector, Matrix.IsHermitian, Matrix.conjTranspose_mul]
+  simpa only [frameProjector] using Matrix.isHermitian_mul_conjTranspose_self frame
 
 omit [DecidableEq Ambient] in
 /-- `BG-ALIGNMENT-THM-002`: an orthonormal frame defines an idempotent ambient projector. -/
@@ -128,9 +191,7 @@ theorem compressOperator_isHermitian (frame : ComplexFrame Ambient Retained)
     (operator : Matrix Ambient Ambient ℂ)
     (hoperator : operator.IsHermitian) :
     (compressOperator frame operator).IsHermitian := by
-  rw [Matrix.IsHermitian, compressOperator, Matrix.conjTranspose_mul,
-    Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose, hoperator]
-  simp only [Matrix.mul_assoc]
+  simpa only [compressOperator] using Matrix.isHermitian_conjTranspose_mul_mul frame hoperator
 
 omit [DecidableEq Ambient] [DecidableEq Retained] in
 /-- `BG-ALIGNMENT-THM-007`: reconstructing a compressed operator is exactly the ambient-projector
@@ -179,5 +240,25 @@ theorem compressOperator_frameProjector (frame : ComplexFrame Ambient Retained)
         (frameᴴ * frame) * (frameᴴ * frame) := by
           simp only [Matrix.mul_assoc]
     _ = 1 := by rw [hframe]; simp
+
+/--
+Compatible coordinates bind the established compression API to actual retained state matrix elements.
+
+Project Koios declaration ID: `BG-ALIGNMENT-LEM-020`.
+
+A finite ambient orthonormal basis supplies the needed dimension evidence; the selected frame and
+operator remain explicit model inputs. This is not a subspace-selection or runtime-array certificate.
+-/
+lemma compressOperator_coordinateMatrix_eq_matrixElements
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    {retainedSpace : Submodule ℂ H}
+    (frame : ProjectKoios.OperatorReduction.FiniteComplexFrame retainedSpace Retained)
+    (ambientBasis : OrthonormalBasis Ambient ℂ H) (operator : H →ₗ[ℂ] H) :
+    compressOperator (frame.coordinateMatrix ambientBasis)
+      (LinearMap.toMatrix ambientBasis.toBasis ambientBasis.toBasis operator) =
+        frame.operatorMatrixElements operator := by
+  let := ambientBasis.toBasis.finiteDimensional_of_finite
+  exact (frame.retainedOperatorMatrix_eq_coordinate_compression ambientBasis operator).symm.trans
+    (frame.retainedOperatorMatrix_eq_operatorMatrixElements operator)
 
 end ProjectKoios.BandGauge.Alignment

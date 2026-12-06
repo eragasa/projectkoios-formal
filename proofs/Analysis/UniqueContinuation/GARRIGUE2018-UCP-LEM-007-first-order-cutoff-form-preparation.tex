@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/FunctionalSpaces/sobolev-first-order-sources.bib}
+\title{Garrigue's first-order cutoff and form preparation\\\large Quantitative cutoffs and actual H\texorpdfstring{$^1$}{1} potential-mass bounds}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{GARRIGUE2018-UCP-LEM-005--007}\end{center}
+
+\section{Source target and the present slice}
+For a finite-dimensional real Euclidean domain, the corrected source's Lemma 2.2(i) assumes
+$V\in L^1_{\mathrm{loc}}$, a quadratic-form inequality
+\begin{equation}\label{eq:source-bound}
+ |V|\mathbf1_{B_1}\le a(-\Delta)+c,\qquad a<1,\quad c>0,
+ \tag{source Lemma 2.2(i)}
+\end{equation}
+and a weak H$^1_{\mathrm{loc}}$ solution of $-\Delta\psi+V\psi=0$. It concludes gradient
+infinite-order vanishing from mass infinite-order vanishing. Its proof constructs a smooth
+cutoff $\eta$ equal to one on $B_r$, supported in $B_{2r}$, with first and second derivative
+bounds of orders $r^{-1}$ and $r^{-2}$. It then tests with $\eta^2\overline\psi$ and absorbs
+using $a<1$.\footcite[\S2 Step 2, Lemma 2.2(i) and its proof, pp. 5--6; corrected arXiv version 7]{GarrigueCorrectedDisplay}
+
+This companion proves only the cutoff construction and extension/continuity of the
+nonnegative potential-mass form. It does not yet justify that nonsmooth complex weak test,
+its Green identities, or the Caccioppoli inequality. The input to the form-extension results
+below is an actual global Bessel H$^1$ element, intended for future cutoff localization of a
+weak-local solution; that localization bridge is not silently assumed proved. Neither H$^2$
+regularity nor a global partial Laplacian is introduced.
+
+Let $E$ carry its real inner product and Lebesgue volume, and write $B_r=B(0,r)$. No positive
+dimension is needed for these preparatory statements. Complex coefficients $V$ are allowed
+explicitly in the formal preparation, but only $\|V\|$ enters. The source display does not
+specify a coefficient scalar field; this explicit norm formulation is an independently
+proved form-preparation scope, not a claim that the whole source theorem has been generalized.
+Real potentials are included by the usual complex embedding.
+
+\section{Uniform quantitative cutoff construction}
+\begin{lemma}[Scaled compact smooth cutoffs]
+For any center $z\in E$ there is $C>0$ such that for every $r>0$ there is a real Schwartz
+function $\eta_r$ with compact support, $0\le\eta_r\le1$, equal to one on $\overline B(z,r)$,
+with $\operatorname{tsupp}\eta_r\subset B(z,2r)$, and
+\[
+ \|D^j\eta_r(x)\|\le C(r^{-1})^j\qquad(j=0,1,2;\ x\in E).
+\]
+For $z=0$ and $0<r\le1/2$, the same cutoffs have topological support in $B_1$.
+\end{lemma}
+\begin{proof}
+Take the native smooth bump $b$ with inner radius $1$ and outer radius $3/2$. It is one on
+the inner closed ball, has range $[0,1]$, and its topological support is the closed ball of
+radius $3/2$. Native compact-support derivative boundedness supplies $A\ge0$ such that
+$\|D^jb(y)\|\le A$ for all $j\le2$ and all $y$. Set $C=A+1>0$ and
+\[
+ \eta_r(x)=b(r^{-1}(x-z)).
+\]
+Translation and nonzero scaling are homeomorphisms, hence preserve compact support under
+precomposition. Smoothness is preserved as well, so the native compact-smooth-to-Schwartz
+construction gives an actual Schwartz function. The range stays in $[0,1]$.
+\footcite[\texttt{Analysis/Calculus/BumpFunction/Basic.lean}, native bump support, range and
+smoothness; \texttt{ContDiff/Basic.lean}, \texttt{HasCompactSupport.exists\_bound\_iteratedFDeriv}]{MathlibSobolevDisplay}
+
+If $\|x-z\|\le r$, then $\|r^{-1}(x-z)\|\le1$, so $\eta_r(x)=1$. The topological support
+is contained in the preimage of $\overline B(0,3/2)$, hence in
+$\overline B(z,3r/2)\subset B(z,2r)$; strictness follows from $r>0$. The exact derivative
+scaling and translation identities give
+\[
+ D^j\eta_r(x)=(r^{-1})^j D^jb(r^{-1}(x-z)),
+ \qquad
+ \|D^j\eta_r(x)\|\le (r^{-1})^j A\le C(r^{-1})^j.
+\]
+This includes $j=0$ and zero dimension. It proves \texttt{ANALYSIS-CUTOFF-LEM-001}.
+For $z=0$, $r\le1/2$ implies $2r\le1$, so the strict outer support is inside $B_1$,
+including at $r=1/2$. This is \texttt{GARRIGUE2018-UCP-LEM-005}.
+\footcite[\texttt{ContDiff/Operations.lean}, \texttt{iteratedFDeriv\_comp\_const\_smul};
+\texttt{FTaylorSeries.lean}, \texttt{iteratedFDeriv\_comp\_sub}]{MathlibSobolevDisplay}
+\end{proof}
+The formal bound is on iterated Fr\'echet derivatives. Converting the order-two bound to the
+finite-dimensional Laplacian trace remains a separate calculus step; the full source cutoff
+energy calculation has not been claimed merely from this lemma.
+
+\section{Actual integrability before the form bound}
+Let $(b_i)_{i\in I}$ be a finite real orthonormal basis of $E$. Assume local L$^1$ of $V$ and
+the following compact-smooth-test interpretation of the source form bound:
+\begin{equation}\label{eq:tests}
+ \int_{B_1}\|V(x)\|\|f(x)\|^2\,\mathrm dx
+ \le a\sum_i\|\iota_2D_{b_i}f\|_2^2+c\|\iota_2f\|_2^2
+ \quad(f\in C_c^\infty(E;\mathbb C)).
+\end{equation}
+Here $\iota_2$ is the ordinary Schwartz L$^2$ inclusion; compact smooth functions are represented
+as actual compactly supported Schwartz functions. The kinetic sum is the source $-\Delta$
+quadratic form, without absorbing a $2\pi$ factor into $a$. Local integrability makes the left
+side a genuine integral, as proved next; it is not trusted merely because it appears in an
+inequality. The preparation below does not need $a<1$ or $c>0$; those are reserved for the
+later source absorption.
+
+\begin{lemma}[Unit-ball form extension]
+For every actual $u\in H^1(E;\mathbb C)$, let $Pu$ and $D_{b_i}^{(2)}u$ be its original-function
+and weak-derivative L$^2$ realizations. Then $\|V\|\|Pu\|^2$ is integrable on $B_1$ and
+\[
+ \int_{B_1}\|V(x)\|\|Pu(x)\|^2\,\mathrm dx
+ \le a\sum_i\|D_{b_i}^{(2)}u\|_2^2+c\|Pu\|_2^2.
+\]
+\end{lemma}
+\begin{proof}
+Local L$^1$ makes $V$ integrable on the compact closed ball $\overline B_1$. For a smooth
+compact test $f$, the continuous function $\|f\|^2$ is bounded on this compact ball, so its
+product with $\|V\|$ is integrable there. Restriction gives actual integrability on $B_1$.
+This guard is independent of the supplied inequality~\eqref{eq:tests}.
+\footcite[\texttt{MeasureTheory/Function/LocallyIntegrable.lean}, compact-set integrability and
+\texttt{IntegrableOn.mul\_continuousOn}]{MathlibSobolevDisplay}
+
+Put $w=\mathbf1_{B_1}\|V\|$. Local L$^1$ implies a.e. strong measurability of $V$ and hence
+of $w$, which is nonnegative pointwise. For any function $h$,
+\[
+ w(x)\|h(x)\|^2=\mathbf1_{B_1}(x)\|V(x)\|\|h(x)\|^2.
+\]
+Thus the genuine test integrability just proved and~\eqref{eq:tests} are exactly the
+hypotheses of \texttt{ANALYSIS-FORM-LEM-002}. Its complete proof, in the Sobolev form-closure
+companion, uses actual H$^1$ approximation, an a.e. subsequence and guarded Fatou, and proves
+both the integrability and inequality for $w\|Pu\|^2$. Indicator integrability and integral
+transport convert these back to the stated unit-ball conclusions. This proves
+\texttt{GARRIGUE2018-UCP-LEM-006}; no local weak solution or physical domain has been used.
+\end{proof}
+
+\section{Difference-mass convergence}
+\begin{lemma}[Potential-weighted differences]
+Under the same compact-test form bound, if $u_n\to u$ in actual global H$^1$, then every
+$\|V\|\|P(u_n-u)\|^2$ is integrable on $B_1$ and
+\[
+ \int_{B_1}\|V(x)\|\|P(u_n-u)(x)\|^2\,\mathrm dx\longrightarrow0.
+\]
+\end{lemma}
+\begin{proof}
+Apply the form-extension lemma to each $u_n-u$. Its nonnegative integral is bounded above by
+\[
+ a\sum_i\|D_{b_i}^{(2)}(u_n-u)\|_2^2+c\|P(u_n-u)\|_2^2.
+\]
+Both realization maps are continuous from actual H$^1$ to L$^2$, so every term tends to zero.
+The finite sum tends to zero, and squeezing proves the assertion. The same application has
+already proved integrability of every difference. This is
+\texttt{GARRIGUE2018-UCP-LEM-007}. No pointwise representative equality is inferred from the
+L$^2$ limit, and a complex sesquilinear potential-pairing convergence theorem is not part of
+this conclusion.
+\end{proof}
+
+\appendix
+\section{Scope, ownership and remaining obligations}
+Source-specific assembly stays in \texttt{Analysis/UniqueContinuation/Garrigue.lean}; generic
+cutoff, Bessel approximation and nonnegative form closure stay in Mathlib-only staging.
+The historical HK1964 leaves and generic HK interfaces have not changed. The source's strict
+versus non-strict variational methods are untouched.
+
+At this precursor milestone the remaining steps included ordinary compact-local weak-H$^1$ to
+cutoff Bessel-H$^1$ transport. That needed direction is now proved separately by
+\texttt{ANALYSIS-LOCAL-LEM-023} and bound to the source cutoffs by
+\texttt{GARRIGUE2018-UCP-LEM-008}; the complete proof is in the matching weak-local H$^1$ cutoff
+companion, with evidence in \texttt{AUD-SRC-042}. The original statements and proofs above are
+unchanged. Actual global-H$^1$ complex potential-pairing integrability, weighted Cauchy--Schwarz
+and fixed-first-slot convergence are now proved separately in
+\texttt{ANALYSIS-PAIRING-LEM-001/002} and \texttt{GARRIGUE2018-UCP-LEM-009/010}; the complete
+pairing companion and \texttt{AUD-SRC-043} give the derivation and explicit L$^2$ representative
+transport. The subsequent \texttt{GARRIGUE2018-UCP-LEM-011} now proves local support identification,
+actual cutoff testing and its weak gradient formula in the explicit first-order complex
+compact-test formulation; the complete admissible-cutoff-testing companion and \texttt{AUD-SRC-045}
+give all supporting derivations. The subsequent local-energy companion under
+\texttt{GARRIGUE2018-UCP-LEM-012} and \texttt{AUD-SRC-048} now proves actual H$^1$ Green,
+the literal half square-Laplacian correction, exact real energy and the radius-uniform
+Caccioppoli bound, with $a<1,c>0$ and actual B1 mass finiteness used only for the last bound.
+The subsequent \texttt{GARRIGUE2018-UCP-LEM-014} companion and \texttt{AUD-SRC-049}
+transfer infinite-order mass decay to first weak derivatives for this formulation. Alternate
+second-order ordinary real-test encoding compatibility, Proposition 2.1, Lemma 2.2(ii),
+corrected Carleman, continuation and nonvanishing remain further work.
+
+\texttt{AUD-SRC-041} and \texttt{AUD-VAL-138--140} record source identity, exact pinned dependencies,
+targeted compilation, standard-axiom audit, boundary controls, preservation and these companion
+renders. No repository-wide build or independent expert/human scientific acceptance is claimed.
+The source transcript remains an agent-proofread draft. AI-assisted Lean proofs and exposition
+have received bounded agent self-review, not publication or scientific-validation authority.
+\printbibliography
+\end{document}

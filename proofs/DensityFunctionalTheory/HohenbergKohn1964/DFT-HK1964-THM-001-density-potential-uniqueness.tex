@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\addbibresource{proofs/DensityFunctionalTheory/HohenbergKohn1964/hohenberg-kohn-sources.bib}
+\title{Density--potential uniqueness\\\large The original HK contradiction with explicit analytic inputs}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{DFT-HK1964-THM-001}\end{center}
+
+\section{Physical question and scope}
+Can two scalar external potentials have the same nondegenerate electronic ground-state density
+without differing only by a constant? Hohenberg and Kohn answer by comparing each ground state in
+the other problem's Hamiltonian. Their setting is an electron gas in a large box, with Coulomb
+repulsion and atomic units.\footcite[Part I, \S1, B864--B865]{HK1964Display}
+For a common density $n(\mathbf r)$ they obtain
+\begin{align*}
+ E'&<E+\int[v'(\mathbf r)-v(\mathbf r)]n(\mathbf r)\,\mathrm d\mathbf r,\tag{HK 6}\\
+ E&<E'+\int[v(\mathbf r)-v'(\mathbf r)]n(\mathbf r)\,\mathrm d\mathbf r,\tag{HK 7}
+\end{align*}
+whose sum is
+\begin{equation*}E+E'<E+E'.\tag{HK 8}\end{equation*}
+Here $v,v'$ are the external potentials, $E,E'$ their ground-state energies, and $\mathbf r$
+is spatial position. This contradiction requires distinct relevant states. Immediately before
+these inequalities the paper argues that a common state is impossible unless the potentials
+differ by a constant. The present proof retains that order, while exposing the domain,
+coordinate and nonvanishing inputs to that preliminary step.
+
+The theorem below is a conditional operator/variational realization of this argument. It does not
+construct the paper's many-electron Coulomb Hamiltonian, its physical state space, or a
+unique-continuation theorem. A physical instance must choose a fixed positive particle number,
+spin/antisymmetry sector, boundary conditions and normalized physical states modulo phase.
+No upstream dimensional constant is assigned the value one by this argument.
+
+\section{Explicit mathematical setting}
+Let $S$ be the supplied state carrier, $D$ a density carrier, and $\rho:S\to D$ its density map.
+For every scalar one-body potential $v:X\to\mathbb R$, suppose finite real data $I(s)$ and
+$A(v,d)$ define
+\[
+ \mathcal E_v(s)=I(s)+A(v,\rho(s)).
+\]
+The internal energy $I$ is potential-independent. In a physical realization the identity
+$A(v,\rho(s))=\int v\,n_s$ and the associated energy-form interpretation must be proved,
+including finiteness of the cross-energy evaluations. They are not consequences of the types
+$S,D$ alone. Density equality below is equality in $D$, which may itself be a carrier of a.e.
+equivalence classes.
+
+\begin{definition}[Strict ground state]
+A supplied state $s$ is a strict ground state for $v$ if
+$\mathcal E_v(s)<\mathcal E_v(t)$ for every $t\ne s$ in $S$.
+For a physical use, equality in $S$ must already identify irrelevant global phase; this definition
+is not strict minimization on raw normalized vectors.
+\end{definition}
+
+Let $(X,\mu)$ be a nonzero sigma-finite measure space and $N>0$ an integer.
+Let $Z=\operatorname{Space}(d)$ carry a measure $\nu$, with adopted Hilbert space
+$\mathcal H=L^2(Z,\nu;\mathbb C)$. Here $d$ and $N$ are independent supplied parameters.
+For real functions $W_1,W_2$ on $Z$, let $M_{W_i}$ be the adopted maximal multiplication
+partial operators. Let $K$ be a supplied complex partial linear map on $\mathcal H$.
+The partial sum $K+M_{W_i}$ has the intersection of the two domains. In an intended electronic
+application $K$ would represent the kinetic plus interaction part; that identification is not
+established here. No sum is implicitly identified with its closure or a quadratic-form sum.
+
+For potentials $v_1,v_2$, let $s_1,s_2$ be strict ground states and write
+$E_i=\mathcal E_{v_i}(s_i)$. A supplied map $\omega:S\to\mathcal H$ gives representatives
+$\psi_i=\omega(s_i)$ satisfying
+\[
+ \psi_i\in\operatorname{Dom}(K)\cap\operatorname{Dom}(M_{W_i}),\qquad
+ (K+M_{W_i})\psi_i=E_i\psi_i\quad(i=1,2).
+\]
+These eigenvalues are precisely the model energies, not unrelated free scalars. Assume further
+that $\psi_1\ne0$ for $\nu$-a.e. point. This is an explicit analytic input, not an inference
+from unit norm.
+
+Finally, supply a quasi-measure-preserving map $\kappa:X^N\to Z$: a $\nu$-null exceptional set
+pulls back to a $\mu^N$-null set. Assume the separated-potential action identity
+\[
+ (W_1-W_2)(\kappa(x_1,\ldots,x_N))
+ =\sum_{j=1}^{N}(v_1(x_j)-v_2(x_j))\quad\mu^N\text{-a.e.}
+\]
+This is a supplied coordinate/action binding, not a canonical geometric identification proved
+from the names of the spaces.
+
+\section{The shared-state step}
+\begin{lemma}[Separated-coordinate rigidity]
+If $\sum_{j=1}^{N}w(x_j)=C$ for $\mu^N$-a.e. configuration, then some real $c$ satisfies
+$w=c$ $\mu$-a.e. and $C=Nc$.
+\end{lemma}
+\begin{proof}
+Every finite power of $\mu$ is nonzero: its mass on the whole product is the corresponding
+power of $\mu(X)\ne0$, with the empty-product mass equal to one. Split off one coordinate.
+The a.e. section theorem for the sigma-finite product, after swapping its factors, supplies a
+remaining configuration $Y=(y_2,\ldots,y_N)$ such that
+\[
+ w(x)+\sum_{j=2}^{N}w(y_j)=C\quad\text{for }\mu\text{-a.e. }x.
+\]
+Thus $w(x)=c$ a.e., where $c=C-\sum_{j=2}^{N}w(y_j)$. For $N=1$ this is the empty remaining
+sum and the same argument applies. Lift $w=c$ a.e. to each of the finitely many coordinates;
+the sum is then $Nc$ a.e. Because the product measure is nonzero, a configuration satisfies
+both sum identities, giving $C=Nc$. No integral of $w$ is used.
+\end{proof}
+The exact checked supporting results are \texttt{MEASURE-SEPARATED-LEM-001--003} in
+\path{ProjectKoios/Mathematics/ForMathlib/MeasureTheory/Constructions/Pi.lean}. The a.e. section and finite-product
+transport facts are the pinned Mathlib APIs identified in the dedicated source/API map.
+
+\begin{lemma}[Cancellation of a common eigenstate]
+If $s_1=s_2$, then $v_1=v_2+c$ $\mu$-a.e. for some real $c$.
+\end{lemma}
+\begin{proof}
+The representative map gives one vector $\psi=\psi_1=\psi_2$. It lies in all three required
+domains. Subtracting its two actual eigenvalue equations cancels $K\psi$ and gives
+\[
+ M_{W_1}\psi-M_{W_2}\psi=(E_1-E_2)\psi.
+\]
+The maximal multiplication action and the a.e. identities for $L^2$ representatives imply
+\[
+ (W_1(z)-W_2(z))\psi(z)=(E_1-E_2)\psi(z)\quad\nu\text{-a.e.}
+\]
+On intersecting this full-measure set with the supplied nonvanishing set, cancellation of the
+nonzero complex scalar $\psi(z)$ gives $W_1-W_2=E_1-E_2$ a.e. Pull this equality back along
+$\kappa$ and use the separated-potential identity. The preceding lemma applied to
+$w=v_1-v_2$ yields $v_1-v_2=c$ $\mu$-a.e., as required.
+\end{proof}
+These steps are \texttt{QM-SHARED-EIGENSTATE-LEM-001--003} and
+\texttt{DFT-HK-SHARED-LEM-002}. Their hypotheses include the actual partial-map domains and a.e.
+nonvanishing; symmetry or normalization is not substituted for either.
+
+\section{The original variational contradiction}
+\begin{theorem}[Density--potential uniqueness under the supplied bindings]
+Under the setting above, if $\rho(s_1)=\rho(s_2)$, then there exists a real $c$ such that
+$v_1=v_2+c$ $\mu$-a.e.
+\end{theorem}
+\begin{proof}
+Suppose no such shift exists. By common-state cancellation, $s_1$ and $s_2$ must differ.
+Let $d_0=\rho(s_1)=\rho(s_2)$ and $A_i=A(v_i,d_0)$. Strict minimality in the two potentials gives
+\begin{align*}
+ E_1&<I(s_2)+A_1=E_2+A_1-A_2,\\
+ E_2&<I(s_1)+A_2=E_1+A_2-A_1.
+\end{align*}
+Adding yields $E_1+E_2<E_1+E_2$, impossible. Thus a shift exists.
+When the physical pairing has been established, the finite differences $A_2-A_1$ and $A_1-A_2$
+are the potential-difference integrals in HK's displayed inequalities. This is the same
+contradiction, expressed using the finite energy data that the Lean model actually supplies.
+\end{proof}
+
+\section{Interpretation and remaining physical work}
+The conclusion identifies the one-body potential up to a constant outside a null set. It does
+not upgrade that equality to pointwise equality. It also does not discharge the older,
+pointwise model-wide shared-ground-state predicate in the existing abstract HK module.
+A physical specialization still needs a concrete electronic operator/form realization,
+fixed-sector physical state semantics, the density and external-energy pairing, coordinate
+identification and sufficient nonvanishing. These are formalization obligations, not additional
+results proved in the 1964 article. The paper's reductio has not been replaced by a different
+variational principle.
+
+\appendix
+\section{Lean and source crosswalk}
+The principal declaration is
+\path{ProjectKoios.DensityFunctionalTheory.HohenbergKohn1964.potentialShift_of_same_density}
+in \path{ProjectKoios/DensityFunctionalTheory/HohenbergKohn1964/DensityPotential.lean}.
+The state-determination helper is \texttt{DFT-HK1964-LEM-001}; the reused two-inequality result
+is \texttt{DFT-VARIATIONAL-THM-001}. This dossier is a complete proof of the conditional
+encoded proposition, not a claim of completed continuum electronic analysis.
+
+Source/version and assumption deltas are recorded in
+\path{docs/api-maps/hohenberg-kohn-1964.md} and \texttt{AUD-SRC-035}. Targeted build and named
+reports are \texttt{AUD-VAL-122--124}; each proved declaration in this paper-specific tranche
+uses only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The dossier was drafted with AI assistance and checked against the stated source and Lean
+proposition. Kernel checking, typesetting, expert acceptance and physical applicability are
+separate evidence classes. The bibliography uses a non-authoritative local display label;
+References-owned canonical identity and redistribution acceptance are not asserted.
+\printbibliography
+\end{document}

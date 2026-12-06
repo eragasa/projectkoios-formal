@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\addbibresource{proofs/DensityFunctionalTheory/HohenbergKohn1964/hohenberg-kohn-sources.bib}
+\title{The original HK density variational principle\\\large A functional of the density's associated ground state}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{DFT-HK1964-THM-002}\end{center}
+
+\section{Physical question and source domain}
+The second HK argument asks whether the ground-state density can be found by minimizing an
+energy functional of that density. Once the density determines its associated ground state
+$\Psi$, Hohenberg and Kohn define\footcite[Part I, \S2, B865, equations (9)--(13) and footnote 12]{HK1964Display}
+\begin{align*}
+ F[n]&=(\Psi,(T+U)\Psi),\tag{HK 9}\\
+ E_v[n]&=\int v(\mathbf r)n(\mathbf r)\,\mathrm d\mathbf r+F[n],\tag{HK 10}\\
+ N[n]&=\int n(\mathbf r)\,\mathrm d\mathbf r=N.\tag{HK 11}
+\end{align*}
+Here $T$ is kinetic energy, $U$ is electron--electron interaction energy, $v$ is the fixed scalar
+external potential, $n$ is the electronic number-density profile, and $N$ is the prescribed
+particle number. The variable $\mathbf r$ is spatial position. The parentheses denote the
+many-electron state inner product. The paper's state variational functional is
+\[
+ \mathcal E_v[\Psi']=(\Psi',V\Psi')+(\Psi',(T+U)\Psi'),\tag{HK 12}
+\]
+where $V$ is the target external-potential energy operator and $\Psi'$ is a trial state at the
+same particle number. Choosing a trial state that is a ground state of another external
+potential gives the displayed comparison
+\[
+ \begin{aligned}
+ \mathcal E_v[\Psi']&=\int v(\mathbf r)n'(\mathbf r)\,\mathrm d\mathbf r+F[n'],\\
+ &>\mathcal E_v[\Psi]=\int v(\mathbf r)n(\mathbf r)\,\mathrm d\mathbf r+F[n].
+ \end{aligned}\tag{HK 13}
+\]
+The primed density belongs to the primed state, but both energies use the same target potential.
+Strictness requires a different relevant state; the Lean result states the different-density
+condition explicitly rather than inferring it merely from a different potential.
+
+The source proves the minimum property on densities associated with ground states for some
+external potential. Its footnote 12 leaves general potential representability unresolved.
+The following construction retains that domain and the paper's nondegeneracy assumption.
+It does not replace the functional by a constrained-search infimum.
+
+\section{The supplied variational model}
+Let $S,D,P$ be state, density and potential carriers. A map $\rho:S\to D$, an internal energy
+$I:S\to\mathbb R$, and an external pairing $A:P\times D\to\mathbb R$ define finite energies
+\[
+ \mathcal E_v(s)=I(s)+A(v,\rho(s)).
+\]
+A ground state minimizes this expression over $S$. A strict ground state has strictly lower
+energy than every different state in $S$. For the physical application $S$ must already be a
+fixed-particle-number carrier of normalized states modulo irrelevant phase. The model does not
+construct that carrier or prove the particle-number integral in HK's constraint. Nor does it
+identify $I$ and $A$ with finite electronic expectations and integrals without further bindings.
+All energies must use a consistent unit convention; no physical constants are rescaled here.
+
+\begin{lemma}[State determination at equal density]
+Two strict ground states, possibly for different potentials, with equal densities are equal.
+\end{lemma}
+\begin{proof}
+Let $s,t$ be strict ground states for $v,w$, respectively, and suppose $\rho(s)=\rho(t)=d$.
+If $s\ne t$, strict minimality gives
+\[
+ I(s)+A(v,d)<I(t)+A(v,d),\qquad
+ I(t)+A(w,d)<I(s)+A(w,d).
+\]
+Cancelling the common external terms gives both $I(s)<I(t)$ and $I(t)<I(s)$, a contradiction.
+Thus $s=t$. This is the two-strict-inequality mechanism of HK's first argument, not an assumed
+state-injectivity condition.
+\end{proof}
+The exact Lean result is \texttt{DFT-HK1964-LEM-001}, using
+\texttt{DFT-VARIATIONAL-THM-001}. This state result does not need a potential-uniqueness premise.
+
+\begin{definition}[Admissible density]
+Write $D_{\mathrm{HK}}$ for the subtype of densities $d\in D$ for which there exist a potential
+$v\in P$ and a state $s\in S$ such that $s$ is a strict ground state for $v$ and $\rho(s)=d$.
+\end{definition}
+This domain may be empty if no strict ground state is supplied. Having an arbitrary state with
+density $d$ does not by itself put $d$ in this domain. In what follows a member of the subtype
+is identified with its underlying density when writing $A(v,d)$ and equality of densities.
+
+\section{Constructing the functional rather than assuming it}
+For each $d\in D_{\mathrm{HK}}$, choose one representing strict ground state $\sigma(d)$.
+The subtype supplies existence. The choice has some representing potential, and
+$\rho(\sigma(d))=d$. The preceding lemma shows that every other representing strict ground
+state is the same state, even if its potential differs.
+
+\begin{definition}[Original HK construction in the supplied model]
+For $d\in D_{\mathrm{HK}}$, define
+\[
+ F(d)=I(\sigma(d)),\qquad e_v(d)=A(v,d)+F(d).
+\]
+The notation $e_v$ distinguishes the abstract density functional in this proof from the state
+energy $\mathcal E_v$. It is the mathematical counterpart of the source's $E_v[n]$.
+\end{definition}
+
+\begin{lemma}[Witness independence and trial-state identity]
+If $t$ is any strict ground state for a representing potential $w$ and $\rho(t)=d$, then
+$F(d)=I(t)$ and, for every target potential $v$,
+$e_v(d)=\mathcal E_v(t)$.
+\end{lemma}
+\begin{proof}
+Both $t$ and $\sigma(d)$ are strict ground states with density $d$. State determination gives
+$\sigma(d)=t$, so $F(d)=I(t)$. Therefore
+\[
+ e_v(d)=A(v,d)+I(t)=I(t)+A(v,\rho(t))=\mathcal E_v(t).
+\]
+This also proves independence from the selected representing potential and witness. No target
+potential occurs in the definition of $F$.
+\end{proof}
+In particular, this identity does not say that the state associated with a trial density is a
+ground state of the target potential. Its energy is evaluated in that target potential, just
+as in the source comparison.
+
+\section{Minimum value and equality case}
+\begin{lemma}[Value at the supplied ground-state density]
+Let $s_0$ be a supplied strict ground state for $v$ and put $d_0=\rho(s_0)$. Then $d_0$ belongs
+to $D_{\mathrm{HK}}$ and $e_v(d_0)=\mathcal E_v(s_0)$.
+\end{lemma}
+\begin{proof}
+The state $s_0$ itself witnesses admissibility of $d_0$. The trial-state identity with $t=s_0$
+gives the energy equality.
+\end{proof}
+
+\begin{theorem}[The original HK density minimum]
+Under these hypotheses, $d_0$ globally minimizes $e_v$ on $D_{\mathrm{HK}}$:
+\[
+ e_v(d_0)\le e_v(d)\quad(d\in D_{\mathrm{HK}}).
+\]
+\end{theorem}
+\begin{proof}
+For any admissible $d$, its associated state $\sigma(d)$ is an allowed trial in $S$. The ordinary
+state variational inequality, the value lemma and the trial-state identity give
+\[
+ e_v(d_0)=\mathcal E_v(s_0)\le\mathcal E_v(\sigma(d))=e_v(d).
+\]
+This proves the minimum claim.
+\end{proof}
+
+\begin{corollary}[Equality case]
+Under the same hypotheses, $e_v(d)=\mathcal E_v(s_0)$ holds exactly when $d=d_0$.
+\end{corollary}
+\begin{proof}
+If $d\ne d_0$, then $\sigma(d)\ne s_0$, because applying $\rho$ to an equality of those states
+would give $d=d_0$. Strict ground-state minimality therefore gives
+\[
+ \mathcal E_v(s_0)<\mathcal E_v(\sigma(d))=e_v(d).
+\]
+Consequently equality of energy implies $d=d_0$. Conversely, at $d=d_0$ equality is the value
+lemma. This establishes the equality characterization.
+\end{proof}
+The principal Lean theorem states the global minimum using Mathlib's \texttt{IsMinOn} on this
+subtype. Its value and equality case are the separate supporting lemmas
+\texttt{DFT-HK1964-LEM-006} and \texttt{DFT-HK1964-LEM-009}; the strict comparison is
+\texttt{DFT-HK1964-LEM-008}. These are not additional principal theorem IDs.
+
+\section{Interpretation and limits}
+The density functional is constructed from the source's associated ground state, and the proof
+uses ordinary Rayleigh--Ritz comparison of that state in a fixed target potential. No infimum,
+extension to every state-representable density, ensemble relaxation or independent ground-state
+existence theorem enters. A concrete electronic instance must still prove the physical density,
+particle-number, phase and energy-pairing bindings. In particular, the finite real-valued model
+fields do not establish finiteness of a Coulomb integral or the domains of an unbounded operator.
+
+\appendix
+\section{Lean and source crosswalk}
+The owning module is
+\path{ProjectKoios/DensityFunctionalTheory/HohenbergKohn1964/DensityFunctional.lean}.
+The principal result is
+\path{ProjectKoios.DensityFunctionalTheory.HohenbergKohn1964.density_variational_principle}.
+The six constructions are \texttt{DFT-HK1964-DEF-001--006}; witness selection/specification,
+choice independence and energy identities are supporting \texttt{LEM} declarations.
+
+Source and assumption deltas are in \path{docs/api-maps/hohenberg-kohn-1964.md} and
+\texttt{AUD-SRC-035}. Targeted build and reports are \texttt{AUD-VAL-122--124}. The eleven
+proved declarations of the two-module tranche have only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}; classical selection is not a representability
+or existence proof for an arbitrary density or potential.
+
+This dossier was drafted with AI assistance and reviewed against the source and exact Lean
+scope. It is not independent expert acceptance or scientific validation. Its bibliography is a
+non-authoritative local display projection; References-owned canonical identity remains unresolved.
+\printbibliography
+\end{document}

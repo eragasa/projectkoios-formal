@@ -5,11 +5,22 @@
 \documentclass[11pt]{article}
 
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage[margin=1in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \usepackage{tabularx}
+\usepackage[backend=biber,style=authoryear,sorting=nyt]{biblatex}
+% REQUIRED for a completed dossier: select its reviewed display/canonical bibliography.
+% \addbibresource{path/to/dossier-sources.bib}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{plain}
+\input{proofs/fragments/theorem-style.tex}
 
 \newcommand{\StatementID}{TEMPLATE-NOT-A-STATEMENT}
 \newcommand{\StatementStatus}{template-only}
@@ -18,9 +29,9 @@
 \newcommand{\ProofAuthor}{Eugene Joseph M. Ragasa}
 \newcommand{\ProofCompleted}{NOT-COMPLETED}
 
-\title{Project Koios Formal Proof Dossier\\\large \StatementID}
+\title{Scientific Question and Mathematical Proof\\\large \StatementID}
 \author{\ProofAuthor}
-\date{Formal proof completed: \ProofCompleted}
+\date{}
 
 \begin{document}
 \maketitle
@@ -33,6 +44,87 @@ exact statement receives a stable formal ID and passes statement review.
 }}
 \end{center}
 
+\section{Scientific question}
+
+NOT-YET-WRITTEN. Identify the physical system, the behavior or observable of interest,
+and the question this exact result helps answer. Explain why a scientist needs the result;
+merely naming a package, a formalization project, or a computational task is insufficient.
+For genuinely source-neutral algebra, identify its actual downstream role separately
+without inventing an unestablished physical application.
+
+\section{Model, assumptions, and validity regime}
+
+NOT-YET-WRITTEN. Introduce the physical variables, units, domains, parameters, boundary
+conditions, and model assumptions. Explain any idealization or approximation and its
+validity regime. Separate a physical model choice from a theorem about that model.
+If no quantitative model-error bound is established, say precisely which approximation
+still needs one; do not replace the model explanation with generic disclaimers.
+
+\section{From the scientific model to the mathematical statement}
+
+NOT-YET-WRITTEN. Derive the equation or construction that appears in the theorem.
+Show the relevant scalings, normalization, and relation to the observable. Define notation
+before using it. Explain the correspondence to the Lean carriers and hypotheses without
+silently strengthening the statement.
+
+Write one exact statement, including its ambient types, quantifiers, assumptions,
+conventions, and conclusion. Do not replace it with a stronger or more intuitive paraphrase.
+
+\begin{theorem}[Unfilled template; not a mathematical claim]
+\normalfont NOT-YET-WRITTEN. Replace this field with the exact reviewed statement,
+including all quantifiers and hypotheses, before using this as a dossier.
+\end{theorem}
+
+\section{Proof schematic}
+
+Show the proof's structure before presenting its complete mathematical argument. Include
+assumptions and definitions, principal reductions, imported lemmas, the critical implication
+chain, and the exact conclusion. Keep external model, numerical, and scientific obligations
+separate from mathematical implications.
+
+\begin{center}
+\begin{tabular}{c}
+\fbox{Assumptions and definitions} \\
+$\Downarrow$ \\
+\fbox{Principal reduction} \\
+$\Downarrow$ \\
+\fbox{Imported lemma or elementary implication} \\
+$\Downarrow$ \\
+\fbox{Exact conclusion} \\
+\end{tabular}
+\end{center}
+
+Replace this linear placeholder with the smallest readable dependency diagram needed.
+Branches may expose independent cases or external obligations; decorative complexity is not a goal.
+
+\section{Complete mathematical argument}
+
+A completed dossier must supply a full textbook-style proof, not a synopsis. Define all
+notation and conventions, state the supporting results with their hypotheses and exact
+locators, and supply the claim-specific derivations, algebra, estimates, and cases.
+Imported foundational results may be cited explicitly; necessary mathematics must not
+be replaced by a tactic transcript or an assertion that it is routine.
+
+\paragraph{Proof status.} NOT-STARTED. This template supplies no mathematical argument.
+
+\begin{proof}
+\renewcommand{\qedsymbol}{}
+NOT-YET-WRITTEN. This is an unfilled template, not a completed proof. Replace this
+paragraph with the complete mathematical argument and restore the ordinary end-of-proof
+symbol only when all obligations are discharged. Use supporting lemma/proof environments
+where needed; a schematic or Lean signature does not discharge a proof obligation.
+\end{proof}
+
+\section{Scientific interpretation and use}
+
+NOT-YET-WRITTEN. Return to the original scientific question. Explain what the result says
+about the model or observable and what it enables a later calculation to compare.
+Distinguish exact model predictions, approximation bounds, and evidence about actual systems.
+Identify the concrete remaining modeling or numerical questions. Do not call a compilation
+result a physical validation, and do not confuse classical ingredients with mathematical novelty.
+
+\clearpage
+\appendix
 \section{Identity and status}
 
 \begin{tabularx}{\textwidth}{@{}lX@{}}
@@ -49,33 +141,26 @@ Formal proof completed & \ProofCompleted \\
 
 Use the statement ID and status recorded in \path{docs/theorem-manifest.md}. Status
 reports the formal declaration only; it does not imply release, scientific validation,
-novelty, or publication support.
+novelty, or publication support. Moving this record to an appendix does not weaken it.
 
-\section{Exact mathematical statement}
+\section{Sources and provenance}
 
-Write one exact statement, including its ambient types, quantifiers, assumptions,
-conventions, and conclusion. Do not replace the checked statement with a stronger or
-more intuitive paraphrase.
-
-\begin{quote}
-\textbf{Statement.} NOT-YET-WRITTEN.
-\end{quote}
-
-\section{Source provenance}
-
-\begin{tabularx}{\textwidth}{@{}lX@{}}
-\toprule
-Owner repository & NOT-ASSIGNED \\
-Branch for navigation & NOT-ASSIGNED \\
-Immutable commit & NOT-ASSIGNED \\
-Repository-relative path & NOT-ASSIGNED \\
-Source locator & NOT-ASSIGNED \\
-Dirty-state limitation & NOT-ASSESSED \\
-\bottomrule
-\end{tabularx}
-
-Explain whether the Lean statement formalizes, adapts, or only compares with the owner
-source. Publication prose is not itself a checked theorem.
+NOT-YET-WRITTEN. Put bibliographic author/title/publisher/edition/source records in the selected
+\texttt{.bib} file, not in a manually repeated provenance table here. Use bibliography-backed
+footnotes at each point where a source motivates the model, fixes a convention, or supplies a result:
+\begin{verbatim}
+\footcite[exact section, equation, or page]{local-source-label}
+\end{verbatim}
+For a central source equation, also state the author's name and equation's role and display the
+formula with an explicitly identified source number. Distinguish a printed source formula from a
+coordinate/scale rewrite or a calculation derived in the companion. A number in a citation footnote
+alone does not say which mathematical statement is being imported.
+Use an ordinary footnote for a short source-version or adaptation note and identify the exact audit
+record that retains byte observations and authority limits.\footnote{TEMPLATE ONLY: no source
+has been selected or cited. Replace this note with the actual inspected-version and authority
+boundary; a local bibliography label is not an accepted References-owned identity.}
+Explain whether the Lean statement formalizes, adapts, or only compares with the owner source.
+Publication prose and a bibliography entry do not themselves establish a checked theorem.
 
 \section{Assumptions, conventions, and statement delta}
 
@@ -89,66 +174,20 @@ NOT-ASSESSED & NOT-ENCODED & NOT-REVIEWED \\
 
 Record scalar field, dimension, rank, domains, compactness, positivity, gauge or
 alignment family, Fourier normalization, nondegeneracy, and every other assumption
-that can change the meaning of the result.
+that can change the meaning of the result. Explicitly distinguish physical context
+from assumptions of the formal proposition.
 
-\section{Statement-specific prior art}
+\section{Prior art and contribution boundary}
 
-Use only the relations \texttt{formalizes}, \texttt{adapts},
-\texttt{depends-on}, \texttt{compares-with}, and \texttt{background-only}.
-Canonical identity and bibliography authority remain with
-\texttt{projectkoios-references}.
-
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
-\toprule
-Relation & Canonical reference and authority IDs & Exact locator & Role and caveat \\
-\midrule
-UNRESOLVED & UNRESOLVED & UNVERIFIED & No attribution claim yet \\
-\bottomrule
-\end{tabular}
-
-List unresolved identity or locator questions explicitly. Do not infer novelty from a
-failed search and do not treat an AI-generated citation as verified metadata.
-
-\section{Motivation and contribution boundary}
-
-Explain why this exact statement is useful and whether the intended contribution is
-mathematical, methodological, computational, or applied. Identify classical ingredients
-as classical. Do not turn a useful synthesis, terminology choice, implementation, or
-scientific instantiation into a claim that a standard theorem is new. A bounded search
-that finds no exact phrase is not evidence of priority.
-
-\section{Proof schematic}
-
-Show the proof's structure before presenting prose or Lean. Include assumptions and
-definitions, principal reductions, imported lemmas, the critical implication chain, and
-the exact conclusion. Mark numerical, certificate, or scientific obligations that this
-theorem does not discharge.
-
-\begin{center}
-\begin{tabular}{c}
-\fbox{Assumptions and definitions} \\
-$\Downarrow$ \\
-\fbox{Principal reduction} \\
-$\Downarrow$ \\
-\fbox{Imported lemma or elementary implication} \\
-$\Downarrow$ \\
-\fbox{Exact conclusion} \\
-\end{tabular}
-\end{center}
-
-Replace this linear placeholder with the smallest readable dependency diagram needed for
-the proof. Branches are encouraged when they reveal independent cases or external
-obligations; decorative complexity is not.
-
-\section{Human-readable mathematical argument}
-
-Provide a proof at a level that exposes the main definitions, reductions, and uses of
-prior results. If no proof is complete, state the exact gap instead of writing around it.
-Do not duplicate a long Lean tactic script here.
-
-\paragraph{Proof status.} NOT-STARTED.
-
-\paragraph{Argument.} NOT-YET-WRITTEN.
+NOT-YET-WRITTEN. Cite the relevant sources with exact-locator footnotes and retain the closed
+crosswalk relation in the owning audit record: \texttt{formalizes}, \texttt{adapts},
+\texttt{depends-on}, \texttt{compares-with}, or \texttt{background-only}.
+Canonical identity and bibliography authority remain with the References owner.
+List unresolved identity or locator questions explicitly; a display-only \texttt{.bib} projection
+must not be called a canonical catalog. Do not infer novelty from a failed search or treat an
+AI-generated citation as verified metadata. Identify whether the contribution is mathematical,
+methodological, computational, or applied without turning a classical ingredient into a new
+scientific result.
 
 \section{Lean realization}
 
@@ -216,5 +255,13 @@ Date & Revision & Reviewer or process & Outcome and limitations \\
 NOT-RECORDED & NOT-RECORDED & NOT-RECORDED & NOT-REVIEWED \\
 \bottomrule
 \end{tabularx}
+
+\section{Bibliography completion note}
+This template has no selected bibliography and asserts no bibliographic support.
+After selecting the reviewed \texttt{.bib} resource and adding actual source footnotes,
+finish a completed dossier with the following command and run \texttt{latexmk}/\texttt{biber}:
+\begin{verbatim}
+\printbibliography[title={References}]
+\end{verbatim}
 
 \end{document}

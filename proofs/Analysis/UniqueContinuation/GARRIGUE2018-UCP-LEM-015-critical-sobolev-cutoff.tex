@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Analysis/UniqueContinuation/garrigue-sources.bib}
+\title{Critical Sobolev control of weak local cutoffs\\\large From native smooth GNS to actual H$^1$ realizations}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{GARRIGUE2018-UCP-LEM-015}\end{center}
+
+\section{The local mass question and its dimension}
+A positive-measure zero set need not give an infinite-order zero for an arbitrary function.
+In the selected elliptic proof, gradient energy and a Sobolev inequality turn a small nonzero
+set into a small local mass. This companion proves the Sobolev prerequisite, not that complete
+reduction. Garrigue's corrected Proposition 2.1 adapts de Figueiredo--Gossez Proposition 3.
+\footcite[Corrected arXiv version 7, \S2 Step 1, Proposition 2.1, p. 5]{GarrigueCorrectedDisplay}
+The inspected comparison proof uses a density point, scaled Sobolev control and local energy,
+then dyadic iteration; its displayed Sobolev argument is in dimension $n\geq3$.
+\footcite[Proposition 3 proof, pp. 344--345; original article inspected in \texttt{AUD-SRC-047}]{DeFigueiredoGossezEnergyDisplay}
+The older proof's arbitrarily small potential-form coefficient is not substituted for Garrigue's
+fixed $a<1$ energy absorption.
+
+In an eventual $N$-electron configuration-space application, $n=3N$ and the critical exponent
+would be $q=2n/(n-2)=6N/(3N-2)$, with $N>0$. Thus $q=6$ for $N=1$ but $q=3$ for $N=2$;
+one must not reuse the three-dimensional exponent in every configuration dimension. The present
+result has no particle sector, normalized physical state, calibrated kinetic operator, potential
+class or density-to-potential binding. It only controls an actual weak cutoff's function mass
+by its first-derivative energy. No result in dimensions one or two is claimed.
+
+Let $E$ be a real inner-product space of finite dimension $n$, with canonical Lebesgue volume
+and a finite orthonormal basis $(b_i)_{i\in I}$. The codomain $F$ is a complex inner-product
+space, complete when passing to Bessel $H^1$. For smooth $f$, write $D_i f=D_{b_i}f$ and
+$df(x)=\operatorname{fderiv}_{\mathbb R}f(x)$. For actual global Bessel $H^1(E;F)$ elements,
+write $Pu$ for the existing original-function $L^2$ realization and $\mathcal D_i u$ for its
+existing first weak derivative $L^2$ realization. Native Bessel \texttt{toLp} represents $J^1u$,
+not $Pu$; no new carrier is introduced. These ordinary weak derivatives carry no additional
+Fourier $2\pi$ rescaling.
+
+\section{An ordinary derivative comparison}
+\begin{lemma}[Basis derivatives control the smooth derivative]
+For every Schwartz function $f:E\to F$, including when $I$ is empty,
+\[
+ \|df\|_{L^2(\mathrm{op})}\leq
+ \left(\sum_i\|D_i f\|_2^2\right)^{1/2}.
+\]
+The left norm uses the operator norm on real continuous linear maps $E\to F$.
+No compact support or completeness of $F$ is required for this statement.
+\end{lemma}
+\begin{proof}
+First let $T:E\to_{\mathbb R}F$ be continuous linear. Orthonormal reconstruction gives
+$x=\sum_i\langle b_i,x\rangle_{\mathbb R}b_i$. Therefore
+\begin{align*}
+ \|Tx\|&\leq\sum_i|\langle b_i,x\rangle_{\mathbb R}|\,\|Tb_i\|\\
+ &\leq\left(\sum_i|\langle b_i,x\rangle_{\mathbb R}|^2\right)^{1/2}
+       \left(\sum_i\|Tb_i\|^2\right)^{1/2}
+ =\|x\|\left(\sum_i\|Tb_i\|^2\right)^{1/2}.
+\end{align*}
+The middle inequality is finite Cauchy--Schwarz and the equality is Parseval.
+Taking the operator norm and squaring nonnegative quantities gives
+\[
+ \|T\|_{\mathrm{op}}^2\leq\sum_i\|Tb_i\|^2.
+\]
+These are native basis and real-root identities.
+\footcite[\texttt{OrthonormalBasis.sum\_repr'}, \texttt{sum\_sq\_norm\_inner\_right},
+\texttt{Real.sum\_mul\_le\_sqrt\_mul\_sqrt}; exact pinned files in \texttt{AUD-SRC-050}]{MathlibCriticalSobolevDisplay}
+For $T=df(x)$, ordinary smooth directional differentiation identifies $Tb_i=D_i f(x)$.
+Every function involved is Schwartz: native \texttt{fderivCLM} realizes $df$ as a Schwartz
+function with values in continuous linear maps, and native directional differentiation
+preserves Schwartz functions. Thus all squared norms in the following inequality are genuinely
+integrable. Integrating the pointwise comparison and distributing the finite sum gives
+\[
+ \int_E\|df(x)\|_{\mathrm{op}}^2\leq
+ \sum_i\int_E\|D_i f(x)\|^2=\sum_i\|D_i f\|_2^2.
+\]
+For the last equality, the native $L^2$ inner-product integral and the actual a.e.
+Schwartz representatives identify each quotient norm with its integral. The real $L^2$
+seminorm of $df$ is the square root of its integral, so root monotonicity proves the result.
+No inequality of totalized integrals is used before integrability. If $I$ is empty then the
+domain is zero-dimensional, $T=0$, and the same reconstruction and empty sums apply.
+This is \texttt{ANALYSIS-GNS-LEM-001}.
+\end{proof}
+
+\section{The smooth critical bound}
+From now on assume $n>2$ and a finite positive real exponent $q$ with
+\begin{equation}
+ \frac1q=\frac12-\frac1n.\label{eq:critical}
+\end{equation}
+Lean represents $q$ as a positive nonnegative real, not necessarily a natural number.
+Let $S\geq0$ be Mathlib's native constant
+\texttt{eLpNormLESNormFDerivOfEqInnerConst} for Lebesgue volume and $p=2$, and set $C=S+1>0$.
+
+\begin{lemma}[Smooth critical Sobolev bound]
+For every compactly supported Schwartz $f:E\to F$, the function $\|f\|^q$ is integrable and
+\[
+ \int_E\|f\|^q\leq\left(C\sqrt{\sum_i\|D_i f\|_2^2}\right)^q.
+\]
+\end{lemma}
+\begin{proof}
+Continuity and compact support give actual $L^q$ membership and q-power integrability.
+The derivative $df$ is also genuinely $L^2$ because it is a Schwartz function. View $F$ as a
+real inner-product space through the real part of its complex inner product. Its norm is unchanged.
+The native smooth compact-support Gagliardo--Nirenberg--Sobolev theorem, with $p=2$ and
+\eqref{eq:critical}, gives
+\[
+ \|f\|_q\leq S\|df\|_{L^2(\mathrm{op})}.
+\]
+\footcite[\texttt{eLpNorm\_le\_eLpNorm\_fderiv\_of\_eq\_inner}; smoothness, compact support,
+positive dimension and the critical-exponent relation are explicit native premises]{MathlibCriticalSobolevDisplay}
+The theorem is initially expressed with extended-real seminorms. Their actual finiteness,
+including the finite product $S\|df\|_2$, is established before taking real values.
+The preceding lemma and $S\leq C$ imply
+\[
+ \|f\|_q\leq S\sqrt{\sum_i\|D_i f\|_2^2}
+       \leq C\sqrt{\sum_i\|D_i f\|_2^2}.
+\]
+All quantities are nonnegative. Since $q>0$, raising to power $q$ preserves the inequality.
+For the actual finite seminorm, the native integral formula gives
+$\|f\|_q=(\int_E\|f\|^q)^{1/q}$. Its $q$-th power is exactly the integral, using
+$(A^{1/q})^q=A$ for $A\geq0$ and $q\ne0$. This proves the claim, including $f=0$.
+This is \texttt{ANALYSIS-GNS-LEM-002}; it has not assumed a rough-input Sobolev theorem.
+\end{proof}
+
+\section{Closing on actual \texorpdfstring{$H^1$}{H1} inputs}
+\begin{lemma}[Actual critical Sobolev bound]
+For every actual $u\in H^1(E;F)$, the function $Pu$ belongs to $L^q$, its q-th norm power
+is genuinely integrable, and
+\[
+ \int_E\|Pu\|^q\leq
+       \left(C\sqrt{\sum_i\|\mathcal D_i u\|_2^2}\right)^q.
+\]
+The same positive $C$ is chosen before $u$; no compact support or classical derivative of $u$
+is assumed.
+\end{lemma}
+\begin{proof}
+The previously proved simultaneous approximation supplies compactly supported Schwartz $f_j$
+with $f_j\to Pu$ in original-function $L^2$ and $D_i f_j\to\mathcal D_i u$ in $L^2$ for every
+basis direction. It also supplies convergence in native Bessel $H^1$; no classical derivative
+of $u$ is inferred.
+\footcite[The actual approximation is the proved staging extension
+\texttt{ANALYSIS-DENSITY-LEM-009}; the native function-to-Bessel and distribution carriers
+are not redefined]{MathlibCriticalSobolevDisplay}
+Native convergence in measure supplies a strictly increasing subsequence $j_k$ converging
+a.e. to $Pu$. A countable intersection of the a.e. Schwartz-to-$L^2$ representative equalities
+makes the pointwise functions $f_{j_k}(x)$ realize this same limit. No a.e. convergence of the
+whole original sequence is asserted.
+
+For each $k$, the preceding smooth lemma gives
+\[
+ \int_E\|f_{j_k}\|^q\leq Q_k,
+ \qquad Q_k=\left(C\sqrt{\sum_i\|D_i f_{j_k}\|_2^2}\right)^q.
+\]
+There are finitely many basis directions. Their $L^2$ convergence, norm continuity, finite
+sums, root continuity and continuity of the nonnegative real power give
+\[
+ Q_k\longrightarrow Q=
+       \left(C\sqrt{\sum_i\|\mathcal D_i u\|_2^2}\right)^q<\infty.
+\]
+The actual function $Pu$ is a.e. strongly measurable. Its norm power is nonnegative and
+measurable, and $\|f_{j_k}(x)\|^q\to\|Pu(x)\|^q$ a.e. Apply the previously proved guarded
+Fatou lemma, whose explicit conclusion is both actual real integrability and the limiting bound.
+Equivalently, nonnegative Fatou first establishes
+\[
+ \int_E\|Pu\|^q\leq\liminf_k\int_E\|f_{j_k}\|^q\leq Q,
+\]
+with finiteness established in the nonnegative extended integral before passing to Bochner
+integrability. That is \texttt{ANALYSIS-FORM-LEM-001}, not a supplied Sobolev closure endpoint.
+Finally, actual q-power integrability, a.e. strong measurability and $0<q<\infty$ imply
+$Pu\in L^q$ by the native \texttt{integrable\_norm\_rpow\_iff}.
+This proves \texttt{ANALYSIS-GNS-LEM-003}. Native Bessel \texttt{toLp} was never substituted
+for the original function $Pu$.
+\end{proof}
+
+\section{An actual local cutoff and its kinetic correction}
+Take actual local functions $\psi,G_i:E\to\mathbb C$, each $L^2$ on every compact subset of
+$B_1$, with ordinary first weak derivative identities $D_i\psi=G_i$ on that open ball.
+Let $\eta$ be a real Schwartz function with compact topological support inside $B_1$.
+The original functions need not be globally measurable or globally $L^2$ outside $B_1$.
+Define genuinely integrable quantities
+\[
+ A_i=\int_E|\eta G_i|^2,\qquad
+ J_i=\int_E|(D_i\eta)\psi|^2,\qquad
+ L_i=\int_E\eta D_i^2\eta\,|\psi|^2,
+\]
+and let $A=\sum_i A_i$, $L=\sum_i L_i$.
+
+\begin{lemma}[Critical Sobolev on weak local cutoffs]
+There is an actual $v\in H^1(E;\mathbb C)$ with $Pv=\eta\psi$ a.e., actual
+$\eta\psi\in L^q$, actual q-power integrability, and
+\[
+ \sum_i\|\mathcal D_i v\|_2^2=A-L\geq0,
+ \qquad
+ \int_E|\eta\psi|^q\leq\left(C\sqrt{A-L}\right)^q.
+\]
+The same $C>0$ precedes every allowed cutoff. No potential or weak Schr\"odinger equation
+is needed for this prerequisite.
+\end{lemma}
+\begin{proof}
+The previously proved local cutoff Green construction
+\texttt{ANALYSIS-LOCAL-LEM-025} produces $v$, its a.e. function and weak-gradient realizations,
+and actual integrability of all the displayed energy and correction terms. In detail, if
+$C_i=\int_E\operatorname{Re}\langle\eta G_i,(D_i\eta)\psi\rangle$, its two identities are
+\[
+ 2C_i+J_i+L_i=0,\qquad
+ \|\mathcal D_i v\|_2^2=A_i+2C_i+J_i.
+\]
+The complete local-energy companion proves these by actual H$^1$ Green and integrable $L^2$
+products, without differentiating the rough original function. Eliminating the cross term gives
+$\|\mathcal D_i v\|_2^2=A_i-L_i$. Sum the finite family to obtain the exact kinetic identity.
+Its left side is a sum of squared norms, so $A-L\geq0$; the signed correction is not
+silently dropped or assumed positive.
+
+The preceding actual H$^1$ Sobolev lemma applies to this constructed $v$. Transport its $L^q$
+membership, actual power integrability and integral value through $Pv=\eta\psi$ a.e.
+Substitute the exact kinetic identity in its bound to obtain the stated inequality.
+The Sobolev constant was chosen before $v$, and therefore before $\eta$.
+No pointwise representative equality or original zero boundary trace is inferred.
+This proves \texttt{GARRIGUE2018-UCP-LEM-015}.
+\end{proof}
+
+\appendix
+\section{Ownership, evidence and remaining implications}
+The three reusable supporting lemmas extend the Mathlib-shaped
+\texttt{Analysis/FunctionalSpaces/SobolevInequality.lean} subject, in semantic
+\texttt{ProjectKoios.MeasureTheory} and \texttt{ProjectKoios.BesselPotentialSpace} namespaces.
+The local unit-ball assembly belongs to Garrigue and is a real outside consumer. There is no
+new Sobolev framework, wavefunction, operator or source-independent identity registry.
+
+All three pinned libraries were inspected before the ingredient. Native Mathlib smooth GNS,
+basis reconstruction, Parseval, derivative realization, actual Lp formulas, subsequence and
+Fatou support the proof. Physlib's adopted Sobolev carrier remains compatible; inspected Alpha
+classical Green and hyperbolic energy data do not discharge the rough local prerequisite.
+Exact candidate identities/hashes and limitations are in \texttt{AUD-SRC-050}; affected build,
+named axioms, boundary controls, preservation and bounded rendering are in
+\texttt{AUD-VAL-161--163}. Source transcripts and local bibliography labels remain noncanonical,
+with human/reference acceptance separate.
+
+This critical $p=2$ ingredient is restricted to $n>2$, not all dimensions of Garrigue's printed
+Proposition 2.1. The subsequent \texttt{GARRIGUE2018-UCP-LEM-016/017} companion and \texttt{AUD-SRC-051}
+prove quantitative cutoff kinetic control by doubled-ball mass and the critical a.e. zero-set
+H\"older comparison. They cancel the signed correction exactly without $L\geq0$ or $a\geq0$.
+Ball-volume scaling, selection of a fixed density point, translated weak-domain/form transport
+and finite dyadic iteration still need assembly. No positive-measure-to-infinite-order,
+Carleman, UCP/nonvanishing or concrete electronic HK result is claimed. Alternate second-order
+ordinary real-test equation compatibility also remains separate. Historical HK1964, both reusable
+HK interfaces and the independently proved abstract strict-state equality for equal densities
+are preserved. AI-assisted kernel proofs, exposition and bounded agent self-review do not confer
+independent expert acceptance, novelty, scientific validation or publication authority.
+\printbibliography
+\end{document}

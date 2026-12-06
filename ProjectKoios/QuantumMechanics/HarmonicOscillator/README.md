@@ -10,9 +10,9 @@ and Alpha's domain-aware spectral theory are reused. Alpha also provides compati
 ladder/vacuum APIs; these are candidates for future bindings, not new adoptions in this pass.
 
 The [pinned reuse audit](../../../docs/api-maps/harmonic-oscillator.md) records the actual APIs,
-local bridge responsibilities, and remaining gaps. It identifies genuine legacy Hermite-polynomial
-overlap with Physlib and a kernel-checked coefficient-map candidate without changing stable IDs or
-public definitions. The raw Alpha sequence module's inspected advertised names are private at this
+local bridge responsibilities, and remaining gaps. Its original diagnostic coefficient-map candidate
+is now the audited `QHO-HERMITE-LEM-012` bridge. Eligible legacy polynomial proofs reuse Physlib
+while existing definitions, statements, names, and IDs remain unchanged. The raw Alpha sequence module's inspected advertised names are private at this
 pin; do not access private names or treat sequence algebra as a continuum-domain identification.
 
 ## Source crosswalk
@@ -26,6 +26,21 @@ The computational source was inspected read-only.
 - Paths: `python/src/ksdft2effmass/operators/ladder_operators.py`, `python/src/ksdft2effmass/operators/finite_differences.py`, `python/src/ksdft2effmass/analysis/model_systems/harmonic_oscillator/model.py`, `python/src/ksdft2effmass/analysis/model_systems/harmonic_oscillator/comparison.py`, and `calculations/research-monograph/harmonic-oscillator/protocol.md`
 
 The commit was local-only at inspection. It identifies reviewed bytes but is not a durable remote publication identity.
+
+A separate [located textbook candidate](../../../docs/audit/source-literature.md#aud-src-031)
+compares the two legacy Hermite results with Barton Zwiebach's *Mastering Quantum Mechanics*
+(MIT Press, 2022), chapter 9. The DLSU filename's 2023 is not a publication-year claim. Exact
+source hashes and equation numbers are recorded; canonical References identity remains unresolved.
+The dossiers explicitly translate the book's `u = x_phys/L₀` and `ℰ = 2E/(ℏω)`: our real
+coordinate is `u`, and our eigenvalue is `ℰ/2`. The local Gaussian product omits the book's
+normalization factor. These comparisons do not identify normalized physical eigenstates.
+
+The two Hermite proof companions now lead with the scientific problem: small-displacement motion
+near a nondegenerate equilibrium, quantum localization, energy spacings, probability densities,
+and the role of an exact oscillator model in finite-basis comparisons. They derive the physics-to-
+mathematics reduction before the full `amsthm` proofs; detailed audit records follow in appendices.
+This explains the scientific use without claiming that an exact model validates a real potential,
+material, or numerical calculation.
 
 ## Modules
 
@@ -54,7 +69,7 @@ rational residual checking, quantum-system, spectral-evolution, analytic, finite
   closure, identifies it explicitly as a spectral theorem for the packaged quantum-system
   Hamiltonian, and constructs physical `U(t)=exp(-itH̄/ℏ)`, with strong continuity, all-time Stone
   derivatives, domain invariance, and Hamiltonian commutation.
-- `HermiteEigenfunction.lean`: physicists' Hermite recurrence, differential equation, Hermite--Gaussian function, and pointwise eigenvalue equation
+- `HermiteEigenfunction.lean`: preserved real physicists' Hermite construction, the audited coefficient-map identity with Physlib's integer polynomial, upstream-backed lowering/three-term recurrence proofs, the differential equation, Hermite--Gaussian calculus, and the unnormalized pointwise eigenvalue equation
   \[
   \left(-\tfrac12\,d^2/dx^2+x^2/2\right)\psi_n=(n+1/2)\psi_n.
   \]

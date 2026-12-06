@@ -1,0 +1,50 @@
+% Shared working-unit convention; no new physical constant or theorem status is introduced.
+We use \emph{Hartree atomic units} for the physical interpretation: length is measured in Bohr
+radii $a_0$, mass in electron masses $m_e$, and energy in Hartrees $E_h$.
+In this unit choice the numerical values of $\hbar$, $m_e$, $e$, and $4\pi\varepsilon_0$ are one;
+the physical quantities have not disappeared. The defining scales satisfy
+$E_h a_0^2m_e=\hbar^2$, and the atomic time unit is $\hbar/E_h$.\footcite[atomic units of length, mass, action, energy, and time; 2022 CODATA adjustment]{NistCodata2022AtomicDisplay}
+No particular oscillator frequency or effective mass is set to one.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Quantity & Working-unit and source convention \\
+\midrule
+Position & $x_{\mathrm{au}}=q/a_0$; Zwiebach's physical $x$ denotes the displacement $q$ \\
+Mass & $\mu=m/m_e$; $\mu=1$ only when the chosen particle mass is $m_e$ \\
+Angular frequency & $\Omega=\hbar\omega/E_h$ \\
+Energy & $E_{\mathrm{au}}=E/E_h$, measured above the potential minimum \\
+Oscillator length & $\ell=\sqrt{\hbar/(m\omega)}$; $\ell/a_0=(\mu\Omega)^{-1/2}$ \\
+Hermite coordinate & $u=q/\ell=\sqrt{\mu\Omega}\,x_{\mathrm{au}}$; the real-function statement uses $x=u$ \\
+Hermite energy & $\varepsilon=\lambda=E/(\hbar\omega)=E_{\mathrm{au}}/\Omega=\mathcal E/2$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Thus atomic coordinates $x_{\mathrm{au}}$ and the oscillator-adapted coordinate $u$ are not
+interchangeable. The factor $\mathcal E/2$ is the conversion from Zwiebach's energy convention.
+
+\emph{Derived here:} with $q=a_0x_{\mathrm{au}}$, division of the physical equation by $E_h$ gives
+\[
+ \left[-\frac1{2\mu}\frac{\mathrm{d}^2}{\mathrm{d}x_{\mathrm{au}}^2}
+       +\frac12\mu\Omega^2x_{\mathrm{au}}^2\right]\Psi_{\mathrm{au}}
+ =E_{\mathrm{au}}\Psi_{\mathrm{au}}.
+\]
+Indeed $a_0^2=\hbar^2/(m_eE_h)$ gives the two coefficients explicitly:
+\[
+ \frac{\hbar^2}{2ma_0^2E_h}=\frac1{2\mu},\qquad
+ \frac{m\omega^2a_0^2}{2E_h}
+ =\frac{m}{m_e}\frac{\hbar^2\omega^2}{2E_h^2}=\frac12\mu\Omega^2.
+\]
+A normalized physical amplitude transforms as
+$\Psi_{\mathrm{au}}(x_{\mathrm{au}})=\sqrt{a_0}\,\Psi(a_0x_{\mathrm{au}})$.
+Its density transforms as $\rho_{\mathrm{au}}(x_{\mathrm{au}})=a_0\rho(a_0x_{\mathrm{au}})$;
+substitution $q=a_0x_{\mathrm{au}}$ preserves the probability integral. The reference shapes below
+omit this probability normalization.
+
+Physlib's units infrastructure supports explicit unit choices. Its scalar oscillator API still uses
+an older, fixed Planck-constant convention; we preserve it and record conversions instead of
+rewriting that constant to one.\footcite[\textup{\texttt{Units/Constants.lean}}, \textup{\texttt{Units/WithDim/Energy.lean}}, and \textup{\texttt{QuantumMechanics/PlanckConstant.lean}}]{PhyslibOscillatorPinnedDisplay}
+The checked reference-scale lemmas require positive, compatible inputs. Identifying those inputs
+with physical atomic constants or certified numerical values is a separate calibration obligation.

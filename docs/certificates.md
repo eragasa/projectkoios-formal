@@ -18,6 +18,7 @@ Each class has a distinct conclusion.
 | Finite Pareto checks | implemented | no external table or coverage binding |
 | Exact-data oscillator residual checker | implemented; synthetic fixtures kernel-checked | normalized residual and retained-energy tolerance `sqrt (B/S)` conditional on separately proved physical-scale enclosure; no runtime parser, float/solver-data binding, enclosure producer, or gap checker |
 | Three-way interval decisions | implemented | no parser, enclosure-production, or external inventory binding |
+| Binary64 word-level dot-product checker | implemented; synthetic cases kernel-checked | FloatLib finite decode, LeanCert checked exact-dot error, C-int32/index64 strided-view arithmetic; no original-byte/native-buffer/parser/runtime-output authentication or scientific-vector binding |
 | Evidence acceptance contract | specified as `PKF-BG-EVIDENCE-CONTRACT/1` | not a production schema or artifact |
 | Exact direct-matrix synthetic pilot | source-neutral [v1 and v2 schemas](../specification/certificates/exact-direct-matrix/index.md) independently reviewed, corrected, focused-rereviewed, and frozen; v1 retained only and v2 unimplemented | exact rational Hermitian-pair fixtures only; no owner or runtime evidence |
 | Exact analytic source certificate | one Paper A construction | not runtime or material evidence |
@@ -54,5 +55,6 @@ Reusable infrastructure exists without a runtime publication binding.
   compatibility. The synthetic accepted/rejected fixtures use `decide +kernel`, not native computation
   as logical evidence. No runtime parser, floating-point ingestion, solver-data binding, enclosure
   producer, or gap checker is implemented; this does not implement the general direct-matrix schemas.
+- `Numerics/Certificates/DotProduct.lean` and its non-Audit `Numerics/Blas/DotProduct.lean` consumer check finite canonical binary64 words, an explicit absolute tolerance and positive-stride arithmetic views. Acceptance proves the exact Mathlib dot-product error bound; selected-word extraction is proved in bounds and never uses a default zero. The checker reuses FloatLib decoding and LeanCert's public bound API, not an assumed BLAS roundoff budget or schedule. Native FFI remains disabled; supplied words are not yet authenticated original bytes or a particular runtime call. Synthetic kernel controls and this logical checker do not increase the runtime scientific-certificate count. See [the bounded scope](tasks/numerics/dot-product.md).
 - Generated builds, large numerical outputs, caches, and private source artifacts are not retained here.
 - Any future retained package must satisfy `docs/BandGauge/publication-evidence-contract.md`.

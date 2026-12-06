@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Analysis/UniqueContinuation/garrigue-sources.bib}
+\title{Garrigue's opening weighted-finiteness equivalence\\\large The radius-integration converse on an actual complex L\texorpdfstring{$^2$}{2} class}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{GARRIGUE2018-UCP-LEM-004}\end{center}
+
+\section{Source argument and formal scope}
+Let $\psi$ be a complex L$^2$ class on a nontrivial finite-dimensional real inner-product space
+$E$, with Lebesgue volume. Write $B_r=B(0,r)$ and
+$M(r)=\int_{B_r}\|\psi(x)\|^2\,\mathrm dx$. Infinite-order vanishing here means that for every
+real $k\ge0$ there is $C_k>0$, independent of $0<r\le1$, with $M(r)\le C_kr^k$.
+This is the existing \texttt{HasInfiniteOrderZero} predicate, not a new state carrier or a
+pointwise representative value.
+
+The corrected Garrigue source integrates the radius bound to obtain weighted finiteness.
+For $k>1$, its unnumbered display before Lemma 2.2 reads, with the notation just introduced,
+\[
+ C_k\ge\int_0^1\frac{M(\varepsilon)}{\varepsilon^k}\,\mathrm d\varepsilon
+ =\frac1{k-1}\int_{B_1}\|\psi(x)\|^2
+       \bigl(\|x\|^{-(k-1)}-1\bigr)\,\mathrm dx.
+\tag{source Step 2 radius comparison}
+\]
+This display is source context, not an additional Lean identity claimed by this companion.
+The formal proof uses the same Tonelli/layer-cake method in reciprocal radius $t=1/r$.
+For a desired positive weight order $\tau$, the source decay order is $k=\tau+1$.
+Both the radius change and the separate $\tau=0$ case are explicit.\footcite[
+\S2 Step 2 opening remark before Lemma 2.2, pp. 5--6; corrected arXiv version 7]{GarrigueCorrectedDisplay}
+No PDE, potential or H$^2$ regularity is needed for this observation. Lemma 2.2, Carleman,
+continuation and nonvanishing remain outside the result.
+
+\section{A finite-measure inverse moment}
+Let $\mu$ be a finite Borel measure on a normed additive group, fix a center $a$, a real
+$\tau>0$ and $C\ge0$, and assume
+\[
+ \mu(B(a,r))\le C r^{\tau+1}\qquad(0<r\le1).
+\]
+The right side is coerced into $[0,\infty]$ when compared with the measure.
+
+\begin{lemma}[Inverse moment from ball growth]
+Under these hypotheses,
+$\int\|x-a\|^{-\tau}\,\mathrm d\mu<\infty$ as a nonnegative extended integral.
+\end{lemma}
+\begin{proof}
+Set $h(x)=\|x-a\|^{-1}$, using the totalized inverse at the center. This is measurable and
+nonnegative. The pinned positive-power layer-cake formula gives
+\[
+ \int h(x)^\tau\,\mathrm d\mu(x)
+ =\tau\int_0^\infty\mu\{x:h(x)>t\}\,t^{\tau-1}\,\mathrm dt.
+\]
+This identity is a consequence of Tonelli/Fubini; it does not assume the moment finite.
+The equality $h^\tau=\|x-a\|^{-\tau}$ follows from the adopted real-power identities, including
+the totalized center value for positive $\tau$.\footcite[
+\texttt{Analysis/SpecialFunctions/Pow/Integral.lean},
+\texttt{lintegral\_rpow\_eq\_lintegral\_meas\_lt\_mul};
+\texttt{MeasureTheory/Integral/Layercake.lean}, underlying Tonelli proof]{MathlibWeightedDisplay}
+
+For $0<t\le1$, the integrand is at most $\mu(E)t^{\tau-1}$, whose integral is finite because
+$\mu(E)<\infty$ and $\tau-1>-1$. For $t>1$, any point in $\{h>t\}$ has positive distance
+from $a$ and lies in $B(a,t^{-1})$. The given growth bound applies since $0<t^{-1}\le1$:
+\begin{align*}
+ \mu\{h>t\}\,t^{\tau-1}
+ &\le C(t^{-1})^{\tau+1}t^{\tau-1}\\
+ &=C t^{-(\tau+1)+(\tau-1)}=C t^{-2}.
+\end{align*}
+The majorant is integrable on $(1,\infty)$. The two regions cover $(0,\infty)$, so their finite
+nonnegative integrals bound the whole layer integral. Multiplication by the finite scalar
+$\tau$ preserves finiteness. This is \texttt{ANALYSIS-WEIGHTED-LEM-002}.\footcite[
+\texttt{intervalIntegral.intervalIntegrable\_rpow'};
+\texttt{Analysis/SpecialFunctions/ImproperIntegrals.lean},
+\texttt{integrableOn\_Ioi\_rpow\_of\_lt}]{MathlibWeightedDisplay}
+
+No null-singleton premise was used: the positive superlevel sets omit the totalized center.
+This does not justify the opposite moment-to-mass implication at an atom. Strict superlevels
+and open balls avoid an extra sphere-null assumption; the pinned layer-cake theorem handles
+the strict/weak superlevel distinction in its own proof.
+\end{proof}
+
+\section{Density transport and actual integrability}
+Let $f$ be an actual integrable real density on $B(a,1)$, nonnegative a.e., and suppose
+\[
+ \int_{B(a,r)}f\,\mathrm d\mu\le C r^{\tau+1}\qquad(0<r\le1).
+\]
+No global measurability representative is assumed beyond the a.e. measurability supplied by
+integrability. Define the existing density measure
+\[
+ \nu=(\mu|_{B(a,1)}).\operatorname{withDensity}(\operatorname{ofReal}f).
+\]
+\begin{lemma}[Weighted density integrability]
+For $\tau>0$, $x\mapsto\|x-a\|^{-\tau}f(x)$ is integrable on $B(a,1)$.
+\end{lemma}
+\begin{proof}
+Integrability of $f$ makes the nonnegative density integral finite, hence $\nu$ is a finite
+measure. On every smaller open ball, restriction and the nonnegative real-integral conversion give
+\[
+ \nu(B(a,r))=\int_{B(a,r)}\operatorname{ofReal}f\,\mathrm d\mu
+ =\operatorname{ofReal}\!\left(\int_{B(a,r)}f\,\mathrm d\mu\right)
+ \le\operatorname{ofReal}(C r^{\tau+1}).
+\]
+Apply the finite-measure inverse-moment lemma to $\nu$. A.e.-measurable density transport yields
+\[
+ \int\operatorname{ofReal}(\|x-a\|^{-\tau})\,\mathrm d\nu
+ =\int_{B(a,1)}\operatorname{ofReal}
+       \bigl(\|x-a\|^{-\tau}f(x)\bigr)\,\mathrm d\mu<\infty.
+\]
+The weighted function is a.e. strongly measurable: the inverse-power weight is measurable and
+$f$ is a.e. strongly measurable on the restricted measure. It is nonnegative a.e. Therefore the
+finite nonnegative integral proves its finite norm integral, and these two facts give actual
+Bochner integrability. This is \texttt{ANALYSIS-WEIGHTED-LEM-003}, not a conclusion drawn from a
+totalized real integral.\footcite[\texttt{MeasureTheory/Measure/WithDensity.lean},
+\texttt{isFiniteMeasure\_withDensity}, \texttt{withDensity\_apply},
+\texttt{lintegral\_withDensity\_eq\_lintegral\_mul}\ensuremath{{}_0};
+\texttt{hasFiniteIntegral\_iff\_ofReal}]{MathlibWeightedDisplay}
+\end{proof}
+
+\clearpage
+\section{The source-facing reverse implication and equivalence}
+\begin{lemma}[Infinite order gives every weighted norm finite]
+If the actual complex L$^2$ class $\psi$ satisfies \texttt{HasInfiniteOrderZero}, then
+\[
+ x\longmapsto\|x\|^{-\tau}\|\psi(x)\|^2
+ \quad\text{is integrable on }B_1\quad\text{for every real }\tau\ge0.
+\]
+\end{lemma}
+\begin{proof}
+The squared norm is globally integrable by the adopted L$^2$ API. If $\tau=0$, the weight is
+one, including at zero, so restriction gives the conclusion directly. If $\tau>0$, choose the
+infinite-order mass bound of order $\tau+1$:
+\[
+ \int_{B_r}\|\psi\|^2\le C_{\tau+1}r^{\tau+1}\qquad(0<r\le1).
+\]
+Apply the weighted-density lemma with center zero, density $f=\|\psi\|^2$ and
+$C=C_{\tau+1}>0$. All integrability and nonnegativity hypotheses are supplied by the actual
+L$^2$ class. This proves \texttt{GARRIGUE2018-UCP-LEM-003}.
+The reverse implication alone does not need nontriviality of $E$; the equivalence below does,
+for its other direction.
+\end{proof}
+
+\begin{lemma}[The opening weighted-finiteness equivalence]
+On the stated nontrivial real domain,
+\[
+ \operatorname{HasInfiniteOrderZero}(\psi)
+ \quad\Longleftrightarrow\quad
+ \forall\tau\ge0,\ \|x\|^{-\tau}\|\psi(x)\|^2\in L^1(B_1).
+\]
+\end{lemma}
+\begin{proof}
+The forward implication is the reverse lemma just proved. For the other implication, the
+previously checked \texttt{GARRIGUE2018-UCP-LEM-002} applies: each weighted integral controls the
+smaller-ball mass by $r^\tau$ times that integral, and adding one gives a positive coefficient
+independent of $r$. Its complete proof, including null-center cancellation and actual L$^2$
+integrability, remains in the original weighted-finiteness-infinite-order companion.
+Combining these two separately proved implications gives \texttt{GARRIGUE2018-UCP-LEM-004}.
+No earlier proposition or ID is replaced.
+\end{proof}
+
+\appendix
+\section{Audit, ownership and remaining analytic obligations}
+The new generic module is
+\path{ProjectKoios/Mathematics/ForMathlib/Analysis/SpecialFunctions/Pow/Integral.lean}, intended
+for Mathlib's \texttt{Analysis/SpecialFunctions/Pow/Integral.lean}. The genuine outside consumer
+remains \path{ProjectKoios/Analysis/UniqueContinuation/Garrigue.lean}. The source's radius-integration
+method is represented by a Tonelli-based layer-cake calculation in reciprocal radius; the initial
+source display above is not claimed as a separately formalized change-of-variables identity.
+Provenance and exact validation are \texttt{AUD-SRC-040} and \texttt{AUD-VAL-135--137}.
+AI assisted development and exposition; local kernel checks and agent rereview are distinct from
+independent expert review, human source certification, reference acceptance and scientific validity.
+
+The opening equivalence is complete under the encoded hypotheses, but derivative-flatness
+Lemma 2.2, local weak/Bessel converse, physical domain regularity, local energy/fractional/lifting
+estimates, corrected Carleman and its extension, absorption, propagation, UCP/nonvanishing and
+electronic HK remain unproved. No packaged analytic endpoint substitutes for these obligations.
+The historical HK1964 argument and both HK interfaces are unchanged. No dependency or namespace
+root is changed, and no upstream operation or publication is implied.
+\printbibliography
+\end{document}

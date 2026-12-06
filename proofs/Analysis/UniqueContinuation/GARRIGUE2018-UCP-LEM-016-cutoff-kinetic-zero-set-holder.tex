@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Analysis/UniqueContinuation/garrigue-sources.bib}
+\title{Cutoff kinetic control and zero-set mass comparison\\\large The quantitative energy--Sobolev--H\"older step}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{GARRIGUE2018-UCP-LEM-016/017}\end{center}
+
+\section{Why the cutoff kinetic norm is the needed quantity}
+Garrigue's positive-measure reduction follows the energy--Sobolev--H\"older mechanism of
+de Figueiredo--Gossez. The latter proof uses small complement measure near a density point
+to control mass on a ball by mass on the doubled ball.
+\footcites[Corrected arXiv version 7, \S2 Step 1, Proposition 2.1, p. 5]{GarrigueCorrectedDisplay}
+[Proposition 3 proof, p. 344, especially the H\"older/Sobolev comparison leading to (10);
+finite iteration continues pp. 344--345]{DeFigueiredoGossezEnergyDisplay}
+This companion proves the quantitative mass comparison before selecting a density point or
+iterating it. It does not establish Proposition 2.1 or unique continuation.
+
+For an eventual electronic configuration space, local squared wavefunction mass and first
+weak derivative energy enter this comparison. No normalized state, particle sector, calibrated
+operator or concrete potential class is bound here. The mathematical kinetic convention remains
+$-\Delta$, without adding Fourier $2\pi$ or physical-unit factors.
+
+Let $E$ be a finite-dimensional real inner-product space, with Lebesgue volume and a finite
+orthonormal basis $(b_i)_{i\in I}$. Write $B_r=B(0,r)$. Actual local functions
+$\psi,G_i:E\to\mathbb C$ are $L^2$ on each compact subset of $B_1$, and satisfy the ordinary
+first weak derivative identities $D_i\psi=G_i$ there. For a locally integrable complex potential
+$V$, assume the same compact-smooth norm-potential bound and explicit first-order weak equation
+as in the exact-energy companion:
+\begin{align}
+ \int_{B_1}|V||f|^2&\leq a\sum_i\|D_i f\|_2^2+c\|f\|_2^2,
+       &&f\in C_c^\infty(E;\mathbb C),\label{eq:form}\\
+ \sum_i\int_E G_i\overline{D_i f}+\int_E V\psi\overline f&=0,
+       &&\operatorname{tsupport}f\subseteq B_1.\label{eq:weak}
+\end{align}
+Assume $a<1$, $c>0$ and actual $|\psi|^2\in L^1(B_1)$.
+The last premise matters at $r=1/2$; compact-local $L^2$ on the open ball alone would not give
+finite $B_1$ mass. The uncut function requires no global $L^2$, $H^1$, $H^2$, classical derivative
+or zero boundary trace. Its values outside $B_1$ may be arbitrary, even nonmeasurable. Complex
+potentials are allowed only for these norm-controlled supporting steps, not asserted for the
+whole source UCP theorem.
+
+\section{Cancellation of the signed cutoff correction}
+For an actual cutoff $H^1$ element $v$, write $P$ for the proved original-function realization
+and $\mathcal D_i$ for the proved first weak derivative realization. Native Bessel \texttt{toLp}
+is $J^1v$, not $Pv$. Set
+\[
+ A=\sum_i\int_E|\eta G_i|^2,\quad
+ J=\sum_i\int_E|(D_i\eta)\psi|^2,\quad
+ L=\sum_i\int_E\eta D_i^2\eta\,|\psi|^2,\quad
+ T(v)=\sum_i\|\mathcal D_i v\|_2^2.
+\]
+The exact-energy result \texttt{GARRIGUE2018-UCP-LEM-012} proves actual integrability and
+\begin{equation}
+ Pv=\eta\psi\ \text{a.e.},\qquad T(v)=A-L,\qquad
+ (1-a)A\leq J+(1-a)L+c\|Pv\|_2^2.\label{eq:exact}
+\end{equation}
+Its complete companion derives admissible testing and the ordinary half-square-Laplacian
+identity; neither is assumed as an endpoint here. The direct source calculation is Garrigue's
+corrected Lemma 2.2(i), proof p. 6.
+\footcite[\S2 Step 2, Lemma 2.2(i), proof p. 6]{GarrigueCorrectedDisplay}
+
+\begin{lemma}[Uniform cutoff kinetic control]
+There is $C_K>0$, chosen before every $0<r\leq1/2$, for which an actual real compact smooth
+cutoff $\eta$ and actual $v\in H^1(E;\mathbb C)$ satisfy
+\[
+ 0\leq\eta\leq1,\quad \eta=1\text{ on }\overline B_r,\quad
+ \operatorname{tsupport}\eta\subseteq B_{2r}\cap B_1,\quad Pv=\eta\psi\ \text{a.e.},
+\]
+\[
+ \|Pv\|_2^2\leq M(2r),\qquad T(v)\leq C_Kr^{-2}M(2r),
+ \quad M(t)=\int_{B_t}|\psi|^2.
+\]
+Zero dimension is allowed.
+\end{lemma}
+\begin{proof}
+The previously proved quantitative cutoff construction supplies one $B>0$, independent of
+$r$, and for every allowed radius a cutoff as above with $|D_i\eta|\leq Br^{-1}$.
+It uses outer scale $3/2<2$, so support is strictly inside $B_1$ even at $r=1/2$.
+Apply the exact-energy result to this cutoff. Let $m=|I|$ and $\alpha=1-a>0$.
+Subtract $\alpha L$ in \eqref{eq:exact}, using its norm identity, to get exactly
+\begin{equation}
+ \alpha T(v)=\alpha(A-L)\leq J+c\|Pv\|_2^2.\label{eq:cancel}
+\end{equation}
+No sign of $L$ was used, no inequality was multiplied by $a$, and no $a\geq0$ assumption was added.
+
+The function $|\psi|^2$ is actually integrable on $B_{2r}$ because $2r\leq1$.
+All cutoff squares are integrable by \eqref{eq:exact}; support and the pointwise derivative
+bound give actual integrable majorants, hence
+\[
+ J\leq mB^2r^{-2}M(2r),\qquad
+ \|Pv\|_2^2=\int_E|\eta\psi|^2\leq M(2r).
+\]
+Outside $B_{2r}$ these products vanish pointwise even if the original function is not measurable
+there. The displayed norm identity uses the actual a.e. realization, not a pointwise equality
+of $L^2$ representatives. Since $M(2r)\geq0$ and $r\leq1/2$ implies $1\leq r^{-2}$,
+\eqref{eq:cancel} yields
+\[
+ \alpha T(v)\leq(mB^2+c)r^{-2}M(2r)
+              \leq(mB^2+c+1)r^{-2}M(2r).
+\]
+Choose $C_K=(mB^2+c+1)/\alpha>0$ before $r$ and divide by the positive $\alpha$.
+This remains positive when $m=0$. All requested cutoff properties and the original-function
+mass bound were retained from the construction. This proves \texttt{GARRIGUE2018-UCP-LEM-016}.
+\end{proof}
+
+\section{H\"older on a finite set, with actual integrals}
+The following two results use a general measure $\mu$ on $X$ and any normed additive codomain
+$F$. Let $q\geq2$ be finite and $f\in L^q(\mu)$; write $\|f\|_q$ for its finite real seminorm.
+Only the measured set is finite, not the ambient measure.
+
+\begin{lemma}[Finite-set square mass]
+If $\mu(s)<\infty$, then $\|f\|^2$ is integrable on $s$ and
+\[
+ \int_s\|f\|^2\,d\mu\leq \mu(s)^{1-2/q}\|f\|_q^2.
+\]
+No nonzero-measure premise is required.
+\end{lemma}
+\begin{proof}
+Restrict the actual $L^q$ function to $\mu|_s$, a finite measure. Native exponent comparison
+first gives actual $L^2(\mu|_s)$ membership and therefore actual square integrability.
+Put $\lambda=1/2-1/q\geq0$. Native H\"older/exponent comparison and restriction monotonicity give\footcite[
+\texttt{eLpNorm\_le\_eLpNorm\_mul\_rpow\_measure\_univ},
+\texttt{MemLp.mono\_exponent}, restriction monotonicity and finite real seminorm conversion;
+pinned files and exact hypotheses in \texttt{AUD-SRC-051}]{MathlibFiniteSetHolderDisplay}
+\[
+ \|f\|_{L^2(\mu|_s)}\leq\|f\|_{L^q(\mu|_s)}\mu(s)^\lambda
+                      \leq\|f\|_{L^q(\mu)}\mu(s)^\lambda.
+\]
+The native statement uses extended-real seminorms. Actual $L^q$ membership and
+$\mu(s)<\infty$, together with $\lambda\geq0$, make the entire right side finite before taking
+real values. Squaring nonnegative real quantities is consequently legitimate. The actual
+$L^2$ integral formula and the real-power identity $(\mu(s)^\lambda)^2=\mu(s)^{2\lambda}$ yield
+\[
+ \int_s\|f\|^2\leq\|f\|_q^2\mu(s)^{2\lambda}
+                   =\mu(s)^{1-2/q}\|f\|_q^2.
+\]
+This includes null sets and $q=2$. If both occur, the factor is $0^0=1$ under the native ordinary
+power convention, not incorrectly replaced by zero. No infinite set measure is silently
+converted to real zero. This is \texttt{ANALYSIS-HOLDER-LEM-001}.
+\end{proof}
+
+\begin{lemma}[Removal of a measurable a.e. zero set]
+If $Z$ is measurable and $f=0$ a.e. on $Z$, then for every $s$ with $\mu(s)<\infty$,
+$\|f\|^2$ is actually integrable on $s$ and
+\[
+ \int_s\|f\|^2\,d\mu\leq \mu(s\setminus Z)^{1-2/q}\|f\|_q^2.
+\]
+The zero set itself may have infinite measure.
+\end{lemma}
+\begin{proof}
+The preceding lemma gives actual square integrability on $s$. Restriction of the a.e. vanishing
+premise to $s\cap Z$ gives zero square integral there. Native integrable-set decomposition gives\footcite[
+\texttt{integral\_inter\_add\_sdiff} and restricted-measure a.e. transport; integrability
+is established before this decomposition]{MathlibFiniteSetHolderDisplay}
+\[
+ \int_s\|f\|^2=\int_{s\cap Z}\|f\|^2+\int_{s\setminus Z}\|f\|^2
+             =\int_{s\setminus Z}\|f\|^2.
+\]
+The complement $s\setminus Z$ has finite measure by monotonicity. Apply the preceding lemma
+there and substitute the equality. Neither a pointwise-zero representative nor finiteness of
+$\mu(Z)$ has been assumed. This is \texttt{ANALYSIS-HOLDER-LEM-002}.
+\end{proof}
+
+\section{The critical doubled-ball comparison}
+Assume now $n=\dim_{\mathbb R}E>2$ and positive finite critical $q$, with $1/q=1/2-1/n$.
+Positivity of $1/n$ implies $q>2$, and elementary algebra gives $1-2/q=2/n$.
+Let $S>0$ be the previously proved actual-H$^1$ Sobolev constant. For every actual $v$,
+\[
+ Pv\in L^q,\qquad \int_E|Pv|^q\leq\left(S\sqrt{T(v)}\right)^q,
+\]
+with genuine power integrability. These are conclusions of
+\texttt{ANALYSIS-GNS-LEM-003}, proved from native smooth GNS and guarded Fatou in its complete
+critical-Sobolev companion, not assumptions of the present proof.
+
+\begin{lemma}[Uniform a.e. zero-set doubled-ball mass]
+Under the weak local hypotheses above, there is $C>0$ before both the measurable zero set $Z$
+and the radius, such that $\psi=0$ a.e. on $Z$ implies, for every $0<r\leq1/2$,
+\[
+ M(r)\leq C\operatorname{vol}(B_r\setminus Z)^{2/n}r^{-2}M(2r).
+\]
+Actual inner mass integrability is retained. One may take $C=S^2C_K$.
+\end{lemma}
+\begin{proof}
+Choose $C_K$ from the kinetic lemma and $S$ from the proved Sobolev bound, then set
+$C=S^2C_K>0$. Only now fix $Z$ and $r$. Use the same actual cutoff state $v$ from the kinetic
+lemma in the global Sobolev bound; no identification of independent existential witnesses is needed.
+Because all q-power integrals are genuine and $q>0$, taking the $1/q$ power in that bound gives
+$\|Pv\|_q\leq S\sqrt{T(v)}$. Squaring nonnegative quantities yields
+\[
+ \|Pv\|_q^2\leq S^2T(v)\leq S^2C_Kr^{-2}M(2r).
+\]
+Zero kinetic norm requires no division: the real-power cancellation also holds at zero.
+
+The ball has finite volume, since it lies in a compact closed ball in this finite-dimensional
+space. A.e. realization $Pv=\eta\psi$ and a.e. vanishing of $\psi$ on $Z$ imply $Pv=0$ a.e. on
+$Z$. Also $\eta=1$ on $B_r$, so $M(r)=\int_{B_r}|Pv|^2$. Apply the preceding zero-set lemma
+to the actual global $L^q$ function $Pv$, not to the uncut local $\psi$. It gives
+\begin{align*}
+ M(r)&\leq\operatorname{vol}(B_r\setminus Z)^{1-2/q}\|Pv\|_q^2\\
+ &\leq\operatorname{vol}(B_r\setminus Z)^{2/n}S^2C_Kr^{-2}M(2r)\\
+ &=C\operatorname{vol}(B_r\setminus Z)^{2/n}r^{-2}M(2r).
+\end{align*}
+The measure factor and $S^2$ are nonnegative, so every multiplication preserves the inequality.
+All measures converted to real numbers are finite. Original mass integrability on $B_r$ follows
+from the explicit $B_1$ guard. No a.e. equality has become pointwise equality. This proves
+\texttt{GARRIGUE2018-UCP-LEM-017}, with the same radii $r,2r$ and constants independent of $Z,r$.
+\end{proof}
+
+\appendix
+\section{Evidence, ownership and remaining implications}
+The finite-set arguments extend the matching Mathlib-shaped
+\texttt{MeasureTheory/Function/LpSeminorm/CompareExp.lean} subject in semantic
+\texttt{ProjectKoios.MeasureTheory}; actual outside assembly belongs in Garrigue. The four
+supporting results retain \texttt{LEM} IDs and the Lean \texttt{lemma} keyword. No new Lp,
+weak-gradient, wavefunction or boundary-trace framework is introduced.
+
+All three pinned libraries were inspected. Native Mathlib exponent comparison, restriction,
+actual integrability, finite conversion and real powers fit directly. Physlib's Sobolev carrier
+remains compatible. Inspected Alpha classical Green/hyperbolic energy data and a Gaussian
+exponent-two H\"older use do not supply this rough stationary critical endpoint. Exact native
+candidates, revisions and hashes are \texttt{AUD-SRC-051}; affected compilation, named axioms,
+controls, preservation and bounded rendering are \texttt{AUD-VAL-164--166}.
+
+The result is the absolute complement-measure bound, not yet the density-point contraction.
+Subsequent \texttt{GARRIGUE2018-UCP-LEM-018/019}, with \texttt{AUD-SRC-052}, proves guarded
+Haar volume cancellation, native selection of one fixed density point and arbitrarily small mass
+doubling at a supplied origin density point. Still required are actual PDE/form transport to a
+selected non-origin point and finite dyadic iteration with actual doubled initial mass. The critical
+assembly is $n>2$, not all dimensions of the printed Proposition 2.1. Alternate equation encoding,
+Lemma 2.2(ii), corrected Carleman/source/Hardy obligations, propagation/UCP/nonvanishing and concrete
+electronic HK remain separate. Historical HK1964 and both reusable HK interfaces are unchanged.
+AI-assisted proofs and bounded agent self-review confer no independent expert, human-source,
+scientific-validation, novelty or publication authority. Local bibliography labels are noncanonical.
+\printbibliography
+\end{document}

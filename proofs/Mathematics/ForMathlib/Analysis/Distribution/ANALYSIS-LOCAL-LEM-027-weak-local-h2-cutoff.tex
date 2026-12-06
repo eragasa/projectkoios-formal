@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Analysis/UniqueContinuation/garrigue-sources.bib}
+\title{Actual weak-local second-order cutoffs\\\large Compact mass guards, ordinary Hessian representatives and the same H\texorpdfstring{$^1$}{1} state}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{ANALYSIS-LOCAL-LEM-027--030}\end{center}
+
+\section{The local regularity question}
+The squared-potential argument in Garrigue's corrected Lemma 2.2(ii) localizes an
+H$^2_{\rm loc}$ solution and estimates the ordinary Laplacian of that cutoff.
+A formal implementation must construct the cutoff H$^2$ state from actual weak derivatives;
+it cannot assume original global H$^2$ or replace the rough function's derivatives by
+zero-valued totalized classical operators.
+\footcite[corrected version 7, Lemma 2.2(ii), pp. 5--6]{GarrigueCorrectedDisplay}
+The four supporting results here discharge local prerequisites on existing carriers.
+They do not assume a Schr\"odinger equation, form bound or continuation conclusion.
+
+Let $E$ be a finite-dimensional real inner-product space with Borel structure and Lebesgue
+volume, and let $\Omega\subset E$ be open. The predicate
+$\operatorname{LocL}^2_\Omega(f)$ means actual L$^2$ membership on every compact subset of
+$\Omega$. For a complete real Banach codomain $Y$, write $[f]_\Omega$ for the native ordinary
+distribution defined by integration against real compact smooth tests, whenever genuine local
+integrability is supplied. The native \texttt{ofFun} operation has a totalized fallback for
+nonintegrable inputs; notation alone never certifies that guard.
+\footcite[\texttt{Analysis/Distribution/Distribution.lean}, guarded
+\texttt{ofFun\_apply}, \texttt{ofFun\_add} and \texttt{ofFun\_injective};
+\texttt{MeasureTheory/Function/LocallyIntegrable.lean}]{MathlibH2LocalizationDisplay}
+Let $(b_i)_{i\in I}$ be a finite real orthonormal basis and $D_i=D_{b_i}$.
+
+\section{A genuine terminal mass}
+\begin{lemma}[Compact closed-ball guard; \texttt{LEM-029}]
+For a normed additive codomain, assume $\operatorname{LocL}^2_\Omega(\psi)$ and
+$\overline B(a,R)\subset\Omega$, with arbitrary real $R$. Then
+$\|\psi\|^2$ is genuinely integrable on $B(a,R)$.
+\end{lemma}
+\begin{proof}
+Finite-dimensional Euclidean closed balls are compact, including empty balls at negative
+radius. Apply the defining compact-local hypothesis to $\overline B(a,R)$ to get actual
+L$^2$ membership for its restricted measure. The native guarded equivalence between L$^2$
+membership and integrability of squared norm gives
+$\int_{\overline B(a,R)}\|\psi\|^2<\infty$ in the genuine integrability sense.
+Restrict this integrable function to $B(a,R)\subset\overline B(a,R)$.
+No completeness of the codomain is used. In particular the proof does not infer whole-ball
+mass merely from compact-local regularity on that same open ball.
+\end{proof}
+
+\section{Actual weak representatives and trace}
+For an ordinary distribution $u$, the existing local-H$^2$ predicate means that $u$, every
+$D_mu$ and every ordered $D_nD_mu$ have genuinely compact-local L$^2$ representatives.
+\begin{lemma}[Basis extraction; \texttt{LEM-028}]
+If this predicate holds for $u=[\psi]_\Omega$, then there are actual functions $G_i,H_{ij}:E\to Y$
+with $\operatorname{LocL}^2_\Omega(G_i)$ and $\operatorname{LocL}^2_\Omega(H_{ij})$ such that
+\[
+ D_i[\psi]_\Omega=[G_i]_\Omega,\qquad D_j[G_i]_\Omega=[H_{ij}]_\Omega.
+\]
+\end{lemma}
+\begin{proof}
+For each basis vector $b_i$, choose the actual locally L$^2$ representative supplied for
+$D_iu$. For each ordered pair $(b_i,b_j)$, choose the supplied representative of $D_jD_iu$.
+The first choices give $[G_i]_\Omega=D_iu$ and the second give
+$[H_{ij}]_\Omega=D_jD_iu$. Substitute the first identities in the second ones and reverse
+equalities to obtain the displayed orientation. This uses only the existing predicate on
+distributions. A consumer interpreting the original function still needs its own genuine
+$\operatorname{LocL}^2$ or local-integrability guard; the statement makes no regularity inference
+from an unguarded totalized $[\psi]_\Omega$.
+\end{proof}
+
+\begin{lemma}[Finite weak trace; \texttt{LEM-030}]
+Given actual locally L$^2$ $H_{ij}$ and the two displayed ordinary weak identities, let
+$L(x)=\sum_iH_{ii}(x)$. Then $\operatorname{LocL}^2_\Omega(L)$ and
+\[
+ [L]_\Omega=\sum_iD_iD_i[\psi]_\Omega.
+\]
+\end{lemma}
+\begin{proof}
+On every compact $K\subset\Omega$, each $H_{ii}$ is actually L$^2$. Closure under finite sums
+therefore proves the compact-local assertion for $L$. Each summand is also genuinely locally
+L$^1$ on $\Omega$, using finite measure on compact sets and L$^2$--L$^2$ H\"older.
+For a finite subset $S\subset I$, guarded additivity proves
+\[
+ \left[\sum_{i\in S}H_{ii}\right]_\Omega=\sum_{i\in S}[H_{ii}]_\Omega.
+\]
+For completeness this follows by finite induction: the empty sum is the actual zero
+distribution; for an inserted index, both the new summand and previous finite sum are locally
+integrable, so the public native \texttt{ofFun\_add} identity applies. Thus no unguarded
+linearity of totalized \texttt{ofFun} is invoked. Take $S=I$ and use
+$[H_{ii}]_\Omega=D_i[G_i]_\Omega=D_iD_i[\psi]_\Omega$ term by term.
+The empty basis is included. No commutation of mixed derivatives or pointwise Hessian was used.
+\end{proof}
+
+\section{Upgrading the same actual cutoff state}
+The remainder is scalar-complex, matching the existing ordinary weak H$^1$ cutoff construction.
+Let $\psi,G_i,H_{ij}:E\to\mathbb C$ be genuinely compact-local L$^2$ on $\Omega$ with the weak
+identities above. Let $\eta\in\mathcal S(E,\mathbb R)$ have compact topological support inside
+$\Omega$. Write $P:H^1\to L^2$ and $D_i^{(2)}:H^1\to L^2$ for the existing actual realization
+maps, not native Bessel transforms.
+
+\begin{lemma}[Same-state H$^2$ upgrade; \texttt{LEM-027}]
+Suppose $v\in H^1(E,\mathbb C)$ is a supplied actual state whose first weak realizations satisfy
+\begin{equation}\label{eq:first}
+ D_i^{(2)}v=\eta G_i+(D_i\eta)\psi\quad\hbox{a.e.}
+\end{equation}
+Then the distribution of this same $v$ belongs to native H$^2$. Its ordinary Laplacian has an
+actual L$^2$ representative equal a.e. to
+\begin{equation}\label{eq:product}
+ \eta\sum_iH_{ii}+2\sum_i(D_i\eta)G_i+(\Delta\eta)\psi.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply the previously proved H$^1$ cutoff construction
+\texttt{ANALYSIS-LOCAL-LEM-024} to $G_i$ with first weak representatives $H_{ij}$ and multiplier
+$\eta$. This gives $w_i\in H^1$ with actual identities
+\[
+ Pw_i=\eta G_i,\qquad
+ D_j^{(2)}w_i=\eta H_{ij}+(D_j\eta)G_i\quad\hbox{a.e.}
+\]
+The derivative $D_i\eta$ has compact support inside the support of $\eta$.
+Apply the same construction to $\psi$ with representatives $G_j$ and multiplier $D_i\eta$.
+It gives $r_i\in H^1$ such that
+\[
+ Pr_i=(D_i\eta)\psi,\qquad
+ D_j^{(2)}r_i=(D_i\eta)G_j+(D_jD_i\eta)\psi\quad\hbox{a.e.}
+\]
+All the displayed products are actual global L$^2$ functions because the smooth multipliers
+have compact support inside the local regularity window. Adding the original realizations
+and using \eqref{eq:first} gives equality in the native L$^2$ quotient,
+$P(w_i+r_i)=D_i^{(2)}v$. Their distribution images therefore give
+$w_i+r_i=D_iv$ as tempered distributions.
+
+Define the actual L$^2$ class
+$\Lambda=\sum_iD_i^{(2)}(w_i+r_i)$. By the distribution identities of the realization maps,
+\[
+ [\Lambda]=\sum_iD_i(w_i+r_i)=\sum_iD_iD_iv=\Delta v.
+\]
+The original state $v\in H^1$ is already L$^2$-representable. The previously proved native
+H$^2$ characterization \texttt{ANALYSIS-SOBOLEV-LEM-002}, requiring exactly L$^2$ representatives
+of $v$ and $\Delta v$, now proves $v\in H^2$. Its Fourier normalization is already checked;
+no physical operator-domain regularity is being assumed.
+
+Finally add the actual derivative representatives of $w_i$ and $r_i$ at $j=i$:
+\[
+ D_i^{(2)}(w_i+r_i)
+ =\eta H_{ii}+(D_i\eta)G_i+(D_i\eta)G_i+(D_iD_i\eta)\psi\quad\hbox{a.e.}
+\]
+A finite common a.e. set allows summation. The first terms sum to $\eta\sum_iH_{ii}$, the two
+identical middle sums give factor two, and the last sum is $(\Delta\eta)\psi$ by the ordinary
+orthonormal trace identity for the smooth multiplier. This proves \eqref{eq:product}.
+The state is the supplied $v$, not an independently chosen H$^2$ cutoff identified through
+choice internals. In a source application, the existing H$^1$ construction also supplies
+$Pv=\eta\psi$ a.e.; the upgrade itself needs only the explicitly displayed derivative interface.
+\end{proof}
+
+\appendix
+\section{Scope and audit crosswalk}
+The compact mass guard is \texttt{ANALYSIS-LOCAL-LEM-029}; scalar same-state upgrade is
+\texttt{LEM-027}; real-Banach extraction and trace are \texttt{LEM-028/030}.
+Their exact native-shaped owners and assumptions are in the declaration manifest. The results
+neither establish a full local-cutoff Bessel equivalence nor infer original global regularity.
+The Banach-codomain primitives are compatible with spin Hilbert spaces, but the scalar cutoff
+construction does not thereby prove a Pauli/SOC equation or system continuation.
+
+Fresh immutable Mathlib/Physlib/Alpha candidates, fits and limitations are in \texttt{AUD-SRC-054}.
+Alpha's inspected finite \texttt{ofFun} sum requires continuous whole-domain functions and is
+not substituted for the guarded rough local argument above. Named reports use only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; targeted and preservation
+evidence is separately recorded in \texttt{AUD-VAL-173--175}.
+AI-assisted authorship, kernel checking, rendering and bounded self-review do not imply
+independent expert, human transcript, canonical-reference, scientific, rights, upstream or
+publication acceptance. No repository-wide build is claimed from targeted compilation.
+\printbibliography
+\end{document}

@@ -16,7 +16,7 @@ energy, noninteracting kinetic energy, and Hartree energy.  The exchange--correl
 as the exact remainder, and the reconstructed internal and total energies are proved equal to their
 supplied universal forms.
 
-The decomposition combines [Kohn1965], Section II.A, equations (2.1)--(2.2): equation (2.1)
+The decomposition combines [KohnSham1965], Section II.A, equations (2.1)--(2.2): equation (2.1)
 separates the external and classical electrostatic contributions, while equation (2.2) writes the
 remaining universal term as a noninteracting kinetic functional plus exchange--correlation energy.
 This abstract module records the modern combined identity
@@ -47,7 +47,7 @@ layers should import these declarations rather than redefine the functional book
 
 ## Reference
 
-* [Kohn1965] W. Kohn and L. J. Sham, “Self-Consistent Equations Including Exchange and
+* [KohnSham1965] W. Kohn and L. J. Sham, “Self-Consistent Equations Including Exchange and
   Correlation Effects,” *Physical Review* 140, A1133--A1138 (1965), DOI:
   `10.1103/PhysRev.140.A1133`; cited statement locations: Section II.A, equations (2.1)--(2.3),
   with equation (2.3) retained only as an excluded approximation boundary, and the “Note added in
@@ -79,7 +79,7 @@ variable {Density : Type*}
 `DFT-KS-FUNCTIONAL-DEF-002`: exchange--correlation energy as the exact remainder after subtracting
 noninteracting kinetic and Hartree terms.
 
-This adapts the exact decomposition in [Kohn1965], Section II.A, equations (2.1)--(2.2).  It is not
+This adapts the exact decomposition in [KohnSham1965], Section II.A, equations (2.1)--(2.2).  It is not
 the local approximation of equation (2.3).
 -/
 def ScalarKohnShamFunctionalData.exchangeCorrelationEnergy
@@ -125,7 +125,7 @@ def ScalarKohnShamFunctionalData.reconstructedTotalEnergy
 internal energy.
 
 This is the abstract algebraic form of the exact decomposition obtained by combining
-[Kohn1965], Section II.A, equations (2.1)--(2.2).  The theorem follows from the remainder definition;
+[KohnSham1965], Section II.A, equations (2.1)--(2.2).  The theorem follows from the remainder definition;
 it makes no existence, differentiability, orbital, or approximation claim.
 -/
 theorem ScalarKohnShamFunctionalData.reconstructedInternalEnergy_eq_universalInternalEnergy

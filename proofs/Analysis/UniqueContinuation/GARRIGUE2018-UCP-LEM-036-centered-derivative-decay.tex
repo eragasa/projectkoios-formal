@@ -1,0 +1,407 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Analysis/UniqueContinuation/garrigue-sources.bib}
+\title{Centered derivative mass decay for a weak H\texorpdfstring{$^2$}{2} solution\\\large The selected real-potential interface of Garrigue's Lemma 2.2(ii)}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{GARRIGUE2018-UCP-LEM-028--036}\end{center}
+
+\section{The analytic question and the source boundary}
+For a scalar stationary Schr\"odinger equation, weighted cutoff arguments need control of the
+solution's first derivatives and Laplacian near a point where its L$^2$ mass vanishes to every
+order. The equation here is the mathematical scalar model
+\begin{equation}\label{eq:PDE}
+ -\Delta\psi+V\psi=0,
+\end{equation}
+with a real multiplication potential. No Pauli/SOC coupling, physical Hamiltonian domain,
+normalization or particular electronic potential class is supplied. Those are separate model
+bindings. The source's relevant step is corrected arXiv version 7, Lemma 2.2(ii), statement
+pp. 5--6 and proof p. 6, not a Carleman or unique-continuation endpoint.
+\footcite[corrected version 7, \S2 Step 2, Lemma 2.2(ii), pp. 5--6]{GarrigueCorrectedDisplay}
+
+Two qualifications are essential. The source's appeal to part (i) is not treated as a proved
+unbounded square-root/form-order bridge. Instead the gradient transfer below is proved from
+actual local H$^2$ Green interpolation. For the Laplacian we retain the source's localization
+and absorption mechanism, but prove a looser cross-error coefficient eight rather than
+certifying its printed four. Appendix~\ref{sec:delta} gives the exact scalar diagnostic and
+explains why it is not a counterexample to the PDE or lemma. These are disclosed adaptations,
+not quotations or silent changes to source bytes.
+
+\subsection*{Common spaces, windows and ordinary weak data}
+Let $E$ be a finite-dimensional real inner-product Borel space with native volume and let
+$(b_i)_{i\in I}$ be a finite real orthonormal basis, with $N=|I|$. Fix one center $x_0$ and an
+open window $\Omega$ with
+\begin{equation}\label{eq:room}
+ \overline B(x_0,1)\subset\Omega.
+\end{equation}
+This is a fixed-center version of the source's origin convention. Original functions and
+ordinary derivative coordinates are not translated. Write $B_r=B(x_0,r)$ and $D_i=D_{b_i}$.
+For the first eight results, assume actual compact-local L$^2$ functions
+$\psi,G_i,H_{ij}:E\to\mathbb C$ on $\Omega$, with guarded ordinary distribution identities
+\begin{equation}\label{eq:weakHessian}
+ D_i[\psi]_\Omega=[G_i]_\Omega,\qquad D_j[G_i]_\Omega=[H_{ij}]_\Omega.
+\end{equation}
+No classical derivative of the rough original function is used. Define the actual weak trace
+$L(x)=\sum_iH_{ii}(x)$ and the integral profiles
+\[
+ M_\psi(r)=\int_{B_r}|\psi|^2,\qquad
+ M_G(r)=\sum_i\int_{B_r}|G_i|^2,\qquad M_L(r)=\int_{B_r}|L|^2.
+\]
+These are ordinary integrals of the existing functions, not a new mass carrier. The actual
+local trace and its ordinary distribution identity were proved in
+\texttt{ANALYSIS-LOCAL-LEM-030}. Condition~\eqref{eq:room} and
+\texttt{ANALYSIS-LOCAL-LEM-029} give genuine finite terminal masses $M_\psi(1),M_G(1),M_L(1)$.
+Compact-local L$^2$ merely on an open unit ball would not by itself justify those terminal
+masses.
+
+On native global H$^2$ cutoff states, write $P_2u\in L^2$ for the actual original-function
+realization and $\mathcal Lu\in L^2$ for the actual ordinary Laplacian. The native stored
+\texttt{toLp} represents $J^2u$, not $P_2u$. Native Fourier normalization is preserved:
+$J^2u=u-(2\pi)^{-2}\Delta u$. On H$^1$ use the previously proved actual maps $P$ and
+$D_i^{(2)}$, and set
+$T(u)=\sum_i\|D_i^{(2)}\iota_{2,1}u\|_2^2$.
+The continuous maps and exact H$^2$ Green inequality are proved in
+\texttt{ANALYSIS-DENSITY-LEM-016--023}, not supplied as endpoints.
+\footcite[\texttt{Analysis/Distribution/Sobolev.lean}, native order/derivative loss;
+\texttt{Analysis/FunctionalSpaces/BesselPotentialSpace.lean}, public distribution projections;
+exact pinned identities in \texttt{AUD-SRC-054}]{MathlibH2LocalizationDisplay}
+
+\section{One actual cutoff and its product errors}
+\begin{lemma}[Same-state localization; \texttt{LEM-028}]
+There is $K>0$ before every $0<r\le1/2$ such that one real compact Schwartz cutoff $\eta$,
+one actual $u\in H^2(E,\mathbb C)$ and actual $p,q,t\in L^2$ satisfy
+\begin{align}
+ &0\le\eta\le1,\quad \eta=1\text{ on }\overline B(x_0,r),\quad
+   \operatorname{tsupp}\eta\subset B_{2r}\cap B_1,\label{eq:cutoff}\\
+ &P_2u=\eta\psi,\quad p=\eta L,\quad q=\sum_i(D_i\eta)G_i,
+   \quad t=(\Delta\eta)\psi\quad\text{a.e.},\label{eq:coefficients}\\
+ &\mathcal Lu=p+t+2q,\label{eq:lapProduct}\\
+ &\|P_2u\|_2^2\le M_\psi(2r),\quad \|p\|_2^2\le M_L(2r),\label{eq:mainNorms}\\
+ &\|q\|_2^2\le NK^2r^{-2}M_G(2r),\quad
+   \|t\|_2^2\le N^2K^2r^{-4}M_\psi(2r),\label{eq:errorNorms}\\
+ &M_G(r)\le2T(u)+2NK^2r^{-2}M_\psi(2r).\label{eq:gradientCutoff}
+\end{align}
+\end{lemma}
+\begin{proof}
+The proved arbitrary-center scaled-cutoff construction
+\texttt{ANALYSIS-CUTOFF-LEM-001} supplies one $K>0$ with
+$\|D^j\eta(x)\|\le Kr^{-j}$ for $j\le2$, range $[0,1]$ and inner radius $r$.
+Its outer scale is $3r/2<2r$, so topological support is strictly inside $B_{2r}$, including
+at $r=1/2$. Since $2r\le1$, it also lies in $B_1\subset\Omega$.
+Evaluation of the $j$th Fr\'echet derivative on repeated unit basis vectors gives
+\begin{equation}\label{eq:deta}
+ |D_i\eta|\le Kr^{-1},\qquad |D_iD_i\eta|\le Kr^{-2}.
+\end{equation}
+
+Apply the existing actual weak H$^1$ cutoff construction
+\texttt{ANALYSIS-LOCAL-LEM-024} to obtain one $v\in H^1$ with
+$Pv=\eta\psi$ and $D_i^{(2)}v=\eta G_i+(D_i\eta)\psi$ a.e.
+The proved same-state H$^2$ upgrade \texttt{ANALYSIS-LOCAL-LEM-027} gives an actual L$^2$
+representative of $\Delta v$, equal a.e. to
+$\eta L+2\sum_i(D_i\eta)G_i+(\Delta\eta)\psi$, and proves $v\in H^2$ as a distribution.
+Let $u$ be the native H$^2$ class of this very distribution. Public distribution identities
+and injectivity give $\iota_{2,1}u=v$, $P_2u=Pv$, and identify its actual L$^2$ Laplacian
+with that same product. No independently selected cutoff states are equated by choice internals.
+
+For complete control of integrability, realize each compact product
+$\eta L$, $(D_i\eta)G_i$, $(D_iD_i\eta)\psi$, $(D_i\eta)\psi$ and $\eta G_i$ as an actual
+L$^2$ class using \texttt{ANALYSIS-LOCAL-LEM-020}. Derivative supports lie inside the original
+cutoff support. Let $p$ be the first class, $q$ the finite sum of the second classes and $t$
+the finite sum of the third. A finite common a.e. set and the smooth identity
+$\Delta\eta=\sum_iD_iD_i\eta$ give \eqref{eq:coefficients} and \eqref{eq:lapProduct}.
+
+The supported multiplier estimate \texttt{ANALYSIS-L2-LEM-002} gives
+\eqref{eq:mainNorms}, since $|\eta|\le1$ and all products vanish outside $B_{2r}$.
+The same estimate and \eqref{eq:deta} bound each second class by
+$K^2r^{-2}\int_{B_{2r}}|G_i|^2$ in squared norm. Finite norm Cauchy--Schwarz,
+\texttt{ANALYSIS-NORM-LEM-003}, yields the $q$ bound in \eqref{eq:errorNorms}.
+For each third class it gives $K^2r^{-4}M_\psi(2r)$; the finite-sum bound introduces another
+factor $N$, giving the stated $N^2$ bound for $t$. All outer masses are genuinely integrable
+by the compact guard before these inequalities are used.
+
+Finally put $A_i=\eta G_i$ and $J_i=(D_i\eta)\psi$ as actual L$^2$ classes. On $B_r$,
+$\eta=1$, so nonnegativity and actual integrability give
+$\int_{B_r}|G_i|^2\le\|A_i\|_2^2$.
+The actual first derivative identity gives $A_i=D_i^{(2)}v-J_i$. The parameter-one norm
+Young estimate implies
+\[
+ \|A_i\|_2^2\le2\|D_i^{(2)}v\|_2^2+2\|J_i\|_2^2,
+ \qquad \|J_i\|_2^2\le K^2r^{-2}M_\psi(2r).
+\]
+Sum over the finite basis and use $v=\iota_{2,1}u$. This proves \eqref{eq:gradientCutoff}.
+\end{proof}
+
+\section{Proved H\texorpdfstring{$^2$}{2} interpolation and gradient flatness}
+\begin{lemma}[Finite local a priori bound; \texttt{LEM-029}]
+There are $A>0$ and $B\ge0$, before all $0<r\le1/2$, with an actual cutoff state from the
+preceding construction satisfying
+\[
+ \|P_2u\|_2^2\le M_\psi(2r),\qquad \|\mathcal Lu\|_2^2\le Ar^{-4},\qquad
+ M_G(r)\le2T(u)+Br^{-2}M_\psi(2r).
+\]
+\end{lemma}
+\begin{proof}
+The three-term norm estimate with parameter one gives
+$\|p+t+2q\|_2^2\le2\|p\|_2^2+4\|t\|_2^2+16\|q\|_2^2$.
+The actual nonnegative masses are monotone below unit radius. Also
+$1\le r^{-2}\le r^{-4}$ for $0<r\le1/2$. Thus the preceding estimates imply
+\[
+ \|\mathcal Lu\|_2^2\le r^{-4}
+ \bigl(2M_L(1)+4N^2K^2M_\psi(1)+16NK^2M_G(1)\bigr).
+\]
+Choose $A$ equal to the parenthesis plus one, hence strictly positive even in degenerate
+zero-mass cases, and choose $B=2NK^2\ge0$. The original norm and gradient statements are
+\eqref{eq:mainNorms} and \eqref{eq:gradientCutoff} for the same state.
+\end{proof}
+
+\begin{lemma}[Free-parameter gradient estimate; \texttt{LEM-030}]
+The same fixed $A>0,B\ge0$ give, for every tested radius and every $\alpha>0$,
+\begin{equation}\label{eq:interp}
+ M_G(r)\le\alpha M_\psi(2r)+A\alpha^{-1}r^{-4}+Br^{-2}M_\psi(2r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The proved actual H$^2$ Green/Cauchy--Schwarz estimate
+\texttt{ANALYSIS-DENSITY-LEM-023} gives $T(u)\le\|P_2u\|_2\|\mathcal Lu\|_2$.
+For nonnegative real $x,y$, the proved norm Young identity rearranges to
+$2xy\le\alpha x^2+\alpha^{-1}y^2$. Apply this to the two actual norms and substitute the
+three bounds from the preceding lemma. This gives exactly \eqref{eq:interp}.
+No potential or first-order potential-form estimate is used.
+\end{proof}
+
+\begin{lemma}[Gradient mass flatness; \texttt{LEM-031}]
+If for every real $m\ge0$ there is $C_m>0$ before all $0<s\le1$ with
+$M_\psi(s)\le C_ms^m$, then for every real $k\ge0$ there is $C_k^G>0$ before all
+$0<r\le1$ with actual square integrability of each $G_i$ on $B_r$ and
+$M_G(r)\le C_k^Gr^k$.
+\end{lemma}
+\begin{proof}
+Apply the proved real-profile interpolation result
+\texttt{ANALYSIS-ASYMPTOTIC-LEM-002} to \eqref{eq:interp}. Explicitly, for desired $k$ use
+input order $2k+4$ and $\alpha=r^{-(k+4)}>0$; exact real-power algebra gives the half-radius
+order-$k$ bound. The actual terminal gradient mass $M_G(1)$ is finite and bounds $M_G(r)$
+for $r\le1$ by nonnegative set-integral monotonicity. The proved half-to-unit extension
+\texttt{ANALYSIS-ASYMPTOTIC-LEM-001} therefore gives a positive constant for all tested radii
+up to one, including the unit endpoint. Actual integrability on each such ball follows by
+restricting the genuine unit masses. No unbounded square-root/form-order result is assumed.
+\end{proof}
+
+\section{The actual squared-potential form}
+For this section let $V:E\to\mathbb R$ be compact-local L$^2$ on $\Omega$ and let $a,c$ be
+arbitrary signed real numbers. Assume the compact-smooth test bound
+\begin{equation}\label{eq:squareForm}
+ \int_{B_1}|V|^2|f|^2\le a\|\Delta f\|_2^2+c\|f\|_2^2
+ \quad(f\in\mathcal S(E,\mathbb C),\ \operatorname{tsupp}f\text{ compact}).
+\end{equation}
+This is the quadratic-form meaning of the squared-potential hypothesis; it is not an H$^4$
+operator-domain assertion.
+
+\begin{lemma}[Actual H$^2$ form extension; \texttt{LEM-032}]
+For every actual $u\in H^2$, the weight $|V|^2|P_2u|^2$ is genuinely integrable on $B_1$ and
+\[
+ \int_{B_1}|V|^2|P_2u|^2\le a\|\mathcal Lu\|_2^2+c\|P_2u\|_2^2.
+\]
+\end{lemma}
+\begin{proof}
+Condition~\eqref{eq:room} gives actual L$^2$ membership of $V$ on the compact closed unit ball,
+hence on $B_1$. Thus $1_{B_1}V$ is an actual global L$^2$ function and
+$w=|1_{B_1}V|^2$ is a.e. strongly measurable and nonnegative. For any Schwartz $f$, its native
+L$^\infty$ membership and L$^2$--L$^\infty$ H\"older make $(1_{B_1}V)f$ actually L$^2$.
+Consequently $w|f|^2$ is genuinely integrable before the supplied form bound is invoked.
+The indicator identity gives $\int_Ew|f|^2=\int_{B_1}|V|^2|f|^2$.
+
+Apply the proved H$^2$ weighted extension \texttt{ANALYSIS-FORM-LEM-007}, whose simultaneous
+original/Laplacian approximation and guarded Fatou yield actual weighted integrability and
+the unchanged signed coefficients. Convert the indicator integral back to the set integral.
+No original-potential measurability outside $\Omega$ has been used.
+\end{proof}
+
+\begin{lemma}[Same-cutoff trace control; \texttt{LEM-033}]
+Assume also the guarded ordinary trace equation
+$\sum_iD_iD_i[\psi]_\Omega=[V\psi]_\Omega$.
+For any actual $u\in H^2$, $p\in L^2$ and real Schwartz $\eta$ with
+$\operatorname{tsupp}\eta\subset B_1$, if $P_2u=\eta\psi$ and $p=\eta L$ a.e., then
+\begin{equation}\label{eq:relativeForm}
+ \|p\|_2^2\le a\|\mathcal Lu\|_2^2+c\|P_2u\|_2^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The actual weak trace result gives $[L]_\Omega=\sum_iD_iD_i[\psi]_\Omega$ and local L$^2$
+of $L$, hence genuine local L$^1$. Local L$^2$ of $V$ and $\psi$ gives genuine local L$^1$
+of their product by H\"older. Guarded injectivity of ordinary \texttt{ofFun} therefore gives
+$L=V\psi$ a.e. on $\Omega$, not pointwise. On $B_1\subset\Omega$, the two actual cutoff
+identities imply $|p|^2=|V|^2|P_2u|^2$ a.e. Outside $B_1$, $\eta=0$, so $p=0$ a.e.
+The actual L$^2$ norm-integral identity consequently yields
+$\|p\|_2^2=\int_{B_1}|V|^2|P_2u|^2$. Apply the proved form extension to this very state $u$.
+This proves \eqref{eq:relativeForm} with signed $a,c$ unchanged.
+\end{proof}
+
+\section{Laplacian localization and strict absorption}
+Now impose the source's $a<1$ and $c>0$; do not add $a\ge0$.
+\begin{lemma}[Laplacian Caccioppoli; \texttt{LEM-034}]
+There is $C>0$ before all $0<r\le1/2$ such that $|L|^2$ is genuinely integrable on $B_r$ and
+\begin{equation}\label{eq:cacci}
+ M_L(r)\le Cr^{-4}\bigl(M_\psi(2r)+M_G(2r)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $A=\max(a,0)$. Then $0\le A<1$. Since $\|\mathcal Lu\|_2^2\ge0$,
+\eqref{eq:relativeForm} remains true with $A$ replacing $a$; this derives a usable coefficient
+rather than strengthening the source assumptions. Choose
+\[
+ \delta=(1-A)/2>0,\qquad \gamma=1-A(1+\delta).
+\]
+Since $A\delta\le\delta$ and $2\delta=1-A$, $\gamma\ge\delta>0$.
+All these choices precede the tested radius.
+
+For the actual state and $p,q,t$ constructed in \texttt{LEM-028}, use
+$\mathcal Lu=p+t+2q$. The proved relative norm-error result
+\texttt{ANALYSIS-NORM-LEM-004} with remainder $c\|P_2u\|_2^2$ gives
+\begin{equation}\label{eq:absorb}
+ \gamma\|p\|_2^2\le
+ 2(1+\delta^{-1})\|t\|_2^2+8(1+\delta^{-1})\|q\|_2^2+c\|P_2u\|_2^2.
+\end{equation}
+In particular the product factor two and coefficient eight have been proved, not assumed.
+Put $U=M_\psi(2r)\ge0$ and $W=M_G(2r)\ge0$. Equations~\eqref{eq:mainNorms}--\eqref{eq:errorNorms}
+and $1\le r^{-2}\le r^{-4}$ give
+\[
+ \|t\|_2^2\le N^2K^2r^{-4}U,\quad
+ \|q\|_2^2\le NK^2r^{-4}W,\quad \|P_2u\|_2^2\le r^{-4}U.
+\]
+Let
+\[
+ D_\psi=2(1+\delta^{-1})N^2K^2+c\ge0,\qquad
+ D_G=8(1+\delta^{-1})NK^2\ge0.
+\]
+Substitution in \eqref{eq:absorb} yields
+\[
+ \gamma\|p\|_2^2\le r^{-4}(D_\psi U+D_GW)
+ \le(D_\psi+D_G+1)r^{-4}(U+W).
+\]
+Choose $C=(D_\psi+D_G+1)/\gamma>0$ and divide only now, after positivity of the denominator
+has been proved. On $B_r$, $\eta=1$ and $p=\eta L$ a.e. The actual restricted L$^2$ estimate
+\texttt{ANALYSIS-L2-LEM-003} gives genuine square integrability there and
+$M_L(r)\le\|p\|_2^2$. Combining proves \eqref{eq:cacci}. Empty bases and zero masses do not
+require cancellation; the strictly positive constant remains available.
+\end{proof}
+
+\begin{lemma}[Laplacian mass flatness; \texttt{LEM-035}]
+If $M_\psi$ has every nonnegative real decay order up to unit radius, then so does $M_L$,
+with genuine tested-ball square integrability.
+\end{lemma}
+\begin{proof}
+Fix $k\ge0$. The proved gradient transfer gives a positive constant for order $k+4$ of $M_G$;
+the original assumption gives one for the same order of $M_\psi$. Write them as $B_G,B_\psi>0$.
+For $0<r\le1/2$, $0<2r\le1$, so \eqref{eq:cacci} gives
+\[
+ M_L(r)\le Cr^{-4}(B_\psi+B_G)(2r)^{k+4}
+ =C(B_\psi+B_G)2^{k+4}r^k.
+\]
+The real-power identity is valid because $r>0$, and the displayed constant is positive and
+independent of the tested radius. Actual unit trace mass $M_L(1)$ and guarded mass monotonicity
+then permit the proved half-to-unit extension. Genuine smaller-ball integrability follows by
+restriction of that actual unit trace mass. This proves all real orders, not just integer ones.
+\end{proof}
+
+\Needspace{24\baselineskip}
+\section{The native weak-H\texorpdfstring{$^2$}{2} assembly}
+The final statement no longer assumes a separately supplied array $G,H$. It starts from the
+existing native ordinary-distribution local-H$^2$ predicate, guarded by actual local L$^2$
+of the given function $\psi$.
+\begin{lemma}[Selected derivative-mass implication; \texttt{LEM-036}]
+Assume \eqref{eq:room}, actual compact-local L$^2$ of $\psi$ and real $V$ on $\Omega$, the native
+weak-local H$^2$ predicate for $[\psi]_\Omega$, the ordinary trace equation
+$\sum_iD_iD_i[\psi]_\Omega=[V\psi]_\Omega$, and \eqref{eq:squareForm} with $a<1,c>0$.
+Suppose that for every real $m\ge0$ a positive constant precedes all $0<r\le1$ with
+$M_\psi(r)\le C_mr^m$. Then there is one collection of actual compact-local L$^2$ first weak
+representatives $G_i$ on $\Omega$, selected before all orders and radii. The function $V\psi$
+is itself actually compact-local L$^2$ and represents the ordinary weak Laplacian. For every
+real $k\ge0$ there are $C_k^G,C_k^\Delta>0$ before all $0<r\le1$ such that all tested square
+integrals are genuine and
+\[
+ \sum_i\int_{B_r}|G_i|^2\le C_k^Gr^k,\qquad
+ \int_{B_r}|V\psi|^2\le C_k^\Delta r^k.
+\]
+\end{lemma}
+\begin{proof}
+Use \texttt{ANALYSIS-LOCAL-LEM-028} to extract $G_i,H_{ij}$ once from the supplied native
+predicate, obtaining actual local L$^2$ and both identities in \eqref{eq:weakHessian}.
+The original $\psi$ guard is explicit, so the totalized fallback of \texttt{ofFun} is not
+being used as regularity evidence. Apply the proved \texttt{LEM-031} and \texttt{LEM-035}
+to obtain all-order bounds for $M_G$ and $M_L$.
+
+The genuine trace identity and ordinary equation identify $[L]_\Omega=[V\psi]_\Omega$.
+Both functions are genuinely locally integrable: $L$ by local L$^2$, and $V\psi$ by local
+L$^2$--L$^2$ H\"older. Guarded injectivity gives $L=V\psi$ a.e. on $\Omega$.
+The already proved \texttt{ANALYSIS-LOCAL-LEM-016}, with this actual weak-H$^2$ equation,
+gives actual compact-local L$^2$ of $V\psi$ as well; no physical-domain regularity is inferred.
+For each tested $B_r$ with $r\le1$, \eqref{eq:room} gives $B_r\subset\Omega$.
+Restrict the a.e. equality to that ball to transfer genuine square integrability and the
+$M_L$ bound to $V\psi$. For each fixed $k$, choose the two positive constants from the
+already proved derivative estimates before quantifying the tested radius. Their common
+collection $G_i$ was selected once, not again with each order. This proves precisely the
+stated implication in the selected ordinary weak interface.
+\end{proof}
+
+\appendix
+\section{Disclosed source deltas}\label{sec:delta}
+\paragraph{Gradient route.}
+The selected source says ``By i)'' for the gradient part. The broader unbounded square-root/
+form-order bridge has not been implemented here. The inspected Mathlib
+\texttt{CFC.monotone\_sqrt} belongs to bounded continuous functional calculus and is not
+substituted for an unproved theorem about unbounded $-\Delta$ and multiplication operators.
+The local H$^2$ interpolation proof above discharges the actual gradient endpoint needed
+for this lemma. It does not establish that missing operator-order bridge for the earlier
+positive-measure or later fractional hypotheses.
+\footcite[\texttt{Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Order.lean};
+exact fit and limit in \texttt{AUD-SRC-054}]{MathlibH2LocalizationDisplay}
+
+\Needspace{24\baselineskip}
+\paragraph{Printed cross-error coefficient.}
+The p. 6 display has a coefficient four in the first-derivative cross-error term.
+As a general scalar three-term Young bound with the displayed main relative coefficient it
+cannot be adopted unchanged. Take $a=9/10$, $\alpha=1/18$, $x=40$, $y=z=1$. Then
+\[
+ a(1+\alpha)=19/20<1,
+\]
+but the printed-coefficient scalar comparison would require
+\[
+ \underbrace{\tfrac9{10}(40+1+2)^2}_{16641/10}
+ \le\underbrace{\tfrac9{10}(1+\tfrac1{18})40^2
+ +2(1+18)+4(1+18)}_{1634},
+\]
+which is false. The exact rational diagnostic is checked separately in Lean.
+This is not a constructed potential/solution pair or a counterexample to Lemma 2.2(ii).
+The proof here derives coefficient eight from the two-term norm inequality and obtains a
+possibly larger positive constant in \eqref{eq:cacci}; the qualitative all-order implication
+is unchanged. No source transcription or publication artifact has been modified, and no
+sequel correction is silently attributed to the selected main-paper version.
+
+\section{Declaration and evidence crosswalk}
+The nine supporting results retain presentation kind \texttt{lemma}, under
+\texttt{GARRIGUE2018-UCP-LEM-028--036}, in the narrow source assembly leaf. Reusable norm,
+L$^2$, real-profile, native Bessel and ordinary-local prerequisites live in native-shaped
+staging subjects with real non-Audit consumers. Exact names, assumptions and status are in
+the declaration manifest. The existing n$>2$ positive-measure theorem and historical HK1964
+state-equality proof remain separate. No full printed Proposition 2.1, alternate weak-encoding
+compatibility, Carleman, UCP/nonvanishing, physical HK or coupled Pauli/SOC result is asserted.
+
+Fresh immutable three-library candidates and qualified source fidelity are recorded in
+\texttt{AUD-SRC-054}; named reports, affected targets, controls, rendering and exact-tree
+preservation are separately recorded in \texttt{AUD-VAL-173--175}.
+All new named reports use only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. A typed control applies the final lemma to a function with
+$\psi(x_0)=i$ but $\psi=0$ a.e. in its window, with a real potential there and arbitrary
+outside values. Thus the proof does not force the chosen representative's point value to zero.
+
+\Needspace{5\baselineskip}
+AI assisted the proofs and exposition. Kernel checking, targeted compilation, source
+comparison, rendering and bounded agent self-review do not constitute independent expert,
+human transcript, canonical-reference, scientific-validation, rights, upstream or publication
+acceptance. Targeted evidence is not a claim of a repository-wide build or a frozen release.
+\printbibliography
+\end{document}

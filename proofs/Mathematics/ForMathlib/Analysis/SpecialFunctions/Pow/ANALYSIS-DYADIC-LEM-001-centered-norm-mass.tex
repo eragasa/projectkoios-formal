@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Analysis/UniqueContinuation/garrigue-sources.bib}
+\title{Centered norm mass and finite dyadic decay\\\large Guarded monotonicity, real orders, critical exponents and weak restriction}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{ANALYSIS-DYADIC-LEM-001}; \texttt{ANALYSIS-MASS-LEM-001/002}\\
+\texttt{ANALYSIS-GNS-LEM-004}; \texttt{ANALYSIS-LOCAL-LEM-026}\end{center}
+
+\section{Scope and the selected finite argument}
+The finite iteration follows the mechanism in the proof of de Figueiredo--Gossez
+Proposition 3, equations (11)--(12), pp. 344--345, as used by corrected Garrigue
+Proposition 2.1. The point remains fixed throughout the argument; this is not a
+translation of a differential equation.\footcites[Proposition 3 proof, pp. 344--345,
+(11)--(12)]{DeFigueiredoGossezEnergyDisplay}[\S2 Step 1, Proposition 2.1, p. 5]{GarrigueCorrectedDisplay}
+Here the core is proved for norm-valued functions on native carriers, with no scalar,
+Hilbert, completeness, non-atomicity or finite ambient measure requirement. Spinor-valued
+states can therefore use this mass argument. No Pauli, magnetic or spin--orbit operator
+estimate, unique continuation, matrix-potential uniqueness or physical validation follows
+from a codomain parameter alone.
+
+The separate ordinary-distribution restriction lemma below has a complete real Banach
+codomain and actual local integrability. It is a compact-test inclusion statement, not a
+new distribution carrier or a change of coordinates. All native declarations and their
+immutable hashes are recorded in \texttt{AUD-SRC-053}.\footcite[Native finite-power selection,
+guarded set integrals, positive real powers and compact-test inclusion]{MathlibCenteredDyadicDisplay}
+
+\section{Actual mass is monotone only on the guarded radii}
+Let $X$ be a pseudometric measurable space, $\mu$ any measure, $F$ any normed additive group,
+$\Psi:X\to F$, and $x_0\in X$. Write
+\[
+ M(r)=\int_{B(x_0,r)}\|\Psi(x)\|^2\,d\mu(x).
+\]
+This is ordinary squared norm mass, not a new state space or decay predicate.
+
+\begin{lemma}[Bounded-radius monotonicity]
+If $\|\Psi\|^2$ is integrable on $B(x_0,R)$, then $M$ is monotone on $(-\infty,R]$.
+\end{lemma}
+\begin{proof}
+For $r\leq s\leq R$, ball inclusion gives
+$B(x_0,r)\subseteq B(x_0,s)\subseteq B(x_0,R)$.
+Restriction of the actual outer integrability gives actual integrability on the intermediate
+ball. Since the squared norm is nonnegative everywhere, set-integral monotonicity gives
+$M(r)\leq M(s)$. Negative radii cause no problem: their open balls are empty.
+No assertion is made about larger radii at which the original squared norm might be
+nonintegrable and a totalized Bochner integral might be zero. Atoms are allowed. This is
+\texttt{ANALYSIS-MASS-LEM-001}.
+\end{proof}
+
+\section{The finite scalar iteration, including exact endpoints}
+\begin{lemma}[All real-power upper bounds]
+Let $f:\mathbb R\to\mathbb R$ be monotone on $[0,1]$, with $f(1)\geq0$. Suppose that for
+every $\kappa>0$ there is $0<\rho\leq1/2$ such that
+\begin{equation}
+ f(r)\leq\kappa f(2r)\qquad(0<r\leq\rho).\label{eq:step}
+\end{equation}
+For every real $k\geq0$ there is $C_k>0$, chosen before $r$, such that
+$f(r)\leq C_k r^k$ for all $0<r\leq1$.
+\end{lemma}
+\begin{proof}
+Fix $k\geq0$. Choose $\kappa=2^{-k}>0$ and its corresponding $\rho$ before testing any
+radius. Put
+\[
+ C_k=(f(1)+1)\rho^{-k}>0.
+\]
+If $\rho\leq r\leq1$, monotonicity gives $f(r)\leq f(1)$. Moreover,
+$r/\rho\geq1$, so $(r/\rho)^k\geq1$, and hence
+\[
+ f(r)\leq f(1)\leq(f(1)+1)(r/\rho)^k=C_k r^k.
+\]
+All bases in these real-power identities are positive.
+
+Now let $0<r<\rho$. Native Archimedean power selection, applied to $\rho/r\geq1$ and
+base $2>1$, gives a natural $n$ with
+\[
+ 2^n\leq\rho/r<2^{n+1}.
+\]
+Set $j=n+1$. Then
+\begin{equation}
+ \rho\leq2^j r\leq2\rho\leq1,\qquad
+ 0<2^i r\leq\rho\quad(0\leq i<j).\label{eq:scales}
+\end{equation}
+For the upper bound, $2^n r\leq\rho$ implies $2^{n+1}r\leq2\rho$.
+For every intermediate index $i<j=n+1$, natural-power monotonicity gives
+$2^i r\leq2^n r\leq\rho$. Thus every use of \eqref{eq:step} is within its stated radius
+range, including the last input scale if it equals $\rho$.
+
+Finite induction proves, for each $0\leq m\leq j$,
+\[
+ f(r)\leq\kappa^m f(2^m r).
+\]
+The case $m=0$ is equality. If $m+1\leq j$, apply \eqref{eq:step} at the positive
+intermediate radius $2^m r\leq\rho$ and multiply by $\kappa^m\geq0$. This gives the
+successor case by $\kappa^m\kappa=\kappa^{m+1}$ and $2(2^m r)=2^{m+1}r$.
+There is no infinite induction or limiting step.
+
+By \eqref{eq:scales}, monotonicity at the final, still guarded scale gives
+$f(2^j r)\leq f(1)$. Also $\rho\leq2^j r$ and positive denominators give
+$2^{-j}\leq r/\rho$. Guarded real-power identities imply
+\[
+ \kappa^j=(2^{-k})^j=(2^{-j})^k\leq(r/\rho)^k.
+\]
+Using $f(1)\geq0$ when multiplying this comparison, we obtain
+\[
+ f(r)\leq\kappa^j f(2^j r)
+ \leq\kappa^j f(1)
+ \leq(r/\rho)^k(f(1)+1)=C_k r^k.
+\]
+The extra $1$ keeps $C_k$ strictly positive if $f(1)=0$. Nothing divides by a mass.
+The argument includes $k=0$, noninteger orders, $r=\rho$, $r=1$, exact dyadic scales and
+$2\rho=1$. This proves \texttt{ANALYSIS-DYADIC-LEM-001}.
+For signed $f$ the conclusion is only an upper bound, not absolute-value vanishing;
+nonnegative mass is the intended consumer.
+\end{proof}
+
+\begin{lemma}[Norm-valued mass decay]
+Suppose the centered unit-ball squared norm is actually integrable and $M$ satisfies every
+positive uniform small doubling coefficient as in \eqref{eq:step}. Then, for every real
+$k\geq0$, there is $C_k>0$ such that for every $0<r\leq1$ the smaller-ball squared norm is
+actually integrable and $M(r)\leq C_k r^k$.
+\end{lemma}
+\begin{proof}
+The first lemma gives monotonicity on radii at most one, hence on $[0,1]$.
+Nonnegativity of the integral gives $M(1)\geq0$. Apply the preceding finite scalar argument
+to $f=M$, using the supplied uniform doubling hypothesis. For each tested radius, restrict
+the actual unit-ball integrability to $B(x_0,r)$. In particular the final doubled mass at
+$2\rho=1$ is finite; compact-local integrability only on an open unit ball would not have
+supplied this endpoint. No completeness of $F$ is needed because the integrated function
+is real. This is \texttt{ANALYSIS-MASS-LEM-002}, not a claim that a coupled spin equation
+already supplies its contraction premise.
+\end{proof}
+
+\section{Discharging the critical exponent's existence}
+\begin{lemma}[A positive finite critical exponent]
+For natural $n>2$, there is a positive finite $q\in\mathbb R_{\geq0}$ with
+$q^{-1}=1/2-1/n$.
+\end{lemma}
+\begin{proof}
+Since $n>2>0$, reciprocal order gives $1/n<1/2$. Thus $d=1/2-1/n>0$.
+Take the nonnegative real $q=d^{-1}$, which is positive and finite. The inverse of the
+inverse is $d$, proving the required identity. No existence premise for $q$ remains in the
+final unparameterized scalar assembly. This is \texttt{ANALYSIS-GNS-LEM-004}; it does not
+provide the critical $p=2$ mechanism in dimensions one or two.
+\end{proof}
+
+\section{Restricting genuine ordinary weak derivatives}
+\begin{lemma}[Open-domain restriction without moving functions]
+Let $E$ be a finite-dimensional real inner-product space, $F$ a complete real Banach space,
+and $f,g:E\to F$ genuinely locally integrable. If the ordinary whole-domain distributions
+satisfy $\partial_m f=g$, then their restrictions to every open $\Omega$ satisfy the same
+first weak derivative identity there.
+\end{lemma}
+\begin{proof}
+Local integrability restricts to $\Omega$; it guards every native function-to-distribution
+map used below. Given a native real compact smooth test $\varphi$ in $\Omega$, include it
+into the native whole-domain test space using its continuous linear inclusion. The included
+test is the identical ordinary function on $E$, with the identical first directional
+derivative. Consequently its negative first derivative is identical as well.
+
+Apply the given whole-domain distribution equality to this included test. By the native
+weak derivative convention and the guarded function-distribution formulas, the result is
+\[
+ \int_E(-\partial_m\varphi)(x)\,f(x)\,dx
+   =\int_E\varphi(x)\,g(x)\,dx,
+\]
+where products are real scalar actions. These are exactly the guarded test evaluations of
+the two ordinary distributions on $\Omega$. Since every test was arbitrary, native
+extensionality gives their equality. The functions, directions and coordinates never
+change. Complex spin Hilbert spaces have the needed real Banach structure, but this proves
+no spin Hamiltonian estimate. This is \texttt{ANALYSIS-LOCAL-LEM-026}.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{Authority and dependencies}
+The five supporting statements have separate stable lemma IDs, named standard-only reports,
+and a real source-facing scalar consumer. They introduce no competing integration, Sobolev,
+spinor or decay framework. Kernel acceptance, affected-target compilation and visual checks
+are separate from independent review, human source/transcript acceptance, scientific
+validation and publication authority. The full printed proposition, alternate weak encoding,
+Carleman and applicable scalar or coupled-system UCP remain separately gated.
+\printbibliography
+\end{document}

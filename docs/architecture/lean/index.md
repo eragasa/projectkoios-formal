@@ -1,67 +1,25 @@
-# Lean architecture
+# Lean source documentation
 
-## Role
+This tree mirrors the **current repository-owned Lean source paths**. For a source file `ProjectKoios/<Subject>/<Module>.lean`, the corresponding module documentation is `docs/architecture/lean/ProjectKoios/<Subject>/<Module>.md`. Relative subject paths, spelling and case follow actual source files, not a proposed future layout or declaration-namespace guess.
 
-Lean is the mathematical and acceptance authority of `projectkoios-formal`. It owns:
+A module page documents its source's mathematical/physical role, actual declarations, imports/consumers, significant assumptions and source provenance. It is supplementary documentation, not a duplicate theorem-status ledger or replacement for the owning module's Lean-native docstrings and proof schematic. An absent page means documentation is not yet mirrored, not that the source is absent or unproved.
 
-- canonical original-byte decoding or a proved equivalent decoding boundary;
-- domain-separated authentication;
-- exact certificate semantics;
-- transport from computational rational-complex values to `ℂ`;
-- exact Hermiticity and derived-quantity lemmas;
-- instantiation of the pinned ordered-spectrum theorems;
-- validation and binding of both required native conformance records;
-- the final authoritative disposition and result; and
-- checker/result soundness plus axiom and admission reporting.
+## Mirrored modules
 
-A Rust or Mojo conformance record is not a Lean theorem. Native agreement is a mandatory Phase 1
-acceptance premise, but it cannot replace Lean authentication, semantic soundness, or theorem
-application.
+| Current Lean source | Mirrored module documentation |
+|---|---|
+| `ProjectKoios/OperatorReduction/FiniteFrame.lean` | [FiniteFrame — semantic retained states and selected subspace](ProjectKoios/OperatorReduction/FiniteFrame.md) |
+| `ProjectKoios/OperatorReduction/FrameRepresentation.lean` | [FrameRepresentation — additional coordinate data and exact binding](ProjectKoios/OperatorReduction/FrameRepresentation.md) |
+| `ProjectKoios/BandGauge/Alignment/FiniteFrame.lean` | [Legacy frame-coordinate algebra — unchanged public API](ProjectKoios/BandGauge/Alignment/FiniteFrame.md) |
+| `ProjectKoios/DensityFunctionalTheory/KohnSham/LocalDensity.lean` | [LocalDensity — deferred DFT track](ProjectKoios/DensityFunctionalTheory/KohnSham/LocalDensity.md) |
 
-## Source layout
+Only the listed modules have mirrored pages from these bounded inspections; this is not complete coverage of the Lean tree. No `Math/`, `Physics/` or per-work Papers source move is performed by documenting a module. When an authorized source path changes, update its mirror with the same exact path mapping and review all inbound links rather than retaining a misleading old-path facade.
 
-Lean source remains in the existing Lake layout:
+## Separate architectural and planning documents
 
-```text
-ProjectKoios/
-├── Formal/
-└── BandGauge/
-```
+- [Scientific layer cake](../scientific-layers.md): semantic roles, target grouping and source attribution, not mirrored module implementation documentation.
+- [Lean verification architecture](../lean-verification.md): general mathematical/checker responsibilities and planned byte/conformance boundaries.
+- [Deferred local-XC migration draft](../../tasks/dft/kohn-sham/local-xc/index.md): future DFT mapping, not the current architecture pilot or an implemented source module.
+- [Module layout](../../module-layout.md), [declaration manifest](../../theorem-manifest.md) and [Lean code standards](../../lean-code-standards.md): existing ownership, status and documentation authorities.
 
-The exact module path for certificate-binding code must be frozen during the implementation Gate 0
-layout amendment. Existing modules must not be moved into a new `lean/src/` tree.
-
-## Planned checker boundary
-
-The Lean route must independently cover:
-
-1. canonical primitive decoding from the original body and envelope bytes;
-2. domain-separated package authentication;
-3. normalized rational-complex semantics;
-4. exact Hermiticity and matrix-role checks;
-5. derivation of differences and Frobenius quantities;
-6. theorem-profile conclusions;
-7. canonical parsing and comparison of the Rust and Mojo conformance records; and
-8. final disposition under the frozen missing/failure precedence.
-
-If any original-byte step is left to a native executable, it becomes an explicit trusted boundary and
-must not be described as kernel-checked. Native records must be data inputs to a Lean finalizer, not
-assumptions or foreign proof objects.
-
-## Validation
-
-Lean changes require at minimum:
-
-- a clean Lake build;
-- explicit `#print axioms` coverage for public checker, finalizer, and soundness declarations;
-- no `sorry`, `admit`, custom axiom, or opaque external premise;
-- immutable Lake dependency revisions and recorded toolchain identity;
-- standard and domain-separated digest vectors; and
-- cross-language fixture agreement without importing Rust, Mojo, or Python results as theorem
-  assumptions.
-
-## Current status
-
-The mathematical theorem profile exists. The byte parser, SHA-256 implementation, executable
-checker, native-record parser, authoritative finalizer, result parser, and cross-language binding
-theorems do not exist.
+Do not place one-off migration plans, generic verification architecture or documents for nonexistent target modules in this mirror. General plans belong in the appropriate `docs/tasks/` subject; architecture decisions belong outside the mirrored module tree.

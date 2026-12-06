@@ -22,13 +22,27 @@ Hamiltonian, particle-number sector, and hypotheses on multiplication operators.
 hypothesis, equal densities of strict ground states determine the scalar external potential modulo
 an additive constant.
 
-The statement adapts [Hohenberg1964], Part I, section 1, equations (5)--(8).  It does not establish
+The statement adapts [HohenbergKohn1964], Part I, section 1, equations (5)--(8).  It does not establish
 the source's continuum assumptions, existence of ground states, representability, or the
 degenerate-ground-state extensions developed later in the literature.
 
+## Interface and maintenance boundary
+
+This is the retained **pointwise conditional interface**: the potential relation quantifies over
+every position. Its declarations, explicit shared-state premise and audit coverage remain part of
+the maintained API; it is not a second continuum UCP development track.
+
+`Foundations/SharedEigenstate.lean` owns the separate a.e. potential-recovery mechanism. A concrete
+continuum application should combine that mechanism with independently proved nonvanishing and
+model/domain/coordinate bindings, without adding a Garrigue or Carleman dependency to this core.
+Changing a potential on a null set need not preserve this module's pointwise relation. An a.e.
+conclusion therefore cannot discharge the pointwise premise by itself; any representative or
+regularity upgrade is a separate proof obligation. No concrete continuum realization or such
+upgrade is supplied here.
+
 ## References
 
-* [Hohenberg1964] P. Hohenberg and W. Kohn, “Inhomogeneous Electron Gas,” *Physical Review*
+* [HohenbergKohn1964] P. Hohenberg and W. Kohn, “Inhomogeneous Electron Gas,” *Physical Review*
   136, B864--B871 (1964), DOI: `10.1103/PhysRev.136.B864`; cited statement location: Part I,
   section 1, equations (5)--(8).
 -/
@@ -89,7 +103,8 @@ state, modulo an additive constant.
 
 For a continuum electronic Hamiltonian this is the separate Schrödinger-equation step in the
 Hohenberg--Kohn proof.  Keeping it explicit prevents the abstract variational interface from
-silently claiming unique continuation or faithfulness of multiplication operators.
+silently claiming unique continuation or faithfulness of multiplication operators. The conclusion
+is pointwise at every position, not merely almost everywhere for a supplied measure.
 -/
 def VariationalDensityModel.SharedGroundStateDeterminesPotentialModuloConstant
     {State Density Position : Type*}
@@ -106,7 +121,7 @@ constant, provided a shared ground state determines the potential modulo a const
 If the two strict ground states are distinct, `density_ne_of_strictGroundStates` gives the standard
 variational contradiction.  If they are the same state, the explicit model-specific uniqueness
 hypothesis supplies the additive-constant conclusion.  The split corresponds to the two steps in
-[Hohenberg1964], Part I, section 1, immediately before and in equations (5)--(8).
+[HohenbergKohn1964], Part I, section 1, immediately before and in equations (5)--(8).
 -/
 theorem VariationalDensityModel.potentialEquivalentModuloConstant_of_same_strictGroundStateDensity
     {State Density Position : Type*}

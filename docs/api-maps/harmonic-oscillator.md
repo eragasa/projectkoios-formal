@@ -1,14 +1,18 @@
 # Harmonic-oscillator upstream reuse and remaining bridges
 
-This is a bounded API/reuse audit, not a new oscillator formalization or a claim of mathematical
-novelty. The declaration manifest remains authoritative for repository theorem status. This pass
-changes documentation only: no Lean declarations, dependency pins, or namespace roots are changed.
+This page records a bounded API/reuse audit, not a new oscillator model or a claim of mathematical
+novelty. The declaration manifest remains authoritative for repository theorem status. The original
+`AUD-VAL-096` through `AUD-VAL-098` pass was documentation-only. A separately authorized descendant
+promotes the Hermite coefficient-map identity and reuses upstream polynomial proofs; see
+[`AUD-VAL-107`](../audit/trusted-base-audit.md#aud-val-107) through
+[`AUD-VAL-110`](../audit/trusted-base-audit.md#aud-val-110). Dependency pins and namespace roots
+remain unchanged.
 
 ## Identity and scope
 
 | Surface | Inspected identity and limits |
 |---|---|
-| Formal | `projectkoios-formal`, branch `review/conjugate-linear-coordinate-algebra`, base HEAD `bdbb0b3d7843a7080f84df4735b30887aba5e6a4`; pre-existing dirty/untracked work preserved; not an immutable snapshot |
+| Formal | original audit: `projectkoios-formal`, branch `review/conjugate-linear-coordinate-algebra`, base HEAD `bdbb0b3d7843a7080f84df4735b30887aba5e6a4`; pre-existing dirty/untracked work preserved. Subsequent Hermite reuse pass: same branch, base HEAD `ac275efec23aa90905c0b67c02ab4361dc8f3bc5`, initially clean; development evidence, not an immutable release snapshot |
 | Mathlib | commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`; detached, source checkout clean; read-only inspection |
 | Physlib package | commit `101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd`; detached, source checkout clean; includes `Physlib` and `PhyslibAlpha`; read-only source inspection |
 | Toolchain | Lean `4.36.0`, commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`; Lake `5.0.0-src+611c117`; dependency lock unchanged |
@@ -51,7 +55,7 @@ Declaration names, not an informal module description alone, determine the fit.
 | `HilbertBasis.lean` | The family is directly `Q.eigenstate (fun _ => n)`. Mathlib `HilbertBasis.mk`, `hasSum_repr`, coefficient inner products, and Parseval supply the expansion infrastructure. Local statements transfer the actual core action to its closure, derive domain-conditioned coefficient moments, and connect the same partial sums to graph norm, Physlib `LinearPMap.expectedValue`, and cutoff-energy bounds. |
 | `FiniteLadder.lean` | Exact finite matrices and their highest-retained-state commutator defect. These are not a second continuum oscillator and do not inherit an infinite-dimensional commutator by deleting its boundary term. A continuum ladder compression crosswalk is not supplied here. |
 | `TruncationDistortion.lean` | Exact matrix-compression nonmultiplicativity and the finite ladder-product Hamiltonian boundary defect. Retains the distinction between the direct diagonal Hamiltonian and its finite ladder-product reconstruction. |
-| `HermiteEigenfunction.lean` | Historical real-polynomial, unnormalized dimensionless pointwise interface. There is genuine polynomial overlap with Physlib `Polynomial.physHermite`; see the checked candidate bridge below. It is not the carrier or eigenstate definition used by the continuum chain. |
+| `HermiteEigenfunction.lean` | Preserves the historical real-polynomial, unnormalized dimensionless pointwise interface. `physicistsHermitePolynomial_eq_map_physHermite` (`QHO-HERMITE-LEM-012`) now identifies its polynomial with the mapped Physlib `Polynomial.physHermite`. Lowering and three-term recurrence reuse upstream identities; the ODE uses lowering and the differentiated preserved raising recurrence. It is not the carrier or eigenstate definition used by the continuum chain. |
 | `FiniteSpectralCompression.lean` | Reuses the existing diagonal matrix, actual Physlib-derived eigenstate basis, Mathlib `Orthonormal.inner_sum`, `LinearMap.isometryOfInner`, `Matrix.toEuclideanCLM`, and `LinearIsometry.adjoint_comp_self`. Adds an explicit domain lift, intertwining, compression, quadratic-energy equality, and the `K+1`-term partial-sum crosswalk. |
 | `FiniteSpectralResidual.lean` | Reuses that exact compression plus Mathlib Euclidean norm identities, finite minimum selection, orthonormal coefficient extraction, and `NormedSpace.normalize`. Adds the application-specific residual transport, retained-level proximity, and explicitly gap-conditioned orthogonal-component bounds. |
 | `FiniteResidualCertificate.lean` | Reuses the same residual and carrier; exact rational real/imaginary data are mapped into complex Euclidean coefficients. Mathlib complex norm squares, endpoint absolute-value bounds, and normalization connect checked finite arithmetic to conditional continuum guarantees. It does not implement a second Hamiltonian, rational-complex field, parser, or physical-scale enclosure producer. |
@@ -77,7 +81,7 @@ Fourier-zero infrastructure with checked pointwise Fourier injectivity. Neither 
 statement nor the legacy theorem with its premise omitted replaces that proof. The conditional
 higher-dimensional dense-span gate remains unchanged.
 
-## Concrete duplication and the smallest next refactor
+## Preserved legacy construction and completed polynomial bridge
 
 Physlib already defines the **physicists'** Hermite polynomials in
 `Physlib/Mathematics/SpecialFunctions/PhysHermite.lean:64`, over `ℤ`, and supplies
@@ -85,23 +89,38 @@ Physlib already defines the **physicists'** Hermite polynomials in
 Mathlib's separate `Polynomial.hermite` uses the probabilists' convention, but that is not a reason
 to ignore Physlib's physicists' API.
 
-The temporary probe kernel-checks, for every `n`,
+The original temporary probe kernel-checked, for every `n`,
 
 ```lean
 ProjectKoios.QuantumMechanics.HarmonicOscillator.physicistsHermitePolynomial n =
   (Polynomial.physHermite n).map (Int.castRingHom ℝ)
 ```
 
-This is a verified diagnostic candidate, **not a newly promoted repository declaration**. The
-current continuum/certificate chain already uses Physlib's normalized eigenstates, not this legacy
-polynomial definition, so the duplication does not block that chain.
+The separately authorized reuse pass now promotes that same identity as
+`ProjectKoios.QuantumMechanics.HarmonicOscillator.physicistsHermitePolynomial_eq_map_physHermite`
+(`QHO-HERMITE-LEM-012`). The seven established definitions and all twenty established declaration
+names, IDs, presentation kinds, and statements are retained. The bridge is not a global simplifier
+rule and does not replace the historical construction with an abbreviation.
 
-The smallest subsequent refactor is to install an audited coefficient-map bridge and route eligible
-legacy recurrence/derivative proofs through upstream results while preserving the existing
-`QHO-HERMITE-*` names, IDs, and propositions. Do not silently redefine or remove the old construction,
-relabel historical `THM` results, or equate its unnormalized dimensionless Gaussian with a normalized
-physical eigenstate. Such an eigenfunction identification additionally requires scale,
-normalization, scalar, and representative conventions. This pass deliberately performs no migration.
+The lowering and three-term recurrence proofs map `Polynomial.derivative_physHermite` and
+`Polynomial.physHermite_succ'`. The ODE proof differentiates the preserved raising recurrence and
+uses the mapped lowering identity instead of local induction. The historical conditional derivative
+lemma retains its residual hypothesis even though its new proof needs only unconditional lowering.
+Redundant `all_goals` wrappers in the Gaussian derivative proofs are removed without changing
+statements. The two theorem dossiers distinguish their initial validation from current reuse evidence
+and now contain complete textbook-style mathematical derivations in actual `amsthm` environments,
+not proof synopses. Shared formatting/template support does not declare the older dossier corpus
+migrated to that requirement. The operator-supplied Zwiebach textbook and dated errata are now
+inspected as [`AUD-SRC-031`](../audit/source-literature.md#aud-src-031): chapter 9 equation
+(9.2.32) supplies a located Hermite comparison, while the physical coordinate, normalization factor,
+and factor-of-two unit-free energy convention remain explicit. Canonical References identity is
+unresolved; this does not replace the pinned software API proof or complete a governed crosswalk.
+
+The continuum/certificate chain already uses Physlib's normalized eigenstates, not this legacy
+polynomial definition. No historical `THM` result is relabeled, and the unnormalized dimensionless
+Gaussian is not equated with a normalized physical eigenstate. Such an identification still requires
+scale, normalization, scalar, and representative conventions. The retained construction is an
+established interface with a checked equality, not a new competing oscillator model.
 
 ## Ready upstream candidates and unresolved boundaries
 

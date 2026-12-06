@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Analysis/UniqueContinuation/garrigue-sources.bib}
+\title{Actual second-order Sobolev realizations\\\large One smooth sequence, the ordinary Laplacian and weak Green interpolation}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{ANALYSIS-DENSITY-LEM-016--023}\end{center}
+
+\section{Why both norms must be controlled}
+A squared-potential estimate for a weak Schr\"odinger equation is a quadratic-form estimate
+on second-order tests. Passing from compact smooth tests to a cutoff of an H$^2_{\rm loc}$
+solution requires convergence of the ordinary Laplacian as well as the original function.
+L$^2$ density alone does not provide that passage. This is the approximation prerequisite
+for the selected proof of Garrigue's Lemma 2.2(ii), not a unique-continuation theorem.
+\footcite[corrected version 7, Lemma 2.2(ii), statement pp. 5--6 and proof p. 6]{GarrigueCorrectedDisplay}
+The results here are source-neutral and have no potential or differential-equation premise.
+
+Let $E$ be a finite-dimensional real inner-product space with its Borel structure and native
+Lebesgue volume, and let $F$ be a complete complex inner-product space. Write $\mathcal S$
+and $\mathcal S'$ for the adopted $F$-valued Schwartz and tempered-distribution spaces.
+The native Bessel operator and norm are
+\[
+ J^su=\mathcal F^{-1}\!\left((1+\|\xi\|^2)^{s/2}\mathcal Fu\right),\qquad
+ H^s=\{u:J^su\in L^2\},\qquad \|u\|_{H^s}=\|J^su\|_2.
+\]
+The bundled carrier stores both the distribution $u$ and an L$^2$ class for $J^su$.
+Its field named \texttt{toLp} is therefore not generally the original function.
+The map $I_s:u\mapsto J^su$ is a native complex-linear isometric equivalence onto L$^2$;
+in particular every $H^s$ is Banach. Native order monotonicity and derivative loss say
+\[
+ t\le s\Longrightarrow H^s\subset H^t,\quad
+ D_m:H^s\longrightarrow H^{s-1},\quad \Delta:H^s\longrightarrow H^{s-2}.
+\]
+The adopted embeddings $H^s\to\mathcal S'$ and L$^2\to\mathcal S'$ are continuous and
+injective. We use these precise imported facts, not an assumed continuity of a new realization.
+\footcite[\texttt{Analysis/FunctionalSpaces/BesselPotentialSpace.lean}, \texttt{toLp} isometry,
+\texttt{MemSobolev.toBesselPotentialSpace\_toDistr};
+\texttt{Analysis/Distribution/Sobolev.lean}, order and derivative-loss statements;
+\texttt{Analysis/Distribution/TemperedDistribution.lean}, Lp embedding]{MathlibH2LocalizationDisplay}
+
+All differential operators below are ordinary weak operators. The Fourier convention is
+$e^{-2\pi i\langle x,\xi\rangle}$, and the previously checked exact identity is
+\begin{equation}\label{eq:Jtwo}
+ J^2u=u-(2\pi)^{-2}\Delta u.
+\end{equation}
+Thus the ordinary Laplacian is not silently identified with $u-J^2u$.
+No physical unit or Hamiltonian-domain identification is made.
+
+\section{Continuous native realizations}
+\begin{definition}[The three constructions]
+For $t\le s$, let $\iota_{s,t}:H^s\to H^t$ be the native lower-order class with the same
+distribution. For $s\ge0$, let $P_s:H^s\to L^2$ be its H$^0$ realization, using $J^0=1$.
+For $u\in H^2$, let $\mathcal Lu\in L^2$ be the unique class representing $\Delta u$.
+These are \texttt{ANALYSIS-DENSITY-DEF-009--011}. Continuity and the intended meanings
+are proved next; they are not part of a new state or distribution carrier.
+\end{definition}
+
+\begin{lemma}[Order inclusion; \texttt{LEM-016}]
+The map $\iota_{s,t}$ is complex-linear and continuous, and its distribution is exactly $u$.
+\end{lemma}
+\begin{proof}
+Order monotonicity constructs the target class. Its public native distribution identity says
+that its image is $u$. Consequently the images of $\iota_{s,t}(u+v)$ and
+$\iota_{s,t}u+\iota_{s,t}v$ are both $u+v$; injectivity gives additivity. The identical
+argument with $cu$ gives complex homogeneity.
+
+Suppose $u_n\to x$ in H$^s$ and $\iota_{s,t}u_n\to y$ in H$^t$. Applying the two continuous
+distribution embeddings gives limits $x$ and $y$ of the same distribution sequence.
+Hausdorff uniqueness of limits gives equality of their distribution images. Thus
+$y=\iota_{s,t}x$ by injectivity, so the graph is sequentially closed. The domain and target
+are Banach; the native sequential closed-graph theorem supplies continuity.
+No quantitative operator-norm bound is asserted.
+\footcite[\texttt{Analysis/Normed/Operator/Banach.lean},
+\texttt{ContinuousLinearMap.ofSeqClosedGraph}]{MathlibH2LocalizationDisplay}
+\end{proof}
+
+\begin{lemma}[Original function; \texttt{LEM-017}]
+For $s\ge0$, $P_s$ is continuous and complex-linear, and its distribution image is $u$,
+not $J^su$.
+\end{lemma}
+\begin{proof}
+Compose $\iota_{s,0}$ with $I_0$. Both maps are continuous and complex-linear by the preceding
+lemma and the native isometry. The native Bessel compatibility identity for the H$^0$ input is
+$J^0\iota_{s,0}u=I_0\iota_{s,0}u$ as distributions. Since $J^0=1$, this identifies the L$^2$
+image with $u$. This proves the claimed meaning of $P_s$.
+\end{proof}
+
+\begin{lemma}[Ordinary Laplacian; \texttt{LEM-018}]
+The map $\mathcal L:H^2\to L^2$ is continuous and complex-linear, and its distribution is
+exactly $\Delta u$.
+\end{lemma}
+\begin{proof}
+Native derivative loss puts $\Delta u$ in H$^0$, so it has an L$^2$ representative.
+The injective L$^2$ distribution embedding makes that representative unique. Linearity follows
+by comparing distribution images of sums and complex scalar multiples, using the native
+complex-linear weak Laplacian.
+
+If $u_n\to u$ in H$^2$ and $\mathcal Lu_n\to v$ in L$^2$, the continuous weak Laplacian and
+continuous distribution embeddings give limits $\Delta u$ and $v$ of the same sequence.
+They are equal. Uniqueness of the L$^2$ representative gives $v=\mathcal Lu$. The Banach
+closed-graph theorem proves continuity. This uses the actual operator $\Delta$ in
+\eqref{eq:Jtwo}; it inserts no $2\pi$ rescaling.
+\end{proof}
+
+\begin{lemma}[Schwartz original realization; \texttt{LEM-019}]
+If $T_sf$ is the native H$^s$ image of $f\in\mathcal S(E,F)$ and $s\ge0$, then
+$P_sT_sf$ is the actual L$^2$ class of $f$.
+\end{lemma}
+\begin{proof}
+Both classes have the same distribution image: the preceding lemma identifies the first
+with $T_sf$, and the previously checked Schwartz embedding represents the distribution of $f$.
+Native Lp embedding compatibility identifies the second with that same distribution.
+Injectivity of the L$^2$ embedding proves equality in L$^2$, not pointwise equality of arbitrary
+chosen representatives.
+\end{proof}
+
+\begin{lemma}[Schwartz Laplacian realization; \texttt{LEM-020}]
+For $f\in\mathcal S(E,F)$, $\mathcal LT_2f$ is the actual L$^2$ class of the Schwartz Laplacian
+$\Delta f$.
+\end{lemma}
+\begin{proof}
+The distribution image of the first class is $\Delta(T_2f)$ by \texttt{LEM-018}.
+The public native Schwartz differentiation compatibility identifies this with the distribution
+of $\Delta f$, which is also the image of its L$^2$ class. Injectivity again proves the result.
+\footcite[\texttt{TemperedDistribution.laplacian\_toTemperedDistributionCLM\_eq}]{MathlibH2LocalizationDisplay}
+\end{proof}
+
+\section{One simultaneous approximation}
+\begin{lemma}[Actual H$^2$ approximation; \texttt{LEM-021}]
+For each $u\in H^2$ there is one sequence of compactly supported $f_n\in\mathcal S(E,F)$ with
+\[
+ T_2f_n\longrightarrow u\text{ in }H^2,\qquad
+ f_n\longrightarrow P_2u\text{ in }L^2,\qquad
+ \Delta f_n\longrightarrow\mathcal Lu\text{ in }L^2.
+\]
+\end{lemma}
+\begin{proof}
+The already proved \texttt{ANALYSIS-DENSITY-LEM-004} gives density of compactly supported
+Schwartz functions in the actual H$^2$ norm. Since H$^2$ is metrizable, choose one sequence
+$T_2f_n\to u$ from that dense range, keeping each compact-support witness.
+Continuity of $P_2$ and $\mathcal L$ gives convergence of their images of this same sequence.
+The two Schwartz realization lemmas identify those images with $f_n$ and $\Delta f_n$ in L$^2$.
+This proves all three convergences simultaneously. It neither appeals merely to original-function
+L$^2$ density nor asserts a.e. convergence of the whole sequence.
+\end{proof}
+
+\section{Exact weak Green and interpolation}
+Let $(b_i)_{i\in I}$ be any finite real orthonormal basis. On H$^1$, write $P$ and
+$D_i^{(2)}$ for the previously proved actual original and first weak derivative L$^2$ maps.
+Set $v=\iota_{2,1}u$.
+\begin{lemma}[H$^2$ Green; \texttt{LEM-022}]
+\begin{equation}\label{eq:green}
+ \sum_i\|D_i^{(2)}v\|_2^2
+ =-\operatorname{Re}\langle P_2u,\mathcal Lu\rangle_{L^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Derivative loss gives an actual H$^1$ state $w_i$ representing $D_{b_i}u$.
+The public native distribution identities and L$^2$ injectivity give
+\[
+ Pv=P_2u,\qquad Pw_i=D_i^{(2)}v,\qquad
+ \sum_iD_i^{(2)}w_i=\mathcal Lu.
+\]
+For the last equality, compare distribution images and use the exact finite-basis identity
+$\Delta u=\sum_iD_{b_i}D_{b_i}u$.
+Apply the previously proved first-order Green identity
+\texttt{ANALYSIS-DENSITY-LEM-015} to $(v,w_i)$:
+\[
+ \operatorname{Re}\langle Pv,D_i^{(2)}w_i\rangle
+ +\operatorname{Re}\langle D_i^{(2)}v,Pw_i\rangle=0.
+\]
+The second term is $\|D_i^{(2)}v\|_2^2$. Sum over the finite basis and use additivity of the
+inner product and real part. Substituting the three displayed identifications proves
+\eqref{eq:green}. An empty basis gives the zero trace and zero kinetic sum, so no positive-
+dimension premise is needed. No classical derivative of a rough representative was used.
+\end{proof}
+
+\begin{lemma}[H$^2$ kinetic interpolation; \texttt{LEM-023}]
+\[
+ \sum_i\|D_i^{(2)}\iota_{2,1}u\|_2^2
+ \le\|P_2u\|_2\,\|\mathcal Lu\|_2.
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:green}, the left side is minus the real part of the displayed L$^2$ inner product.
+For any complex number $z$, $-\operatorname{Re}z\le|\operatorname{Re}z|\le|z|$.
+Native Cauchy--Schwarz then bounds its modulus by the product of the two actual norms.
+\end{proof}
+
+\appendix
+\section{Lean, provenance and authority}
+The exact names, kinds and assumptions are in the declaration manifest under
+\texttt{ANALYSIS-DENSITY-DEF-009--011} and \texttt{LEM-016--023}; their implementation is the
+native-shaped Bessel staging subject. Public native projection equations are used across
+module boundaries rather than unfolding unexposed definitions. All new named reports use
+only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; private implementation
+witnesses are checked through those actual consumers. Evidence and immutable pins are recorded
+separately in \texttt{AUD-SRC-054} and \texttt{AUD-VAL-173--175}.
+
+AI assisted the formal proofs and this exposition. Kernel checking, targeted compilation,
+source comparison, rendering and bounded agent self-review are separate evidence layers, not
+independent expert, human transcript, canonical-reference, scientific, rights, upstream or
+publication acceptance. No whole-repository build is implied by targeted evidence. The generic
+codomain permits spin Hilbert spaces, but no Pauli/SOC operator equation or recovery result
+follows without its own proved hypotheses.
+\printbibliography
+\end{document}

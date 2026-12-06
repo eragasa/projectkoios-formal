@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Analysis/UniqueContinuation/garrigue-sources.bib}
+\title{A centered positive-measure reduction\\\large The selected scalar $n>2$ implication under an explicit weak formulation}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{GARRIGUE2018-UCP-LEM-020}--\texttt{027}\\
+\texttt{GARRIGUE2018-UCP-THM-001}\end{center}
+
+\section{Source order and exact scope}
+Corrected Garrigue v7 Proposition 2.1 refers to the positive-measure argument of de
+Figueiredo--Gossez Proposition 3. The latter fixes one density point, keeps its balls centered
+there, obtains the small mass coefficient in (10), and iterates finitely in (11)--(12),
+pp. 344--345. Garrigue's reduction to an origin infinite-order zero follows Proposition 2.1;
+neither source is quoted as inserting a PDE translation before iteration.\footcites[
+\S2 Step 1, Proposition 2.1 and the following origin convention, p. 5]{GarrigueCorrectedDisplay}
+[Proposition 3 proof, pp. 344--345, (10)--(12)]{DeFigueiredoGossezEnergyDisplay}
+The direct energy source is Garrigue's local gradient-energy estimate (a Caccioppoli estimate),
+Lemma 2.2(i), proof p. 6.\footcite[\S2 Step 2, Lemma 2.2(i), proof p. 6]{GarrigueCorrectedDisplay}
+Its fixed $a<1$ is not replaced by the comparison paper's infinitesimal form coefficient.
+Geometric smallness of a zero-set complement is a different parameter.
+
+The result here is explicitly scalar, $n>2$, and for the first-order complex compact-smooth
+weak equation displayed below with actual ordinary weak derivative representatives. The
+principal result has a real locally integrable potential. Complex potentials occur only in
+norm-controlled supporting statements. This is not all printed dimensions/weak encodings of
+Proposition 2.1, a Carleman or UCP theorem, nonvanishing, electronic HK, a coupled Pauli/SOC
+estimate or scientific validation. The established global-L$^2$ infinite-order-zero predicate,
+historical HK1964 proof and both reusable HK interfaces are unchanged.
+
+\section{Weak local data and a form window in the original coordinates}
+Let $E$ be a finite-dimensional real inner-product space, $b=(b_i)$ a finite orthonormal
+basis and $\partial_i=\partial_{b_i}$. Fix $R>0$ and $\Omega=B(0,R)$. The ordinary functions
+$\psi,G_i:E\to\mathbb C$ are square integrable on every compact subset of $\Omega$ and
+satisfy $\partial_i\psi=G_i$ as guarded ordinary distributions on $\Omega$.
+Let $V:E\to\mathbb C$ be genuinely locally integrable. Suppose, for every compactly
+supported complex Schwartz test $f$, that
+\begin{equation}
+ \int_{B(0,R)}|V|\,|f|^2
+ \leq a\sum_i\|\partial_i f\|_2^2+c\|f\|_2^2,\label{eq:form}
+\end{equation}
+and, for such tests supported inside $\Omega$,
+\begin{equation}
+ \sum_i\int_EG_i\overline{\partial_i f}
+       +\int_EV\psi\overline f=0.\label{eq:weak}
+\end{equation}
+This fixes the $-\Delta$ convention and conjugate-linear test slot. It is not a claim that a
+second-order real-test encoding has already been converted to this interface.
+Write $P$ for the actual original-function $L^2$ realization of a native Bessel $H^1$ state,
+and $D_i$ for its actual weak-derivative $L^2$ realization, not the native $J^1$-valued field.
+
+\begin{lemma}[Form closure in the given window]
+Using only $V$, \eqref{eq:form} and actual local integrability, every actual $H^1$ state $u$
+has integrable $|V||Pu|^2$ on $B(0,R)$ and obeys the same bound with $D_i u$ and $Pu$.
+No signs on $a,c$ are needed; this form-closure lemma itself allows any real $R$, including
+an empty origin ball. Positivity of $R$ is used for the subsequent cutoff construction.
+\end{lemma}
+\begin{proof}
+Let $w=1_{B(0,R)}|V|$. It is nonnegative and a.e. strongly measurable. For a compact smooth
+$f$, local integrability of $V$ on the compact closed ball and boundedness of the continuous
+factor $|f|^2$ give actual integrability of $w|f|^2$. Its integral is the left side of
+\eqref{eq:form}. Use the already proved simultaneous compact-smooth $H^1$ approximation
+and guarded nonnegative form closure: actual function and basis-derivative $L^2$ convergence
+make the signed right side converge, while the nonnegative weighted integrals pass through
+an a.e. subsequence and Fatou. That proved closure supplies genuine integrability before
+concluding the inequality. Remove the indicator by its measurable-set integral formula.
+This proves \texttt{GARRIGUE2018-UCP-LEM-020}; it does not add original global regularity.
+\end{proof}
+
+\begin{lemma}[The actual squared-cutoff test]
+For a real compact Schwartz $\eta$ with topological support inside $\Omega$, there exists an
+actual $H^1$ test $t$ with
+\[
+ Pt=\eta^2\psi,\qquad D_i t=\eta^2G_i+2\eta(\partial_i\eta)\psi
+ \quad\hbox{a.e.}
+\]
+All pairings in \eqref{eq:weak} with these realizations are integrable and their residual is zero.
+\end{lemma}
+\begin{proof}
+Choose a native compact smooth auxiliary cutoff $\chi$ supported in $\Omega$ and equal to
+one near the support of $\eta$. The proved weak-local cutoff construction gives actual
+$H^1$ states $u,v$ with $Pu=\chi\psi$, $Pv=\eta\psi$ and the corresponding genuine product
+weak derivatives. It also gives actual $L^2$ coefficients $L_i=\chi G_i$.
+These coefficients are not asserted to be the full derivatives of $\chi\psi$.
+Put $W=1_{B(0,R)}V$ and let $g$ be the same real $\eta$ embedded into complex Schwartz space.
+Its first derivatives are the corresponding embedded real derivatives.
+
+The preceding indicator argument gives actual smooth weighted integrability and
+\eqref{eq:form} for $|W|$. The previously proved weighted complex-pairing and residual
+continuity therefore apply to $u$, the $L_i$ and $W$ in the native $H^1$ norm.
+For every compact smooth test supported in the support of $\eta$, $\chi=1$ wherever the
+test or its derivative can be nonzero. The kinetic pairings with $L_i$ consequently equal
+those with $G_i$ a.e.; the potential pairing with $WPu$ equals that with $V\psi$.
+Thus \eqref{eq:weak} gives zero localized residual on those tests.
+
+Take compact smooth $v_j\to v$ simultaneously in the actual $H^1$ norm and apply the
+fixed multiplier $g$. Each $gv_j$ is a permissible compact smooth test in that same support.
+Continuity of multiplication and of the proved residual gives zero residual at $t=gv$.
+The native multiplication identities give the displayed a.e. function and derivative
+formulas. The actual $L^2$ pairings and weighted-pairing theorem give genuine integrability.
+Finally replace $L_i$ by $G_i$ and $WPu$ by $V\psi$ on these pairings: on the support
+$\chi=1$, and off it both the test and its derivative vanish. This proves
+\texttt{GARRIGUE2018-UCP-LEM-021}, not a homogeneous global equation for a cutoff state.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{lemma}[Exact energy and its signed correction]
+The same cutoff admits an actual state $v$ with $Pv=\eta\psi$ a.e. Define
+\begin{align*}
+ A&=\sum_i\int\|\eta G_i\|^2,&
+ J&=\sum_i\int\|(\partial_i\eta)\psi\|^2,\\
+ L&=\sum_i\int\eta\partial_i^2\eta\,|\psi|^2,&
+ Q&=\int V|\eta\psi|^2,\qquad T=\sum_i\|D_i v\|_2^2.
+\end{align*}
+All these integrals are genuine, and
+\begin{equation}
+ A+\operatorname{Re}Q=J+L=\tfrac12\int\Delta(\eta^2)|\psi|^2,
+ \qquad T=A-L,\qquad
+ (1-a)A\leq J+(1-a)L+c\|Pv\|_2^2.\label{eq:energy}
+\end{equation}
+These identities and the last rearrangement require no signs on $a,c$.
+\end{lemma}
+\begin{proof}
+The proved local cutoff Green construction supplies actual $v$ and all local correction
+integrability. For each direction set
+$C_i=\int\operatorname{Re}\langle\eta G_i,(\partial_i\eta)\psi\rangle$ and let $A_i,J_i,L_i$
+be the corresponding summands. Weak $H^1$ Green and the product derivative give
+$2C_i+J_i+L_i=0$ and $\|D_i v\|_2^2=A_i+2C_i+J_i=A_i-L_i$.
+No classical derivative of $\psi$ is taken.
+
+Testing with the preceding actual $t$ and taking real parts gives kinetic summand
+$A_i+2C_i=A_i-J_i-L_i$. Hence $A+\operatorname{Re}Q=J+L$.
+The ordinary smooth identity
+$\Delta(\eta^2)=2\sum_i((\partial_i\eta)^2+\eta\partial_i^2\eta)$,
+with the already proved integrability, identifies the half-Laplacian expression.
+The form-closure lemma applied to this same $v$ gives
+$\int_{B(0,R)}|V||\eta\psi|^2\leq aT+c\|Pv\|_2^2$.
+The integrand of $Q$ vanishes outside this window, and
+$-\operatorname{Re}Q\leq\int|V||\eta\psi|^2$ there. Substitute $T=A-L$ and the exact
+energy equality and rearrange to obtain the last part of \eqref{eq:energy}.
+The correction $L$ keeps its sign throughout. This proves
+\texttt{GARRIGUE2018-UCP-LEM-022}.
+\end{proof}
+
+\section{The cutoff stays centered at the selected point}
+Fix $x_0$ with $B(x_0,1)\subseteq B(0,R)$ and suppose the squared norm of $\psi$ is actually
+integrable on $B(x_0,1)$. Put $M(r)=\int_{B(x_0,r)}|\psi|^2$.
+From now on assume $a<1$ and $c>0$, but not $a\geq0$.
+
+\begin{lemma}[Uniform centered cutoff kinetic control]
+There is $C_K>0$ before all $0<r\leq1/2$ and an actual cutoff state $v$ for each such $r$
+with $0\leq\eta\leq1$, $\eta=1$ on $\overline B(x_0,r)$, strict support inside $B(x_0,2r)$,
+$Pv=\eta\psi$ a.e., $\|Pv\|_2^2\leq M(2r)$ and $T\leq C_Kr^{-2}M(2r)$.
+\end{lemma}
+\begin{proof}
+Use the existing arbitrary-center scaled cutoff with derivative bound
+$\|D\eta\|\leq Br^{-1}$, $B>0$ uniform in $r$; its inner/outer support scales are
+$1$ and $3/2<2$. Thus even at $r=1/2$ the support is strictly inside the needed enclosing
+window. Let $m$ be the number of basis directions and $\alpha=1-a>0$.
+Since $2r\leq1$, actual unit-ball integrability restricts to the doubled ball.
+Outside the cutoff support its derivatives vanish, and integration of the pointwise bounds
+gives $J\leq mB^2r^{-2}M(2r)$ and $\|Pv\|_2^2\leq M(2r)$.
+
+The exact identities \eqref{eq:energy}, on this very same $v$, imply
+$\alpha T=\alpha(A-L)\leq J+c\|Pv\|_2^2$.
+Since $r\leq1/2$ gives $r^{-2}\geq1$ and $M(2r)\geq0$, we obtain the claimed inequality with
+\[
+ C_K=(mB^2+c+1)/(1-a)>0.
+\]
+Neither the sign of $L$ nor nonnegativity of $a$ was used. No two independently chosen
+existential cutoff states were equated. This proves \texttt{GARRIGUE2018-UCP-LEM-023}.
+\end{proof}
+
+\begin{lemma}[Centered critical zero-set comparison]
+For $n>2$ and positive finite critical $q$ with $q^{-1}=1/2-1/n$, there is $K>0$ before
+$Z$ and $r$ such that every measurable a.e. zero set $Z$ of $\psi$ satisfies
+\begin{equation}
+ M(r)\leq K\operatorname{vol}(B(x_0,r)\setminus Z)^{2/n}r^{-2}M(2r),
+ \qquad 0<r\leq1/2.\label{eq:absolute}
+\end{equation}
+The smaller-ball squared norm is actually integrable.
+\end{lemma}
+\begin{proof}
+Apply the proved actual-$H^1$ critical Sobolev theorem to the kinetic lemma's actual state
+$v$, not to a new cutoff witness. It gives genuine global $L^q$ membership and power
+integrability, and $\|Pv\|_q\leq S\sqrt T$ for a fixed $S>0$.
+Positive finite $q$ justifies the power-to-norm conversion, hence $\|Pv\|_q^2\leq S^2T$.
+The critical inverse relation gives $q\geq2$ and $1-2/q=2/n$.
+On $Z$, $Pv=\eta\psi=0$ a.e.; on the inner ball $Pv=\psi$ a.e. Finite-set H\"older with
+the measurable a.e. zero set removed therefore gives
+\[
+ M(r)\leq\operatorname{vol}(B(x_0,r)\setminus Z)^{1-2/q}\|Pv\|_q^2.
+\]
+Ball measure is finite before any real conversion. Substitute the inverse relation,
+the Sobolev bound and the kinetic bound to get \eqref{eq:absolute} with $K=S^2C_K>0$.
+Actual smaller-ball integrability is restriction of the supplied centered unit-ball mass.
+This proves \texttt{GARRIGUE2018-UCP-LEM-024}.
+\end{proof}
+
+\begin{lemma}[Relative-volume comparison]
+There is $C>0$ before $Z$, $\varepsilon\geq0$ and $r$ such that
+\[
+ \operatorname{vol}(\overline B(x_0,r)\setminus Z)
+ \leq\varepsilon\operatorname{vol}(\overline B(x_0,r))
+ \quad\Longrightarrow\quad M(r)\leq C\varepsilon^{2/n}M(2r)
+\]
+for $0<r\leq1/2$.
+\end{lemma}
+\begin{proof}
+Let $\nu=\operatorname{vol}(\overline B(0,1))>0$, which is finite. The already proved
+critical Haar cancellation at the actual center gives
+$\operatorname{vol}(B(x_0,r)\setminus Z)^{2/n}r^{-2}
+ \leq\nu^{2/n}\varepsilon^{2/n}$.
+That lemma uses only the inclusion of the open complement into the closed complement,
+finite measure before real conversion, positive $n,r$, and guarded power algebra; it does
+not use a boundary equality. Multiply by $K M(2r)\geq0$ in \eqref{eq:absolute} and take
+$C=K\nu^{2/n}>0$. This proves \texttt{GARRIGUE2018-UCP-LEM-025}.
+\end{proof}
+
+\begin{lemma}[Every positive contraction at one fixed density point]
+Suppose $x_0$ is a supplied density-one point of measurable $Z$ in the native closed-ball
+ratio sense. For every $\kappa>0$ there is $0<\rho\leq1/2$, before all tested radii, with
+$M(r)\leq\kappa M(2r)$ for all $0<r\leq\rho$.
+\end{lemma}
+\begin{proof}
+Let $p=2/n>0$ and choose $\varepsilon=(\kappa/C)^{1/p}>0$.
+Positive bases and $p\ne0$ give $C\varepsilon^p=\kappa$.
+The proved native density-threshold lemma gives a single positive $\rho\leq1/2$ such that
+every $0<r\leq\rho$ has the closed-complement bound needed above. Its finite intersection/
+complement decomposition, positive finite ball denominator and continuity of real conversion
+at one were already proved, not assumed. Apply the relative comparison at each such radius
+and substitute $C\varepsilon^p=\kappa$. The actual smaller-ball integrability is retained.
+The point was fixed before $\kappa$; the threshold has not altered $a$.
+This proves \texttt{GARRIGUE2018-UCP-LEM-026}.
+\end{proof}
+
+\begin{lemma}[All real orders at that same point]
+Under the preceding hypotheses, for every real $k\geq0$ there is $C_k>0$ before all
+$0<r\leq1$ with actual smaller-ball square integrability and $M(r)\leq C_k r^k$.
+\end{lemma}
+\begin{proof}
+The actual norm-valued mass theorem, proved in the centered mass companion, applies to the
+ordinary complex-valued $\psi$, its actual centered unit-ball squared norm and the preceding
+proved contraction. It proves bounded-radius monotonicity, selects finitely many dyadic
+scales, verifies each intermediate radius, controls the last actual mass and uses the
+positive constant $(M(1)+1)\rho^{-k}$. The proof includes zero mass, $k=0$, noninteger orders,
+exact dyadic endpoints and radii between $\rho$ and one. No infinite-order endpoint is an
+input here. This proves \texttt{GARRIGUE2018-UCP-LEM-027}.
+\end{proof}
+
+\section{One point before every order and radius}
+\begin{theorem}[Selected scalar positive-measure implication]
+Let $n=\dim_{\mathbb R}E>2$, let $\psi,G_i$ be square integrable on every compact subset of
+$E$, and let $\partial_i\psi=G_i$ as actual guarded whole-domain ordinary distributions.
+Let $V:E\to\mathbb R$ be locally integrable. Suppose \eqref{eq:weak} holds for all compact
+smooth complex tests, and for each $R>0$ there are fixed $a_R<1,c_R>0$ satisfying
+\eqref{eq:form}. If measurable $Z$ has nonzero volume and $\psi=0$ a.e. on $Z$, there is
+one $x_0\in Z$ such that for every real $k\geq0$ a positive $C_k$ controls every
+$0<r\leq1$ by
+\[
+ \int_{B(x_0,r)}|\psi|^2\leq C_k r^k,
+\]
+with actual square integrability on each of these balls.
+\end{theorem}
+\begin{proof}
+First construct positive finite critical $q$ by the proved reciprocal-gap lemma from
+$n>2$. Native Haar density and nontriviality of the restricted a.e. filter select one
+$x_0\in Z$ with closed-ball density one. This works even if $Z$ has infinite measure;
+$x_0$ is selected before every order, threshold and tested radius.
+
+Put $R=\|x_0\|+2>0$. If $x\in B(x_0,1)$, the triangle inequality gives
+$\|x\|\leq\|x-x_0\|+\|x_0\|<R$, so the centered unit ball lies in the original-coordinate
+origin form window. Restrict the compact-local square integrability to that window.
+The proved ordinary weak derivative restriction lemma, with its actual local-integrability
+guards, gives the same identities on this open window by native compact-test inclusion.
+No function or equation is translated.
+
+The closed ball $\overline B(x_0,1)$ is compact. Whole-space compact-local $L^2$ supplies
+actual square integrability on that closed ball, then on its open unit ball. This is the
+needed finite terminal mass, not an inference from compact-local data only on the open ball.
+Choose the supplied $a_R,c_R$ once for this $R$. Embedding the real $V$ into $\mathbb C$
+preserves its genuine local integrability by the native continuous linear real-to-complex
+map and preserves its norm in the form bound. All supporting centered hypotheses therefore
+hold for this same center, functions, window and coefficients.
+
+Apply the preceding all-order lemma with the already selected density limit. It produces
+each positive $C_k$ before all tested radii, including actual smaller-ball integrability.
+This proves \texttt{GARRIGUE2018-UCP-THM-001}. The conclusion is a mass statement about one
+point in $Z$, not the pointwise assertion $\psi(x_0)=0$ for a chosen representative.
+\end{proof}
+
+\section{What this does not promote}
+The native norm-valued mass core and generic Hilbert Sobolev can be reused for spinors.
+A coupled Pauli/SOC model must still prove its own operator/domain/energy/UCP hypotheses;
+collinearity and spin conservation have not been assumed. In particular,
+$A\Psi=0$ with $\Psi\ne0$ does not force a matrix $A$ to vanish. This scalar theorem does
+not identify the permitted magnetic or SOC recovery variables or resolve degeneracy.
+No proof here supplies the missing lower-dimensional mechanism, alternate weak encoding,
+Carleman/Hardy estimate, propagation, applicable nonvanishing or physical HK binding.
+All established statements/proofs remain separate and are not strengthened in place.
+Kernel/build evidence, source fidelity, bounded self-review, human/scientific/rights acceptance
+and publication authority remain distinct. Exact candidates and declaration crosswalk:
+\texttt{AUD-SRC-053}; bounded validation receipts are separate.
+\printbibliography
+\end{document}

@@ -1,15 +1,52 @@
 % Copyright (c) 2026 Eugene Joseph M. Ragasa.
 % SPDX-License-Identifier: Apache-2.0
 % Author: Eugene Joseph M. Ragasa
-% Formal proof completed: 2026-10-27
+% Formal proof completed: 2026-10-27; native-reuse exposition revised 2026-12-02.
 \documentclass[11pt]{article}
-\usepackage[T1]{fontenc}\usepackage{amsmath,amssymb}\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
-\title{Proof Dossier: Finite Frame Projector Hermiticity}\author{Eugene Joseph M. Ragasa}\date{Formal proof completed: 2026-10-27}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\DeclareFieldFormat{version}{\newline Version\addspace\nolinkurl{#1}}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\addbibresource{proofs/BandGauge/Alignment/alignment-sources.bib}
+\newtheorem{lemma}{Lemma}
+\input{proofs/fragments/theorem-style.tex}
+\title{Finite Frame-Product Hermiticity}
+\author{Eugene Joseph M. Ragasa}
+\date{Native-library reuse: 2026-12-02}
 \begin{document}\maketitle
-\section{Identity and status}
-ID \texttt{BG-ALIGNMENT-THM-001}; status \texttt{proved}. Lean declaration \path{ProjectKoios.BandGauge.Alignment.frameProjector_isHermitian}.
-\section{Statement and proof}
-For every rectangular complex frame $F$, $(FF^\dagger)^\dagger=FF^\dagger$. The proof applies conjugate-transpose reversal and involution. No orthonormality premise is needed.
-\section{Boundary}
-This is source-neutral finite matrix algebra. It does not certify a runtime frame or numerical orthogonality. Kernel axioms are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; no admissions. Checked with Lean \texttt{4.35.0} and Mathlib \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}. AI-assisted and kernel-checked; no independent expert review recorded.
+
+\section{Mathematical role and notation}
+A coordinate matrix and a scientific retained-state frame are distinct objects. The identity here concerns only a rectangular complex matrix $F$, irrespective of whether its columns represent normalized or retained states. It is standard matrix algebra, not an original mathematical discovery. Local authorship identifies implementation and exposition.
+
+Let $\mathcal A$ be any row-index type and let $\mathcal R$ be a finite column-index type. For $F\in\mathbb C^{\mathcal A\times\mathcal R}$, $F^\dagger$ denotes the conjugate transpose. Matrix products below sum over the finite index $\mathcal R$. No finiteness of $\mathcal A$, orthonormality, linear independence or subspace-selection claim is needed.
+
+\begin{lemma}[Hermiticity of a frame product]
+For every such $F$, the matrix $P=FF^\dagger$ satisfies $P^\dagger=P$.
+\end{lemma}
+\begin{proof}
+Conjugate transpose reverses a matrix product and is an involution. Consequently,
+\[
+ P^\dagger=(FF^\dagger)^\dagger
+ =(F^\dagger)^\dagger F^\dagger
+ =FF^\dagger=P.
+\]
+These operations are valid for the stated rectangular dimensions and finite contraction index. This proves Hermiticity without a condition on the columns of $F$.
+\end{proof}
+
+\section{Exact Lean realization and formal-library credit}
+The native declaration \path{Matrix.isHermitian_mul_conjTranspose_self} already proves this statement.\footcite[\texttt{Mathlib/LinearAlgebra/Matrix/Hermitian.lean}, declaration \texttt{isHermitian\_mul\_conjTranspose\_self}]{MathlibPinnedOperatorReduction}
+The local proof unfolds \path{frameProjector} and invokes that declaration directly; it does not introduce another projection theory. Hermiticity alone does not imply idempotence or identify a retained subspace. Such conclusions require their separate frame/model conditions.
+
+\section*{Audit appendix}
+Stable ID: \texttt{BG-ALIGNMENT-THM-001}; established presentation kind: theorem; status: proved.
+\par\noindent Lean declaration:
+\par\noindent\path{ProjectKoios.BandGauge.Alignment.frameProjector_isHermitian}.
+\par The proposition and ID are unchanged. The original proof was checked historically with Lean 4.35.0 and Mathlib \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}. The current direct-reuse replay uses Lean 4.36.0 and the bibliography's pinned Mathlib revision; current evidence is \texttt{AUD-VAL-180} in \path{docs/audit/trusted-base-audit.md}. Both before/after named reports use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. AI-assisted author review is not independent expert review, a reading-completeness claim or scientific acceptance.
+\printbibliography
 \end{document}

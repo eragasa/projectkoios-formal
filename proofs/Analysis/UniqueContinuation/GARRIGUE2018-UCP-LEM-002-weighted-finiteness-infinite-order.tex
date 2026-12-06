@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Analysis/UniqueContinuation/garrigue-sources.bib}
+\title{Garrigue: weighted finiteness implies an infinite-order zero\\\large A proved analytic slice of corrected \S2, Step 2}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{GARRIGUE2018-UCP-LEM-002}\end{center}
+
+\section{Source, question and scope}
+In the opening of \S2, Step 2 of his corrected paper, Garrigue relates infinite-order zeros to
+finite inverse-power-weighted L$^2$ integrals. The implication proved here is the one justified
+by the source's displayed converse comparison. Write $\psi$ for the complex L$^2$ wavefunction
+and $B_r$ for the ball of radius $r$ about the origin:
+\[
+ r^{-k}\int_{B_r}|\psi|^2
+ \le \int_{B_r}|x|^{-k}|\psi(x)|^2\,\mathrm dx
+ \le \int_{B_1}|x|^{-k}|\psi(x)|^2\,\mathrm dx.
+\tag{source Step 2 comparison}
+\]
+This is an unnumbered display before Lemma 2.2, not a new equation number assigned to that paper.
+We prove the equivalent estimate after multiplication by $r^k$, for every real $k\ge0$ and
+$0<r\le1$.\footcite[\S2, Step 2, opening remark before Lemma 2.2, pp. 5--6;
+corrected arXiv version 7]{GarrigueCorrectedDisplay}
+
+This step is measure-theoretic and does not require a Schr\"odinger equation, a potential, H$^2$
+regularity or normalization. It must not be mistaken for propagation of an infinite-order zero
+or the UCP conclusion. The corrected Carleman estimate is source equation (8), in \S2 Step 3,
+and is imported there from the sequel [8, Corollary 1.2]. It is neither assumed as a packaged
+conclusion nor proved by this slice.\footcite[\S2 Step 3, equations (7)--(8), correction footnote 1,
+pp. 6--7]{GarrigueCorrectedDisplay}
+
+\section{A source-neutral weighted mass estimate}
+Let $E$ be a normed additive group with its Borel structure and let $\mu$ have null singletons.
+Fix $a\in E$, real $0<r\le R$, $k\ge0$ and a real density $f\ge0$ a.e. Assume that both $f$
+and $x\mapsto\|x-a\|^{-k}f(x)$ are integrable on $B(a,R)$.
+
+\begin{lemma}[Inverse moment controls smaller-ball mass]
+Under these hypotheses,
+\[
+ \int_{B(a,r)}f\,\mathrm d\mu
+ \le r^k\int_{B(a,R)}\|x-a\|^{-k}f(x)\,\mathrm d\mu.
+\]
+\end{lemma}
+\begin{proof}
+The center singleton is null. At every other point of the smaller ball where $f(x)\ge0$, put
+$t=\|x-a\|$. Then $0<t<r$, so $t^k\le r^k$ and $t^kt^{-k}=1$. Therefore
+\[
+ f(x)=t^k\bigl(t^{-k}f(x)\bigr)
+ \le r^k\bigl(t^{-k}f(x)\bigr).
+\]
+The comparison holds a.e. on the smaller ball. Both sides are integrable there by restriction
+of the stated hypotheses, so integral monotonicity gives
+\[
+ \int_{B(a,r)}f\,\mathrm d\mu
+ \le r^k\int_{B(a,r)}\|x-a\|^{-k}f(x)\,\mathrm d\mu.
+\]
+The weighted density is nonnegative a.e.; increasing the integration set to $B(a,R)$ can only
+increase its integral. Finally $r^k\ge0$, so multiplication preserves that inequality.
+This proves \texttt{ANALYSIS-WEIGHTED-LEM-001}. The real-power and integral-monotonicity rules
+used have their explicit positivity and integrability hypotheses.\footcite[
+\texttt{Analysis/SpecialFunctions/Pow/Real.lean}, \texttt{Real.rpow\_add},
+\texttt{Real.rpow\_le\_rpow}; \texttt{MeasureTheory/Integral/Bochner/Set.lean},
+\texttt{setIntegral\_mono\_on\_ae}, \texttt{setIntegral\_mono\_set}]{MathlibWeightedDisplay}
+\end{proof}
+
+The null-singleton assumption is substantive. For $\mu=\delta_0$ on $\mathbb R$, $f=1$,
+$r=R=1$ and $k=1$, the unweighted mass is $1$. Lean's totalized value $0^{-1}=0$ makes the
+weighted mass $0$, and the comparison would be false. Our analytic domain below excludes this
+case by nontriviality of the real vector space and Lebesgue volume. The assigned value at the
+origin has no a.e. effect there; it is not a pointwise cancellation argument.
+
+\section{The actual L\texorpdfstring{$^2$}{2} realization}
+Now let $E$ be a nontrivial finite-dimensional real inner-product space with Lebesgue volume.
+Let $\psi$ be an actual complex L$^2$ class. Its squared norm is integrable:
+\[
+ \int_E\|\psi(x)\|^2\,\mathrm dx<\infty.
+\]
+We use the existing L$^2$ quotient, not a new wavefunction carrier. Lebesgue volume on this
+nontrivial real vector space has null singletons.\footcite[
+\texttt{MeasureTheory/Function/L2Space.lean}, \texttt{memLp\_two\_iff\_integrable\_sq\_norm};
+\texttt{MeasureTheory/Measure/Haar/NormedSpace.lean}, null singletons]{MathlibWeightedDisplay}
+
+\begin{lemma}[Quantitative source comparison]
+If $k\ge0$, $0<r\le1$, and
+$x\mapsto\|x\|^{-k}\|\psi(x)\|^2$ is integrable on $B(0,1)$, then
+\[
+ \int_{B(0,r)}\|\psi(x)\|^2\,\mathrm dx
+ \le r^k\int_{B(0,1)}\|x\|^{-k}\|\psi(x)\|^2\,\mathrm dx.
+\]
+\end{lemma}
+\begin{proof}
+Apply the source-neutral estimate with $a=0$, $R=1$ and $f(x)=\|\psi(x)\|^2$. Nonnegativity is
+pointwise. Unweighted integrability follows from the actual L$^2$ class, and weighted
+integrability is the supplied hypothesis. This proves \texttt{GARRIGUE2018-UCP-LEM-001}.
+All nonnegative real exponents are retained; no integer-only replacement is made. The endpoints
+$k=0$ and $r=1$ satisfy the same calculation.
+\end{proof}
+
+\begin{definition}[Integral-mass infinite-order zero]
+The source-specific predicate \texttt{GARRIGUE2018-UCP-DEF-001} requires that for every real
+$k\ge0$ there is $C_k>0$, independent of $0<r\le1$, such that
+\[
+ \int_{B(0,r)}\|\psi(x)\|^2\,\mathrm dx\le C_kr^k.
+\]
+It concerns integrals of an a.e. class, not a selected pointwise value at zero or vanishing on a
+neighborhood. The unit-radius range is fixed explicitly rather than silently identifying
+alternative local conventions.
+\end{definition}
+
+\begin{lemma}[Weighted finiteness implies infinite-order vanishing]
+If $x\mapsto\|x\|^{-k}\|\psi(x)\|^2$ is integrable on $B(0,1)$ for every real $k\ge0$, then
+$\psi$ satisfies this integral-mass infinite-order-zero predicate.
+\end{lemma}
+\begin{proof}
+Fix $k\ge0$ and put
+\[
+ I_k=\int_{B(0,1)}\|x\|^{-k}\|\psi(x)\|^2\,\mathrm dx.
+\]
+The hypothesis makes this a genuinely finite integral, and nonnegativity of the integrand gives
+$I_k\ge0$. Let $C_k=I_k+1>0$. For every $0<r\le1$, the quantitative comparison yields
+\[
+ \int_{B(0,r)}\|\psi(x)\|^2\,\mathrm dx
+ \le r^k I_k=I_kr^k\le (I_k+1)r^k=C_kr^k.
+\]
+The coefficient depends on $k$ and $\psi$ but not on $r$, which proves the predicate for every
+order. This is \texttt{GARRIGUE2018-UCP-LEM-002}, one direction only of the source equivalence.
+\end{proof}
+
+\appendix
+\section{Formal ownership and incomplete analytic chain}
+The generic estimate is staged in
+\path{ProjectKoios/Mathematics/ForMathlib/MeasureTheory/Integral/Bochner/Set.lean}, with
+intended promotion into Mathlib's \texttt{MeasureTheory/Integral/Bochner/Set.lean}.
+The genuine source-facing consumer is
+\path{ProjectKoios/Analysis/UniqueContinuation/Garrigue.lean}. This leaf remains Project Koios-owned,
+not an upstream submission or a replacement for the historical HK1964 modules.
+Source and checks are recorded in \texttt{AUD-SRC-039} and \texttt{AUD-VAL-132--134}.
+AI assisted development and exposition; local kernel checks and agent rereview are not independent
+expert, human source or scientific certification. Citation labels are noncanonical display metadata.
+
+The opposite implication is now proved separately by \texttt{GARRIGUE2018-UCP-LEM-003}, and
+\texttt{LEM-004} gives the full opening equivalence; their complete proof is in the matching
+weighted-finiteness-equivalence companion. This dossier retains its original one-direction
+statement and proof. Derivative-flatness Lemma 2.2, the corrected Carleman estimate and its domain
+extension, absorption, propagation, UCP/nonvanishing and concrete electronic HK remain unproved. There is no theorem-shaped placeholder for them. No global operator, variational
+wrapper, pointwise upgrade, dependency edit or physical-state quotient is introduced.
+\printbibliography
+\end{document}

@@ -3,6 +3,52 @@
 # Entries are grouped by owning Lean module; module groups determine compendium order.
 # Generated artifacts are not tracked; build with src/python/projectkoios/formal/documents/proofs/compendium.py.
 
+# Domain: Mathematics
+
+# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/TemperedLocalization.lean
+proofs/Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-TEMPERED-LEM-003-laplacian-localization.tex
+
+# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/SobolevLaplacian.lean
+proofs/Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-SOBOLEV-LEM-004-h2-laplacian-characterization.tex
+proofs/Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-SOBOLEV-LEM-006-h2-localization.tex
+
+# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/LocalSobolev.lean
+proofs/Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-LOCAL-LEM-017-local-weak-localization.tex
+proofs/Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-LOCAL-LEM-023-weak-local-h1-cutoff.tex
+proofs/Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-LOCAL-LEM-027-weak-local-h2-cutoff.tex
+
+# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean
+proofs/Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-DENSITY-LEM-009-first-order-sobolev-approximation.tex
+proofs/Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-DENSITY-LEM-021-second-order-sobolev-approximation.tex
+
+# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/FunctionalSpaces/SobolevForm.lean
+proofs/Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-FORM-LEM-003-sobolev-form-closure.tex
+proofs/Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-FORM-LEM-007-squared-laplacian-form-closure.tex
+
+# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Normed/Group/Basic.lean
+proofs/Mathematics/ForMathlib/Analysis/Normed/Group/ANALYSIS-NORM-LEM-001-h2-localization-estimates.tex
+
+# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/SpecialFunctions/Pow/Asymptotics.lean
+proofs/Mathematics/ForMathlib/Analysis/SpecialFunctions/Pow/ANALYSIS-DYADIC-LEM-001-centered-norm-mass.tex
+
+# Module: ProjectKoios/Mathematics/ForMathlib/MeasureTheory/Integral/WeightedPairing.lean
+proofs/Mathematics/ForMathlib/MeasureTheory/Integral/ANALYSIS-PAIRING-LEM-002-complex-potential-pairing.tex
+
+# Domain: Analysis
+
+# Module: ProjectKoios/Analysis/UniqueContinuation/Garrigue.lean
+proofs/Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-002-weighted-finiteness-infinite-order.tex
+proofs/Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-004-weighted-finiteness-equivalence.tex
+proofs/Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-007-first-order-cutoff-form-preparation.tex
+proofs/Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-011-admissible-cutoff-testing.tex
+proofs/Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-012-local-energy-caccioppoli.tex
+proofs/Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-014-gradient-infinite-order-decay.tex
+proofs/Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-015-critical-sobolev-cutoff.tex
+proofs/Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-016-cutoff-kinetic-zero-set-holder.tex
+proofs/Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-018-relative-volume-density-contraction.tex
+proofs/Analysis/UniqueContinuation/GARRIGUE2018-UCP-THM-001-centered-positive-measure-reduction.tex
+proofs/Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-036-centered-derivative-decay.tex
+
 # Domain: BandGauge
 
 # Module: ProjectKoios/BandGauge/Alignment/FiniteFrame.lean
@@ -489,6 +535,12 @@ proofs/DensityFunctionalTheory/Foundations/DFT-HK-THM-001-potential-recovery-mod
 # Module: ProjectKoios/DensityFunctionalTheory/Foundations/Variational.lean
 proofs/DensityFunctionalTheory/Foundations/DFT-VARIATIONAL-THM-001-strict-ground-state-density-separation.tex
 
+# Module: ProjectKoios/DensityFunctionalTheory/HohenbergKohn1964/DensityPotential.lean
+proofs/DensityFunctionalTheory/HohenbergKohn1964/DFT-HK1964-THM-001-density-potential-uniqueness.tex
+
+# Module: ProjectKoios/DensityFunctionalTheory/HohenbergKohn1964/DensityFunctional.lean
+proofs/DensityFunctionalTheory/HohenbergKohn1964/DFT-HK1964-THM-002-density-variational-principle.tex
+
 # Module: ProjectKoios/DensityFunctionalTheory/KohnSham/FiniteBasisDensity.lean
 proofs/DensityFunctionalTheory/KohnSham/DFT-KS-BASIS-THM-001-finite-basis-density-expansion.tex
 
@@ -555,3 +607,15 @@ proofs/SolidState/FiniteLattice/SS-GAUGE-THM-011-wilson-loop-determinant-gauge-i
 # Module: ProjectKoios/SolidState/FiniteLattice/ProjectorBargmann.lean
 proofs/SolidState/FiniteLattice/SS-GAUGE-THM-020-projector-trace-bargmann-crosswalk.tex
 proofs/SolidState/FiniteLattice/SS-GAUGE-THM-023-projector-loop-phase-gauge-invariance.tex
+
+# Module: ProjectKoios/Numerics/Certificates/DotProduct.lean
+proofs/Numerics/NUMERICS-DOT-CERT-LEM-004-checked-dot.tex
+
+# Module: ProjectKoios/CondensedMatter/Bloch/ScalarDispersion.lean
+proofs/CondensedMatter/CM-BLOCH-SCALAR-THM-001-scalar-curvature.tex
+
+# Module: ProjectKoios/CondensedMatter/TightBindingChain/Dispersion.lean
+proofs/CondensedMatter/CM-TB-DISP-THM-001-chain-curvature.tex
+
+# Module: ProjectKoios/OperatorReduction/FrameRepresentation.lean
+proofs/OperatorReduction/OPRED-REPR-LEM-005-state-coordinate-compression.tex

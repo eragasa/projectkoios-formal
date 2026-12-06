@@ -13,16 +13,22 @@ public import ProjectKoios.DensityFunctionalTheory.KohnSham.ContinuumDensity
 public import ProjectKoios.DensityFunctionalTheory.KohnSham.ContinuumSpinDensity
 public import ProjectKoios.DensityFunctionalTheory.KohnSham.FiniteBasisDensity
 public import ProjectKoios.DensityFunctionalTheory.KohnSham.FiniteBasisSpinDensity
+public import ProjectKoios.DensityFunctionalTheory.KohnSham.LocalDensity
+public import ProjectKoios.DensityFunctionalTheory.KohnSham.AtomicOperator
+public import ProjectKoios.DensityFunctionalTheory.KohnSham.FiniteOperator
 public import ProjectKoios.DensityFunctionalTheory.PAW.FiniteTransformation
 public import ProjectKoios.DensityFunctionalTheory.PAW.ProjectorAugmentation
 
 /-!
-Narrow root for implemented density-functional, Kohn--Sham, and finite PAW algebra.
+Narrow root for implemented density-functional, Kohn--Sham, and finite PAW mathematics.
 
-This root re-exports only the current abstract scalar variational, constrained-search, exact
-functional remainder, pointwise and representative-safe `L¹` continuum orbital densities, the
-thin continuum spinor-to-scalar particle-density binding, finite-basis scalar and spin-density
-convergence bindings, exact finite PAW transformation, and finite-rank projector-augmentation layers. It
-does not expose a continuum solver, self-consistency loop, approximation functional, runtime
-finite-basis implementation, PAW dataset, or augmentation implementation.
+This root re-exports the abstract scalar variational, constrained-search, exact functional remainder,
+pointwise and representative-safe `L¹` orbital densities, spinor-to-scalar binding, and finite-basis
+density convergence. The source-specific local-density layer adds explicit Hartree/XC expressions,
+checked local directional differentiation, an atomic-unit Schwartz-core operator, a selected-closure
+quantum system conditional on essential self-adjointness, supplied self-consistency equations, and
+exact finite weak Hamiltonian/overlap matrices. It does not identify the local approximation with
+the exact XC remainder or prove general KS existence, ground-state filling, or SCF convergence.
+Finite PAW transformations and projector augmentation remain separate. No runtime solver, numerical
+basis implementation, PAW dataset, or augmentation implementation is exposed.
 -/

@@ -1,12 +1,21 @@
 % Shared formatting for Project Koios formal proof dossiers and compendia.
 % This file contains presentation only; mathematical status is recorded in each dossier body.
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage[margin=0.85in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \usepackage{tabularx}
 \usepackage{listings}
+
+% Actual theorem/proof environments; loading them is not evidence of a completed proof.
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{plain}
+\input{proofs/fragments/theorem-style.tex}
 
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible}

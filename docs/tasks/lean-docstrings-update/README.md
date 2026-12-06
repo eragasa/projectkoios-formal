@@ -1,5 +1,7 @@
 # Lean docstring update task
 
+**Scheduling: bounded maintenance.** The [root priority queue](../index.md#current-priority) takes precedence over the historical migration order below. Complete affected-module documentation and companions with selected mathematical work; do not start a bulk corpus migration instead of the first operator-reduction benchmark. Old counts/checkmarks are retained as their recorded inventory, not promoted to current whole-tree coverage.
+
 ## Goal
 
 Bring every repository-owned Lean module into conformance with
@@ -29,6 +31,17 @@ public declaration documentation was reviewed, their four source schematics rend
 bounded consumers/audit target compiled. All 52 public declaration IDs and non-comment Lean code
 were preserved. See [`AUD-VAL-099`](../../audit/trusted-base-audit.md#aud-val-099) through
 [`AUD-VAL-102`](../../audit/trusted-base-audit.md#aud-val-102).
+
+A fifth entry, `HarmonicOscillator/HermiteEigenfunction.lean`, is completed alongside the separately
+authorized upstream-reuse pass, not as a documentation-only edit. All 21 public declarations have
+reviewed documentation and one source-defined schematic; the seven old definitions and all twenty
+old statements/kinds/IDs are preserved, while `QHO-HERMITE-LEM-012` adds the checked Physlib
+coefficient-map bridge and eligible proofs intentionally change. Its two dossiers now give complete
+textbook-style derivations using actual `amsthm` environments under the explicit
+[proof-documentation requirement](../../../proofs/README.md#mandatory-textbook-proof-and-amsthm-requirement).
+This is 5/185 source-module progress, not a whole-corpus proof-dossier migration. See
+[`AUD-VAL-107`](../../audit/trusted-base-audit.md#aud-val-107) through
+[`AUD-VAL-110`](../../audit/trusted-base-audit.md#aud-val-110).
 
 `ProjectKoios/DensityFunctionalTheory/PAW/ProjectorAugmentation.lean` now contains the first pilot
 source-defined proof schematic. Its module checklist item remains open until the complete module and

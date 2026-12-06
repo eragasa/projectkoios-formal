@@ -4,8 +4,11 @@ These standards apply to repository-owned `.lean` files. They complement Mathlib
 repository's [formalization conventions](conventions.md), declaration-ID policy, and authority
 boundaries. Their presentation is intentionally compatible with the adopted Physlib and
 PhyslibAlpha APIs, while Project Koios retains its own namespace, audit metadata, and stable
-declaration IDs. Compatibility does not establish an upstream contribution plan; external ports are
-out of scope unless separately reopened and authorized.
+declaration IDs. Reusable additions intentionally target promotion into the appropriate Mathlib,
+Physlib or PhyslibAlpha semantic space, following the placement rules in
+[conventions.md](conventions.md#adopted-library-namespace-mirroring). State the intended library,
+file and namespace in each candidate module overview. Promotion intent is not port readiness,
+upstream acceptance or permission for external repository operations.
 
 ## Source documentation
 
@@ -104,6 +107,37 @@ The whole-repository proof compendium extracts this Mermaid block from the ownin
 places its rendered diagram on the module divider page. Until a module is migrated, the builder may
 render an explicitly labeled dossier-inventory fallback; that fallback does not satisfy this source
 documentation standard.
+
+## Textbook-style human-readable proofs
+
+Publication-facing proof dossiers must satisfy the literal
+[`amsthm` and textbook-proof requirement](../proofs/README.md#mandatory-textbook-proof-and-amsthm-requirement).
+They contain actual LaTeX theorem/lemma and `proof` environments, complete claim-specific derivations,
+explicit notation and hypotheses, and precise statements/locators for imported results. A synopsis,
+proof schematic, or tactic narrative does not satisfy that requirement. The requirement applies to
+new dossiers and substantively revised proofs; the older corpus is not thereby declared migrated.
+
+For science-facing results, the dossier also follows the
+[science-first exposition order](../proofs/README.md#science-first-exposition): physical question,
+model/validity regime, explicit physics-to-mathematics reduction, complete proof, then scientific
+interpretation. Units, normalization, and the relevant observables are part of the explanation.
+Detailed build/identity/axiom metadata belongs in audit appendices, not ahead of the physics.
+Bibliographic provenance uses a `.bib` file and point-of-use source footnotes under the
+[dossier bibliography rule](../proofs/README.md#bibliographic-provenance-bib-files-and-footnotes),
+not manually repeated citation metadata tables. Citation display labels do not establish
+References-owned canonical identity. Central cited equations must also be displayed and explicitly
+attributed in the prose, with source numbering and any local transformations distinguished.
+The [shared statement formatting](../proofs/README.md#statement-formatting) preserves literal
+`amsthm` environments while making definitions, lemmas, corollaries, and theorems visually distinct;
+proofs remain plain and page-breakable. Formatting is not theorem status.
+Do not invent a physical application for source-neutral algebra or turn a motivation into a
+scientific-validation claim.
+
+Lean module/declaration docstrings remain Lean-native Markdown. Their overview, semantic contracts,
+and source-defined schematics do not replace the full dossier proof. When a dossier exists, link or
+identify it from the source documentation. Do not insert raw `amsthm` commands into a Markdown
+comment and claim that they constitute a rendered textbook proof. Neither expanded prose nor an
+`amsthm` environment changes the exact Lean proposition, axiom audit, or publication authority.
 
 ## Declaration docstrings
 
@@ -232,8 +266,9 @@ stable ID metadata sentence, and one explanatory sentence.
   relevant physics or mathematics literature. Public importance, a proof dossier, or audit status
   alone does not justify `theorem`.
 - Preserve established local declaration names and stable IDs unless a separately reviewed migration
-  authorizes a change. Any future external adaptation is a separate, currently deferred scope and
-  may not silently change the local presentation.
+  authorizes a change. Make promotion destinations explicit for new reusable work, but treat the
+  actual upstream port as a separate validation/review operation; it may not silently change local
+  propositions or presentation.
 - Keep proofs concise. A proof materially longer than roughly 50 lines should be reviewed for
   extraction of independently meaningful lemmas, weaker-hypothesis results, branch lemmas, named
   calculations, or reusable constructions.

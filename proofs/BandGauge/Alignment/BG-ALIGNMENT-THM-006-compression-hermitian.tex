@@ -1,15 +1,56 @@
 % Copyright (c) 2026 Eugene Joseph M. Ragasa.
 % SPDX-License-Identifier: Apache-2.0
 % Author: Eugene Joseph M. Ragasa
-% Formal proof completed: 2026-10-27
+% Formal proof completed: 2026-10-27; native-reuse exposition revised 2026-12-02.
 \documentclass[11pt]{article}
-\usepackage[T1]{fontenc}\usepackage{amsmath,amssymb}\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
-\title{Proof Dossier: Hermiticity of Finite Frame Compression}\author{Eugene Joseph M. Ragasa}\date{Formal proof completed: 2026-10-27}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\DeclareFieldFormat{version}{\newline Version\addspace\nolinkurl{#1}}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\addbibresource{proofs/BandGauge/Alignment/alignment-sources.bib}
+\newtheorem{lemma}{Lemma}
+\input{proofs/fragments/theorem-style.tex}
+\title{Hermiticity of Coordinate Compression}
+\author{Eugene Joseph M. Ragasa}
+\date{Native-library reuse: 2026-12-02}
 \begin{document}\maketitle
-\section{Identity and status}
-ID \texttt{BG-ALIGNMENT-THM-006}; status \texttt{proved}. Lean declaration \path{ProjectKoios.BandGauge.Alignment.compressOperator_isHermitian}.
-\section{Statement and proof}
-If $A^\dagger=A$, then $(F^\dagger A F)^\dagger=F^\dagger A F$ for every rectangular frame $F$. The proof uses conjugate-transpose reversal and involution.
-\section{Boundary}
-Frame orthonormality is unnecessary for this algebraic closure. No spectral or runtime conclusion follows. Kernel axioms are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; no admissions. Checked with Lean \texttt{4.35.0} and pinned Mathlib. AI-assisted and kernel-checked; no independent expert review recorded.
+
+\section{Mathematical role and notation}
+A scientific retained-state frame must be related to its coordinate matrix separately. This result concerns the matrix algebra after that representation has been supplied. It is a standard closure property, not an original mathematical discovery; local authorship identifies implementation and exposition.
+
+Let $\mathcal A$ be a finite ambient index type and let $\mathcal R$ be any retained index type. Let $A\in\mathbb C^{\mathcal A\times\mathcal A}$ satisfy $A^\dagger=A$, and let $F\in\mathbb C^{\mathcal A\times\mathcal R}$. All contractions below are over $\mathcal A$, so no finiteness of $\mathcal R$ is required. Orthonormality and subspace invariance are not assumed.
+
+\begin{lemma}[Hermiticity of a coordinate compression]
+The matrix $C=F^\dagger A F$ satisfies $C^\dagger=C$.
+\end{lemma}
+\begin{proof}
+Applying conjugate-transpose reversal twice, then involution and the supplied Hermiticity of $A$, gives
+\[
+\begin{aligned}
+ C^\dagger
+ &=((F^\dagger A)F)^\dagger\\
+ &=F^\dagger(F^\dagger A)^\dagger\\
+ &=F^\dagger A^\dagger(F^\dagger)^\dagger\\
+ &=F^\dagger A F=C.
+\end{aligned}
+\]
+Reassociation of the finite matrix products justifies the displayed parenthesis changes. Neither column orthonormality nor invariance of a subspace enters this calculation.
+\end{proof}
+
+\section{Exact Lean realization and formal-library credit}
+The native declaration \path{Matrix.isHermitian_conjTranspose_mul_mul} already proves this statement.\footcite[\texttt{Mathlib/LinearAlgebra/Matrix/Hermitian.lean}, declaration \texttt{isHermitian\_conjTranspose\_mul\_mul}]{MathlibPinnedOperatorReduction}
+The local proof unfolds \path{compressOperator} and directly invokes that declaration. This coordinate identity does not select a physical retained subspace, reproduce the ambient dynamics, equate the retained and full spectra, or establish a runtime array binding.
+
+\section*{Audit appendix}
+Stable ID: \texttt{BG-ALIGNMENT-THM-006}; established presentation kind: theorem; status: proved.
+\par\noindent Lean declaration:
+\par\noindent\path{ProjectKoios.BandGauge.Alignment.compressOperator_isHermitian}.
+\par The proposition and ID are unchanged. The original Lean 4.35.0 check is historical; the current direct-reuse replay uses Lean 4.36.0 and the bibliography's pinned Mathlib revision. Current evidence is \texttt{AUD-VAL-180} in \path{docs/audit/trusted-base-audit.md}. Both before/after named reports use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. AI-assisted author review is not independent expert review, a reading-completeness claim or scientific acceptance.
+\printbibliography
 \end{document}

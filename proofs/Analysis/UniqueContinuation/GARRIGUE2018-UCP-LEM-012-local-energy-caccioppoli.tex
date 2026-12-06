@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Analysis/UniqueContinuation/garrigue-sources.bib}
+\title{Weak local energy and a uniform gradient bound\\\large Garrigue's cutoff calculation with actual Sobolev representatives}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{GARRIGUE2018-UCP-LEM-012/013}\end{center}
+
+\section{The local kinetic-energy question}
+A weak Schr\"odinger solution need not possess classical second derivatives or globally finite
+kinetic energy. Nevertheless, a local continuation proof needs to control its gradient energy
+on a small ball by its mass on a slightly larger ball. Garrigue's corrected proof obtains
+precisely this local estimate by testing with a cutoff solution and absorbing a potential-form
+term. We call it \emph{Garrigue's local gradient-energy estimate}, conventionally a Caccioppoli
+estimate. The direct source is corrected arXiv version 7, Lemma 2.2(i), proof on page 6.
+\footcite[\S2 Step 2, Lemma 2.2(i), proof p. 6; corrected arXiv version 7]{GarrigueCorrectedDisplay}
+De Figueiredo--Gossez Lemma 1, equation (8), is an earlier comparison under its own potential
+hypotheses; it is not substituted for Garrigue's fixed-coefficient absorption argument.
+\footcite[Lemma 1, equation (8), pp. 343--344]{DeFigueiredoGossezEnergyDisplay}
+Caccioppoli's original historical paper has not been inspected and is not imported as a proof input.
+
+The mathematical kinetic convention is $-\Delta$. No physical-unit calibration or claim that a
+particular electronic potential satisfies the hypotheses is made. In a future configuration-space
+application, the mass is the integral of squared wavefunction amplitude and the gradient term
+is the corresponding local quadratic kinetic form. The result below is analytic infrastructure
+for that application, not a ground-state, sector, nonvanishing or density-to-potential theorem.
+
+Let $E$ be a finite-dimensional real inner-product space with canonical Lebesgue volume and
+$(b_i)_{i\in I}$ a finite orthonormal basis. Zero dimension and the empty basis are allowed.
+For a Schwartz multiplier write $D_i= D_{b_i}$ and $D_i^2=D_{b_i}D_{b_i}$. For actual global
+Bessel $H^1(E;F)$ elements write $P$ for the continuous original-function $L^2$ realization and
+$\mathcal D_i$ for the continuous first weak derivative realization. These are the previously
+proved maps on native carriers, not a new Sobolev space. Native Bessel \texttt{toLp} stores
+$J^1u$, not the original function $Pu$. The approximation result
+\texttt{ANALYSIS-DENSITY-LEM-009} supplies one compactly supported Schwartz sequence converging
+in $H^1$, in original-function $L^2$, and in every first weak directional derivative $L^2$.
+\footcite[\texttt{Analysis/FunctionalSpaces/BesselPotentialSpace.lean} and
+\texttt{Analysis/Distribution/Sobolev.lean}; the local realization and approximation maps are
+proved staging extensions, recorded in \texttt{AUD-SRC-041}]{MathlibEnergyDisplay}
+
+\section{The smooth square and its guarded integral}
+\begin{lemma}[Ordinary square-Laplacian formula]
+For a real Schwartz function $\eta$ and every $x\in E$,
+\[
+ \tfrac12\Delta(\eta^2)(x)
+ =\sum_i\bigl((D_i\eta(x))^2+\eta(x)D_i^2\eta(x)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Native Schwartz multiplication realizes the ordinary product of the smooth functions. The
+ordinary first derivative rule gives $D_i(\eta^2)=2\eta D_i\eta$. Applying it once more gives
+$D_i^2(\eta^2)=2(D_i\eta)^2+2\eta D_i^2\eta$. The native orthonormal-basis trace formula for
+the Schwartz Laplacian agrees with the ordinary function Laplacian, so summing gives the stated
+identity. If $I$ is empty both sums and the Laplacian are zero. This proves
+\texttt{ANALYSIS-SCHWARTZ-LEM-001}. Only the smooth multiplier was differentiated; there is no
+rough wavefunction in this calculation.
+\footcite[\texttt{Analysis/Calculus/FDeriv/Mul.lean}, \texttt{fderiv\_fun\_mul};
+\texttt{Analysis/Distribution/SchwartzSpace/Deriv.lean},
+\texttt{laplacian\_eq\_sum} and \texttt{laplacian\_apply}]{MathlibEnergyDisplay}
+\end{proof}
+
+For an arbitrary function $\psi:E\to F$ into a normed real module, put
+\[
+ j_i(x)=\|(D_i\eta(x))\psi(x)\|^2,\qquad
+ \ell_i(x)=\eta(x)D_i^2\eta(x)\|\psi(x)\|^2.
+\]
+Real multiplication here means the module action. The norm identity gives
+$j_i=(D_i\eta)^2\|\psi\|^2$.
+\begin{lemma}[Integrable square-Laplacian correction]
+If every $j_i$ and $\ell_i$ is genuinely integrable, then
+$\tfrac12\Delta(\eta^2)\|\psi\|^2$ is integrable and
+\[
+ \int_E\tfrac12\Delta(\eta^2)\|\psi\|^2
+ =\sum_i\int_Ej_i+\sum_i\int_E\ell_i.
+\]
+\end{lemma}
+\begin{proof}
+Multiply the preceding pointwise identity by $\|\psi(x)\|^2$ and use the real scalar norm identity.
+It becomes exactly the finite sum $\sum_i(j_i+\ell_i)$. The assumed integrability of each summand
+makes that finite sum integrable. Integrating and distributing only these guarded finite sums
+proves the formula. No measurability of the unweighted $\psi$ outside these products is inferred,
+and a totalized integral has not been used to establish finiteness. This proves
+\texttt{ANALYSIS-SCHWARTZ-LEM-002}.
+\end{proof}
+
+\section{First-order Green for actual weak inputs}
+Use the complex inner product convention $\langle z,w\rangle=\overline z w$, linear in its second
+slot; on $L^2$ the pairing is its actual integral. The following argument also allows any
+complete complex Hilbert codomain $F$.
+\begin{lemma}[Real first-order Green identity on $H^1$]
+For $u,v\in H^1(E;F)$ and every real direction $m$,
+\[
+ \operatorname{Re}\langle Pu,\mathcal D_m v\rangle_{L^2}
+ +\operatorname{Re}\langle\mathcal D_m u,Pv\rangle_{L^2}=0.
+\]
+\end{lemma}
+\begin{proof}
+Choose the previously proved compact smooth approximations $f_n$ of $u$ and $g_n$ of $v$,
+with simultaneous $L^2$ convergence of the functions and their first directional derivatives.
+View $F$ as a real Hilbert space using the real part of its complex inner product. Native
+real-bilinear Schwartz integration by parts gives, for every $n$,
+\[
+ \int_E\operatorname{Re}\langle f_n,D_mg_n\rangle
+ +\int_E\operatorname{Re}\langle D_mf_n,g_n\rangle=0.
+\]
+Products of two actual $L^2$ classes are integrable. Consequently the native integral formula
+for the $L^2$ inner product, and integrability before taking real parts, identify this with
+\[
+ \operatorname{Re}\langle f_n,D_mg_n\rangle_{L^2}
+ +\operatorname{Re}\langle D_mf_n,g_n\rangle_{L^2}=0.
+\]
+Continuity of the inner product in both $L^2$ arguments passes to the four proved limits and
+gives the conclusion. No compact support or classical differentiability was assumed for $u,v$
+themselves, and no $H^2$ upgrade occurred. This proves \texttt{ANALYSIS-DENSITY-LEM-015}.
+\footcite[\texttt{SchwartzMap.integral\_bilinear\_lineDerivOp\_right\_eq\_neg\_left};
+\texttt{L2.inner\_def}, \texttt{L2.integrable\_inner}, and inner-product continuity]{MathlibEnergyDisplay}
+\end{proof}
+
+Let now $\Omega\subset E$ be open, and let actual complex functions $\psi,G_i$ be $L^2$ on each
+compact subset of $\Omega$. Assume the ordinary first weak derivative identities
+$D_i\operatorname{ofFun}_{\Omega}\psi=\operatorname{ofFun}_{\Omega}G_i$.
+For real Schwartz $\eta$ compactly supported inside $\Omega$, define actual integral quantities
+\[
+ A_i=\int_E|\eta G_i|^2,\quad J_i=\int_E|(D_i\eta)\psi|^2,\quad
+ L_i=\int_E\eta D_i^2\eta|\psi|^2,\quad
+ C_i=\int_E\operatorname{Re}\langle\eta G_i,(D_i\eta)\psi\rangle.
+\]
+\begin{lemma}[Weak-local cutoff Green and norm corrections]
+There is an actual $v\in H^1$ with
+\[
+ Pv=\eta\psi,\qquad \mathcal D_i v=\eta G_i+(D_i\eta)\psi\quad\text{a.e.},
+\]
+all four defining integrands above are integrable, and
+\[
+ 2C_i+J_i+L_i=0,\qquad \|\mathcal D_i v\|_2^2=A_i+2C_i+J_i.
+\]
+\end{lemma}
+\begin{proof}
+The proved compact-product lemma \texttt{ANALYSIS-LOCAL-LEM-020} gives actual global $L^2$ for
+$\eta\psi$, $\eta G_i$, $(D_i\eta)\psi$, $(D_i\eta)G_i$ and $(D_i^2\eta)\psi$. Every derivative
+cutoff has support contained in the original compact support. The actual realization lemma
+\texttt{ANALYSIS-LOCAL-LEM-024} therefore constructs $v$ as displayed and, for each $i$, an
+actual $w_i\in H^1$ with
+\[
+ Pw_i=(D_i\eta)\psi,\qquad
+ \mathcal D_i w_i=(D_i\eta)G_i+(D_i^2\eta)\psi\quad\text{a.e.}
+\]
+Their $L^2$ products give integrability of the cross terms. In particular,
+$\operatorname{Re}\langle\eta\psi,(D_i^2\eta)\psi\rangle
+=\eta D_i^2\eta|\psi|^2$, so the signed $L_i$ integrand is integrable as well.
+Apply the preceding Green lemma to $v,w_i$ in direction $b_i$. Using their actual a.e.
+realizations and the real-valued cutoff derivatives gives
+\[
+\begin{split}
+ 0={}&\int_E\operatorname{Re}\langle\eta\psi,(D_i\eta)G_i+(D_i^2\eta)\psi\rangle\\
+ &+\int_E\operatorname{Re}\langle\eta G_i+(D_i\eta)\psi,(D_i\eta)\psi\rangle
+ =2C_i+L_i+J_i.
+\end{split}
+\]
+The first mixed real pairing equals $C_i$ by real symmetry and commutation of the real cutoff
+factors. Finally the actual $L^2$ identity
+$\mathcal D_i v=[\eta G_i]+[(D_i\eta)\psi]$ allows the Hilbert norm-square addition formula,
+giving $\|\mathcal D_i v\|_2^2=A_i+2C_i+J_i$. All integral splitting is justified by the already
+proved integrability. This proves \texttt{ANALYSIS-LOCAL-LEM-025}; no potential or global
+regularity of the original function was used.
+\end{proof}
+
+\section{The exact source energy identity and absorption}
+Take $\Omega=B_1=B(0,1)$ and the preceding local weak representatives. Let $V:E\to\mathbb C$
+be locally integrable on the ambient space. For real $a,c$, suppose the compact-smooth-test
+potential bound is
+\begin{equation}\label{eq:form}
+ \int_{B_1}|V||f|^2\leq a\sum_i\|D_i f\|_2^2+c\|f\|_2^2.
+\end{equation}
+Here $f$ ranges over compactly supported complex Schwartz functions. Assume the starting weak
+equation only on such $f$ with topological support inside $B_1$:
+\begin{equation}\label{eq:weak}
+ \sum_i\int_EG_i\overline{D_i f}+\int_EV\psi\overline f=0.
+\end{equation}
+It is not an assumed identity on rough tests. The previously proved admissible-testing lemma
+\texttt{GARRIGUE2018-UCP-LEM-011} constructs $t\in H^1$ for the present $\eta$ with
+\begin{equation}\label{eq:test}
+ Pt=\eta^2\psi,\qquad
+ \mathcal D_i t=\eta^2G_i+2\eta(D_i\eta)\psi\quad\text{a.e.},
+\end{equation}
+and proves genuine integrability and the zero original-coefficient residual for that test.
+Its separate complete companion proves the density, support and product prerequisites; they are
+not supplied here as an endpoint assumption.
+
+Write $A=\sum_iA_i$, $J=\sum_iJ_i$, $L=\sum_iL_i$ and
+$Q=\int_EV(\eta\psi)\overline{\eta\psi}$.
+\begin{lemma}[Exact weak real energy and form rearrangement]
+For the actual $v$ above, the potential integrand defining $Q$ and the square-Laplacian
+correction are integrable. Moreover
+\begin{align}
+ A+\operatorname{Re}Q&=J+L
+   =\int_E\tfrac12\Delta(\eta^2)|\psi|^2,\label{eq:energy}\\
+ \sum_i\|\mathcal D_i v\|_2^2&=A-L,\label{eq:norm}\\
+ (1-a)A&\leq J+(1-a)L+c\|Pv\|_2^2.\label{eq:abs}
+\end{align}
+No sign conditions on $a,c$ are required for this statement.
+\end{lemma}
+\begin{proof}
+The potential integrand in the admissible-test residual is $V\psi\overline{Pt}$. By
+\eqref{eq:test} and reality of $\eta$, it equals $V(\eta\psi)\overline{\eta\psi}$ a.e., proving
+actual integrability of $Q$. The real part of its $i$th kinetic term is
+\[
+ \operatorname{Re}\int_EG_i\overline{\mathcal D_i t}=A_i+2C_i=A_i-J_i-L_i.
+\]
+The last equality is the preceding Green correction. Taking real parts of the integrable
+zero residual, and summing this equality, gives $A+\operatorname{Re}Q=J+L$. The guarded
+square-Laplacian lemma proves both integrability and the second equality in \eqref{eq:energy}.
+Likewise the norm expansion and $2C_i=-J_i-L_i$ give
+$\|\mathcal D_i v\|_2^2=A_i-L_i$ and hence \eqref{eq:norm}.
+
+The already proved form closure \texttt{GARRIGUE2018-UCP-LEM-006} extends \eqref{eq:form} to
+the actual $v\in H^1$, retaining genuine integrability of $|V||Pv|^2$ on $B_1$.
+Since $Pv=\eta\psi$ a.e. and the cutoff vanishes outside $B_1$,
+\[
+ -\operatorname{Re}Q\leq|Q|
+ \leq\int_{B_1}|V||\eta\psi|^2
+ \leq a\sum_i\|\mathcal D_i v\|_2^2+c\|Pv\|_2^2
+ =a(A-L)+c\|Pv\|_2^2.
+\]
+No inequality was multiplied by $a$: the last step uses the exact norm equality. Substitute
+$A=J+L-\operatorname{Re}Q$ and rearrange real terms to obtain \eqref{eq:abs}. This proves
+\texttt{GARRIGUE2018-UCP-LEM-012}. The first-order weak equation, not an alternate second-order
+real-test encoding, was the exact starting convention.
+\end{proof}
+
+\section{One constant for every small radius}
+Now assume $a<1$, $c>0$ and actual squared-mass integrability on $B_1$:
+\begin{equation}\label{eq:mass}
+ \int_{B_1}|\psi|^2<\infty.
+\end{equation}
+The last assertion means genuine integrability, not merely a totalized real integral.
+Compact-local $L^2$ on the open ball alone would not prove it at the endpoint $r=1/2$, when
+$B_{2r}=B_1$. Garrigue's ambient $H^1_{\mathrm{loc}}$ regularity supplies it by working on the
+compact closed unit ball inside a larger ambient neighborhood. The formal statement exposes
+this guard instead of silently imposing global $L^2$.
+
+\begin{lemma}[Garrigue's local gradient-energy estimate]
+There exists $C>0$, independent of $r$, such that for every $0<r\leq1/2$ all the integrals below
+are genuine and
+\[
+ \sum_i\int_{B_r}|G_i|^2\leq C r^{-2}\int_{B_{2r}}|\psi|^2.
+\]
+\end{lemma}
+\begin{proof}
+The proved quantitative cutoff lemma \texttt{GARRIGUE2018-UCP-LEM-005} first supplies a fixed
+$K>0$ and, for each allowed $r$, a real Schwartz $\eta$ with compact topological support strictly
+inside $B_{2r}$ and $B_1$, equal to one on the inner closed ball, with values in $[0,1]$ and
+\[
+ |D_i\eta|\leq K r^{-1},\qquad |D_i^2\eta|\leq K r^{-2}.
+\]
+The directional bounds follow from its iterated Fr\'echet derivative bounds and
+$\|b_i\|=1$. The fixed bump's outer scale is $3/2<2$, so strict support survives at $r=1/2$.
+Let $n=|I|$, $\alpha=1-a>0$, and choose \emph{before fixing $r$}
+\[
+ C=\frac{nK^2+\alpha nK+c+1}{\alpha}>0.
+\]
+Positivity holds also when $n=0$. For a fixed allowed $r$, put
+$M=\int_{B_{2r}}|\psi|^2$, finite by \eqref{eq:mass} and $2r\leq1$. The preceding lemmas give
+actual integrability of all cutoff terms. Support and the pointwise derivative bounds give
+\[
+ J\leq nK^2r^{-2}M,\qquad
+ L\leq nKr^{-2}M,\qquad \|Pv\|_2^2\leq M.
+\]
+For the signed term only an upper bound is needed: pointwise
+$\eta D_i^2\eta\leq\eta|D_i^2\eta|\leq Kr^{-2}$. These estimates use integrable majorants on
+$B_{2r}$ and the zero integrands outside; they do not rely on totalized-integral monotonicity.
+Since $r\leq1/2$ implies $1\leq r^{-2}$, \eqref{eq:abs} yields
+\[
+ \alpha A\leq J+\alpha L+c\|Pv\|_2^2
+ \leq(nK^2+\alpha nK+c)r^{-2}M
+ \leq(nK^2+\alpha nK+c+1)r^{-2}M.
+\]
+Division by positive $\alpha$ gives $A\leq Cr^{-2}M$. On $B_r$, $\eta=1$, so the actual
+integrability of $|\eta G_i|^2$ restricts to that of $|G_i|^2$. Nonnegativity and restriction give
+\[
+ \sum_i\int_{B_r}|G_i|^2
+ =\sum_i\int_{B_r}|\eta G_i|^2\leq A\leq Cr^{-2}M.
+\]
+This proves \texttt{GARRIGUE2018-UCP-LEM-013}, including the radius endpoint and the empty-basis
+case. No additional $a\geq0$ assumption was introduced. The original function remains arbitrary
+outside $B_1$, possibly nonmeasurable there.
+\end{proof}
+
+\appendix
+\section{Source fidelity, native APIs and remaining claims}
+The six supporting Lean lemmas retain their \texttt{LEM} classification: two real Schwartz
+calculus/integral lemmas, global first-order Green, local cutoff Green, exact source energy, and
+the uniform local gradient bound. Generic results live in Mathlib-shaped Schwartz derivative,
+Bessel and local-Sobolev staging subjects; only source-specific assembly lives in Garrigue.
+The source kinetic sign and the native weak derivatives are unchanged; no Fourier $2\pi$ factor
+is inserted into the ordinary energy equation.
+
+All three pinned libraries were inspected. Native Mathlib Schwartz real-bilinear integration by
+parts, actual $L^2$ inner products, norm-square identities, product derivatives and the Laplacian
+trace are reused. Physlib's adopted Sobolev carrier remains compatible with the existing binding.
+The inspected Alpha Hydrogen Green identity requires classical $C^2$ and polynomial bounds;
+Klein--Gordon energy fields carry classical hyperbolic evolution data. Neither discharges the
+rough local hypotheses here, and neither is imported as a substitute endpoint.
+\footcite[Pinned SobolevSubmodule, Hydrogen GreenIdentity and Klein--Gordon FinitePropagation
+comparison; exact source hashes and fit limits in \texttt{AUD-SRC-048}]{PhyslibEnergyDisplay}
+The full native API/byte identities and source assumption delta are in \texttt{AUD-SRC-048};
+targeted compilation, named reports, boundary controls and bounded rendering are recorded in
+\texttt{AUD-VAL-155--157}. Historical receipts remain exact-tree-specific.
+
+This energy result alone does not assert derivative flatness. The subsequent complete
+\texttt{GARRIGUE2018-UCP-LEM-014} companion and \texttt{AUD-SRC-049} prove the
+first-derivative infinite-order mass-decay consequence for the stated weak formulation.
+Positive-measure vanishing to infinite order, Lemma 2.2(ii), corrected Carleman, propagation,
+UCP/nonvanishing and concrete electronic HK remain further work. Compatibility with an alternate ordinary second-order real-test equation
+also remains separate. The historical HK1964 strict argument and both reusable HK interfaces
+are unchanged. No new source acceptance, independent expert review, mathematical novelty or
+scientific-validation authority follows from these AI-assisted proofs and exposition; the
+selected source transcript still awaits human acceptance.
+\printbibliography
+\end{document}

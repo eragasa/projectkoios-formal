@@ -11,12 +11,16 @@ from pathlib import Path
 HEX_REVISION = re.compile(r"[0-9a-f]{40}")
 EXPECTED_MATHLIB = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 EXPECTED_PHYSLIB = "101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd"
+EXPECTED_FLOATLIB = "7835e85cafd3cc9af7ebfe194fa36c51f5e7a97c"
+EXPECTED_LEANCERT = "9a8e32901dc4606b6cfc5769fc35a6801a5662a6"
 
 lakefile = tomllib.loads(Path("lakefile.toml").read_text(encoding="utf-8"))
 requirements = {item["name"]: item for item in lakefile.get("require", [])}
 expected_direct = {
     "mathlib": EXPECTED_MATHLIB,
     "Physlib": EXPECTED_PHYSLIB,
+    "floatlib": EXPECTED_FLOATLIB,
+    "LeanCert": EXPECTED_LEANCERT,
 }
 for name, expected in expected_direct.items():
     revision = requirements[name]["rev"]
@@ -33,5 +37,6 @@ for name, revision in resolved.items():
 print(
     "pin check passed: "
     f"mathlib={EXPECTED_MATHLIB}; Physlib={EXPECTED_PHYSLIB}; "
+    f"floatlib={EXPECTED_FLOATLIB}; LeanCert={EXPECTED_LEANCERT}; "
     f"{len(resolved)} resolved revisions are commit IDs"
 )

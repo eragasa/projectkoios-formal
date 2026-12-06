@@ -1,0 +1,66 @@
+% Non-authoritative, dossier-local citation display projection.
+% The keys below are local LaTeX labels, not accepted References citekeys or work IDs.
+% Public book metadata was checked against the MIT Press record; inspected local
+% source versions, hashes, locator evidence, and unresolved authority are recorded
+% in docs/audit/source-literature.md (AUD-SRC-031) and the software/source audits.
+% This file does not mutate or replace the References-owned catalog or bibliography.
+
+@book{Zwiebach2022Display,
+  author    = {Zwiebach, Barton},
+  title     = {Mastering Quantum Mechanics},
+  subtitle  = {Essentials, Theory, and Applications},
+  publisher = {The MIT Press},
+  location  = {Cambridge, MA},
+  year      = {2022},
+  isbn      = {9780262046138},
+  url       = {https://mitpress.mit.edu/9780262046138/mastering-quantum-mechanics/}
+}
+
+@misc{ZwiebachErrata20220527Display,
+  author = {Zwiebach, Barton},
+  title  = {Corrections to Mastering Quantum Mechanics},
+  date   = {2022-05-27},
+  note   = {Operator-supplied dated errata inspected in AUD-SRC-031; not asserted to be the latest version}
+}
+
+@misc{PhyslibHermitePinnedDisplay,
+  author       = {Loges, Gregory J. and Skrivan, Tomas and Tooby-Smith, Joseph},
+  title        = {Physicists' Hermite Polynomials},
+  howpublished = {Physlib source code},
+  version      = {101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd},
+  url          = {https://github.com/leanprover-community/PhysLib/blob/101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd/Physlib/Mathematics/SpecialFunctions/PhysHermite.lean},
+  note         = {Pinned public polynomial construction, lowering, and recurrence APIs; contributor names follow the source-file header}
+}
+
+@misc{MathlibCalculusPinnedDisplay,
+  author       = {{The mathlib Community}},
+  title        = {mathlib4: Polynomial, Calculus, and Gaussian Integral APIs},
+  howpublished = {Lean mathematics library source code},
+  version      = {fc4f59e577feb1a4956671bc04ac18aaaf8cd842},
+  url          = {https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842},
+  note         = {Pinned coefficient-map, polynomial-derivative, real-calculus, and Gaussian-integral infrastructure}
+}
+
+@misc{PhyslibOscillatorPinnedDisplay,
+  author       = {{The Physlib contributors}},
+  title        = {Physlib: Harmonic Oscillator and Physical Constants},
+  howpublished = {Physlib source-code display record},
+  version      = {101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd},
+  url          = {https://github.com/leanprover-community/PhysLib/tree/101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd/Physlib/QuantumMechanics},
+  note         = {Pinned oscillator parameters and energy scales, physical constants, and dimensionful units infrastructure; the legacy Planck constant uses a fixed decimal documented in J s; not a canonical work identity}
+}
+
+@online{NistCodata2022AtomicDisplay,
+  organization = {{National Institute of Standards and Technology}},
+  title        = {Fundamental Physical Constants: Complete Listing},
+  subtitle     = {2022 CODATA adjustment},
+  url          = {https://physics.nist.gov/cuu/Constants/Table/allascii.txt},
+  note         = {Located public source for atomic-unit conventions and reported uncertainties; the adjustment edition is not a claimed publication date, and reported values are not checked interval certificates}
+}
+
+@misc{KsdftQhoSourceInspectionDisplay,
+  title        = {ksdft2effmass: Harmonic-Oscillator Sources at the Inspected Revision},
+  howpublished = {Repository ksdft2effmass},
+  version      = {2229777163882c3452b950b8b21db86c7ea43511},
+  note         = {Repository-source display record, not a published work title or canonical reference; computational-convention comparison recorded in docs/audit/source-audit.md and the module README; clean and local-only at inspection, not runtime validation}
+}

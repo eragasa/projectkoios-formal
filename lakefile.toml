@@ -12,6 +12,34 @@ name = "Physlib"
 git = "https://github.com/leanprover-community/PhysLib.git"
 rev = "101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd"
 
+# Selected decoder / checked-bound APIs only; no umbrella/native imports.
+[[require]]
+name = "floatlib"
+git = "https://github.com/lean-dojo/FloatLib.git"
+rev = "7835e85cafd3cc9af7ebfe194fa36c51f5e7a97c"
+
+[[require]]
+name = "LeanCert"
+git = "https://github.com/alerad/leancert.git"
+rev = "9a8e32901dc4606b6cfc5769fc35a6801a5662a6"
+
 [[lean_lib]]
 name = "ProjectKoios"
 globs = ["ProjectKoios.+"]
+
+# Narrow, source-only vendored FFI profiles; no native libraries are linked.
+# Immutable upstream identities and local file hashes: vendor/upstream.json.
+[[lean_lib]]
+name = "SciLean"
+srcDir = "vendor/scilean"
+roots = ["SciLean.FFI.FloatArray"]
+
+[[lean_lib]]
+name = "LeanBLAS"
+srcDir = "vendor/leanblas"
+roots = [
+  "LeanBLAS.FFI.FloatArray",
+  "LeanBLAS.FFI.CBLASLevelOneFloat64",
+  "LeanBLAS.FFI.CBLASLevelTwoFloat64",
+  "LeanBLAS.FFI.CBLASLevelThreeFloat64",
+]

@@ -4,8 +4,11 @@ This directory contains one human-readable LaTeX dossier per publication-facing 
 
 ## Purpose
 
-A dossier makes one proof reviewable without changing its authority.
+A dossier makes a mathematical result scientifically intelligible and its proof reviewable without
+changing its authority. For a science-facing result, explaining the physical question is part of the
+work, not a substitute for the proof and not an optional introductory sentence.
 
+- Explain the scientific question, the model and its regime of validity, the relevant observables, and why this exact result answers part of that question.
 - Preserve the exact statement, assumptions, sources, readable argument, Lean realization, and audit result.
 - Expose AI and automation use.
 - Separate kernel checking from source fidelity, scientific interpretation, novelty, and publication status.
@@ -15,9 +18,272 @@ The maintainer operates and reviews this process as a computational materials sc
 
 ## Relationship to publication proof companions
 
-Dossiers are declaration-centred audit records. Longer publication proofs are organized separately as argument-centred proof companions under `docs/papers/`. A companion may combine several definitions, helper lemmas, and main theorems into one continuous mathematical argument while citing the stable Lean declaration IDs.
+Dossiers are declaration-centred expositions with an explicit audit record. Their main body should
+read as a scientifically motivated mathematical argument, not as a build report with a proof attached.
+Longer publication proofs are organized separately as argument-centred proof companions under
+`docs/papers/`. A companion may combine several definitions, helper lemmas, and main theorems into
+one continuous mathematical argument while citing the stable Lean declaration IDs.
 
-Do not duplicate the full publication narrative in every dossier. The dossier preserves the exact statement, assumptions, dependencies, concise proof synopsis, Lean realization, and audit boundary. The proof companion owns the polished extended exposition, and its declaration crosswalk maps the narrative back to Lean and the dossiers.
+Do not duplicate the scientific publication narrative in every dossier. Each dossier nevertheless
+owns a **complete textbook-style mathematical proof**, not merely a concise proof synopsis. The
+proof companion may organize several such arguments into a broader exposition, but its existence
+does not excuse an incomplete declaration-level proof. Its declaration crosswalk maps the narrative
+back to Lean and the dossiers.
+
+## Science-first exposition
+
+For a result that serves a scientific model, use the following reading order:
+
+1. **Scientific question:** What physical behavior, observable, or modeling difficulty makes the
+   result worth studying? Name the system and the question, not merely a computational package.
+2. **Model and regime:** Explain the idealization, variables, dimensions, units, physical assumptions,
+   boundary/domain conditions where relevant, and the regime in which an approximation is justified.
+   Separate a model-selection assumption from a mathematical conclusion.
+3. **Physics-to-mathematics bridge:** Derive why the stated equation or mathematical object arises.
+   Make coordinate and energy scalings, normalization, and the relation to measurable quantities
+   explicit. Do not replace this bridge with “the theorem is useful for a calculation.”
+4. **Exact statement and complete proof:** Keep the full `amsthm` exposition required below.
+5. **Scientific interpretation and use:** Explain what the result says about the original question,
+   what an analytic benchmark can help compare, and which model or numerical questions remain.
+6. **Audit appendices:** Put stable IDs, detailed source checks, toolchains, hashes, axiom reports,
+   and AI/review records after the argument. A short identifier in a subtitle is sufficient for navigation.
+
+Scientific motivation is not scientific validation. State necessary qualifications concretely—such
+as positive curvature at a nondegenerate equilibrium, a small-displacement approximation, or an
+independently required normalization—rather than burying the physical explanation under generic
+nonclaim boilerplate. Source-neutral algebra must not acquire invented physical semantics: identify
+its actual role in a downstream argument separately, and say when no such binding is established.
+This exposition belongs to the proof companion; source publications, experimental evidence, runtime
+calculations, and validation authority remain with their owners.
+
+Apply this structure prospectively and when a dossier is substantively revised. Moving audit
+metadata behind the proof does not remove it or change any formal status. The Hermite pair provides
+a bounded example, not evidence that the rest of the dossier corpus has been migrated.
+
+## Bibliographic provenance: `.bib` files and footnotes
+
+A completed dossier must keep bibliographic source metadata in a `.bib` file and use actual
+bibliography-backed citations at the points where the source motivates a model, fixes a convention,
+or supplies a result. Use `biblatex` with `biber` and `\footcite[exact locator]{local-label}` for
+source footnotes; finish with `\printbibliography`. Do not manually repeat author/title/publisher
+records or build a hand-written bibliography as a provenance table in the `.tex` body.
+
+An equation-number citation alone is insufficient when a source equation is central to the argument.
+State whose equation it is, name its physical/mathematical role, and display the relevant formula.
+Keep source numbering visibly distinct from the companion's own numbering (for example,
+`Z 9.2.32` for a Zwiebach equation). Explicitly identify coordinate/energy/normalization rewrites and
+calculations derived in the companion; do not attribute an adapted or newly combined expression to
+a source as though it were printed there verbatim.
+
+Use ordinary `\footnote` for short source-version, adaptation, and evidence-boundary notes.
+Keep large byte/hash observations and crosswalk/authority records in the owning audit documents and
+identify those records from a footnote. Formal declaration identity, exact assumptions, reproducibility,
+and axiom reports may remain in the technical appendices; they are not a replacement bibliography.
+
+References retains canonical identity, citekey, and bibliography authority. A dossier-local `.bib`
+may present explicitly non-authoritative, verified display metadata while that authority is unresolved;
+its LaTeX labels must not be called accepted citekeys or cross-repository work IDs. Such a file is a
+citation presentation projection, not a second catalog or an identity decision. It must record its
+source and limitations, retain no private source bytes or absolute asset paths, and not silently
+rewrite or promote a References-owned entry. The Hermite pair uses
+`QuantumMechanics/HarmonicOscillator/harmonic-oscillator-sources.bib` with this explicit boundary.
+
+Compile bibliography-bearing dossiers from the repository root with `latexmk`/`biber` and keep
+outputs under `/tmp` or ignored build storage. Check resolved citations as well as equation references.
+The unfilled template illustrates the required commands but asserts no source or completed bibliography.
+
+## Mandatory textbook-proof and `amsthm` requirement
+
+The following is a literal requirement, not optional style guidance:
+
+> Every completed proof dossier must contain a full textbook-style mathematical proof, with the
+> mathematics necessary to justify its exact statement made explicit. Use actual `amsthm`
+> theorem/lemma and `proof` environments in the LaTeX source. A prose synopsis, tactic transcript,
+> boxed schematic, list of proof steps, or a heading named “Proof” is not a substitute.
+
+In particular:
+
+- Load `amsthm`; declare and use `theorem`, `lemma`, and, where appropriate, `definition` and
+  `corollary` environments. Present the principal statement in a theorem environment and its
+  complete argument between literal `\begin{proof}` and `\end{proof}` delimiters.
+- Define the notation, ambient spaces, scalars, domains, conventions, and every hypothesis before
+  using them. Explain the relation between those mathematical objects and the exact Lean statement.
+- State the supporting claims actually used. Prove claim-specific intermediate results, or identify
+  a previously proved/imported result by its exact statement, hypotheses, and stable locator.
+  Basic foundational results may be cited; an unspecified appeal to “standard mathematics” may not
+  conceal a claim-specific gap.
+- Display the decisive algebra, derivatives, estimates, substitutions, index changes, and case
+  splits. Explain why each inference applies, including zero/endpoint cases, signs, denominators,
+  summability, normalization, and operator-domain conditions when relevant. Do not leave “the rest
+  is routine,” “by computation,” or a Lean tactic name in place of necessary mathematics.
+- Distinguish formal polynomial differentiation from real/complex function differentiation, exact
+  identities from bounds, supplied assumptions from conclusions, and illustrative notation from
+  actual Lean carriers. Do not silently strengthen the proposition during exposition.
+- Keep schematics and Lean signatures as navigation and crosswalks **in addition to** the full
+  proof. `amsthm` numbering and exposition-only supporting claims do not create new Lean IDs or
+  change theorem status.
+- Mark incomplete material explicitly; an empty or placeholder proof environment must not be
+  presented as a completed proof. Templates are unfilled templates, not proof evidence.
+
+Apply this requirement to new dossiers and to existing dossiers when their proofs are substantively
+revised. It does not retroactively certify the unmigrated corpus. The current Hermite pair is the
+first bounded application in this pass; other legacy dossiers still require their own migration.
+The shared preamble and template provide the environments, but loading them alone is not compliance.
+Lean-native source docstrings retain their Markdown structure and should point to the expanded
+LaTeX argument; putting raw `amsthm` commands in Markdown does not render a textbook proof.
+
+## Statement formatting
+
+Use `fragments/theorem-style.tex` after declaring the actual `amsthm` environments. The shared presentation
+makes definitions, lemmas, corollaries, and principal theorems visually distinct through labeled
+headings, restrained shading, and accent rules. Text labels and rule weights must preserve the
+hierarchy in monochrome; color alone must not carry the distinction. The boxes are breakable across
+pages. Keep proof prose in ordinary, unboxed `amsthm` `proof` environments so a long argument can
+flow normally. The template and shared preamble use this presentation, as do the current Hermite pair.
+Typeset differential symbols upright (`\mathrm{d}`), with a thin space before integration measures
+such as `\,\mathrm{d}x`; use upright symbols in derivative fractions as well. Do not change an
+italic degree variable $d$ or the named formal differentiation operator $D$ into a differential.
+
+Formatting must not replace the literal environments, reset their counters, modify the mathematical
+statements, turn an exposition-only lemma into a new Lean declaration, or imply that a colored block
+is a checked theorem. Template statements and gaps remain explicitly marked. Existing dossiers that
+have not adopted structured statements are not declared migrated merely by loading the shared style.
+
+## Retained-state frame and coordinate companion
+
+[`OPRED-REPR-LEM-005-state-coordinate-compression.tex`](OperatorReduction/OPRED-REPR-LEM-005-state-coordinate-compression.tex) opens with physical-state amplitudes, normalization and reconstruction, followed by the explicit retained-state frame definition. Formal scalar/index bookkeeping is placed in a technical appendix. It gives complete proofs for all seventeen supporting results in the semantic `OperatorReduction/FiniteFrame.lean` and its `FrameRepresentation.lean` consumer, plus the existing BandGauge module's new state-binding lemma. Native basis conversions preserve states and round-trip; intrinsic matrix elements do not require finite ambient dimension, while the original finite adjoint/coordinate APIs remain unchanged. It distinguishes the model's selected subspace and ordered states from a separately chosen coordinate matrix; ambient finite dimensionality is not needed for the semantic frame, while the stated finite matrix/adjoint operator bridge keeps it explicit. Native Mathlib operations and a local working-source bibliography supply provenance without a novelty, completed external reading, physical selection or runtime claim. Both owning modules have source-defined Mermaid schematics.
+
+## Adopted scalar Bloch and tight-binding curvature companions
+
+[`CM-BLOCH-SCALAR-THM-001-scalar-curvature.tex`](CondensedMatter/CM-BLOCH-SCALAR-THM-001-scalar-curvature.tex) proves the positive-phase, one-orbital finite-symbol first/second derivatives, zone-center weighted curvature, real projection versus exact Hermitian reality, and reciprocal-coordinate chain rules. [`CM-TB-DISP-THM-001-chain-curvature.tex`](CondensedMatter/CM-TB-DISP-THM-001-chain-curvature.tex) supplies the genuine existing-chain consumer: cosine symbol, quantized core eigenvalues, actual Alpha finite hopping action and physical-wavenumber curvature $2ta^2$. The scalar dossier is further extended—not duplicated—for the nested finite-support curvature bound, the actual KSD ordered-inventory/range-mask consumer, the real-projected error bound and the fixed 64-label/range-one specialization. It does not bound coefficients beyond the supplied finite model. Both contain complete claim-specific proofs, preserve supporting `LEM` presentation, use the pinned-source display bibliography and own source-defined Mermaid schematics. They do not replace adopted states/Hamiltonians or certify KSD rounded data, finite-range adequacy, actual execution or material effective mass.
+
+## Checked binary64 dot-product companion
+
+[`NUMERICS-DOT-CERT-LEM-004-checked-dot.tex`](Numerics/NUMERICS-DOT-CERT-LEM-004-checked-dot.tex) gives complete proofs for the finite-word decoder binding, expression-to-Mathlib-dot identity, LeanCert acceptance soundness, positive-stride arithmetic guards and actual in-bounds word extraction. The two owning Lean modules contain source-defined Mermaid schematics. The local software bibliography records exact dependency revisions, not canonical reference identities. The result is an a posteriori bound on supplied binary64 words, not a native BLAS refinement, parser, physical-vector binding or scientific certificate.
+
+## First-order Sobolev and Garrigue preparation companions
+
+The following new companions contain complete proofs for the bounded first-order preparation slice:
+
+- [`ANALYSIS-DENSITY-LEM-009-first-order-sobolev-approximation.tex`](Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-DENSITY-LEM-009-first-order-sobolev-approximation.tex): global H¹ characterization, actual Bessel-norm smooth density, closed-graph L² realizations, continuous H¹ multiplication, fixed-cutoff support control and the adopted SpaceD binding.
+- [`ANALYSIS-FORM-LEM-003-sobolev-form-closure.tex`](Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-FORM-LEM-003-sobolev-form-closure.tex): guarded nonnegative Fatou closure, extension from genuinely integrable compact smooth tests, and weighted squared-difference convergence.
+- [`GARRIGUE2018-UCP-LEM-007-first-order-cutoff-form-preparation.tex`](Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-007-first-order-cutoff-form-preparation.tex): actual uniformly scaled cutoffs with strict outer support, source potential-form guard/closure and difference-mass convergence for corrected Lemma 2.2(i), pp. 5–6.
+
+The further [`ANALYSIS-LOCAL-LEM-023-weak-local-h1-cutoff.tex`](Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-LOCAL-LEM-023-weak-local-h1-cutoff.tex)
+companion now gives complete proofs of compact-product global L², ordinary-to-tempered derivative
+reflection, local-to-global cutoff derivative testing and the needed weak-local-to-cutoff Bessel-H¹
+direction, together with `GARRIGUE2018-UCP-LEM-008`. It needs no global L² or H² of the original
+local function. The full local characterization and admissible weak energy testing remain separate.
+
+The further [`ANALYSIS-PAIRING-LEM-002-complex-potential-pairing.tex`](Mathematics/ForMathlib/MeasureTheory/Integral/ANALYSIS-PAIRING-LEM-002-complex-potential-pairing.tex)
+companion gives complete proofs of actual complex pairing integrability, the weighted
+Cauchy–Schwarz bound, fixed-first-slot convergence from weighted squared differences, and the
+unit-ball H¹ bindings `GARRIGUE2018-UCP-LEM-009/010`. It explicitly transports actual L²
+representatives rather than identifying Bessel toLp with the original function.
+
+The shared [local display bibliography](Mathematics/ForMathlib/Analysis/FunctionalSpaces/sobolev-first-order-sources.bib)
+is not a canonical References identity registry. The further
+[`GARRIGUE2018-UCP-LEM-011-admissible-cutoff-testing.tex`](Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-011-admissible-cutoff-testing.tex)
+companion gives eight complete supporting derivations: actual weak products, integrable continuous
+residuals, density-based fixed-cutoff extension, an auxiliary near-one cutoff, basis-only local
+H¹ realizations, and the source η²ψ test with its weak gradient and integrable zero residual.
+It uses the explicit first-order complex compact-test equation and no global L²/H¹ or H² premise
+on the original function. Compatibility with alternate second-order ordinary real-test equations,
+gradient flatness and UCP remain separate. The subsequent
+[`GARRIGUE2018-UCP-LEM-012-local-energy-caccioppoli.tex`](Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-012-local-energy-caccioppoli.tex)
+companion gives six complete supporting proofs: the ordinary Schwartz-square Laplacian and its
+guarded integral, actual H¹ first-order Green, local cutoff Green/norm corrections, exact real
+weak energy and fixed-form absorption, and Garrigue's radius-uniform local gradient-energy
+estimate (a Caccioppoli estimate). Its direct source is corrected v7 Lemma 2.2(i), proof p. 6;
+de Figueiredo–Gossez Lemma 1, equation (8), pp. 343–344 is a comparison. Actual B1 mass finiteness
+is explicit at r = 1/2; the original function remains weak-local H¹. The exact energy needs no
+signs on a,c, while the bound uses a < 1,c > 0 without a ≥ 0. This is not derivative flatness,
+Proposition 2.1 or UCP. Source/API evidence is in `AUD-SRC-048`; targeted and bounded-render
+evidence is separately recorded in `AUD-VAL-155`–`157`. The further
+[`GARRIGUE2018-UCP-LEM-014-gradient-infinite-order-decay.tex`](Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-014-gradient-infinite-order-decay.tex)
+companion now proves the first-derivative infinite-order mass-decay conclusion for the stated
+first-order weak equation. It uses the proved uniform estimate and input order k+2, without a
+new predicate or an original global-L² premise. Its complete real-order/radius proof, source
+comparison and remaining formulation limits are recorded in `AUD-SRC-049`; affected validation
+and separate bounded rendering are in `AUD-VAL-158`–`160`. Proposition 2.1, Lemma 2.2(ii),
+alternate equation-encoding compatibility, corrected Carleman and UCP remain open. The further
+[`GARRIGUE2018-UCP-LEM-015-critical-sobolev-cutoff.tex`](Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-015-critical-sobolev-cutoff.tex)
+companion supplies four complete proofs: smooth basis-derivative L² comparison, native critical
+GNS with actual power integrability, guarded actual-H¹ Lq closure, and a local cutoff bound with
+nonnegative kinetic correction A−L. The critical estimate explicitly requires n > 2; no global
+H¹ or zero-trace premise is imposed on the original local function. These are prerequisites,
+not Proposition 2.1 or a density-point conclusion. Source/API evidence and separate affected/render
+validation are `AUD-SRC-050` and `AUD-VAL-161`–`163`.
+The subsequent
+[`GARRIGUE2018-UCP-LEM-016-cutoff-kinetic-zero-set-holder.tex`](Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-016-cutoff-kinetic-zero-set-holder.tex)
+contains four complete proofs: exact signed-correction cancellation and uniform actual-cutoff
+kinetic control; guarded finite-set square-mass Hölder; measurable a.e. zero-set removal; and
+critical doubled-radius mass assembly for n > 2. It preserves fixed a < 1,c > 0, actual B1 mass,
+strict support and the radius-1/2 endpoint, without a ≥ 0/L ≥ 0 or original global regularity.
+The same actual energy-produced H¹ state is used for the proved global Sobolev estimate.
+Ball-volume scaling, density-point selection, translation, dyadic iteration and full Proposition
+2.1/UCP remain unproved. The prior critical-Sobolev companion changes only its scope appendix.
+`AUD-SRC-051` and `AUD-VAL-164`–`166` separate source fit, kernel/audit evidence and bounded renders.
+The subsequent
+[`GARRIGUE2018-UCP-LEM-018-relative-volume-density-contraction.tex`](Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-018-relative-volume-density-contraction.tex)
+supplies five complete proofs: critical Haar volume-factor cancellation, one fixed native
+density point, uniform small complements, relative-volume mass comparison, and every positive
+mass contraction at a supplied origin density point. The critical PDE estimate remains n > 2;
+generic density includes zero dimension and sets of infinite measure. Only open/closed inclusion
+is used; no boundary equality or pointwise zero is assumed. Actual selected-point PDE/form
+transport and finite dyadic decay remain unproved. The preceding companion changes only its
+scope appendix. Exact source/native fit is `AUD-SRC-052`, separate validation/rendering is
+`AUD-VAL-167`–`169`, not a repository-wide build or full-corpus typesetting.
+The next coherent centered batch has two complete companions:
+[`ANALYSIS-DYADIC-LEM-001-centered-norm-mass.tex`](Mathematics/ForMathlib/Analysis/SpecialFunctions/Pow/ANALYSIS-DYADIC-LEM-001-centered-norm-mass.tex)
+proves the five generic ingredients (finite real-order iteration, guarded norm-mass monotonicity/
+decay, positive finite critical q and native weak-test restriction), and
+[`GARRIGUE2018-UCP-THM-001-centered-positive-measure-reduction.tex`](Analysis/UniqueContinuation/GARRIGUE2018-UCP-THM-001-centered-positive-measure-reduction.tex)
+proves all eight new source supporting lemmas and the principal selected scalar real-V, n>2
+positive-measure implication. The point precedes all orders/scales. A larger original-coordinate
+form window avoids PDE translation; actual centered terminal mass and the same energy/Sobolev
+state are retained. The earlier origin-volume companion changes only its scope appendix.
+`AUD-SRC-053` and `AUD-VAL-170`–`172` separate source fit, targeted kernel/audit/control evidence,
+preservation and bounded renders. Generic norm mass supports spinors, not a proved Pauli/SOC
+operator or matrix-potential recovery. Full printed dimensions/weak encodings, Carleman/UCP/HK
+and scientific/publication acceptance remain separate; no full-corpus render is implied.
+
+The authorized second-order batch adds five complete companions for all 31 new supporting
+proofs and three native constructions:
+[actual H² realizations/approximation/Green](Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-DENSITY-LEM-021-second-order-sobolev-approximation.tex),
+[same-state local H² cutoff and guarded trace](Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-LOCAL-LEM-027-weak-local-h2-cutoff.tex),
+[signed squared-Laplacian form extension](Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-FORM-LEM-007-squared-laplacian-form-closure.tex),
+[nine norm/L²/real-profile proofs](Mathematics/ForMathlib/Analysis/Normed/Group/ANALYSIS-NORM-LEM-001-h2-localization-estimates.tex),
+and [nine centered source proofs](Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-036-centered-derivative-decay.tex).
+The last closes the selected ordinary weak-H² Lemma 2.2(ii) derivative-mass implication, with
+a compact closed-ball window guard, original coordinates, all real orders and unit endpoint.
+The source's “By i)” is replaced by proved local H² Green interpolation, not an assumed
+unbounded form-order bridge. Its product/absorption mechanism uses proved coefficient eight,
+not a certification of the p. 6 printed four; the exact scalar diagnostic is not a PDE
+counterexample. All new results retain `LEM`/`lemma` presentation. No original global regularity,
+outside measurability, pointwise zero, UCP/physical HK or Pauli/SOC conclusion is added.
+`AUD-SRC-054` and `AUD-VAL-173`–`175` separate provenance, current-tree targeted/audit/control,
+exact preservation and bounded visual evidence. The five dossiers render to 4/4/3/4/7 pages,
+not a full-compendium PDF; all older mathematical companion bodies remain unchanged.
+One noncanonical display bibliography entry is appended without canonical promotion.
+Earlier prospective Lemma 2.2(ii) statements above describe their tranches, not the new endpoint.
+
+The earlier weighted-equivalence and global/local H² companions retain their original mathematical
+statements and proofs. The first three companions were rendered at the preceding checkpoint; the
+new weak-local companion and updated remaining-work appendix of the source preparation companion
+were rendered separately. The new pairing companion and subsequently updated source-preparation
+scope appendix have their own bounded render evidence in `AUD-VAL-146`. The new admissible-test
+companion and scope-only updates to the source-preparation/pairing companions have separate render
+evidence in `AUD-VAL-152`. This is not a full-corpus render.
+
+## Mathlib-shaped helper path alignment
+
+`AUD-SRC-044` records the path-only alignment of the ball-mass, inverse-moment and finite-product
+helpers to their intended Mathlib subject files. The original two weighted companions and the
+historical HK1964 potential-uniqueness companion update source path text only; all mathematical
+statements and proof exposition are preserved. Affected render evidence is recorded separately
+in `AUD-VAL-149`; no new mathematics or full-corpus render is implied. Earlier audit receipts
+retain their original paths/hashes at the recorded trees.
 
 ## Compendium assembly
 
@@ -73,6 +339,43 @@ proofs/BandGauge/Geometry/BG-THM-002-common-witness.tex
 
 The directory tree is the dossier index. `docs/theorem-manifest.md` is the status index.
 
+## Garrigue source-facing analytic slice
+
+`Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-002-weighted-finiteness-infinite-order.tex`
+proves the corrected source's §2 Step 2 weighted-finiteness implication, with the full generic
+inverse-moment comparison and actual complex L² specialization. It explicitly handles the null
+origin and retains all nonnegative real orders. The local `.bib` contains noncanonical source and
+pinned-library display metadata. Its statement/proof are unchanged; its scope appendix now points
+to `GARRIGUE2018-UCP-LEM-004-weighted-finiteness-equivalence.tex`, which completes the reverse and
+full opening equivalence by the source's Tonelli/radius method in reciprocal radius. That companion
+proves finite-measure tails, actual density transport, the zero-order endpoint and source assembly.
+Lemma 2.2, corrected Carleman, UCP and an HK endpoint remain unproved. Mathematical ownership is
+the substantive `ProjectKoios/Analysis/UniqueContinuation/Garrigue.lean` module, not this index or
+the API map.
+
+## Sobolev/Laplacian and localization support
+
+The three companions under `Mathematics/ForMathlib/Analysis/Distribution/` give complete
+source-neutral proofs for `ANALYSIS-TEMPERED-LEM-003`, `ANALYSIS-SOBOLEV-LEM-004` and
+`ANALYSIS-SOBOLEV-LEM-006`: weak Laplacian product expansion, global H² characterization by
+an L² weak Laplacian, and nonsmooth Schwartz localization. They retain supporting `LEM` IDs,
+include the Fourier normalization and all relevant function-space hypotheses, and identify
+imported library results by exact declaration and immutable source revision. Their `.bib` is
+non-authoritative library-source display metadata, not a reference identity registry.
+
+The additional `ANALYSIS-LOCAL-LEM-017` companion gives complete ordinary-distribution product,
+local L²/H² stability and guarded weak-equation proofs, including equation-driven local L² of the
+potential product and global-to-weak-local H² transport. The shared `.bib` adds noncanonical
+display metadata for the selected corrected Garrigue source, not canonical reference acceptance.
+The converse compact-cutoff Bessel-H² characterization and physical-domain regularity remain open.
+
+The [live assumption/library map](../docs/api-maps/garrigue-2018-scalar-ucp.md#8-implemented-foundation-and-intended-promotion-spaces)
+records intended Mathlib and Physlib promotion spaces and the remaining analytic work. These
+companions do not construct an operator, identify a physical Hamiltonian domain, establish local
+Sobolev equivalence or prove UCP/HK. Rendering, kernel checking, human source certification and
+upstream acceptance remain distinct. The rest of the dossier corpus is not re-rendered by these
+bounded checks.
+
 ## Selected finite gauge and operator tranche
 
 The publication-facing tranche below records selected structural results rather than every helper
@@ -106,6 +409,22 @@ initial dossier drafts were introduced at immutable Formal commit
 wavefunction spaces, particle-number or density representability, minimizer existence, degenerate
 Hohenberg--Kohn theory, Kohn--Sham orbitals, PAW, runtime evidence, or scientific validation.
 
+## Original HK1964 proof-method tranche
+
+The two paper-folder companions under `DensityFunctionalTheory/HohenbergKohn1964/` cover
+`DFT-HK1964-THM-001/002`: the original reductio with explicit operator/measure/nonvanishing
+inputs, and the original associated-ground-state functional/minimum on nondegenerate
+v-representable densities. They contain complete conditional mathematical proofs in actual
+`amsthm` environments, distinguish supporting value/equality results from principal statements,
+and use a shared non-authoritative `.bib` display projection with point-of-use source footnotes.
+
+The [source-method map](../docs/api-maps/hohenberg-kohn-1964.md) records exact locators, reused APIs
+and remaining physical obligations. No Coulomb realization, phase quotient, density/energy pairing
+or unique-continuation result is silently attributed to the source or declared proved by these
+companions. Both enter the whole-repository dossier manifest; the older eight-dossier DFT compendium
+remains its explicitly bounded selection. These are not frozen publication snapshots or independent
+expert acceptance, and no canonical References identity is promoted.
+
 ## Selected scalar Kohn--Sham functional tranche
 
 The first scalar Kohn--Sham layer has a dossier for `DFT-KS-FUNCTIONAL-THM-001`, the exact
@@ -130,7 +449,7 @@ unit-occupation pointwise orbital-density sum. Supporting coefficient-linearity,
 and nonnegativity declarations remain fully recorded in Lean and the theorem manifest without
 separate dossiers.
 
-The dossier cites `Kohn1965` Section II.A, Eq. (2.9), only for the occupied-orbital density sum. It
+The dossier cites `KohnSham1965` Section II.A, Eq. (2.9), only for the occupied-orbital density sum. It
 does not attribute the finite basis expansion to that paper and does not claim basis completeness,
 normalization, orthogonality, physical filling, an operator or overlap matrix, an eigenproblem,
 discretization convergence, self-consistency, PAW, or scientific validity. The inspected PDF hash is

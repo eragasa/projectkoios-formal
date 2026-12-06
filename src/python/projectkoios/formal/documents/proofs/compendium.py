@@ -37,6 +37,9 @@ EXCLUDED_NAMES = {"template.tex", "compendium.tex", "dossier-preamble.tex"}
 WARNING_RE = re.compile(r"Overfull|Underfull|LaTeX Warning")
 ID_RE = re.compile(r"^(.+?-(?:THM|LEM|DEF)-\d+)(?:-|$)")
 DOC_ID_RE = re.compile(r"`([A-Z][A-Z0-9-]*-(?:THM|LEM|DEF)-\d+)`")
+DECLARATION_ID_RE = re.compile(
+    r"Project Koios declaration ID:\s*`([A-Z][A-Z0-9-]*-(?:THM|LEM|DEF)-\d+)`"
+)
 MANIFEST_ROW_RE = re.compile(r"^\| `([^`]+)` \| `([^`]+)` \|", re.MULTILINE)
 PROOF_SCHEMATIC_RE = re.compile(
     r"##\s+(?:[A-Z]\.\s+)?Proof schematic\s+```mermaid\s*\n(.*?)```", re.DOTALL
@@ -161,9 +164,12 @@ def resolve_owning_modules(entries: list[Path]) -> dict[str, Path]:
         for path in LEAN_ROOT.rglob("*.lean")
     }
     documented_modules: dict[str, set[Path]] = {}
+    declared_modules: dict[str, set[Path]] = {}
     for module, text in lean_sources.items():
         for identifier in DOC_ID_RE.findall(text):
             documented_modules.setdefault(identifier, set()).add(module)
+        for identifier in DECLARATION_ID_RE.findall(text):
+            declared_modules.setdefault(identifier, set()).add(module)
 
     declarations = declaration_manifest()
     resolved: dict[str, Path] = {}
@@ -179,7 +185,9 @@ def resolve_owning_modules(entries: list[Path]) -> dict[str, Path]:
             module for module, text in lean_sources.items() if pattern.search(text)
         }
         if len(candidates) != 1:
-            candidates &= documented_modules.get(identifier, set())
+            # A citation of another module's dossier is not a declaration ownership claim.
+            owners = declared_modules.get(identifier, set())
+            candidates &= owners if owners else documented_modules.get(identifier, set())
         if len(candidates) != 1:
             rendered = ", ".join(map(str, sorted(candidates))) or "none"
             raise ValueError(

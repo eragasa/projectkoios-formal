@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Distribution/distribution-sobolev-sources.bib}
+\title{Schwartz localization preserves global H\texorpdfstring{$^2$}{2}\\\large A nonsmooth Sobolev input with bounded cutoff derivatives}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{ANALYSIS-SOBOLEV-LEM-006}\end{center}
+
+\section{Setting and purpose}
+Let $E$ be a finite-dimensional real inner-product space, with Lebesgue volume, and $F$ a
+complete complex inner-product space. Sobolev membership is the existing Bessel-potential
+predicate on tempered distributions, with the Fourier convention and L$^2$ embedding described
+in the companion for \texttt{ANALYSIS-SOBOLEV-LEM-004}. We prove membership preservation, not a
+uniform operator-norm estimate in a separately bundled Sobolev norm.
+
+If $g\in\mathcal S(E;\mathbb C)$, then $g$, every directional derivative of $g$, and $\Delta g$
+are Schwartz and hence bounded. Their actual L$^\infty$ classes act on L$^2$ classes by the
+existing product. The library proves that this product's distributional image is precisely
+multiplication of the embedded distribution by the smooth multiplier.\footcite[
+\texttt{SchwartzSpace/Basic.lean}, \texttt{SchwartzMap.memLp\_top};
+\texttt{TemperedDistribution.lean}, \texttt{MeasureTheory.Lp.toTemperedDistribution\_smul\_eq}]{MathlibPinnedDisplay}
+This compatibility is essential: an arbitrary product of two L$^2$ functions is not thereby
+asserted to belong to L$^2$.
+
+\section{Order-zero multiplication}
+\begin{lemma}[Bounded Schwartz multiplication]
+If a tempered distribution $T$ is represented by $u\in L^2(E;F)$ and $g$ is Schwartz, then $gT$
+has an L$^2$ representative.
+\end{lemma}
+\begin{proof}
+Schwartz boundedness provides $M<\infty$ with $|g(x)|\le M$ everywhere. The representative
+product is strongly measurable up to a null set and satisfies
+\[
+ \int_E\|g(x)u(x)\|^2\,\mathrm{d}x
+ \le M^2\int_E\|u(x)\|^2\,\mathrm{d}x<\infty.
+\]
+Thus the adopted L$^\infty$-by-L$^2$ operation gives an L$^2$ class. The cited embedding identity
+identifies its distribution with $gT$, completing the proof. The Lean proof uses this existing
+product theorem directly; it does not separately assume the displayed integrability.
+This is \texttt{ANALYSIS-SOBOLEV-LEM-005}.
+\end{proof}
+
+\section{The audited H\texorpdfstring{$^2$}{2} localization lemma}
+\begin{lemma}[Schwartz localization of a nonsmooth input]
+If $T\in H^{2,2}$ and $g\in\mathcal S(E;\mathbb C)$, then $gT\in H^{2,2}$.
+\end{lemma}
+\begin{proof}
+Choose any finite orthonormal basis $(b_i)_{i\in I}$ of $E$. Existing Sobolev order monotonicity
+and derivative results give
+\[
+ T\in H^{0,2},\qquad
+ D_{b_i}T\in H^{1,2}\subseteq H^{0,2},\qquad
+ \Delta T\in H^{0,2}.
+\]
+Thus each distribution in this display has an actual L$^2$ representative.
+The exact adopted inputs are the pinned derivative and monotonicity lemmas, with derivative
+orders $2-1=1$ and $2-2=0$.\footcite[\texttt{Sobolev.lean},
+\texttt{MemSobolev.lineDerivOp}, \texttt{MemSobolev.laplacian},
+\texttt{MemSobolev.mono}]{MathlibPinnedDisplay}
+By the order-zero multiplication lemma, $gT$ and every term in
+\[
+ g\Delta T+2\sum_{i\in I}(D_{b_i}g)(D_{b_i}T)+(\Delta g)T
+\]
+are represented by L$^2$ classes. The sum is finite, so its L$^2$ representability follows by
+closure under addition and scalar multiplication, including when $I$ is empty.
+The independently proved distributional product rule
+\texttt{ANALYSIS-TEMPERED-LEM-003} identifies this expression with $\Delta(gT)$.
+Its companion proves the identity on arbitrary tempered distributions by Schwartz test duality,
+so it applies without assuming classical smoothness of $T$.
+
+Both $gT$ and $\Delta(gT)$ are therefore L$^2$-representable. The converse
+\texttt{ANALYSIS-SOBOLEV-LEM-002}, proved from $J^2=I-(2\pi)^{-2}\Delta$ in the characterization
+companion, now gives $gT\in H^{2,2}$. This uses only already proved hypotheses, not the desired
+localization conclusion as an analytic input.
+\end{proof}
+
+\section{Compact cutoffs and the Physlib carrier}
+A smooth compactly supported complex function has a Schwartz realization by the adopted library
+construction, so it may be substituted for $g$ without a new cutoff carrier. The result itself
+does not require $g$ to equal one on any chosen set. It proves neither bounds uniform over a
+scaled cutoff family nor a characterization of a local H$^2$ space.
+
+For Physlib's adopted L$^2$ carrier, \texttt{QM-SOBOLEV-LEM-002} first unfolds the existing
+Sobolev-submodule membership. It identifies the distributional image of the actual
+L$^\infty$-by-L$^2$ product with $gT$ and applies the lemma just proved.
+The carrier and its Sobolev submodule remain the upstream ones.\footcite[
+\texttt{SobolevSubmodule.lean}, definition and membership lemma]{PhyslibPinnedDisplay}
+
+\appendix
+\section{Audit, promotion and remaining obligations}
+The exact checked declaration is
+\path{ProjectKoios.TemperedDistribution.memSobolev_two_smulLeftCLM_schwartz}, in the
+\path{ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/SobolevLaplacian.lean} module.
+All named new proofs report only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}; see \texttt{AUD-SRC-037} and \texttt{AUD-VAL-125--127}.
+This is a supporting lemma with a \texttt{LEM} ID, not a new principal physics theorem.
+
+The intended target is the Mathlib Sobolev API; the carrier binding targets Physlib. Promotion
+intent does not imply an upstream port or acceptance. AI assisted development and exposition;
+independent expert review and human contribution certification remain separate. No operator,
+local-energy inequality, fractional embedding, Carleman estimate or UCP theorem is supplied by
+this dossier.
+\printbibliography
+\end{document}

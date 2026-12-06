@@ -1,0 +1,419 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{needspace}
+\usepackage[backend=biber,style=authoryear,sorting=nyt]{biblatex}
+\addbibresource{proofs/CondensedMatter/condensed-matter.bib}
+\title{From a scalar Bloch symbol to band curvature\\\large Finite hopping, real projection and reciprocal coordinates}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Physical question and model}
+A one-dimensional, translation-invariant, one-orbital hopping model describes how an amplitude
+in one cell couples to amplitudes in displaced cells. A finite family of exact coefficients
+$c_m$ gives the algebraic convolution
+\[
+ (H\psi)(n)=\sum_m c_m\psi(n-m).
+\]
+For finitely supported $\psi$, positive-phase Fourier evaluation gives
+\[
+ \sum_n e^{2\pi i\kappa n}(H\psi)(n)
+ =\sum_m c_m\sum_n e^{2\pi i\kappa n}\psi(n-m)
+ =\left(\sum_m c_m e^{2\pi i\kappa m}\right)
+   \sum_j e^{2\pi i\kappa j}\psi(j).
+\]
+The second equality uses $j=n-m$ and finite sums; it fixes the sign, not merely a choice of
+notation. The scalar multiplier is the Bloch symbol. No new continuum Hamiltonian or
+$\ell^2$ operator realization is constructed here. The formal statement below starts with the
+already adopted Alpha symbol; its genuine finite-Hamiltonian consumer is the existing
+nearest-neighbour chain in the companion dossier.
+
+Curvature asks how this symbol changes under a small momentum displacement. In the KSD
+working monograph, the displayed equations labelled
+\texttt{eq:training-isolated-reduced-curvature} and
+\texttt{eq:training-isolated-physical-curvature} read, in its finite scalar notation,
+\[
+ E_R''(0)=-(2\pi)^2\sum_R R^2t_R,\qquad E_{kk}''=G^{-2}E_{\kappa\kappa}''.
+\]
+These are the source formulas being bound to the adopted model, not newly attributed
+published results.\footcite[chapter \texttt{isolated-band-fourier-reduction}, lines 581--599]{KSDCurvatureWorkingSource}
+A squared-displacement weight makes distant hopping coefficients particularly relevant to
+curvature. Below we derive the finite omitted-coefficient estimate needed to compare two
+restrictions of the same supplied model. It does not estimate unrepresented infinite tails or
+give a convergence rate from energy agreement.
+
+\section{Adopted carrier and exact definitions}
+Let $L=\mathbb Z^{\operatorname{Fin}(1)}$ and let
+$T:L\to_0\operatorname{Matrix}_{1\times1}(\mathbb C)$ be the existing finitely supported
+Alpha hopping carrier. Set $c_r=(T(r))_{00}$, $m_r=r(0)$ and $\omega_r=2\pi m_r$.
+The existing \texttt{entry} construction packages the scalar entries as a finitely supported
+function. Its support may omit a zero entry; this does not change any sum below.
+
+Alpha's existing reciprocal coordinate supplies
+$\chi_\kappa(r)=\exp(2\pi i\kappa m_r)$, and its
+\texttt{hoppingSymbol\_apply} gives the scalar entry of the existing symbol as the sum of
+$\chi_\kappa(r)c_r$.\footcite[\texttt{Crystal.brillouinPoint\_apply};
+\texttt{Bloch.hoppingSymbol\_apply}]{AlphaBlochPinned}
+Write the local constructions as
+\begin{align*}
+ B(\kappa)&=\operatorname{hoppingSymbol}(T,\chi_\kappa)_{00},\\
+ S(\kappa)&=\sum_r i\omega_r e^{i\omega_r\kappa}c_r,\\
+ C(\kappa)&=\sum_r-\omega_r^2e^{i\omega_r\kappa}c_r,\\
+ P_G(k)&=B(k/G).
+\end{align*}
+They are \texttt{scalarDispersion}, \texttt{scalarSlope}, \texttt{scalarCurvature} and
+\texttt{physicalScalarDispersion}. The coefficients may be complex; $B$ is not yet asserted
+real. Let $E(\kappa)=\operatorname{Re}B(\kappa)$ denote the distinct real projection.
+A physical reciprocal scale has $G\ne0$. Lean's total division also defines $G=0$, when
+$P_0(k)=B(0)$ is constant; the algebraic statements cover this case without giving it a
+physical interpretation.
+
+\section{Finite-symbol derivatives}
+\begin{lemma}[Scalar sum; \texttt{CM-BLOCH-SCALAR-LEM-001}]
+For every real $\kappa$,
+\[
+ B(\kappa)=\sum_r e^{i\omega_r\kappa}c_r.
+\]
+\end{lemma}
+\begin{proof}
+Apply the imported scalar-entry identity for the existing Alpha hopping symbol. Its character
+at displacement $r$ is the exponential of $2\pi i\sum_{j\in\operatorname{Fin}(1)}\kappa r(j)$.
+There is exactly one coordinate, so the sum is $\kappa r(0)$. The inclusion of the circle-valued
+character into $\mathbb C$ is the complex exponential of that real argument times $i$.
+Associativity of multiplication identifies it with $e^{i\omega_r\kappa}$.
+\end{proof}
+
+\begin{lemma}[Single phase; \texttt{CM-BLOCH-SCALAR-LEM-002}]
+As a function of a real variable,
+\[
+ \frac{\mathrm d}{\mathrm d\kappa}e^{i\omega_r\kappa}
+ =e^{i\omega_r\kappa}i\omega_r.
+\]
+\end{lemma}
+\begin{proof}
+The real-to-complex inclusion has derivative one. Multiplication by the fixed complex number
+$i\omega_r$ gives derivative $i\omega_r$. The chain rule for the complex exponential along a
+real argument gives $e^{i\omega_r\kappa}i\omega_r$. Commutativity identifies this with the
+factor order used in $S$. These are Mathlib's actual real/complex derivative rules, not an
+identification of floating-point arithmetic with a field.\footcite[real-to-complex chain rules;
+\texttt{HasDerivAt.cexp} and finite-sum differentiation]{MathlibDerivPinned}
+\end{proof}
+
+\begin{lemma}[First derivative; \texttt{CM-BLOCH-SCALAR-LEM-003}, \texttt{CM-BLOCH-SCALAR-LEM-005}]
+At every real $\kappa$, $B$ has derivative $S(\kappa)$, and its derivative function is $S$.
+\end{lemma}
+\begin{proof}
+Use the scalar-sum identity. Its index set is the fixed finite support of the scalar entry
+function, independent of $\kappa$. Each coefficient $c_r$ is constant. The preceding lemma
+therefore differentiates its summand to $e^{i\omega_r\kappa}i\omega_rc_r$.
+The derivative of a finite sum is the sum of these derivatives, which is $S(\kappa)$.
+Uniqueness of the derivative at each point gives equality of the derivative functions.
+There is no interchange of an infinite series and a limit.
+\end{proof}
+
+\begin{lemma}[Second derivative; \texttt{CM-BLOCH-SCALAR-LEM-004}, \texttt{CM-BLOCH-SCALAR-LEM-006}]
+At every real $\kappa$, $S$ has derivative $C(\kappa)$, so $B''(\kappa)=C(\kappa)$.
+\end{lemma}
+\begin{proof}
+Differentiate each summand of $S$. The fixed multiplier is $i\omega_rc_r$, while the phase
+derivative contributes a second $i\omega_r$. Consequently
+\[
+ (i\omega_r)e^{i\omega_r\kappa}(i\omega_r)c_r
+ =i^2\omega_r^2e^{i\omega_r\kappa}c_r
+ =-\omega_r^2e^{i\omega_r\kappa}c_r.
+\]
+Sum over the same finite support. This proves the derivative of $S$ is $C$; substitute the
+first-derivative function identity to obtain the second derivative of $B$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{theorem}[Zone-center curvature; \texttt{CM-BLOCH-SCALAR-THM-001}]
+For the adopted finite one-orbital symbol,
+\[
+ \boxed{B''(0)=-(2\pi)^2\sum_r m_r^2c_r.}
+\]
+\end{theorem}
+\begin{proof}
+The second-derivative lemma gives $B''(0)=C(0)$. Each phase at zero equals one. Thus
+\[
+ C(0)=\sum_r-(2\pi m_r)^2c_r
+     =-(2\pi)^2\sum_r m_r^2c_r.
+\]
+The last step factors a common scalar out of a finite sum. This proves the stated identity
+for complex coefficients as well as real ones. No reality or Hermiticity has been inferred.
+\end{proof}
+
+\section{Real projection is not exact reality}
+\begin{lemma}[Projected derivatives; \texttt{CM-BLOCH-SCALAR-LEM-007}, \texttt{CM-BLOCH-SCALAR-LEM-008}, \texttt{CM-BLOCH-SCALAR-LEM-009}]
+The function $E=\operatorname{Re}B$ has
+$E'(\kappa)=\operatorname{Re}S(\kappa)$ and
+$E''(\kappa)=\operatorname{Re}C(\kappa)$.
+\end{lemma}
+\begin{proof}
+Real projection is the existing bounded real-linear map $\mathbb C\to\mathbb R$.
+Composing it with the proved derivative of $B$ gives derivative
+$\operatorname{Re}S(\kappa)$, and uniqueness gives the first derivative as a function.
+Compose the same projection with the proved derivative of $S$ to differentiate that function
+again. The result is $\operatorname{Re}C(\kappa)$.
+\end{proof}
+
+\begin{lemma}[Projected zone center; \texttt{CM-BLOCH-SCALAR-LEM-010}]
+\[
+ E''(0)=-(2\pi)^2\sum_r m_r^2\operatorname{Re}c_r.
+\]
+\end{lemma}
+\begin{proof}
+Apply real projection to the zone-center theorem. The common factor and $m_r^2$ are real,
+so projection commutes with their multiplication. It also commutes with the finite sum.
+The projected-derivative lemma identifies the left side with $E''(0)$.
+\end{proof}
+
+\begin{lemma}[Exact reality; \texttt{CM-BLOCH-SCALAR-LEM-011}]
+If $T(r)^*=T(-r)$ for every displacement, then $\operatorname{Im}B(\kappa)=0$ for every real
+$\kappa$.
+\end{lemma}
+\begin{proof}
+The imported Alpha theorem \texttt{isHermitian\_hoppingSymbol} applies to exactly this
+opposite-displacement adjoint condition.\footcite[\texttt{Bloch.isHermitian\_hoppingSymbol}]{AlphaBlochPinned}
+Its $(0,0)$ entry satisfies $\overline{B(\kappa)}=B(\kappa)$. For a complex number, equality
+to its conjugate is equivalent to zero imaginary part. This is a supplied exact pairing
+hypothesis. A small computed imaginary residual is not that hypothesis.
+\end{proof}
+
+\section{Reciprocal-coordinate conversion}
+\begin{lemma}[First chain rule; \texttt{CM-BLOCH-SCALAR-LEM-012}, \texttt{CM-BLOCH-SCALAR-LEM-013}]
+\[
+ P_G'(k)=G^{-1}S(k/G).
+\]
+\end{lemma}
+\begin{proof}
+The real function $k\mapsto k/G$ has derivative $1/G$. Composing it with the already proved
+derivative of $B$ gives the displayed real scalar multiple of $S(k/G)$.
+Pointwise uniqueness gives equality of derivative functions. This algebraic argument also
+covers total division at zero, where the inner function and its derivative are zero.
+\end{proof}
+
+\begin{lemma}[Second chain rule; \texttt{CM-BLOCH-SCALAR-LEM-014}, \texttt{CM-BLOCH-SCALAR-LEM-015}]
+\[
+ P_G''(k)=G^{-2}C(k/G).
+\]
+\end{lemma}
+\begin{proof}
+Differentiate the first-derivative function. Its first scalar $G^{-1}$ is constant, and the
+inner argument contributes another $G^{-1}$ when differentiating $S(k/G)$. Its derivative is
+therefore $G^{-1}G^{-1}C(k/G)=G^{-2}C(k/G)$. The identity
+$(1/G)(1/G)=1/G^2$ holds also under Lean's zero-division convention. Thus the corresponding
+HasDerivAt assertion and the second-derivative equality follow without a hidden denominator
+hypothesis; only physical interpretation excludes $G=0$.
+\end{proof}
+
+\begin{lemma}[Projection and zone center; \texttt{CM-BLOCH-SCALAR-LEM-016}, \texttt{CM-BLOCH-SCALAR-LEM-017}]
+\begin{align*}
+ (\operatorname{Re}P_G)''(k)&=G^{-2}\operatorname{Re}C(k/G),\\
+ P_G''(0)&=G^{-2}\left[-(2\pi)^2\sum_r m_r^2c_r\right].
+\end{align*}
+\end{lemma}
+\begin{proof}
+For the first identity, real-linearity of projection identifies the derivative of
+$\operatorname{Re}P_G$ with the real part of $P_G'$, and its derivative with the real part of
+$P_G''$. Projection of the real scalar $G^{-2}$ gives the first formula. For the second,
+substitute $k=0$ in the second chain rule, use $0/G=0$, and apply the zone-center theorem.
+\end{proof}
+
+\section{Finite truncation on the adopted carrier}
+Fix finite sets $S\subseteq F\subset L$ and write $T_A=T\mathbf1_A$ for the existing
+\texttt{Finsupp.filter} construction, for $A=S,F$. Let $B_A$ be its scalar symbol. This
+compares restrictions of the \emph{same} supplied coefficients $c_r$, not two independently
+fitted models. Sets may contain positions with zero coefficient.
+
+\begin{lemma}[Restriction and omitted moment; \texttt{CM-BLOCH-SCALAR-LEM-018}, \texttt{CM-BLOCH-SCALAR-LEM-019}]
+\[
+ B_A''(0)=-(2\pi)^2\sum_{r\in A}m_r^2c_r,\qquad
+ B_F''(0)-B_S''(0)=-(2\pi)^2\sum_{r\in F\setminus S}m_r^2c_r.
+\]
+\end{lemma}
+\begin{proof}
+The scalar entry of $T_A$ is $c_r$ on $A$ and zero outside it. Its finite support is contained
+in $A$, so extending the zone-center sum to all of $A$ adds only zero terms. The proved
+zone-center identity therefore gives the first equality. Since $S\subseteq F$, the finite
+set $F$ is the disjoint union of $F\setminus S$ and $S$. Split its sum along this partition
+and subtract the $S$ sum; multiply by the common factor $-(2\pi)^2$. This proves the second
+equality. The containment is necessary: without it, subtraction also contains coefficients
+in $S\setminus F$ with the opposite sign.
+\end{proof}
+
+\begin{theorem}[Finite-model curvature truncation; \texttt{CM-BLOCH-SCALAR-THM-002}]
+\[
+ \boxed{\left|B_F''(0)-B_S''(0)\right|
+ \le (2\pi)^2\sum_{r\in F\setminus S}m_r^2|c_r|.}
+\]
+\end{theorem}
+\begin{proof}
+Use the omitted-moment identity and multiplicativity of the complex norm. The norm of the
+common factor is $(2\pi)^2$, and the triangle inequality for the finite omitted sum gives
+\begin{align*}
+ |B_F''(0)-B_S''(0)|
+ &= (2\pi)^2\left|\sum_{r\in F\setminus S}m_r^2c_r\right|\\
+ &\le (2\pi)^2\sum_{r\in F\setminus S}|m_r^2c_r|
+ = (2\pi)^2\sum_{r\in F\setminus S}m_r^2|c_r|.
+\end{align*}
+The last equality uses $m_r\in\mathbb R$ and $m_r^2\ge0$, so its complex norm is its real
+square. This proves the bound also for complex coefficients and empty omitted sets. No
+Hermitian pairing or division by curvature is used. This is a local finite corollary of the
+derivative formula, not a newly attributed published tail theorem.
+\end{proof}
+
+\begin{lemma}[Reported real curvature; \texttt{CM-BLOCH-SCALAR-LEM-020}]
+For $E_A=\operatorname{Re}B_A$,
+\[
+ |E_F''(0)-E_S''(0)|\le(2\pi)^2\sum_{r\in F\setminus S}m_r^2|c_r|.
+\]
+\end{lemma}
+\begin{proof}
+The proved projected-derivative identity gives $E_A''(0)=\operatorname{Re}B_A''(0)$.
+Real projection commutes with subtraction and satisfies $|\operatorname{Re}z|\le|z|$.
+Apply this inequality to $z=B_F''(0)-B_S''(0)$ and then apply the preceding theorem. Taking
+the real part does not require the complex symbol itself to be real.
+\end{proof}
+
+\section{Ordered KSD inventory and the actual range predicate}
+The inspected source stores one block per strictly increasing integer representative. Its
+interpolator uses the positive phase $\exp(2\pi i m k/G)$; the truncator retains the unchanged
+blocks at positions with $|m|\le R$, and preserves their order. The band-shape analyzer reports
+the real zone-center moment. These source contracts motivate the following exact model;
+they are not a proof of NumPy execution.\footcite[model lines 118--160;
+interpolator lines 279--315; truncator lines 451--499]{KSDHoppingWorkingSource}
+
+Let $I=\operatorname{Fin}(n)$, let $m:I\to\mathbb Z$ be injective, and let $a:I\to\mathbb C$
+be the supplied exact scalar blocks. Define $r_i\in L$ by $r_i(0)=m_i$. For positions $A\subseteq I$,
+\[
+ T[A]=\sum_{i\in A}\delta_{r_i}\,[a_i]_{1\times1},\qquad
+ J_R=\{i\in I:|m_i|\le R\},\quad R\in\mathbb N.
+\]
+These are \texttt{scalarHoppingFamily} and \texttt{retainedIndices}. They use the existing
+Alpha matrix/hopping carrier. Repeated labels would be summed by the construction;
+source uniqueness is needed to identify each coefficient separately.
+
+\begin{lemma}[Position and coefficient binding; \texttt{BG-KSD-SCALAR-LEM-001}, \texttt{BG-KSD-SCALAR-LEM-002}]
+The map $i\mapsto r_i$ is injective, and $(T[A](r_i))_{00}=a_i$ whenever $i\in A$.
+\end{lemma}
+\begin{proof}
+If $r_i=r_j$, evaluation at the unique coordinate gives $m_i=m_j$, so $i=j$ by injectivity
+of $m$. Evaluate the finite singleton sum defining $T[A]$ at $r_i$. Its $i$th term is
+$[a_i]_{1\times1}$. Every other term vanishes because its displacement differs from $r_i$.
+Taking the sole matrix entry gives $a_i$.
+\end{proof}
+
+\begin{lemma}[Selection is the actual Alpha mask; \texttt{BG-KSD-SCALAR-LEM-003}, \texttt{BG-KSD-SCALAR-LEM-004}]
+If $T[I]$ is the full inventory and $r(A)=\{r_i:i\in A\}$, then
+\[
+ T[I]\mathbf1_{r(A)}=T[A],\qquad
+ B_{T[A]}''(0)=-(2\pi)^2\sum_{i\in A}m_i^2a_i.
+\]
+\end{lemma}
+\begin{proof}
+Filtering is additive, so it may be applied to each singleton of $T[I]$. The singleton at
+$r_i$ survives if and only if $r_i\in r(A)$. By injectivity this is equivalent to $i\in A$;
+otherwise that whole term is zero. Summing the surviving terms gives exactly $T[A]$.
+Apply the already proved restricted-family derivative formula and reindex its finite sum
+along the injective map $i\mapsto r_i$. The preceding coefficient identity identifies its
+entry as $a_i$, and its coordinate is $m_i$, proving the displayed indexed formula.
+\end{proof}
+
+\begin{lemma}[Nested positional selections; \texttt{BG-KSD-SCALAR-LEM-005}]
+For $A'\subseteq A\subseteq I$,
+\[
+ |B_{T[A]}''(0)-B_{T[A']}''(0)|
+ \le(2\pi)^2\sum_{i\in A\setminus A'}m_i^2|a_i|.
+\]
+\end{lemma}
+\begin{proof}
+Apply the adopted finite-tail theorem to $T[I]$ with the two displacement masks $r(A')\subseteq r(A)$.
+Their filtered families equal $T[A']$ and $T[A]$ by the previous lemma. Injectivity gives
+$r(A)\setminus r(A')=r(A\setminus A')$, so reindex the omitted sum using $i\mapsto r_i$.
+The coefficient at $r_i$ is $a_i$ and its coordinate is $m_i$. These substitutions give
+exactly the displayed bound; no coefficient is altered by selection.
+\end{proof}
+
+\begin{theorem}[KSD finite-range curvature error; \texttt{BG-KSD-SCALAR-THM-001}]
+Suppose $m$ is strictly increasing, as required by the source. Then
+\[
+ |B_{T[I]}''(0)-B_{T[J_R]}''(0)|
+ \le (2\pi)^2\sum_{\substack{i\in I\\R<|m_i|}}m_i^2|a_i|.
+\]
+\end{theorem}
+\begin{proof}
+A strictly increasing integer inventory is injective. Apply the nested positional bound
+with $A=I$ and $A'=J_R$. By the definition of $J_R$, its complement in $I$ consists exactly
+of positions satisfying $\neg(|m_i|\le R)$, equivalently $R<|m_i|$. This rewrites its right
+side as claimed. The statement compares source truncation, not an independent refit.
+\end{proof}
+
+\begin{lemma}[Real range diagnostic; \texttt{BG-KSD-SCALAR-LEM-006}]
+The same bound holds after replacing both symbols by their real projections.
+\end{lemma}
+\begin{proof}
+Their real second derivatives are the real parts of the complex second derivatives. Bound
+the absolute real part of their difference by its complex norm, then apply the range theorem.
+No statement about exact conjugate pairing has entered the proof.
+\end{proof}
+
+\begin{lemma}[Inspected range-one labels; \texttt{BG-KSD-SCALAR-LEM-007}, \texttt{BG-KSD-SCALAR-LEM-008}, \texttt{BG-KSD-SCALAR-LEM-009}]
+For the inspected M1 inventory $I=\operatorname{Fin}(64)$ and $m_i=i-32$,
+\[
+ J_1=\{31,32,33\},\qquad
+ (\operatorname{Re}B_{T[J_1]})''(0)=-(2\pi)^2
+       (\operatorname{Re}a_{31}+\operatorname{Re}a_{33}).
+\]
+\end{lemma}
+\begin{proof}
+If $i<j$, then $i-32<j-32$, so this inventory is strictly increasing. Its range-one condition
+is $|i-32|\le1$, equivalent to $31\le i\le33$. Within $0\le i<64$, precisely the three
+positions $31,32,33$ satisfy it. Their literal integer representatives are $-1,0,1$.
+In the indexed second-derivative formula their squares are $1,0,1$, respectively. The
+middle term therefore vanishes. Project the remaining two terms to their real parts to obtain
+the asserted formula. Coefficients remain arbitrary exact parameters: this calculation does
+not authenticate their stored numerical values or the original runtime output.
+\end{proof}
+
+\section{Interpretation and remaining boundaries}
+This is a scalar one-orbital Bloch result, not the derivative of an eigenvalue of an arbitrary
+multiorbital matrix. The nearest-neighbour companion supplies the existing physical-chain
+consumer and its actual quantized eigenstates. Neither dossier identifies a rounded complex
+coefficient list with an exactly real Hamiltonian. The new bound concerns omitted coefficients
+\emph{inside the supplied finite comparison model}; coefficients beyond that model, infinite-sum
+differentiability and physical convergence remain unbounded. The source's unweighted omitted
+block $\ell^2$ diagnostic is not this squared-displacement $\ell^1$ budget. No interpolation or
+subspace accuracy, runtime byte/Float refinement, scientific certificate or material mass is
+established. Different integer lifts can agree on a finite sampling grid and yield different
+off-grid curvature; the fixed displacement labels remain part of the proposition. Empty
+selections are mathematically covered, but actual Python objects additionally require their
+nonempty input/output contracts. Units, stored $\pi$, integer-to-float conversion and reduction
+rounding are separate from this exact parameterized model.
+
+\appendix
+\section{Lean realization and evidence scope}
+The owning module is
+\texttt{ProjectKoios/CondensedMatter/Bloch/ScalarDispersion.lean}, intended for the corresponding
+Alpha semantic space rather than a new generic physics carrier. It now has four named
+constructions, twenty supporting lemmas and two principal theorems. The Koios-only source
+binding is \texttt{ProjectKoios/BandGauge/Bloch/ScalarHopping.lean}, with three constructions,
+nine supporting lemmas and the range-error theorem. All supporting IDs retain LEM presentation.
+Both source-defined Mermaid schematics show conceptual proof dependencies; they do not replace
+the complete arguments here. The existing companion is extended instead of creating a separate
+dossier for the triangle inequality or each specialized corollary.
+
+Only the selected pinned source/APIs and exact assumptions are used. All named proved
+constants depend on Lean's ordinary standard axioms, not a custom scientific assumption or
+native-evaluation oracle. The bounded controls include Fourier-sign/factor rejection,
+nonreal coefficients, real projection, empty support, reciprocal scaling and finite-grid
+representative aliasing. Compilation/agent review is not independent expert review, human
+acceptance or scientific validation. AI assisted the source reconciliation, statements,
+proof development, tests and exposition. Detailed identities and validation belong in the
+source/trust audits, not in place of the mathematical argument.
+
+\printbibliography
+\end{document}
