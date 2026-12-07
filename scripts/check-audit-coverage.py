@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import re
+import runpy
 import sys
 from collections import Counter
 from pathlib import Path
@@ -18,18 +19,20 @@ MANIFEST_ROW = re.compile(
 )
 AXIOM_REPORT = re.compile(r"^#print axioms (?P<name>\S+)\s*$")
 
-manifest_lines = MANIFEST_PATH.read_text(encoding="utf-8").splitlines()
+reader = Path(__file__).resolve().parents[1] / "src/python/projectkoios/formal/lean/manifest.py"
+manifest_sources = runpy.run_path(str(reader))["read_manifest_sources"](MANIFEST_PATH)
 proved_rows: list[tuple[str, str]] = []
-malformed_proved_rows: list[tuple[int, str]] = []
+malformed_proved_rows: list[tuple[str, str]] = []
 
-for line_number, line in enumerate(manifest_lines, start=1):
-    if "| proved; no admissions |" not in line:
-        continue
-    match = MANIFEST_ROW.match(line)
-    if match is None:
-        malformed_proved_rows.append((line_number, line))
-        continue
-    proved_rows.append((match.group("id"), match.group("name")))
+for manifest_path, text in manifest_sources.items():
+    for line_number, line in enumerate(text.splitlines(), start=1):
+        if "| proved; no admissions |" not in line:
+            continue
+        match = MANIFEST_ROW.match(line)
+        if match is None:
+            malformed_proved_rows.append((f"{manifest_path}:{line_number}", line))
+            continue
+        proved_rows.append((match.group("id"), match.group("name")))
 
 report_names = [
     match.group("name")
@@ -44,7 +47,7 @@ report_name_counts = Counter(report_names)
 errors: list[str] = []
 if malformed_proved_rows:
     errors.append("malformed proved manifest rows:")
-    errors.extend(f"  {line_number}: {line}" for line_number, line in malformed_proved_rows)
+    errors.extend(f"  {location}: {line}" for location, line in malformed_proved_rows)
 
 for label, counts in (
     ("proved manifest IDs", manifest_id_counts),

@@ -13,6 +13,7 @@ current-tree validation and do not establish scientific validity or publication 
 | [`AUD-HIST-003`](#aud-hist-003) | Two-band projection-support counterexample, 2026-10-20 |
 | [`AUD-HIST-004`](#aud-hist-004) | Finite product gauge--locality separation, 2026-11-01 |
 | [`AUD-HIST-005`](#aud-hist-005) | Hermitian Hoffman--Wielandt and RMS compression, 2026-11-04 |
+| [`AUD-HIST-006`](#aud-hist-006) | Isolated SMV 2001 / Löwdin 1950 development, 2026-12-07 |
 
 <a id="aud-hist-001"></a>
 
@@ -93,3 +94,24 @@ on `main` at immutable commit `9192f3b123613a5d21ae899a1e8b5364a4fca65a`, tree
 - All ten new named reports use only `propext`, `Classical.choice`, and `Quot.sound`.
 - Fresh-context read-only review found no blocking mathematical, normalization, norm-instance, audit, manifest, or documentation issue after correction of the pre-integration board status.
 - The exact results prove an unnormalized ordered-eigenvalue square-sum bound, its nonzero-dimension RMS normalization, and exact-frame compression transfer. They do not authenticate external matrices, frames, eigensolver ordering or degeneracy handling, runtime norm evaluation, scientific applicability, or numerical evidence.
+
+<a id="aud-hist-006"></a>
+
+## `AUD-HIST-006` — Isolated SMV 2001 / Löwdin 1950 development, 2026-12-07
+
+The author developed nine modules on `work/smv2001-spillage`, worktree `/Users/eugene/repos/projectkoios-formal-smv-spillage`, based on `4bb808e9c7de5cc973d7ed0ebdf84c52c46de06a`, without integrating the concurrent dirty-main Higham work. The source checkout was frozen at 2026-12-07T14:39:05Z. The handoff in `/private/tmp/projectkoios-smv-lowdin-frozen.jIvJYb/` identifies 38 source/document/test/dossier files by SHA-256, sixty declaration rows, 36 named reports, nine imports, five control commands and ten companion paths. It is an uncommitted author snapshot, not an immutable branch-tip commit or current-main validation.
+
+The author's bounded compilation, controls, named reports, lint/import/style, source checks and dossier/diagram checks were reported in the following private milestone receipts. They remain historical author evidence, not independent expert review or substitutes for the integrated replay.
+
+| Milestone | Author receipt |
+| --- | --- |
+| Source-order definitions and finite equation (8) rewrite | `/private/tmp/projectkoios-smv-definitions.7kV6h4/summary.md`; `/private/tmp/projectkoios-smv-eq8.qn0kQ9/summary.md` |
+| Projector trace and gauge invariance | `/private/tmp/projectkoios-smv-spillage.Se7EDh/`; `/private/tmp/projectkoios-smv-gauge-invariance.O2NuMe/summary.md` |
+| Local nonnegativity and zero characterization | `/private/tmp/projectkoios-smv-nonnegativity.zYVgYR/summary.md`; `/private/tmp/projectkoios-smv-zero-projector.Wgmvyb/summary.md` |
+| Global nonnegative weighted sum | `/private/tmp/projectkoios-smv-global-nonneg.ZWRiLQ/summary.md` |
+| Finite common-window spectral minimum | `/private/tmp/projectkoios-smv-disentanglement-final.2CiXm4/summary.md`, superseding the earlier development receipt |
+| Löwdin and projected-trial initialization | `/private/tmp/projectkoios-lowdin1950-final.sBzWAW/summary.md`; `/private/tmp/projectkoios-smv-initialization-final.6em1I1/summary.md` |
+
+The integrated source review corrects the spectral theorem's relation to [SouzaMarzariVanderbilt2001, Eqn. (17)] and [SouzaMarzariVanderbilt2001, Eqn. (18)] to **adapts: common-window specialization**. The varying-current-window compression and containment required by [SouzaMarzariVanderbilt2001, Eqn. (21)] are unproved. The peer's `source-fidelity-review-supplement.md` supersedes its earlier broader classification. Löwdin equation (15) supplies the forward construction; reconstruction is recorded as reader-derived, not as a second printed equation (15). Erroneous future completion dates were corrected to 2026-12-07. These corrections do not change supplied propositions or bodies.
+
+Author reports used Lean 4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and the same immutable dependency identity as the integrated checkout. The coordinator verified the frozen file hashes and independently replayed affected validation after integration and the operator-selected citekey correction; see [`AUD-VAL-190`](trusted-base-audit.md#aud-val-190), [`AUD-SRC-063`](source-literature.md#aud-src-063) and [`AUD-SRC-064`](source-literature.md#aud-src-064). No whole-compendium render, full build of the integrated tree, human/source-owner acceptance, runtime scientific certificate, publication or protected Git action follows from these historical receipts.

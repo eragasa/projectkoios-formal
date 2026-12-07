@@ -619,3 +619,34 @@ proofs/CondensedMatter/CM-TB-DISP-THM-001-chain-curvature.tex
 
 # Module: ProjectKoios/OperatorReduction/FrameRepresentation.lean
 proofs/OperatorReduction/OPRED-REPR-LEM-005-state-coordinate-compression.tex
+
+# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.lean
+proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-POLAR-THM-001-rectangular-polar-decomposition.tex
+
+# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.lean
+proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROCRUSTES-THM-001-unitary-procrustes-endpoints.tex
+
+# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.lean
+proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-001-frame-spillage.tex
+proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-002-frame-spillage-nonnegative.tex
+proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-003-frame-spillage-zero-iff-projector-equality.tex
+
+# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/KyFan.lean
+proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-SPECTRAL-THM-001-ky-fan-maximum.tex
+proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-SPECTRAL-THM-002-outer-range-ky-fan.tex
+
+# Domain: Papers
+# Module: ProjectKoios/Papers/Lowdin1950/SymmetricOrthonormalization.lean
+proofs/Papers/Lowdin1950/LOWDIN1950-ORTHONORMALIZATION-LEM-003-symmetric-orthonormalization.tex
+
+# Module: ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Spillage.lean
+proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-SPREAD-LEM-001-weighted-neighbor-spillage.tex
+proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-SPREAD-LEM-002-finite-spread-gauge-invariance.tex
+proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-SPREAD-LEM-003-finite-spread-nonnegative.tex
+
+# Module: ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Disentanglement.lean
+proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-DISENTANGLE-THM-001-leading-eigenspace-minimization.tex
+
+# Module: ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Initialization.lean
+proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-INITIALIZATION-LEM-004-lowdin-initial-frame.tex
+proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-OUTERWINDOW-THM-001-constrained-spillage.tex

@@ -1,0 +1,162 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+% Formal proof completed: 2026-12-07
+\documentclass[11pt]{article}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Matrix/projector-distance-sources.bib}
+\input{proofs/dossier-preamble.tex}
+
+\title{Proof dossier for \texttt{SMV2001-DISENTANGLE-THM-001}\\Leading eigenspace minimizes frozen-neighbor spillage}
+\author{Eugene Joseph M. Ragasa}
+\date{Formal proof completed: 2026-12-07}
+
+\begin{document}
+\maketitle
+
+\section{Declaration}
+
+\begin{description}
+\item[Stable ID] \texttt{SMV2001-DISENTANGLE-THM-001}
+\item[Lean name] \texttt{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.\allowbreak leadingFrozenNeighborFrame\_minimizes\_weighted\_spillage}
+\item[Kind] Principal source-shaped theorem.
+\item[Source file] \texttt{ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Disentanglement.lean}
+\item[Status] Proved without admissions.
+\end{description}
+
+\section{Source claim and classification}
+
+Souza, Marzari and Vanderbilt define the local contribution $\omega_I^{(i)}(k)$,\footcite[Eqn.~(12), printed/PDF p.~4]{SouzaMarzariVanderbilt2001} derive a stationary eigenproblem,\footcite[Eqn.~(16), printed/PDF p.~5]{SouzaMarzariVanderbilt2001}\footcite[Eqn.~(17), printed/PDF p.~5]{SouzaMarzariVanderbilt2001} and select the leading eigenvalues for its minimum value.\footcite[Eqn.~(18), printed/PDF p.~5]{SouzaMarzariVanderbilt2001} The Lean theorem \emph{adapts} that argument to a common-window specialization. It does not yet prove the source's varying-current-window problem. The direct comparison uses the separately proved finite matrix Ky Fan theorem, not the printed Lagrange-multiplier route.
+
+The theorem concerns one local block with neighboring projectors frozen. The paper's subsequent simultaneous iteration, self-consistency, mixing and numerical diagonalization are not conclusions of this declaration.
+
+\section{Exact formal statement}
+
+\begin{theorem}[Common-window frozen-neighbor minimum]
+Let $B$ be a finite displacement inventory, let $w_b\geq0$, let $D$ be the entire supplied common candidate-space dimension, and let $N\leq D$. At a fixed momentum label $k$, suppose each frozen neighboring frame
+\[
+  F_{\mathrm{previous}}(k+b)\in\mathbb C^{D\times N}
+\]
+has orthonormal columns. Define
+\[
+  K(k)=\sum_{b\in B}w_bF_{\mathrm{previous}}(k+b)F_{\mathrm{previous}}(k+b)^\dagger.
+\]
+Let $F_*$ be the $D\times N$ frame formed from the $N$ largest-eigenvalue eigenvectors of $K(k)$. For every candidate $F\in\mathbb C^{D\times N}$ with $F^\dagger F=I_N$, the theorem proves
+\[
+  \sum_{b\in B}w_b\left(N-\left\|F_*^\dagger F_{\mathrm{previous}}(k+b)\right\|_F^2\right)
+  \leq
+  \sum_{b\in B}w_b\left(N-\left\|F^\dagger F_{\mathrm{previous}}(k+b)\right\|_F^2\right).
+\]
+The Lean definition expands the squared Frobenius terms as finite sums of squared entry norms. The companion lemma \texttt{SMV2001-DISENTANGLE-LEM-007} proves the equation~(18) value
+\[
+  N\sum_{b\in B}w_b-\sum_{m=0}^{N-1}\lambda_m(K(k)).
+\]
+\end{theorem}
+
+\section{Prerequisites}
+
+\begin{itemize}
+\item \texttt{MATH-MATRIX-PROJECTOR-LEM-001}, the equal-rank frame-spillage projector/complement identity.
+\item \texttt{MATH-MATRIX-SPECTRAL-THM-001}, the finite matrix Ky Fan maximum principle.
+\item \texttt{MATH-MATRIX-SPECTRAL-LEM-001} and \texttt{LEM-002}, giving orthonormality and exact compressed-trace value of the leading eigenframe.
+\item Standard finite-sum, conjugate-transpose, trace and positive-semidefinite matrix facts from the pinned Mathlib revision.
+\end{itemize}
+
+\section{Complete proof}
+
+\begin{proof}
+For each frozen neighbor, write
+\[
+  P_b=F_{\mathrm{previous}}(k+b)F_{\mathrm{previous}}(k+b)^\dagger.
+\]
+Every $P_b$ is Hermitian because $(GG^\dagger)^\dagger=GG^\dagger$. Since each $w_b$ is real, $w_bP_b$ is Hermitian, and therefore the finite sum $K(k)=\sum_bw_bP_b$ is Hermitian. Under $w_b\geq0$, each $P_b=GG^\dagger$ is positive semidefinite and nonnegative scalar multiplication and finite summation show that $K(k)$ is positive semidefinite. Positivity records the source regime, although the optimization comparison below requires only Hermiticity.
+
+Let $F$ be an orthonormal candidate. Expand the local constant-minus-trace objective:
+\[
+  \omega_k(F)=N\sum_bw_b-\operatorname{Re}\operatorname{tr}(F^\dagger K(k)F).
+\]
+Linearity of multiplication and trace gives
+\[
+  \operatorname{Re}\operatorname{tr}(F^\dagger K(k)F)
+  =\sum_bw_b\operatorname{Re}\operatorname{tr}(FF^\dagger P_b).
+\]
+For each $b$, the frame-spillage identity and exact orthonormality of $F$ and the neighbor give
+\[
+  N-\operatorname{Re}\operatorname{tr}(FF^\dagger P_b)
+  =N-\sum_{m,n}|(F^\dagger F_{\mathrm{previous}}(k+b))_{mn}|^2.
+\]
+Multiplying by $w_b$ and summing proves
+\[
+  \omega_k(F)=\sum_bw_b\,\operatorname{frameSpillage}
+  \bigl(F,F_{\mathrm{previous}}(k+b)\bigr).
+\]
+This is \texttt{SMV2001-DISENTANGLE-LEM-003}, the exact equation~(12) identity.
+
+Because $K(k)$ is Hermitian and $N\leq D$, the reusable Ky Fan theorem constructs an orthonormal leading eigenframe $F_*$ and proves
+\[
+  \operatorname{Re}\operatorname{tr}(F^\dagger K(k)F)
+  \leq
+  \operatorname{Re}\operatorname{tr}(F_*^\dagger K(k)F_*).
+\]
+Subtract both sides from the common constant $N\sum_bw_b$. Reversal under subtraction gives
+\[
+  \omega_k(F_*)\leq\omega_k(F).
+\]
+Replace both objective values by their weighted-spillage forms from the preceding identity. This is exactly the declared inequality.
+
+Finally, the leading-eigenframe score lemma gives
+\[
+  \operatorname{Re}\operatorname{tr}(F_*^\dagger K(k)F_*)
+  =\sum_{m=0}^{N-1}\lambda_m(K(k)).
+\]
+Substitution in the definition of $\omega_k$ and another application of the weighted-spillage identity prove the companion value adapted from the source.\footcite[Eqn.~(18)]{SouzaMarzariVanderbilt2001}
+\end{proof}
+
+\section{Degeneracy and minimizer scope}
+
+If the $N$th and $(N+1)$st eigenvalues are tied, Mathlib's chosen orthonormal eigenbasis still supplies a leading frame and the proof remains valid. The theorem does not assert that this frame is unique, does not characterize every minimizing subspace, and does not claim continuity of a selected eigenbasis as $k$ or the frozen neighbors vary.
+
+\section{Assumptions and boundaries}
+
+\begin{itemize}
+\item The finite common candidate space has dimension $D$, and $N\leq D$. All neighbor frames are assumed orthonormal inside that entire space. This is stronger than merely expressing physical neighbors in some ambient coordinates: the source constrains the current frame to its own outer window. Its compressed problem\footcite[Eqn.~(21)]{SouzaMarzariVanderbilt2001} requires an outer frame $B_k$, the operator $B_k^\dagger(\sum_bw_bP_{k+b})B_k$, a leading coefficient frame $C$, and output $B_kC$. That bridge is not proved. Separately compressing the neighbor frames does not generally preserve their orthonormality.
+\item The frozen neighboring frames and candidate are exactly orthonormal. Approximate numerical frames and tolerance-based ranks are outside the proposition.
+\item The Lean statement remains total for zero retained rank and an empty displacement inventory. Source-facing applications must separately establish any intended positive band count and nonempty neighbor stencil.
+\item The source-shaped theorem assumes $w_b\geq0$ for the supplied inventory. The formalization does not authenticate a source or runtime stencil. A supporting constant-minus-trace lemma works for signed weights because the operator remains Hermitian; this does not replace the source-shaped statement.
+\item Only one momentum block is optimized while all neighboring projectors are frozen. No simultaneous global minimum, self-consistency, convergence rate or mixing stability is proved.
+\item Equations~(19)--(21), the numerical basis, eigensolver, energy-window construction, inner-window constraints and physical orbital character are not formalized here.
+\item The theorem does not prove equation~(6), continuum smoothness, Wannier localization, topology, interpolation accuracy or scientific adequacy.
+\end{itemize}
+
+\section{Audit and validation}
+
+The two reusable Ky Fan modules, the paper adapter and the exact control file compile at the pinned toolchain. Namespace lint and minimal-import checks pass, and all named declarations are admission-free. The principal theorem's axiom report is
+\[
+  [\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}].
+\]
+The control model uses a two-dimensional ambient space, one retained vector, one neighbor projector and unit weight. It evaluates the aligned candidate's local spillage to $0$, the orthogonal candidate's to $1$, and derives that the abstract leading eigenframe has exact local spillage $0$ without numerically evaluating its noncomputable eigenbasis. The authoritative source-mirrored manifest and Audit root are integrated; AUD-VAL-190 records fresh affected-tree replay and the common-window classification correction. Independent expert review and human source/scientific acceptance are not claimed.
+
+\section{Evidence and relation table}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.60\linewidth}}
+\toprule
+Item & Classification \\
+\midrule
+SMV Eqns. (12), (16)--(18) & common-window adaptation; varying-window bridge unproved \\
+Lagrange-multiplier stationarity derivation & source proof route; not replayed in Lean \\
+Ky Fan global comparison & independently checked reusable proof route \\
+Leading-eigenvalue minimum value & exact formal companion identity \\
+Two-dimensional controls & exact regression evidence, not source numerical evidence \\
+Coupled iteration and mixing & outside theorem scope \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{AI assistance disclosure}
+
+AI assistance was used to inspect the source note and pinned APIs, develop and test the Lean proof, and draft this dossier. The Lean kernel checks the declarations. Source interpretation, proof-route classification, assumptions, scientific boundaries, validation review and any eventual integration remain human-review obligations.
+
+\printbibliography
+
+\end{document}

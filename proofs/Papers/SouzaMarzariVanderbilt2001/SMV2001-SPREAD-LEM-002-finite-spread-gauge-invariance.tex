@@ -1,0 +1,303 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+% Formal proof completed: 2026-12-07
+\documentclass[11pt]{article}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Matrix/projector-distance-sources.bib}
+\input{proofs/dossier-preamble.tex}
+
+\newcommand{\LocalID}{\texttt{SMV2001-SPILLAGE-LEM-002}}
+\newcommand{\GlobalID}{\texttt{SMV2001-SPREAD-LEM-002}}
+\newcommand{\LocalDeclaration}{\nolinkurl{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.neighborSpillage_compositeGaugeAction}}
+\newcommand{\GlobalDeclaration}{\nolinkurl{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.finiteGaugeInvariantSpread_compositeGaugeAction}}
+
+\title{Pointwise-Unitary Gauge Invariance of the Finite Spillage Functional\\\large \GlobalID}
+\author{Eugene Joseph M. Ragasa}
+\date{Formal proof completed: 2026-12-07}
+
+\begin{document}
+\maketitle
+
+\section{Scientific question}
+
+The first stage of the Souza--Marzari--Vanderbilt construction optimizes a family of retained
+subspaces, whereas the second stage changes bases inside already selected subspaces. The source
+states that $\Omega_{\mathrm I}$ is gauge invariant because it is an intrinsic property of the
+manifold of states.\footcite[Section III.A, p.~3; Eqn.~(3)]{SouzaMarzariVanderbilt2001}\footcite[Eqn.~(8)]{SouzaMarzariVanderbilt2001}\footcite[Eqn.~(9)]{SouzaMarzariVanderbilt2001}
+A formal version must therefore distinguish a unitary change of frame coordinates from a change of
+the represented projector and prove that every local and global spillage term is unchanged.
+
+\section{Model and assumptions}
+
+Let $K$ be a finite momentum type with a supplied addition, $A$ a finite ambient label type, and $R$
+a finite retained label type. A frame field and pointwise gauge are
+\[
+  F:K\to\mathbb C^{A\times R},
+  \qquad
+  U:K\to\mathrm U(R).
+\]
+The transformed frame is the source-oriented right action
+\[
+  F^U(k)=F(k)U(k).
+\]
+Assume exact orthonormality at every momentum,
+\[
+  F(k)^*F(k)=I_R.
+\]
+For a displacement $b$, define the overlap, projector and local spillage by
+\[
+  M^{(k,b)}=F(k)^*F(k+b),
+  \qquad
+  P_k=F(k)F(k)^*,
+\]
+\[
+  T_{k,b}=|R|-\sum_{m,n\in R}|M^{(k,b)}_{mn}|^2.
+\]
+For a finite displacement inventory $B\subseteq K$ and weights $w:K\to\mathbb R$, define
+\[
+  \Omega_{\mathrm I}^{\mathrm{fin}}(F)
+  =|K|^{-1}\sum_{k\in K}\sum_{b\in B}w(b)T_{k,b}(F).
+\]
+No continuity, periodic sewing, mesh nonemptiness, weight sign or numerical authentication is
+assumed for the exact finite identity.
+
+\section{Source relation}
+
+The source's equation (3) gives the right-unitary frame action. Equation (7) gives the finite
+functional, equation (8) rewrites it as a weighted spillage sum, and equation (9) identifies each
+local spillage with
+\[
+  T_{k,b}=\operatorname{tr}\bigl(P_k(I-P_{k+b})\bigr).
+\]
+The paper states the global gauge invariance and describes $\Omega_{\mathrm I}$ as an intrinsic
+property of the selected manifold, but it does not print the finite projector-rewrite proof below.
+The Lean result is therefore a source-faithful reader expansion rather than a transcription of a
+separately numbered theorem.
+
+\begin{lemma}[Local endpoint-gauge invariance]
+Under the endpoint orthonormality assumptions,
+\[
+  T_{k,b}(F^U)=T_{k,b}(F).
+\]
+This is \LocalID.
+\end{lemma}
+
+\begin{lemma}[Finite spread gauge invariance]
+If every $F(k)$ has orthonormal columns, then
+\[
+  \Omega_{\mathrm I}^{\mathrm{fin}}(F^U)
+  =\Omega_{\mathrm I}^{\mathrm{fin}}(F).
+\]
+This is \GlobalID.
+\end{lemma}
+
+\section{Proof schematic}
+
+\begin{center}
+\begin{tabular}{c}
+$F^U(k)=F(k)U(k)$ and $U(k)U(k)^*=I$ \\
+$\Downarrow$ \\
+$P(F^U(k))=F(k)U(k)U(k)^*F(k)^*=P(F(k))$ \\
+$\Downarrow$ \\
+equation (9): $T_{k,b}(F^U)=T_{k,b}(F)$ \\
+$\Downarrow$ \\
+equation (8): every weighted summand is unchanged \\
+$\Downarrow$ \\
+$\Omega_{\mathrm I}^{\mathrm{fin}}(F^U)=\Omega_{\mathrm I}^{\mathrm{fin}}(F)$
+\end{tabular}
+\end{center}
+
+\section{Complete mathematical argument}
+
+\begin{proof}[Proof of local invariance]
+Fix $k,b\in K$. Write $L=F(k)$, $R_+=F(k+b)$, $U_0=U(k)$ and $U_+=U(k+b)$. Since $U_0$ and
+$U_+$ are unitary,
+\[
+  U_0U_0^*=I,
+  \qquad
+  U_+U_+^*=I.
+\]
+Consequently the ambient projector represented by each transformed endpoint frame is unchanged:
+\[
+\begin{aligned}
+  P(LU_0)
+  &=(LU_0)(LU_0)^* \\
+  &=LU_0U_0^*L^* \\
+  &=LL^*=P(L),
+\end{aligned}
+\]
+and similarly $P(R_+U_+)=P(R_+)$. The transformed frames remain orthonormal because
+\[
+  (LU_0)^*(LU_0)=U_0^*(L^*L)U_0=U_0^*U_0=I,
+\]
+with the same calculation at $k+b$.
+
+Apply the equation (9) projector identity first to the transformed endpoints and then to the
+original endpoints:
+\[
+\begin{aligned}
+  T_{k,b}(F^U)
+  &=\operatorname{Re}\operatorname{tr}
+    \bigl(P(F^U(k))(I-P(F^U(k+b)))\bigr) \\
+  &=\operatorname{Re}\operatorname{tr}
+    \bigl(P(F(k))(I-P(F(k+b)))\bigr) \\
+  &=T_{k,b}(F).
+\end{aligned}
+\]
+The two endpoint gauges are independent; no relation between $U_0$ and $U_+$ was used.
+\end{proof}
+
+\begin{proof}[Proof of global invariance]
+Equation (8) gives
+\[
+  \Omega_{\mathrm I}^{\mathrm{fin}}(F^U)
+  =|K|^{-1}\sum_{k\in K}\sum_{b\in B}w(b)T_{k,b}(F^U).
+\]
+The local lemma gives $T_{k,b}(F^U)=T_{k,b}(F)$ for every momentum and supplied displacement.
+Substituting this equality term by term in the two finite sums yields
+\[
+  \Omega_{\mathrm I}^{\mathrm{fin}}(F^U)
+  =|K|^{-1}\sum_{k\in K}\sum_{b\in B}w(b)T_{k,b}(F)
+  =\Omega_{\mathrm I}^{\mathrm{fin}}(F),
+\]
+where the last equality is equation (8) in the reverse direction. No positivity of the weights or
+nonemptiness of $K$ is required for this algebraic equality.
+\end{proof}
+
+\section{Interpretation}
+
+The result separates basis choice from subspace selection. A pointwise unitary can rotate the
+columns of each frame and change the neighboring overlap matrix, but it cannot change the endpoint
+projectors or the local projector mismatch. It therefore cannot perform the source's first-stage
+disentanglement optimization, whose purpose is to change the selected subspaces themselves.
+
+The proof intentionally retains exact orthonormal-frame hypotheses, matching the source's Bloch-like
+frames and the established equation (9) adapter. The overlap-entry expression is algebraically
+unitarily invariant under weaker raw-matrix assumptions, but no strengthened source theorem is
+claimed here.
+
+\clearpage
+\appendix
+\section{Identity and ownership}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Local statement ID & \LocalID \\
+Local Lean declaration & {\raggedright\small\LocalDeclaration\par} \\
+Global statement ID & \GlobalID \\
+Global Lean declaration & {\raggedright\small\GlobalDeclaration\par} \\
+Owning module & {\raggedright\path{ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Spillage.lean}\par} \\
+Status & proved; source-mirrored manifest and named Audit reports integrated \\
+Relation & formalizes the source gauge-invariance statement using equations (3), (8) and (9) \\
+Author and license & Eugene Joseph M. Ragasa; \texttt{Apache-2.0} \\
+\bottomrule
+\end{tabularx}
+
+The inspected source is public arXiv version \texttt{cond-mat/0108084v1}, dated 4 August 2001,
+with SHA-256
+\texttt{212c45940705cbff3609926b112e1223eae97dce26c5ca44fc416a862ddb5463}. No source PDF or
+transcript bytes are stored in this repository.
+
+\section{Assumption and scope table}
+
+\begin{tabularx}{\textwidth}{@{}YYY@{}}
+\toprule
+Input or convention & Formal role & Not established \\
+\midrule
+Exact $F(k)^*F(k)=I$ & source-shaped orthonormal frame family & no numerical tolerance or runtime certificate \\
+Pointwise $U(k)\in\mathrm U(R)$ & independent retained-coordinate change at each momentum & no continuity, sewing or phase branch \\
+Finite momentum type & exact outer finite sum and cardinality normalization & no authenticated physical mesh \\
+Displacement \texttt{Finset} and real weights & exact finite stencil inventory & no multiplicity, positivity or consistency proof \\
+Projector identity, equation (9) & local frame-independent interpretation & no nonnegativity or zero-spillage theorem \\
+Weighted rewrite, equation (8) & aggregation of local invariance & no equation (6) or continuum spread identity \\
+\bottomrule
+\end{tabularx}
+
+\section{Lean realization}
+
+The local proof invokes the established orthonormality and projector-preservation theorems for
+`rightUnitaryFrame`, rewrites both local spillages by equation (9), and simplifies the transformed
+projectors. The global proof rewrites both sides by equation (8) and performs the local rewrite under
+the finite sums.
+
+\begin{lstlisting}[language={}]
+lemma neighborSpillage_compositeGaugeAction ... :
+    neighborSpillage (compositeGaugeAction gauge frame) k b =
+      neighborSpillage frame k b := by
+  rw [neighborSpillage_eq_trace_projector_complement ...,
+    neighborSpillage_eq_trace_projector_complement ...]
+  simp only [compositeGaugeAction, frameProjector_rightUnitaryFrame]
+
+lemma finiteGaugeInvariantSpread_compositeGaugeAction ... :
+    finiteGaugeInvariantSpread displacements weight
+        (compositeGaugeAction gauge frame) =
+      finiteGaugeInvariantSpread displacements weight frame := by
+  rw [finiteGaugeInvariantSpread_eq_weighted_neighborSpillage,
+    finiteGaugeInvariantSpread_eq_weighted_neighborSpillage]
+  simp_rw [local_invariance]
+\end{lstlisting}
+
+\section{Validation and trusted base}
+
+Toolchain: Lean \texttt{4.36.0}; Mathlib
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}; Physlib
+\texttt{101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd}. Targeted compilation covers the changed paper
+module and exact controls. One control uses orthogonal rank-one coordinate lines on a two-point mesh
+and applies a nontrivial sign gauge at one endpoint. Authoritative repository-wide audit coverage
+replay is recorded in AUD-VAL-190 as affected-target validation, not a bare full build or independent
+expert review.
+
+\begin{verbatim}
+#print axioms ProjectKoios.Papers.SouzaMarzariVanderbilt2001.
+  neighborSpillage_compositeGaugeAction
+#print axioms ProjectKoios.Papers.SouzaMarzariVanderbilt2001.
+  finiteGaugeInvariantSpread_compositeGaugeAction
+-- [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+
+No repository-owned axiom, \texttt{sorry}, or \texttt{admit} is used.
+
+\section{AI, automation, and comprehension record}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+AI-generated or AI-assisted material & Lean proofs, documentation and dossier were substantially AI-assisted \\
+Other automation and tools & Lean elaboration, Lake target build, linters, minimal-import check, \texttt{latexmk}/\texttt{biber} rendering \\
+Exact output checked by Lean & both stated lemmas, controls and named axiom reports \\
+Maintainer reading/contextualization & whole-paper authored reading note and source equations (3), (7)--(9), pp. 2--4 \\
+Independent expert review & none recorded \\
+Remaining uncertainty & canonical References identity and independent source/formal review remain pending \\
+\bottomrule
+\end{tabularx}
+
+\section{Evidence boundaries}
+
+The lemmas authenticate no Bloch eigenstate, projector family, unitary gauge array, momentum mesh,
+displacement stencil, overlap matrix, finite-difference approximation, floating-point computation
+or material model. They prove no equation (6), invariance of the total position-moment spread,
+nonnegativity, zero-spillage characterization, minimizer, convergence, smoothness, topology,
+localization, novelty, publication status or external acceptance.
+
+\section{Integration and remaining review}
+
+\begin{itemize}
+  \item Both declaration rows and named Audit reports are integrated in the authoritative source
+    mirror and Audit root; AUD-VAL-190 records the affected-tree replay.
+  \item Obtain independent source and formal review before any publication-facing claim.
+\end{itemize}
+
+\section{Review and revision history}
+
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Date & Revision & Reviewer or process & Outcome and limitations \\
+\midrule
+2026-12-07 & Initial isolated proof & Lean elaboration and source cross-check & proved; shared integration and independent expert review pending \\
+2026-12-07 & shared-main integration & Coordinator source review and exact-tree replay & manifest and Audit reconciled; independent expert review not claimed \\
+\bottomrule
+\end{tabularx}
+
+\printbibliography
+
+\end{document}

@@ -1,0 +1,695 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+% Formal proof completed: 2026-12-07
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=authoryear,sorting=nyt]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Matrix/polar-decomposition-sources.bib}
+
+\newcommand{\StatementID}{MATH-MATRIX-POLAR-THM-001}
+\newcommand{\StatementStatus}{proved; no admissions}
+\newcommand{\LeanDeclaration}{ProjectKoios.Matrix.exists\_rectangularPolarDecomposition}
+\newcommand{\LeanModule}{ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.lean}
+\newcommand{\ProofAuthor}{Eugene Joseph M. Ragasa}
+\newcommand{\ProofCompleted}{2026-12-07}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\adj}{^{\dagger}}
+\newcommand{\psd}{\succeq 0}
+\newcommand{\pd}{\succ 0}
+
+\title{Thin Rectangular Polar Decomposition\\\large Existence, uniqueness, and square polar-factor properties}
+\author{\ProofAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{center}\texttt{\StatementID}\end{center}
+\tableofcontents
+
+\section{Mathematical role and downstream question}
+
+The theorem is exact finite-dimensional complex linear algebra. Its established Project Koios
+consumer is complex right-unitary Procrustes alignment: a square cross matrix must receive an actual
+polar factorization before the isometric factor can be used as a minimizing right action. The
+present theorem supplies that witness even when the cross matrix is rank deficient. It does not
+select a numerical singular-value decomposition, a floating rank threshold, or a physical gauge.
+
+The underlying mathematical question is therefore: given a complex matrix with at least as many
+rows as columns, can one factor it into a matrix with orthonormal columns and a positive-semidefinite
+square matrix, and which factors are uniquely determined? Higham states the complex result as
+Theorem~1.1.
+\footcite[Theorem 1.1, printed p.~1160]{Higham1986}
+
+For square inputs, a further structural question is whether the isometric and positive factors can
+be applied in either order. Its precise criterion is normality of the original matrix, not
+Hermiticity or nonsingularity. The equivalence below does not assert that a generic alignment cross
+matrix is normal.
+
+\section{Ambient objects, assumptions, and conventions}
+
+Let $m$ and $n$ denote finite index sets with $|n|\le |m|$. A matrix
+$A\in\C^{m\times n}$ acts on column vectors by $x\mapsto Ax$. Its conjugate transpose is
+$A\adj$. A square matrix $H$ is positive semidefinite, written $H\psd$, when it is Hermitian and
+$x\adj Hx\ge 0$ for every $x$; it is positive definite, written $H\pd$, when the inequality is
+strict for every nonzero $x$.
+
+\begin{definition}[Thin rectangular polar decomposition]
+A thin rectangular polar decomposition of $A\in\C^{m\times n}$ is a pair
+$(U,H)$ with $U\in\C^{m\times n}$ and $H\in\C^{n\times n}$ satisfying
+\[
+  U\adj U=I_n,\qquad H\psd,\qquad A=UH.
+\]
+The first equation says that the columns of $U$ are orthonormal. No condition is imposed on
+$UU\adj$, which is generally an $m\times m$ projection rather than the identity.
+\end{definition}
+
+The theorem uses exact complex arithmetic. The hypothesis that $x\mapsto Ax$ is injective is the
+finite-dimensional full-column-rank condition. Rank deficiency is permitted in the existence and
+positive-factor-uniqueness clauses.
+
+\section{Exact statement}
+
+\begin{theorem}[Thin rectangular polar decomposition]\label{thm:polar}
+Let $A\in\C^{m\times n}$ and suppose $|n|\le |m|$. Then there exist
+$U\in\C^{m\times n}$ and $H\in\C^{n\times n}$ such that
+\[
+  U\adj U=I_n,\qquad H\psd,\qquad A=UH.
+\]
+For every other pair $(\widetilde U,\widetilde H)$ satisfying the same three conditions,
+$\widetilde H=H$. If $x\mapsto Ax$ is injective, then $H\pd$ and every such pair also satisfies
+$\widetilde U=U$.
+\end{theorem}
+
+This is the mathematical content of
+\texttt{ProjectKoios.Matrix.exists\_rectangularPolarDecomposition}. Lean represents $|n|\le|m|$
+by \texttt{Fintype.card n \textless= Fintype.card m} and full column rank by
+\texttt{Function.Injective A.mulVec}.
+
+\section{Source relation and proof ownership}
+
+Higham's theorem supplies the complex statement and its two uniqueness clauses, but no proof is
+printed beside Theorem~1.1. Section~2.1 gives the SVD formulas, and Lemma~2.1(1) identifies the
+square positive factor as $(A\adj A)^{1/2}$.
+\footcite[Theorem 1.1, p.~1160; Lemma 2.1(1), p.~1161]{Higham1986}
+The proof below is an independent mathematical and Lean derivation. The explicit Lean square-root
+lemma extends Lemma~2.1(1) to supplied thin rectangular polar data.
+
+Golub and Van Loan's fourth edition gives a printed real thin-SVD existence proof: if
+$A=U_A\Sigma_A V_A^{\mathsf T}$, it takes $U_A V_A^{\mathsf T}$ and
+$V_A\Sigma_A V_A^{\mathsf T}$ as the polar factors.
+\footcite[Section 9.4.3, Theorem 9.4.1, printed p.~540]{GolubVanLoan2013Display}
+That later-edition real proof is comparison evidence. It neither verifies the 1983 first-edition
+locators cited by Higham nor supplies the complex Lean proof line by line.
+
+\section{Proof schematic}
+
+\begin{center}
+\begin{tabular}{c}
+$G=A\adj A\psd$ \\
+$\Downarrow$ \\
+$G=Q\operatorname{diag}(\lambda_i)Q\adj$, with $\lambda_i\ge0$ \\
+$\Downarrow$ \\
+$\sigma_i=\sqrt{\lambda_i}$ and $C=AQ$ \\
+$\Downarrow$ \\
+nonzero columns $C_i/\sigma_i$ are orthonormal; zero $\sigma_i$ gives $C_i=0$ \\
+$\Downarrow$ \\
+extend the nonzero normalized columns to $V$ with $V\adj V=I_n$ \\
+$\Downarrow$ \\
+$C=V\Sigma$, $H=Q\Sigma Q\adj$, $U=VQ\adj$ \\
+$\Downarrow$ \\
+$A=UH$, $U\adj U=I_n$, $H\psd$ \\
+$\Downarrow$ \\
+$A\adj A=H^2$: uniqueness of $H$; injectivity gives $H\pd$ and uniqueness of $U$
+\end{tabular}
+\end{center}
+
+The cardinality hypothesis is used only to place the normalized nonzero columns at distinct
+positions in an orthonormal basis of $\C^m$. The spectral and uniqueness arguments do not use it.
+
+\section{Supporting lemmas}
+
+\begin{lemma}[Spectral data for the Gram matrix]\label{lem:spectral}
+Let $G=A\adj A$. There are a unitary $Q\in\C^{n\times n}$ and real numbers
+$\lambda_i\ge0$ such that
+\[
+  G=Q\Lambda Q\adj,\qquad \Lambda=\operatorname{diag}(\lambda_i).
+\]
+If $C=AQ$, then $C\adj C=\Lambda$.
+\end{lemma}
+
+\begin{proof}
+For every $x\in\C^n$,
+\[
+  x\adj Gx=x\adj A\adj Ax=\lVert Ax\rVert^2\ge0,
+\]
+so $G$ is Hermitian positive semidefinite. The finite-dimensional Hermitian spectral theorem gives
+a unitary $Q$ and real eigenvalues $\lambda_i$ with $G=Q\Lambda Q\adj$. Positivity of $G$ makes
+each $\lambda_i$ nonnegative. Finally,
+\[
+ C\adj C=(AQ)\adj(AQ)=Q\adj A\adj A Q
+ =Q\adj(Q\Lambda Q\adj)Q=\Lambda,
+\]
+using $Q\adj Q=I_n$.
+\end{proof}
+
+\begin{lemma}[Normalized transformed columns]\label{lem:columns}
+Set $\sigma_i=\sqrt{\lambda_i}$ and let $C_i$ be column $i$ of $C$. If
+$S=\{i:\sigma_i\ne0\}$, then the vectors
+\[
+  v_i=\sigma_i^{-1}C_i\qquad(i\in S)
+\]
+are orthonormal. If $i\notin S$, then $C_i=0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:spectral},
+\[
+  \langle C_i,C_j\rangle=(C\adj C)_{ij}
+  =\begin{cases}\lambda_i,&i=j,\\0,&i\ne j.\end{cases}
+\]
+For $i,j\in S$, the scalars $\sigma_i,\sigma_j$ are nonzero real numbers. Hence
+\[
+ \langle v_i,v_j\rangle
+ =\sigma_i^{-1}\sigma_j^{-1}\langle C_i,C_j\rangle.
+\]
+This is zero when $i\ne j$, while for $i=j$ it equals
+$\sigma_i^{-2}\lambda_i=1$ because $\sigma_i^2=\lambda_i$.
+
+If $i\notin S$, then $\sigma_i=0$ and therefore $\lambda_i=0$. Thus
+$\lVert C_i\rVert^2=\langle C_i,C_i\rangle=\lambda_i=0$, so $C_i=0$.
+\end{proof}
+
+\begin{lemma}[Orthonormal extension at prescribed positions]\label{lem:extension}
+Let $v_i$ be an orthonormal family in a finite-dimensional inner-product space $E$, indexed by a
+finite set $I$. Let $K$ be a finite set with $\dim E=|K|$, and let $e:I\hookrightarrow K$ be an
+embedding. Then there is an orthonormal basis $(b_k)_{k\in K}$ of $E$ such that
+$b_{e(i)}=v_i$ for every $i\in I$.
+\end{lemma}
+
+\begin{proof}
+Let $W$ be the span of the $v_i$. Orthonormality makes the family linearly independent, so
+$\dim W=|I|$. Its orthogonal complement satisfies
+\[
+  \dim W^\perp=\dim E-\dim W=|K|-|I|.
+\]
+The complement $K\setminus e(I)$ has the same cardinality. Choose an orthonormal basis of
+$W^\perp$ indexed by this complement. Put the original vector $v_i$ at position $e(i)$ and the
+chosen complement vector at every remaining position. Vectors within each part are orthonormal,
+and vectors in the two parts are mutually orthogonal because the second part lies in $W^\perp$.
+The combined family has $|K|=\dim E$ elements and is therefore an orthonormal basis of $E$.
+\end{proof}
+
+This is formalized separately as
+\texttt{MATH-INNERPRODUCT-LEM-001},
+\texttt{ProjectKoios.Orthonormal.exists\_orthonormalBasis\_extension\_of\_embedding}. The Lean
+implementation derives it from the pinned Mathlib basis-extension theorem.
+\footcite[Inspected revision and implementation provenance]{MathlibPinnedPolarDisplay}
+
+\begin{lemma}[Gram square of any polar witness]\label{lem:gram-square}
+If $A=UH$, $U\adj U=I_n$, and $H\psd$, then
+\[
+  A\adj A=H^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Positive semidefiniteness makes $H$ Hermitian, so $H\adj=H$. Therefore
+\[
+ A\adj A=(UH)\adj(UH)=H\adj U\adj U H=H I_n H=H^2.
+\]
+\end{proof}
+
+\begin{lemma}[Canonical positive factor]\label{lem:canonical-factor}
+Every thin rectangular polar decomposition satisfies
+\[
+  H=(A\adj A)^{1/2}.
+\]
+This is the rectangular extension of Higham's square-matrix Lemma~2.1(i).
+\footcite[Lemma 2.1(i), printed p.~1161 / PDF p.~3]{Higham1986}
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:gram-square} gives $H^2=A\adj A$. Since $H$ is positive semidefinite,
+it is the unique positive-semidefinite square root of $A\adj A$. In Lean this is the
+existing continuous-functional-calculus square-root uniqueness theorem, applied to the
+nonnegative Gram matrix and the supplied nonnegative factor. This proves the displayed identity
+without a rank hypothesis.
+\end{proof}
+
+\begin{lemma}[Spectral sets of the square positive factor]\label{lem:spectral-sets}
+Let $A\in\C^{n\times n}$ have polar decomposition $A=UH$. Then
+\[
+  \lambda(H)=\sigma(H)=\sigma(A),
+\]
+where all three expressions are sets.
+\end{lemma}
+
+Higham states this square-matrix identity as Lemma~2.1(ii).
+\footcite[Lemma 2.1(ii), printed p.~1161 / PDF p.~3]{Higham1986}
+The singular-value sets include all $n$ matrix positions, including genuine zero singular values.
+The claim does not identify the eigenvalues of $A$ with those of $H$.
+
+\begin{proof}
+For a square matrix $T$, put $G_T=T\adj T$ and define
+\[
+  \Sigma_n(T)=\{s_j(T):0\le j<n\},
+\]
+where $s_j(T)$ is Mathlib's native zero-indexed singular-value sequence. For $j<n$, its
+entries are the nonnegative square roots of the eigenvalues of $G_T$. The finite-dimensional
+Hermitian spectral theorem identifies the real spectrum of $G_T$ with that eigenvalue set.
+Continuous-functional-calculus spectral mapping therefore gives
+\[
+  \operatorname{spec}_{\R}\bigl(G_T^{1/2}\bigr)
+  =\{\sqrt{t}:t\in\operatorname{spec}_{\R}(G_T)\}
+  =\Sigma_n(T).
+\]
+Positivity of $G_T$ supplies the square-root domain condition. The Euclidean matrix-to-linear-map
+realization respects adjoints and products, so these are the native singular values of $T$,
+not a second definition chosen for this proof.
+
+Lemma~\ref{lem:canonical-factor}, with $T=A$, yields
+\[
+  \lambda(H)=\operatorname{spec}_{\R}(H)=\Sigma_n(A).
+\]
+Since $H\adj=H$, Lemma~\ref{lem:gram-square} also gives
+\[
+  G_H=H\adj H=H^2=A\adj A=G_A.
+\]
+Applying the same spectral-mapping identity to $T=H$ and $T=A$ shows
+$\Sigma_n(H)=\Sigma_n(A)$. Combining the two equalities proves the claim.
+
+No inverse or positive lower singular-value bound is used. If $A$ is singular, zero remains in
+its $n$-position singular-value set. If $n=0$, the finite ranges are empty. The restriction to
+$j<n$ is essential: the native infinite sequence is padded by zeros after the matrix dimension,
+and using its entire range would wrongly add zero for an invertible matrix.
+\end{proof}
+
+\begin{lemma}[Finite condition-number identity]\label{lem:finite-condition}
+Let $n>0$ and let $A\in\C^{n\times n}$ be nonsingular, with polar decomposition $A=UH$.
+The smallest matrix singular values of $A$ and $H$ are strictly positive, and
+\[
+  \kappa_2(H)=\kappa_2(A),\qquad
+  \kappa_2(T)=\frac{s_0(T)}{s_{n-1}(T)}.
+\]
+Here $s_j$ is the native zero-indexed sequence restricted to the $n$ matrix positions.
+\end{lemma}
+
+This expands Higham's Lemma~2.1(iii) in the explicit finite, nonsingular regime.
+\footcite[Lemma 2.1(iii) and its preceding condition-number definition, printed p.~1161 / PDF p.~3]{Higham1986}
+No value is assigned here when the smallest singular value vanishes or the matrix dimension is zero.
+
+\begin{proof}
+By Lemma~\ref{lem:spectral-sets}, $\Sigma_n(H)=\Sigma_n(A)$. For a decreasing sequence on the
+nonempty finite index interval $0,\ldots,n-1$, its first entry is the greatest element of its value
+set and its last entry is the least element. Indeed, for every $0\le j<n$, monotonicity gives
+\[
+  s_{n-1}(T)\le s_j(T)\le s_0(T),
+\]
+and both endpoint values belong to the set. The greatest and least elements of the same ordered
+set are unique. Consequently,
+\[
+  s_0(H)=s_0(A),\qquad s_{n-1}(H)=s_{n-1}(A).
+\]
+This argument needs no multiplicity information.
+
+For every nonzero vector $x$, nonsingularity of $A$ gives
+\[
+  x\adj A\adj Ax=\lVert Ax\rVert^2>0.
+\]
+Thus $A\adj A$ is positive definite, all of its eigenvalues are strictly positive, and so are
+their nonnegative square roots, the matrix singular values of $A$. In particular
+$s_{n-1}(A)>0$. This is the native injectivity/positive-singular-value equivalence used in Lean.
+The endpoint equality then also gives $s_{n-1}(H)>0$. Division by these positive numbers is
+legitimate, and the two endpoint equalities give
+\[
+  \frac{s_0(H)}{s_{n-1}(H)}=\frac{s_0(A)}{s_{n-1}(A)}.
+\]
+The formal statement returns positivity of both denominators together with this equality, rather
+than treating a totalized zero-denominator quotient as a finite condition number.
+\end{proof}
+
+The identity preserves conditioning; it does not improve it or bound the ratio quantitatively.
+The source singular-value formula is formalized directly, without a new condition-number carrier or
+an additional claim equating it with an inverse/operator-norm expression.
+
+\begin{lemma}[Normality and commuting polar factors]\label{lem:normal-commute}
+Let $A\in\C^{n\times n}$ have a polar decomposition $A=UH$, with $U\adj U=I_n$ and
+$H\psd$. Then
+\[
+  A\adj A=AA\adj\quad\Longleftrightarrow\quad UH=HU.
+\]
+There is no nonsingularity or positive-dimension hypothesis.
+\end{lemma}
+
+This is Higham's Lemma~2.1(iv).
+\footcite[Lemma 2.1(iv), printed p.~1161 / PDF p.~3]{Higham1986}
+Higham refers its proof to reference [13], p.~276; that referenced proof has not been inspected.
+The following is a locally derived proof of the printed proposition, not a transcription of that
+reference. The Lean declaration uses the native predicates \texttt{IsStarNormal} and
+\texttt{Commute}.
+
+\begin{proof}
+Since $U$ is square and finite dimensional, its isometric linear map is injective and therefore
+surjective. Thus $U$ is unitary and $UU\adj=I_n$ as well as $U\adj U=I_n$. This also holds
+in dimension zero; no inverse of $H$ is being asserted.
+
+Set $K=UHU\adj$. The matrix $K$ is Hermitian because $H$ is Hermitian, and for every $x$,
+\[
+  x\adj Kx=(U\adj x)\adj H(U\adj x)\ge0.
+\]
+Hence $K\psd$. Moreover,
+\[
+  K^2=UH(U\adj U)HU\adj=UH^2U\adj.
+\]
+The Gram-square identity and the polar factorization give
+\[
+  A\adj A=H^2,\qquad
+  AA\adj=(UH)(UH)\adj=UH^2U\adj=K^2.
+\]
+Consequently $A$ is normal exactly when $H^2=K^2$. Both $H$ and $K$ are positive semidefinite,
+so uniqueness of the positive-semidefinite square root gives
+\[
+  H^2=K^2\quad\Longleftrightarrow\quad H=K=UHU\adj.
+\]
+For the reverse implication, equal matrices simply have equal squares.
+
+If $H=UHU\adj$, multiplication on the right by $U$ gives
+\[
+  HU=UHU\adj U=UH.
+\]
+Conversely, if $UH=HU$, then
+\[
+  UHU\adj=HUU\adj=H.
+\]
+This proves the desired equivalence. No step cancels $H$ or requires it to be positive definite,
+so singular and zero-dimensional cases are included.
+\end{proof}
+
+\begin{lemma}[Uniqueness of the positive factor]\label{lem:positive-unique}
+If $(U_1,H_1)$ and $(U_2,H_2)$ are two thin rectangular polar decompositions of the same matrix,
+then $H_1=H_2$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:gram-square} gives $H_1^2=A\adj A=H_2^2$. Both matrices are positive
+semidefinite. The positive-semidefinite square root of a positive-semidefinite Hermitian matrix is
+unique, so $H_1=H_2$.
+\end{proof}
+
+\begin{lemma}[Full-column-rank consequences]\label{lem:full-rank}
+Suppose $A=UH$ is a thin rectangular polar decomposition and $x\mapsto Ax$ is injective. Then
+$H\pd$. Moreover, the isometric factor is unique.
+\end{lemma}
+
+\begin{proof}
+For nonzero $x$, injectivity gives $Ax\ne0$, and hence
+\[
+ x\adj(A\adj A)x=\lVert Ax\rVert^2>0.
+\]
+Thus $A\adj A$ is positive definite. By Lemma~\ref{lem:gram-square}, $H^2=A\adj A$. If
+$Hx=0$, then $H^2x=0$, contradicting positive definiteness unless $x=0$. Hence $H$ has trivial
+kernel and is invertible. A positive-semidefinite Hermitian matrix with trivial kernel is positive
+definite, so $H\pd$.
+
+If $A=U_1H_1=U_2H_2$ are two decompositions, Lemma~\ref{lem:positive-unique} gives
+$H_1=H_2=:H$. Since $H$ is invertible,
+\[
+ U_1H=U_2H\quad\Longrightarrow\quad U_1=U_2.
+\]
+\end{proof}
+
+\section{Complete mathematical proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polar}]
+Apply Lemma~\ref{lem:spectral} to obtain $Q$, $\lambda_i$, and $C=AQ$. Put
+\[
+  \sigma_i=\sqrt{\lambda_i},\qquad
+  \Sigma=\operatorname{diag}(\sigma_i).
+\]
+Lemma~\ref{lem:columns} gives an orthonormal family $v_i=\sigma_i^{-1}C_i$ indexed by the support
+$S=\{i:\sigma_i\ne0\}$.
+
+Choose an embedding $e:n\hookrightarrow m$, which exists because $|n|\le|m|$, and restrict it to
+$S$. Apply Lemma~\ref{lem:extension} in $E=\C^m$ to obtain an orthonormal basis
+$(b_k)_{k\in m}$ with $b_{e(i)}=v_i$ for every $i\in S$. Define the $m\times n$ matrix $V$ by
+making its $i$th column equal to $b_{e(i)}$. Since $e$ is injective and the $b_k$ form an
+orthonormal basis,
+\[
+  V\adj V=I_n.
+\]
+
+We claim that $C=V\Sigma$. For a fixed column $i$, if $\sigma_i\ne0$, then
+\[
+  (V\Sigma)_i=\sigma_i b_{e(i)}=\sigma_i v_i=C_i.
+\]
+If $\sigma_i=0$, then $(V\Sigma)_i=0$, while Lemma~\ref{lem:columns} also gives $C_i=0$.
+Thus every column agrees and $C=V\Sigma$.
+
+Define
+\[
+  H=Q\Sigma Q\adj,
+  \qquad
+  U=VQ\adj.
+\]
+Every $\sigma_i$ is nonnegative, so $\Sigma\psd$. Unitary conjugation preserves positive
+semidefiniteness, hence $H\psd$. Furthermore,
+\[
+ U\adj U
+ =(VQ\adj)\adj(VQ\adj)
+ =QV\adj VQ\adj
+ =QI_nQ\adj
+ =I_n.
+\]
+Finally, since $C=AQ$ and $QQ\adj=I_n$,
+\[
+\begin{aligned}
+ UH
+ &=VQ\adj Q\Sigma Q\adj
+  =V\Sigma Q\adj
+  =CQ\adj
+  =AQQ\adj
+  =A.
+\end{aligned}
+\]
+This proves existence.
+
+For any other thin rectangular polar decomposition $(\widetilde U,\widetilde H)$,
+Lemma~\ref{lem:positive-unique} gives $\widetilde H=H$, proving unconditional uniqueness of the
+positive factor. If $A$ is injective, Lemma~\ref{lem:full-rank} gives $H\pd$ and
+$\widetilde U=U$. These are exactly the remaining clauses.
+\end{proof}
+
+\section{Thin-SVD correspondence}
+
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\toprule
+Printed thin-SVD object & Spectral construction used in Lean \\
+\midrule
+Right singular vectors $V_A$ & Gram eigenvector unitary $Q$ \\
+Singular-value diagonal $\Sigma_A$ & \texttt{singularValueDiagonal} \\
+Nonzero left singular vectors & normalized columns of $AQ$ \\
+Zero-singular-value completion & prescribed-position orthonormal extension \\
+Polar isometry $U_AV_A\adj$ & \texttt{isometryFactor} $=VQ\adj$ \\
+Positive factor $V_A\Sigma_AV_A\adj$ & \texttt{positiveFactor} $=Q\Sigma Q\adj$ \\
+\bottomrule
+\end{tabularx}
+
+The rank-deficient extension is not additional numerical data. It makes explicit the arbitrary
+choice of left singular vectors associated with zero singular values that is implicit in a thin
+SVD. Different choices can change $U$ when $A$ is rank deficient, while $H$ remains unique.
+
+\section{Downstream interpretation and use}
+
+For a square cross matrix in right-unitary Procrustes alignment, the theorem constructs an exact
+polar witness without requiring nonsingularity. The square isometric factor is then unitary and can
+serve as an admissible right action. The separate Procrustes theorem proves minimality; polar
+existence alone does not prove an optimization result.
+
+No physical frame, band subspace, overlap matrix, or computed array is authenticated by this
+theorem. Those bindings remain obligations of the downstream model and certificate layers.
+
+\clearpage
+\appendix
+\section{Identity and status}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Statement ID & \StatementID \\
+Status & \StatementStatus \\
+Lean declaration & \path{ProjectKoios.Matrix.exists_rectangularPolarDecomposition} \\
+Owning module & \path{ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.lean} \\
+Supporting extension & \path{ProjectKoios.Orthonormal.exists_orthonormalBasis_extension_of_embedding} \\
+Author & \ProofAuthor \\
+License & Apache License, Version 2.0 (\texttt{Apache-2.0}) \\
+Formal proof completed & \ProofCompleted \\
+\bottomrule
+\end{tabularx}
+
+Status reports Lean acceptance only. It does not imply source acceptance, scientific validation,
+novelty, publication, or Mathlib acceptance.
+
+\section{Sources and provenance}
+
+The inspected Higham source identity, immutable PDF hash, theorem locator, and authority limits are
+recorded in \path{docs/audit/source-literature.md}, record \texttt{AUD-SRC-020}. No private PDF or
+transcript bytes are copied into this dossier. Higham Theorem~1.1 is classified as
+\emph{formalizes}: the Lean proposition matches its complex rectangular existence and uniqueness
+clauses. The spectral proof is classified as an independent proof adaptation.
+
+The Golub--Van Loan fourth-edition theorem is classified as \emph{compares-with}: it provides a
+printed real thin-SVD existence proof and clarifies the mathematical correspondence. It is not used
+as evidence for Higham's cited 1983 first-edition wording or page numbers.
+
+\section{Assumptions, conventions, and statement delta}
+
+\begin{tabularx}{\textwidth}{@{}YYY@{}}
+\toprule
+Source assumption or convention & Lean encoding & Delta or limitation \\
+\midrule
+$A\in\C^{m\times n}$ & \texttt{Matrix m n Complex} & exact finite complex matrices \\
+$m\ge n$ & \texttt{Fintype.card n \textless= Fintype.card m} & cardinal inequality on finite index types \\
+$U\adj U=I_n$ & \texttt{isometryFactor\_orthonormal} & column orthonormality; no claim that $UU\adj=I_m$ \\
+$H$ Hermitian positive semidefinite & \texttt{Matrix.PosSemidef} & exact order proposition \\
+$\operatorname{rank}A=n$ & injective \texttt{A.mulVec} & finite-dimensional full-column-rank formulation \\
+Unique $H$; full-rank unique $U$ & public Gram, uniqueness, and full-rank lemmas plus the principal theorem & proposition preserved; proof independently derived \\
+$\lambda(H)=\sigma(H)=\sigma(A)$ & \path{positiveFactor_spectral_sets} & square-matrix set equality; finite native singular-value prefix; no ordering or multiplicity claim \\
+$\kappa_2(H)=\kappa_2(A)$, finite case & \path{positiveFactor_conditionNumber_eq} & nonempty and nonsingular; both smallest singular values proved positive; no singular/empty convention \\
+$A$ normal iff $UH=HU$ & \path{isStarNormal_iff_commute} & square matrices; singular and empty cases included; no cancellation of $H$; locally derived proof \\
+\bottomrule
+\end{tabularx}
+
+\section{Prior art and contribution boundary}
+
+The polar decomposition is classical. This dossier makes no mathematical novelty claim. The local
+contribution is a kernel-checked complex rectangular formalization at the pinned Mathlib revision,
+including rank-deficient existence, unconditional positive-factor uniqueness, and the full-rank
+clauses. The proof reconstructs thin-SVD data from the spectral decomposition of $A\adj A$ because
+the bounded inspected APIs did not supply a matrix SVD theorem for direct invocation. This is an
+API-fit observation, not a global absence or novelty claim.
+
+Current upstream Mathlib work on continuous-linear-map polar decomposition and partial isometries is
+an API-integration consideration, not evidence against the local theorem. No upstream acceptance or
+submission is claimed.
+
+\section{Lean realization}
+
+\begin{lstlisting}[language={}]
+theorem exists_rectangularPolarDecomposition [DecidableEq m]
+    (A : Matrix m n Complex)
+    (hcard : Fintype.card n <= Fintype.card m) :
+    exists decomposition : RectangularPolarDecomposition A,
+      (forall other, other.positiveFactor = decomposition.positiveFactor) /\
+      (Function.Injective A.mulVec ->
+        decomposition.positiveFactor.PosDef /\
+        forall other,
+          other.isometryFactor = decomposition.isometryFactor)
+\end{lstlisting}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Mathematical object & Lean realization \\
+\midrule
+$G=A\adj A$ & \texttt{G} \\
+$Q$ & \texttt{hG.isHermitian.eigenvectorUnitary} \\
+$\lambda_i$ & \texttt{hG.isHermitian.eigenvalues} \\
+$\sigma_i$ & \texttt{Real.sqrt (eigenvalue i)} \\
+$C=AQ$ & \texttt{transformed} \\
+$v_i=C_i/\sigma_i$ & \texttt{normalizedColumn} restricted to \texttt{support} \\
+Prescribed-position basis extension & \texttt{MATH-INNERPRODUCT-LEM-001} \\
+$V$ & \texttt{eigenbasisIsometry} \\
+$H=Q\Sigma Q\adj$ & \texttt{positiveFactor} \\
+$U=VQ\adj$ & \texttt{isometryFactor} \\
+$A\adj A=H^2$ & \texttt{MATH-MATRIX-POLAR-LEM-001} \\
+$H=\sqrt{A\adj A}$ & \texttt{MATH-MATRIX-POLAR-LEM-005} \\
+$\lambda(H)=\sigma(H)=\sigma(A)$ & \texttt{MATH-MATRIX-POLAR-LEM-006} \\
+Finite $\kappa_2(H)=\kappa_2(A)$ & \texttt{MATH-MATRIX-POLAR-LEM-007} \\
+Normality iff $UH=HU$ & \texttt{MATH-MATRIX-POLAR-LEM-008} \\
+Positive-factor uniqueness & \texttt{MATH-MATRIX-POLAR-LEM-002} \\
+Full-rank positive definiteness & \texttt{MATH-MATRIX-POLAR-LEM-003} \\
+Full-rank isometric-factor uniqueness & \texttt{MATH-MATRIX-POLAR-LEM-004} \\
+\bottomrule
+\end{tabularx}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Lean toolchain & Lean \texttt{4.36.0} \\
+Mathlib revision & \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842} \\
+Additional dependencies & same-staging PiL2 orthonormal extension and \path{Analysis/Matrix/SingularValues.lean} spectral bridge \\
+Affected build & eight source-derived affected modules, including the shared singular-value bridge and \texttt{ProjectKoios.Audit}; PiL2 helper unchanged \\
+Lint evidence & declaration linters passed; imports minimal; scoped native text-style API passed with all checks enabled and no exceptions; workspace style CLI blocked by a missing dependency test root \\
+Repository-wide build & not claimed; dependency and toolchain identities were unchanged \\
+\bottomrule
+\end{tabularx}
+
+\section{Trusted base and axiom report}
+
+\begin{verbatim}
+#print axioms ProjectKoios.Matrix.exists_rectangularPolarDecomposition
+-- [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+
+The supporting orthonormal-extension lemma and the eight public polar lemmas have the same named
+axiom report. There is no repository-owned axiom, \texttt{sorry}, or \texttt{admit} in the changed
+modules. Classical choice is used for spectral data, embeddings, and orthonormal completion.
+
+\section{AI, automation, and comprehension record}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+AI-generated or AI-assisted material & Lean development, proof refactoring, documentation, and this dossier were substantially AI-assisted \\
+Other automation and tools & Lean elaboration and kernel checking; Lake affected builds; declaration, style, minimal-import, manifest-parity, and axiom checks \\
+Exact outputs checked by Lean & the principal theorem, eight public polar lemmas, and the orthonormal-extension lemma \\
+Maintainer reading/contextualization & Higham authored note and inspected source locators; manual Golub--Van Loan Chapter 9 pass and edition-boundary review \\
+Lemma 2.1(ii) continuation & agent-read printed p.~1161 / PDF p.~3 and verified native singular-value, adjoint, spectral-mapping, and finite-prefix conventions; not human source acceptance \\
+Lemma 2.1(iii) continuation & locally expanded endpoint/positivity argument; native ordering and nonsingularity guards checked; no extended-condition-number or inverse-norm claim \\
+Lemma 2.1(iv) continuation & locally derived nonnegative-square-root-uniqueness proof; native normality, unitary conjugation and commutation checked; Higham's referenced proof at [13], p.~276, uninspected \\
+Independent expert review & none recorded \\
+Remaining uncertainty & upstream API fit and independent mathematical/source review \\
+\bottomrule
+\end{tabularx}
+
+Kernel checking establishes that the Lean term has the stated type relative to its imports and named
+axioms. It is not independent bibliographic, novelty, scientific, or publication review.
+
+\section{Scientific, numerical, and evidence boundaries}
+
+The theorem does not:
+\begin{itemize}
+  \item prescribe or analyze a numerical SVD or polar algorithm;
+  \item bound conditioning quantitatively or prove numerical stability, backward error, or floating-point accuracy;
+  \item choose a numerical rank, tolerance, or null-space completion;
+  \item authenticate computed factors, arrays, serialization, or certificates;
+  \item establish that a supplied cross matrix represents a physical system;
+  \item prove Procrustes minimality without the separate downstream argument;
+  \item establish novelty, publication status, or upstream Mathlib acceptance.
+\end{itemize}
+
+\section{Unresolved questions}
+
+\begin{itemize}
+  \item Determine the final relationship to the active Mathlib continuous-linear-map polar and
+    partial-isometry APIs after those interfaces settle.
+  \item Obtain independent expert review of the mathematical exposition and source crosswalk.
+  \item Keep the Higham 1986 statement, the fourth-edition Golub--Van Loan comparison, and the
+    unverified 1983 first-edition locators distinct in any publication-facing use.
+  \item Treat numerical factor computation and verification as a separate certificate boundary.
+\end{itemize}
+
+\section{Review and revision history}
+
+\begin{tabularx}{\textwidth}{@{}lllY@{}}
+\toprule
+Date & Revision & Reviewer or process & Outcome and limitations \\
+\midrule
+2026-12-07 & initial complete dossier & AI-assisted maintainer review & complete textbook proof and Lean/source crosswalk; no independent expert review or upstream claim \\
+2026-12-07 & Lemma 2.1(ii) continuation & AI-assisted author validation & complete set-equality proof with native singular values and explicit zero-padding boundary; no condition-number or multiplicity claim \\
+2026-12-07 & Lemma 2.1(iii), finite case & AI-assisted author validation & nonempty nonsingular regime; positivity of both denominators and equality of the source ratios; no singular/empty convention \\
+2026-12-07 & Lemma 2.1(iv) & AI-assisted author validation & square normality iff commuting polar factors, including singular and empty cases; locally derived proof, not the uninspected reference cited by Higham \\
+\bottomrule
+\end{tabularx}
+
+\printbibliography[title={References}]
+\end{document}

@@ -1,0 +1,142 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+% Formal proof completed: 2026-12-07
+\documentclass[11pt]{article}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Matrix/projector-distance-sources.bib}
+\input{proofs/dossier-preamble.tex}
+
+\title{Proof dossier for \texttt{SMV2001-SPREAD-LEM-003}\\Finite weighted spillage is nonnegative under nonnegative weights}
+\author{Eugene Joseph M. Ragasa}
+\date{Formal proof completed: 2026-12-07}
+
+\begin{document}
+\maketitle
+
+\section{Declaration}
+
+\begin{description}
+\item[Stable ID] \texttt{SMV2001-SPREAD-LEM-003}
+\item[Lean name] \texttt{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.\allowbreak finiteGaugeInvariantSpread\_nonneg}
+\item[Kind] Supporting lemma.
+\item[Source file] \texttt{ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Spillage.lean}
+\item[Status] Proved without admissions.
+\end{description}
+
+\section{Source question and classification}
+
+Souza, Marzari and Vanderbilt define the finite gauge-invariant spread by equation~(7), with weights $w_b$ arising from a finite-difference discretization, and equation~(8) rewrites it as the normalized weighted sum of neighboring-subspace spillages\footcite[Eqn.~(7), printed/PDF p.~3]{SouzaMarzariVanderbilt2001}\footcite[Eqn.~(8), printed/PDF p.~4]{SouzaMarzariVanderbilt2001}\footcite[Eqn.~(9), printed/PDF p.~4]{SouzaMarzariVanderbilt2001}. The printed passage does not state a standalone sign theorem for an arbitrary supplied weight function. This dossier therefore treats the Lean result as an \emph{adaptation}: it adds the explicit hypothesis $0\leq w_b$ on the supplied displacement inventory and derives the finite inequality from the independently proved local nonnegativity theorem.
+
+The theorem does not formalize equation~(6), infer the sign of a physical finite-difference stencil, or establish continuum consistency. The nonnegative-weight assumption is a mathematical input, not hidden source metadata.
+
+\section{Exact formal statement}
+
+\begin{lemma}[Nonnegative finite weighted spillage]
+Let $K$ be a finite additive momentum type, let $B\subseteq K$ be a finite displacement inventory, let $w:K\to\mathbb R$, and let
+\[
+  F:K\longrightarrow \mathbb C^{A\times N}
+\]
+be a family of frames with orthonormal columns. If
+\[
+  0\leq w_b\qquad\text{for every }b\in B,
+\]
+then
+\[
+  0\leq \Omega_I^{\mathrm{fin}}(F)
+  = \frac{1}{\#K}\sum_{k\in K}\sum_{b\in B}w_b\,T_{k,b}.
+\]
+\end{lemma}
+
+The Lean theorem retains the totalized factor $(\#K:\mathbb R)^{-1}$, so the statement also covers an empty momentum type as an exact Lean value. Source-facing applications must separately provide any physical nonempty-mesh condition.
+
+\section{Prerequisites}
+
+The proof uses the following previously audited declarations.
+
+\begin{itemize}
+\item \texttt{SMV2001-SPREAD-LEM-001}, which rewrites \texttt{finiteGaugeInvariantSpread} as the normalized weighted sum of \texttt{neighborSpillage}.
+\item \texttt{SMV2001-SPILLAGE-LEM-003}, which proves $0\leq T_{k,b}$ from exact orthonormality at $k$ and $k+b$.
+\item Standard ordered-field facts: nonnegativity of natural-number casts and their inverses, products of nonnegative reals, and finite sums of nonnegative terms.
+\end{itemize}
+
+\section{Complete proof}
+
+\begin{proof}
+Rewrite the target with \texttt{finiteGaugeInvariantSpread\_eq\_weighted\_neighborSpillage}. It remains to prove
+\[
+  0\leq (\#K)^{-1}
+  \sum_{k\in K}\sum_{b\in B} w_b T_{k,b}.
+\]
+
+First, $0\leq (\#K:\mathbb R)$ because it is the cast of a natural number. Hence
+\[
+  0\leq (\#K:\mathbb R)^{-1}.
+\]
+This argument remains valid when $K$ is empty, in which case the totalized inverse is $0$.
+
+Fix $k\in K$ and $b\in B$. The explicit weight hypothesis gives
+\[
+  0\leq w_b.
+\]
+Exact orthonormality of $F(k)$ and $F(k+b)$ allows \texttt{neighborSpillage\_nonneg} to give
+\[
+  0\leq T_{k,b}.
+\]
+Therefore
+\[
+  0\leq w_bT_{k,b}.
+\]
+Finite-sum nonnegativity first over $b\in B$ and then over $k\in K$ yields
+\[
+  0\leq \sum_{k\in K}\sum_{b\in B} w_bT_{k,b}.
+\]
+Multiplying this inequality by the nonnegative reciprocal mesh-cardinality factor proves
+\[
+  0\leq \Omega_I^{\mathrm{fin}}(F).
+\]
+This is exactly the Lean conclusion.
+\end{proof}
+
+\section{Assumptions and boundaries}
+
+\begin{itemize}
+\item The momentum type is finite and additive; no topology, measure, periodicity, sewing, or smoothness is assumed.
+\item Every supplied frame is exactly orthonormal. No numerical tolerance or approximate rank is interpreted.
+\item Only weights attached to members of the explicit finite displacement inventory must be nonnegative.
+\item The result does not hold for arbitrary signed weights. The Lean controls evaluate the same two-point orthonormal frame family to $1$ with weight $+1$ and to $-1$ with weight $-1$.
+\item The theorem proves nonnegativity of the finite equation~(7)/(8) model under its added sign hypothesis. It does not prove the missing continuum decomposition $\Omega=\Omega_I+\widetilde\Omega$, nonnegativity of \texttt{totalQuadraticSpread}, or agreement with physical-coordinate normalization.
+\item No runtime mesh, finite-difference stencil, overlap array, projector, floating-point trace, or material model is authenticated.
+\end{itemize}
+
+\section{Audit and validation}
+
+The affected paper target, both exact Lean control files, namespace lint, minimal-import checks, immutable dependency pins, admission scans, line-length checks, documentation links, Mermaid schematics, and this dossier are validated in the isolated SMV worktree receipt. The declaration's axiom report is
+\[
+  [\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}].
+\]
+No repository-owned axiom, \texttt{sorry}, or \texttt{admit} is used. Source-mirrored manifest and Audit-root integration are recorded with fresh affected-tree replay in AUD-VAL-190; independent expert review and source/scientific acceptance are not claimed.
+
+\section{Evidence and relation table}
+
+\begin{center}
+\begin{tabular}{p{0.27\linewidth}p{0.62\linewidth}}
+\toprule
+Item & Classification \\
+\midrule
+SMV equations (7)--(8) & formal source definitions and weighted-spillage rewrite \\
+Nonnegative-weight premise & explicit Lean assumption; not inferred from source notation \\
+Local spillage sign & depends on \texttt{SMV2001-SPILLAGE-LEM-003} \\
+Finite global inequality & independently checked conditional consequence \\
+Two-point signed controls & exact formal regression evidence, not source numerical evidence \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{AI assistance disclosure}
+
+AI assistance was used to inspect pinned APIs, construct and test the Lean proof, and draft this dossier. The formal kernel checks the declaration. Source interpretation, scope classification, assumption disclosure, validation review, and any eventual integration remain human-review obligations.
+
+\printbibliography
+
+\end{document}

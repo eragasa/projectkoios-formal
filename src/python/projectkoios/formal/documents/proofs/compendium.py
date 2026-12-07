@@ -14,6 +14,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import shutil
 import subprocess
 import sys
@@ -149,7 +150,15 @@ def statement_id(path: Path) -> str:
 
 
 def declaration_manifest() -> dict[str, str]:
-    return dict(MANIFEST_ROW_RE.findall(THEOREM_MANIFEST.read_text()))
+    reader = Path(__file__).resolve().parents[2] / "lean/manifest.py"
+    documents = runpy.run_path(str(reader))["read_manifest_sources"](THEOREM_MANIFEST)
+    declarations: dict[str, str] = {}
+    for text in documents.values():
+        for identifier, declaration in MANIFEST_ROW_RE.findall(text):
+            if identifier in declarations:
+                raise ValueError(f"duplicate declaration ID across manifests: {identifier}")
+            declarations[identifier] = declaration
+    return declarations
 
 
 def declaration_pattern(short_name: str) -> re.Pattern[str]:

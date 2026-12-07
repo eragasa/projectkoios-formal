@@ -1,0 +1,279 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+% Formal proof completed: 2026-12-07
+\documentclass[11pt]{article}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Matrix/projector-distance-sources.bib}
+\input{proofs/dossier-preamble.tex}
+
+\newcommand{\StatementID}{\texttt{MATH-MATRIX-PROJECTOR-LEM-002}}
+\newcommand{\SourceID}{\texttt{SMV2001-SPILLAGE-LEM-003}}
+\newcommand{\LeanDeclaration}{\nolinkurl{ProjectKoios.Matrix.frameSpillage_nonneg}}
+\newcommand{\SourceDeclaration}{\nolinkurl{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.neighborSpillage_nonneg}}
+
+\title{Nonnegativity of Equal-Rank Orthonormal-Frame Spillage\\\large \StatementID}
+\author{Eugene Joseph M. Ragasa}
+\date{Formal proof completed: 2026-12-07}
+
+\begin{document}
+\maketitle
+
+\section{Scientific question}
+
+Souza, Marzari and Vanderbilt call
+\[
+  T_{k,b}=\operatorname{tr}\bigl(P_k(I-P_{k+b})\bigr)
+\]
+the spillage or mismatch between two neighboring retained subspaces.\footcite[Eqn.~(9), printed/PDF p.~4]{SouzaMarzariVanderbilt2001} A mismatch quantity must be
+nonnegative under the source assumptions, but the paper prints the projector identity and geometric
+interpretation rather than an expanded positivity proof. The exact question is whether the finite
+matrix expression is provably nonnegative for equal-rank orthonormal frames.
+
+\section{Model and assumptions}
+
+Let $A$ and $R$ be finite label types, and let
+\[
+  L,R_0\in\mathbb C^{A\times R}
+\]
+be column frames satisfying
+\[
+  L^*L=I_R,
+  \qquad
+  R_0^*R_0=I_R.
+\]
+Define
+\[
+  P_L=LL^*,
+  \qquad
+  P_R=R_0R_0^*,
+  \qquad
+  Q_R=I_A-P_R,
+\]
+and
+\[
+  \operatorname{spill}(L,R_0)
+  =|R|-\sum_{i,j\in R}\left|(L^*R_0)_{ij}\right|^2.
+\]
+All sums, products and traces are exact and finite. No numerical tolerance, runtime-array
+correspondence, continuity, momentum mesh or physical state-space realization is assumed.
+
+\begin{lemma}[Orthonormal-frame spillage is nonnegative]
+Under the assumptions above,
+\[
+  0\leq \operatorname{spill}(L,R_0).
+\]
+This is \StatementID. Its source-oriented $k\mapsto k+b$ adapter is \SourceID.
+\end{lemma}
+
+\section{Proof schematic}
+
+\begin{center}
+\begin{tabular}{c}
+$R_0^*R_0=I$ \\
+$\Downarrow$ \\
+$P_R^2=P_R$ and $Q_R^*=Q_R$, $Q_R^2=Q_R$ \\
+$\Downarrow$ \\
+$Q_R=Q_R^*Q_R$ is positive semidefinite \\
+$\Downarrow$ \\
+$L^*Q_RL$ is positive semidefinite, so $\operatorname{Re}\operatorname{tr}(L^*Q_RL)\geq0$ \\
+$\Downarrow$ \\
+trace cycling and equation (9): $\operatorname{spill}(L,R_0)\geq0$
+\end{tabular}
+\end{center}
+
+\section{Complete mathematical argument}
+
+\begin{proof}
+First, right-frame orthonormality gives idempotence of its ambient projector:
+\[
+\begin{aligned}
+  P_R^2
+  &=(R_0R_0^*)(R_0R_0^*) \\
+  &=R_0(R_0^*R_0)R_0^* \\
+  &=R_0I_RR_0^*=P_R.
+\end{aligned}
+\]
+The projector is Hermitian because $(R_0R_0^*)^*=R_0R_0^*$. Hence its complement is Hermitian,
+\[
+  Q_R^*=(I_A-P_R)^*=I_A-P_R=Q_R,
+\]
+and idempotent,
+\[
+\begin{aligned}
+  Q_R^2
+  &=(I_A-P_R)^2 \\
+  &=I_A-2P_R+P_R^2 \\
+  &=I_A-P_R=Q_R.
+\end{aligned}
+\]
+Combining these identities gives
+\[
+  Q_R=Q_R^*Q_R.
+\]
+A matrix of the form $X^*X$ is positive semidefinite, so $Q_R$ is positive semidefinite.
+Positive semidefiniteness is preserved by a matrix sandwich; therefore
+\[
+  L^*Q_RL
+\]
+is positive semidefinite. Its trace is nonnegative in the complex order and thus has nonnegative real
+part:
+\[
+  0\leq\operatorname{Re}\operatorname{tr}(L^*Q_RL).
+  \tag{1}
+\]
+Trace cyclicity gives
+\[
+  \operatorname{tr}(L^*Q_RL)
+  =\operatorname{tr}(LL^*Q_R)
+  =\operatorname{tr}\bigl(P_L(I_A-P_R)\bigr).
+  \tag{2}
+\]
+The previously proved frame/projector identity, which uses both orthonormal-frame assumptions, is
+\[
+  \operatorname{spill}(L,R_0)
+  =\operatorname{Re}\operatorname{tr}\bigl(P_L(I_A-P_R)\bigr).
+  \tag{3}
+\]
+Substituting equation (2) into equation (1) and then applying equation (3) yields
+\[
+  0\leq\operatorname{spill}(L,R_0),
+\]
+as required.
+\end{proof}
+
+\section{Interpretation}
+
+The result validates the nonnegative-mismatch interpretation for exact orthonormal frames. The
+quantity is not automatically nonnegative for arbitrary raw matrices; orthonormality turns the
+ambient products into orthogonal projectors and makes the complement positive semidefinite. The
+proof is local and independent of any momentum-mesh weights.
+
+Nonnegativity alone does not characterize the zero case. The additional zero-trace argument and
+precise projector-equality conclusion are now a separate reusable lemma and proof companion; they
+are not consequences claimed by this dossier.
+
+\clearpage
+\appendix
+\section{Identity, source and ownership}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Reusable statement ID & \StatementID \\
+Reusable Lean declaration & {\raggedright\small\LeanDeclaration\par} \\
+Paper adapter ID & \SourceID \\
+Paper adapter declaration & {\raggedright\small\SourceDeclaration\par} \\
+Owning modules & {\raggedright\path{ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.lean}; \path{ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Spillage.lean}\par} \\
+Status & proved; source-mirrored manifest and named Audit reports integrated \\
+Relation & reusable lemma adapts the finite algebra; paper adapter formalizes source nonnegativity \\
+Author and license & Eugene Joseph M. Ragasa; \texttt{Apache-2.0} \\
+\bottomrule
+\end{tabularx}
+
+The inspected source is public arXiv version \texttt{cond-mat/0108084v1}, dated 4 August 2001,
+with SHA-256
+\texttt{212c45940705cbff3609926b112e1223eae97dce26c5ca44fc416a862ddb5463}. No source PDF or
+transcript bytes are stored in this repository.
+
+\section{Assumption and statement delta}
+
+\begin{tabularx}{\textwidth}{@{}YYY@{}}
+\toprule
+Source role & Lean encoding & Delta or limitation \\
+\midrule
+Equal rank $N$ & common finite retained label type & no numerical rank inference \\
+Orthonormal Bloch-like frames & exact Gram identities $L^*L=I$, $R_0^*R_0=I$ & no approximate orthogonality \\
+Projectors $P_L,P_R$ & raw matrix products under supplied hypotheses & no separate projector carrier \\
+Spillage $T_{k,b}$ & generic frame loss plus paper momentum adapter & reusable lemma removes momentum labels \\
+Mismatch interpretation & exact nonnegative real scalar & zero iff projector equality is a separate proved lemma \\
+\bottomrule
+\end{tabularx}
+
+\section{Lean realization}
+
+The reusable proof constructs the complement as a local matrix, proves it Hermitian and idempotent,
+rewrites it as its own Gram matrix, obtains positive semidefiniteness, sandwiches by the left frame,
+and converts complex trace nonnegativity to real-part nonnegativity. The paper adapter unfolds only
+the source-oriented names.
+
+\begin{lstlisting}[language={}]
+lemma frameSpillage_nonneg
+    (left right : Matrix m n C) (hleft : left^H * left = 1)
+    (hright : right^H * right = 1) :
+    0 <= frameSpillage left right := by
+  rw [frameSpillage_eq_re_trace_projector_mul_complement
+    left right hleft hright]
+  let complement := 1 - right * right^H
+  -- complement is Hermitian, idempotent and positive semidefinite
+  -- its sandwich by left has nonnegative real trace
+  -- trace cycling recovers the projector-complement expression
+
+lemma neighborSpillage_nonneg ... :
+    0 <= neighborSpillage frame k b := by
+  simpa only [...] using
+    ProjectKoios.Matrix.frameSpillage_nonneg
+      (frame k) (frame (k + b)) hk hkb
+\end{lstlisting}
+
+\section{Validation and trusted base}
+
+Toolchain: Lean \texttt{4.36.0}; Mathlib
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}; Physlib
+\texttt{101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd}. Targeted compilation covers the changed generic
+module, paper consumer and exact controls. The orthogonal rank-one control has exact spillage $1$ and
+is checked against both the reusable and paper-level nonnegativity declarations. Authoritative
+source-mirrored manifest and Audit-root replay are recorded in AUD-VAL-190, as affected-target
+validation rather than a bare repository-wide build or independent expert review.
+
+\begin{verbatim}
+#print axioms ProjectKoios.Matrix.frameSpillage_nonneg
+#print axioms ProjectKoios.Papers.SouzaMarzariVanderbilt2001.
+  neighborSpillage_nonneg
+-- [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+
+No repository-owned axiom, \texttt{sorry}, or \texttt{admit} is used.
+
+\section{AI, automation, and comprehension record}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+AI-generated or AI-assisted material & Lean proofs, documentation and dossier were substantially AI-assisted \\
+Other automation and tools & Lean elaboration, Lake target build, linters, minimal-import check, \texttt{latexmk}/\texttt{biber} rendering \\
+Exact output checked by Lean & reusable and paper lemmas, controls and named axiom reports \\
+Maintainer reading/contextualization & whole-paper authored reading note and source equations (8)--(9), p. 4 \\
+Independent expert review & none recorded \\
+Remaining uncertainty & canonical References identity and independent source/formal review remain pending \\
+\bottomrule
+\end{tabularx}
+
+\section{Evidence boundaries}
+
+The lemmas authenticate no Bloch eigenstate, subspace, projector array, momentum mesh, overlap
+matrix, numerical orthogonality, floating-point trace, finite-difference approximation or material
+model. These nonnegativity lemmas do not themselves prove the separate zero-spillage characterization,
+upper bound, equation (6), minimizer,
+convergence, smoothness, topology, localization, novelty, publication status or external acceptance.
+
+\section{Integration and remaining review}
+
+\begin{itemize}
+  \item Both declaration rows and named Audit reports are integrated in the authoritative source
+    mirrors and Audit root; AUD-VAL-190 records the affected-tree replay.
+  \item Obtain independent source and formal review before any publication-facing claim.
+\end{itemize}
+
+\section{Review and revision history}
+
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Date & Revision & Reviewer or process & Outcome and limitations \\
+\midrule
+2026-12-07 & Initial isolated proof & Lean elaboration and source cross-check & proved; separate zero characterization available; shared integration and independent review pending \\
+2026-12-07 & shared-main integration & Coordinator source review and exact-tree replay & manifest and Audit reconciled; independent expert review not claimed \\
+\bottomrule
+\end{tabularx}
+
+\printbibliography
+
+\end{document}

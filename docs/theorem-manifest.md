@@ -2,10 +2,35 @@
 
 This is the authoritative declaration and proof-status ledger.
 
-- The first table contains declarations that exist in Lean.
+- The declaration tables in this ledger and its linked source mirrors contain declarations that exist in Lean.
 - Later planning tables do not create declarations.
 - `proved` requires Lean acceptance without admissions and a named axiom report.
 - Proof status does not imply source fidelity, applicability, novelty, evidence acceptance, or publication status.
+- Source-mirrored module manifests are authoritative for the declarations they own. The legacy flat table below remains authoritative only for declarations not yet migrated; declarations must not appear in both places.
+
+## Source-mirrored module manifests
+
+| Lean source | Declaration manifest |
+|---|---|
+| `ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/PiL2.lean` | [PiL2](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/PiL2.md) |
+| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/SingularValues.lean` | [SingularValues](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/SingularValues.md) |
+| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.lean` | [PolarDecomposition](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.md) |
+| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.lean` | [UnitaryProcrustes](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.md) |
+| `ProjectKoios/BandGauge/Alignment/UnitaryProcrustes.lean` | [UnitaryProcrustes](theorem-manifest/ProjectKoios/BandGauge/Alignment/UnitaryProcrustes.md) |
+| `ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.lean` | [Inner-product-space Ky Fan](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.md) |
+| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/KyFan.lean` | [Matrix Ky Fan](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/KyFan.md) |
+| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/Orthonormalization.lean` | [Orthonormalization](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/Orthonormalization.md) |
+| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.lean` | [ProjectorDistance](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.md) |
+| `ProjectKoios/Papers/Lowdin1950/SymmetricOrthonormalization.lean` | [Löwdin symmetric orthonormalization](theorem-manifest/ProjectKoios/Papers/Lowdin1950/SymmetricOrthonormalization.md) |
+| `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Definitions.lean` | [SMV definitions](theorem-manifest/ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Definitions.md) |
+| `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Spillage.lean` | [SMV spillage](theorem-manifest/ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Spillage.md) |
+| `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Disentanglement.lean` | [SMV common-window adaptation](theorem-manifest/ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Disentanglement.md) |
+| `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/OuterWindow.lean` | [SMV current-window constrained selection](theorem-manifest/ProjectKoios/Papers/SouzaMarzariVanderbilt2001/OuterWindow.md) |
+| `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Initialization.lean` | [SMV projected-trial initialization](theorem-manifest/ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Initialization.md) |
+
+## Legacy flat manifest
+
+The table below is being migrated incrementally into the Lean-source mirror. Its rows retain their existing order and wording during migration.
 
 | Statement ID | Lean declaration | Kind | Proof status | Scientific content | Assumptions / authorities |
 |---|---|---|---|---|---|
@@ -585,26 +610,6 @@ This is the authoritative declaration and proof-status ledger.
 | `BG-ALIGNMENT-THM-027` | `ProjectKoios.BandGauge.Alignment.exists_alignmentFeasible_larger_not_smaller_of_ssubset` | theorem | proved; no admissions | strict family inclusion yields an exact predicate feasible only in the larger family | constructed equality predicate; no scientific authority; axioms: `propext`, `Classical.choice`, `Quot.sound` |
 | `BG-ALIGNMENT-THM-028` | `ProjectKoios.BandGauge.Alignment.exists_globalFeasible_not_identityFeasible` | theorem | proved; no admissions | some exact predicate is globally feasible but not identity-family feasible | supplied nonidentity unitary; axioms: `propext`, `Classical.choice`, `Quot.sound` |
 | `BG-ALIGNMENT-THM-029` | `ProjectKoios.BandGauge.Alignment.exists_completeFeasible_not_globalFeasible` | theorem | proved; no admissions | some exact predicate is complete-family feasible but not globally feasible | supplied distinct points and unitaries; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-DEF-017` | `ProjectKoios.BandGauge.Alignment.frobeniusPower` | definition | implemented | exact squared Frobenius magnitude as the real trace of `matrixᴴ * matrix` | exact complex matrix only; no runtime-array binding |
-| `BG-ALIGNMENT-DEF-018` | `ProjectKoios.BandGauge.Alignment.rightUnitaryProcrustesScore` | definition | implemented | real trace score for the cross matrix `candidateᴴ * reference` and a right-acting unitary | objective orientation and action side are explicit |
-| `BG-ALIGNMENT-DEF-019` | `ProjectKoios.BandGauge.Alignment.rightUnitaryProcrustesObjective` | definition | implemented | squared Frobenius objective `‖candidate * gauge - reference‖_F²` | no runtime minimization or SVD claim |
-| `BG-ALIGNMENT-THM-030` | `ProjectKoios.BandGauge.Alignment.frobeniusPower_eq_sum` | theorem | proved; no admissions | Frobenius power equals the entrywise sum of squared complex norms | finite exact identity; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-THM-031` | `ProjectKoios.BandGauge.Alignment.frobeniusPower_eq_norm_sq` | theorem | proved; no admissions | Frobenius power equals the square of Mathlib's scoped Frobenius norm | scoped norm bridge only; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-THM-032` | `ProjectKoios.BandGauge.Alignment.unitary_entry_norm_le_one` | theorem | proved; no admissions | every entry of a finite unitary has norm at most one | exact unitary premise; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-THM-033` | `ProjectKoios.BandGauge.Alignment.unitary_column_power` | theorem | proved; no admissions | every unitary column has total squared norm one | exact finite sum; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-THM-034` | `ProjectKoios.BandGauge.Alignment.unitary_eq_one_of_diag_re_one` | theorem | proved; no admissions | a unitary with diagonal real parts all equal to one is the identity | finite exact rigidity; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-THM-035` | `ProjectKoios.BandGauge.Alignment.re_trace_unitary_mul_diagonal_le` | theorem | proved; no admissions | a unitary cannot increase the real trace of a nonnegative real diagonal factor | exact nonnegative diagonal data; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-THM-036` | `ProjectKoios.BandGauge.Alignment.re_trace_unitary_mul_diagonal_eq_sum_imp_eq_one` | theorem | proved; no admissions | saturation against a strictly positive diagonal factor forces the unitary to be identity | strict positivity is essential; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-THM-037` | `ProjectKoios.BandGauge.Alignment.re_trace_unitary_mul_posSemidef_le_trace` | theorem | proved; no admissions | a unitary cannot increase the real trace of a positive-semidefinite complex matrix | spectral-theorem reduction; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-THM-038` | `ProjectKoios.BandGauge.Alignment.re_trace_unitary_mul_posDef_eq_trace_imp_eq_one` | theorem | proved; no admissions | saturation against a positive-definite complex matrix forces the unitary to be identity | no rank-deficient rigidity claim; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-THM-039` | `ProjectKoios.BandGauge.Alignment.frobeniusPower_sub` | theorem | proved; no admissions | squared Frobenius magnitude obeys the real-trace polarization expansion | exact complex matrices; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-THM-040` | `ProjectKoios.BandGauge.Alignment.frobeniusPower_rightUnitaryFrame` | theorem | proved; no admissions | right-unitary frame action preserves Frobenius power | equal retained rank and exact unitary; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-THM-041` | `ProjectKoios.BandGauge.Alignment.rightUnitaryProcrustesObjective_expansion` | theorem | proved; no admissions | the right-Procrustes objective is a constant minus twice the real trace score | cross matrix is exactly `candidateᴴ * reference`; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-DEF-020` | `ProjectKoios.BandGauge.Alignment.RightUnitaryProcrustesPolarWitness` | structure | implemented | exact unitary/positive-semidefinite factorization witness for `candidateᴴ * reference` | supplied exact witness; no construction or runtime authentication |
-| `BG-ALIGNMENT-THM-042` | `ProjectKoios.BandGauge.Alignment.RightUnitaryProcrustesPolarWitness.score_eq_trace` | theorem | proved; no admissions | the witness minimizer attains score equal to the trace of its positive factor | exact factorization and unitary equations; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-THM-043` | `ProjectKoios.BandGauge.Alignment.RightUnitaryProcrustesPolarWitness.score_le` | theorem | proved; no admissions | every competing unitary has score at most the witness minimizer's score | positive-semidefinite factor; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-THM-044` | `ProjectKoios.BandGauge.Alignment.RightUnitaryProcrustesPolarWitness.objective_minimal` | theorem | proved; no admissions | an exact polar witness globally minimizes the complex-unitary right-Procrustes objective | proves mathematical minimality only; axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| `BG-ALIGNMENT-THM-045` | `ProjectKoios.BandGauge.Alignment.RightUnitaryProcrustesPolarWitness.eq_minimizer_of_objective_eq` | theorem | proved; no admissions | positive definiteness makes the polar-witness minimizer unique | rank-deficient nonuniqueness remains possible; axioms: `propext`, `Classical.choice`, `Quot.sound` |
 | `BG-ALIGNMENT-DEF-021` | `ProjectKoios.BandGauge.Alignment.matrixUnitaryAlignment` | definition | implemented | exact linear-isometry equivalence induced by a complex unitary matrix | derives isometry from both matrix-unitarity equations; no runtime coercion or matrix authentication |
 | `BG-ALIGNMENT-DEF-022` | `ProjectKoios.BandGauge.Alignment.FiniteMeshUnitaryField` | abbreviation | implemented | one exact complex unitary matrix at each finite-mesh point | no regularity, sewing, or runtime selection claim |
 | `BG-ALIGNMENT-DEF-023` | `ProjectKoios.BandGauge.Alignment.finiteMeshProcrustesObjective` | definition | implemented | unweighted sum of pointwise squared right-Procrustes objectives | exact finite sum; no quadrature or optimizer claim |

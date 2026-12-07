@@ -6,7 +6,10 @@ Formal proof completed: 2026-11-06
 -/
 module
 
+public import Mathlib.Analysis.Matrix.Spectrum
 public import ProjectKoios.BandGauge.Alignment.PolarTransport
+
+import Mathlib.Analysis.Matrix.PosDef
 
 /-!
 # Polar principal values and the frame/projector bridge

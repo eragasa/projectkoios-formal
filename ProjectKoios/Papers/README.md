@@ -2,7 +2,7 @@
 
 `ProjectKoios/Papers/` is the repository-wide home for **formal implementations of identified works' arguments, regardless of author**. Examples of prospective work leaves are `KohnSham1965/` and `Ragasa2026a/`. There is no parallel `ProjectKoios/Publications/` Lean layer: authorship, source fidelity, adaptation and original contribution are provenance, not different mathematical responsibilities. See the [scientific layer cake](../../docs/architecture/scientific-layers.md#work-specific-arguments-and-attribution).
 
-**Current status: directory documentation only.** No paper `.lean` module, per-work child, umbrella `Papers.lean`, new theorem or migrated declaration is introduced. Directory presence does not establish faithful coverage, novelty or publication status.
+**Current status: a documentation-only Higham work leaf plus source-specific Löwdin and SMV modules.** [`Higham1986/`](Higham1986/README.md) records a bounded source-to-reusable-formalization crosswalk without adding a paper `.lean` module, namespace, theorem, alias, umbrella `Papers.lean` import or declaration migration. [Löwdin 1950](Lowdin1950/README.md) binds overlap correction and symmetric orthonormalization; [SMV 2001](SouzaMarzariVanderbilt2001/README.md) owns source-shaped definitions, finite spillage and projected-trial initialization, with a deliberately restricted common-window spectral adaptation and a separate finite current-window constrained extension for unmixed frozen inputs. No umbrella `Papers.lean` is added. Directory presence does not establish faithful full-work coverage, novelty or publication status.
 
 ## Argument and scope
 
@@ -23,6 +23,10 @@ Use existing module/declaration documentation, the [manifest](../../docs/theorem
 - Record source/formal assumptions, conventions and argument correspondence, including justified expansions, adaptations, alternative methods, original derivations and unresolved ambiguities. Retain the existing relations `formalizes`, `adapts`, `depends-on`, `compares-with` and `background-only` where appropriate.
 - Preserve established declaration IDs, presentation kinds, propositions and authoritative reusable locations; do not create alias theorems merely to attach a work's name.
 - Keep canonical identity, argument fidelity, proof status, empirical applicability and scientific/publication acceptance independent. Directory labels and local `.bib` labels are not canonical References identities or accepted citekeys.
+
+## Current documentation-only work leaf
+
+[`ProjectKoios/Papers/Higham1986/`](Higham1986/README.md) identifies the inspected 1986 article and records that Theorem 1.1's proposition is formalized in reusable matrix mathematics by an independent spectral/orthonormal-extension proof. It also records the adapted right-Procrustes lower and upper endpoint theorems for equation (2.4) and the unformalized remainder. No work-specific Lean argument module is created because the reusable declarations belong in their semantic modules, the covered Higham theorems do not print source proofs to transcribe, and an import-only theorem alias would misrepresent ownership.
 
 ## Examples and existing paths
 

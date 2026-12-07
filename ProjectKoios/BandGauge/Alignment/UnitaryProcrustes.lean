@@ -6,26 +6,71 @@ Formal proof completed: 2026-10-30
 -/
 module
 
-public import Mathlib.Analysis.Matrix.PosDef
-public import Mathlib.Analysis.Matrix.Normed
 public import ProjectKoios.BandGauge.Alignment.FiniteFrame
+
+import Mathlib.Analysis.Matrix.PosDef
+import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.PolarDecomposition
+import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.UnitaryProcrustes
 
 /-!
 # Exact complex-unitary right Procrustes algebra
+
+## i. Overview
 
 This module formalizes the finite complex right-action problem
 
 `minimize ‖candidate * gauge - reference‖_F²` subject to `gaugeᴴ * gauge = 1`.
 
 The cross matrix is `candidateᴴ * reference`. An exact polar witness factors that matrix as
-`minimizer * positiveFactor`, with a unitary minimizer and a positive-semidefinite factor. Such a
-witness proves global minimality. If the positive factor is positive definite, the minimizer is
-unique.
+`minimizer * positiveFactor`, with a unitary minimizer and a positive-semidefinite factor. The
+positive-semidefinite trace bounds show that the witness minimizer gives the global minimum and
+its negative gives the global maximum of the squared objective over the unitary group. If the
+positive factor is positive definite, the minimizer is unique.
 
-The witness is exact mathematical input. This module does not construct a witness from floating
-point data, run or verify an SVD, define a numerical-rank tolerance, select a null-space completion,
-authenticate an optimizer, parse a certificate, or bind runtime arrays. In particular,
-rank-deficient witnesses still prove minimality but do not imply uniqueness.
+The theorem `exists_rightUnitaryProcrustesPolarWitness` constructs a witness abstractly from the
+exact cross matrix by the finite-dimensional polar-decomposition theorem. The construction is not
+a floating-point SVD, does not define a numerical-rank tolerance, and does not authenticate a
+runtime optimizer or certificate. In the rank-deficient case it makes a classical orthonormal
+completion over the zero-singular-value subspace, so existence does not imply a canonical
+numerical gauge or uniqueness.
+
+The reusable matrix endpoint theorem is
+`ProjectKoios.Matrix.rightUnitary_frobeniusPower_polar_endpoints`, staged for Mathlib in
+`Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.lean`. This established BandGauge module
+owns the application-facing witness and objective adapters. A future physical upstream binding
+would target stable Physlib `CondensedMatter/BandTheory`, not PhyslibAlpha `CondensedMatter/Bloch`,
+unless it actually consumes Alpha Bloch carriers. No existing namespace or stable ID is migrated by
+that promotion intent.
+
+The objective orientation is a Project Koios adaptation of Higham's left-written fitting formula.
+With the cross factorization fixed as above, `objective_minimal` is the lower endpoint and
+`objective_le_add_endpoint` is the upper endpoint of Higham (1986), Theorem 2.2, equation (2.4),
+for the squared Frobenius objective. Equation (2.5), real special-orthogonal constraints, numerical
+algorithms and loop-closure claims remain outside this module.
+
+## ii. Key results
+
+- `exists_rightUnitaryProcrustesPolarWitness`: exact polar witnesses exist for every cross matrix.
+- `RightUnitaryProcrustesPolarWitness.objective_minimal`: the polar factor minimizes the objective.
+- `RightUnitaryProcrustesPolarWitness.objective_le_add_endpoint`: the polar factor gives the upper
+  additive endpoint.
+- `RightUnitaryProcrustesPolarWitness.eq_minimizer_of_objective_eq`: positive definiteness gives
+  uniqueness of the minimizer.
+
+## iii. Table of contents
+
+- A. Frobenius power, unitary bounds and trace inequalities
+- B. Right-unitary objective expansion
+- C. Polar witnesses and endpoint theorems
+- D. Proof schematic
+
+## iv. References
+
+- Nicholas J. Higham, “Computing the Polar Decomposition—with Applications,” *SIAM Journal on
+  Scientific and Statistical Computing* 7(4), 1986, Theorem 1.1 and Theorem 2.2, equation (2.4).
+- Pinned Mathlib matrix adjoint, Frobenius norm, Hermitian spectral and unitary-group APIs.
+
+## A. Frobenius power, unitary bounds and trace inequalities
 -/
 
 @[expose] public section
@@ -323,6 +368,8 @@ theorem re_trace_unitary_mul_posDef_eq_trace_imp_eq_one
       group
     _ = 1 := by rw [hconjugatedGaugeOne]; simp
 
+/-! ## B. Right-unitary objective expansion -/
+
 omit [DecidableEq Retained] in
 /-- `BG-ALIGNMENT-THM-039`: squared Frobenius magnitude expands by real trace polarization. -/
 theorem frobeniusPower_sub (left right : Matrix Ambient Retained ℂ) :
@@ -374,16 +421,52 @@ theorem rightUnitaryProcrustesObjective_expansion
   rw [rightUnitaryProcrustesScore, rightUnitaryFrame, Matrix.conjTranspose_mul]
   simp only [Matrix.mul_assoc]
 
+/-! ## C. Polar witnesses and endpoint theorems -/
+
 /-- `BG-ALIGNMENT-DEF-020`: exact polar witness for the cross matrix
 `candidateᴴ * reference`. The positive factor is exact mathematical data, not a runtime SVD
 result. -/
 structure RightUnitaryProcrustesPolarWitness
     (candidate reference : ComplexFrame Ambient Retained) where
+  /-- The unitary factor of the exact cross matrix and the minimizing right action. -/
   minimizer : Matrix.unitaryGroup Retained ℂ
+  /-- The square positive-semidefinite factor of the exact cross matrix. -/
   positiveFactor : Matrix Retained Retained ℂ
+  /-- Exact positive semidefiniteness of `positiveFactor`. -/
   positiveSemidefinite : positiveFactor.PosSemidef
+  /-- The polar factorization of the cross matrix `candidateᴴ * reference`. -/
   crossFactorization : candidateᴴ * reference =
     (minimizer : Matrix Retained Retained ℂ) * positiveFactor
+
+/--
+Every exact cross matrix admits a right-unitary Procrustes polar witness.
+
+Project Koios declaration ID: `BG-ALIGNMENT-THM-100`.
+
+This is the square specialization of Higham (1986), Theorem 1.1, applied with
+`A = candidateᴴ * reference`. Higham's rectangular isometric factor is therefore square here and
+becomes a member of `Matrix.unitaryGroup`. This declaration is a source-to-Lean adaptation:
+Higham states polar-decomposition existence for a general matrix, while the Procrustes witness
+structure packages precisely the factors needed by the later objective-minimality proof.
+
+The construction is exact and noncomputable. In the rank-deficient case its minimizer depends on a
+classical orthonormal completion, so this theorem asserts existence but does not select a canonical
+numerical gauge or claim uniqueness.
+-/
+theorem exists_rightUnitaryProcrustesPolarWitness
+    (candidate reference : ComplexFrame Ambient Retained) :
+    Nonempty (RightUnitaryProcrustesPolarWitness candidate reference) := by
+  obtain ⟨decomposition, _, _⟩ :=
+    ProjectKoios.Matrix.exists_rectangularPolarDecomposition
+      (candidateᴴ * reference) (Nat.le_refl _)
+  let minimizer : Matrix.unitaryGroup Retained ℂ :=
+    ⟨decomposition.isometryFactor,
+      Matrix.mem_unitaryGroup_iff'.mpr decomposition.isometryFactor_orthonormal⟩
+  exact ⟨
+    { minimizer := minimizer
+      positiveFactor := decomposition.positiveFactor
+      positiveSemidefinite := decomposition.positiveFactor_posSemidef
+      crossFactorization := decomposition.factorization }⟩
 
 /-- `BG-ALIGNMENT-THM-042`: the polar witness's minimizer attains trace score equal to the trace of
 its positive factor. -/
@@ -424,9 +507,35 @@ theorem RightUnitaryProcrustesPolarWitness.objective_minimal
     (gauge : Matrix.unitaryGroup Retained ℂ) :
     rightUnitaryProcrustesObjective candidate reference witness.minimizer ≤
       rightUnitaryProcrustesObjective candidate reference gauge := by
-  rw [rightUnitaryProcrustesObjective_expansion,
-    rightUnitaryProcrustesObjective_expansion]
-  linarith [witness.score_le gauge]
+  simpa [rightUnitaryProcrustesObjective, rightUnitaryFrame, frobeniusPower,
+    ProjectKoios.Matrix.frobeniusPower] using
+    (ProjectKoios.Matrix.rightUnitary_frobeniusPower_polar_endpoints
+      candidate reference witness.minimizer gauge witness.positiveFactor
+      witness.positiveSemidefinite witness.crossFactorization).1
+
+/--
+The polar minimizer gives the additive upper endpoint for every exact squared right-unitary
+Procrustes objective.
+
+Project Koios declaration ID: `BG-ALIGNMENT-THM-101`.
+
+This is the adapted upper endpoint of Higham (1986), Theorem 2.2, equation (2.4). Under the module's
+right-action convention, the upper endpoint is the squared Frobenius power of
+`candidate * witness.minimizer + reference`. The theorem proves exact finite-dimensional algebra
+only; it does not prove equation (2.5), a numerical maximization algorithm or runtime-factor
+authenticity.
+-/
+theorem RightUnitaryProcrustesPolarWitness.objective_le_add_endpoint
+    {candidate reference : ComplexFrame Ambient Retained}
+    (witness : RightUnitaryProcrustesPolarWitness candidate reference)
+    (gauge : Matrix.unitaryGroup Retained ℂ) :
+    rightUnitaryProcrustesObjective candidate reference gauge ≤
+      frobeniusPower (rightUnitaryFrame candidate witness.minimizer + reference) := by
+  simpa [rightUnitaryProcrustesObjective, rightUnitaryFrame, frobeniusPower,
+    ProjectKoios.Matrix.frobeniusPower] using
+    (ProjectKoios.Matrix.rightUnitary_frobeniusPower_polar_endpoints
+      candidate reference witness.minimizer gauge witness.positiveFactor
+      witness.positiveSemidefinite witness.crossFactorization).2
 
 /-- `BG-ALIGNMENT-THM-045`: if the exact polar factor is positive definite, equality with the
 minimum objective forces the competing unitary to equal the witness minimizer. -/
@@ -468,5 +577,20 @@ theorem RightUnitaryProcrustesPolarWitness.eq_minimizer_of_objective_eq
       dsimp [relativeGauge]
       group
     _ = gauge := by rw [hrelativeGaugeOne]; simp
+
+/-!
+## D. Proof schematic
+
+```mermaid
+flowchart TD
+  Cross[Cross matrix candidateᴴ * reference] --> Polar[Unitary-positive polar witness]
+  Polar --> ScoreMax[Positive-semidefinite trace upper bound]
+  Polar --> ScoreMin[Positive-semidefinite trace lower bound via negative unitary]
+  ScoreMax --> ObjectiveMin[Polar minimizer gives objective minimum]
+  ScoreMin --> ObjectiveMax[Negative polar minimizer gives objective maximum]
+  Polar --> PosDef[Positive-definite factor]
+  PosDef --> Unique[Equality at the minimum forces the same minimizer]
+```
+-/
 
 end ProjectKoios.BandGauge.Alignment

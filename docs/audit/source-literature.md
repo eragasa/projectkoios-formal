@@ -101,18 +101,25 @@ consumer-contract, and pinned-Mathlib inspection.
 
 ### Mathematical source
 
-- Nicholas J. Higham, *Functions of Matrices: Theory and Computation*, SIAM, 2008,
-  ISBN `978-0-898716-46-7`, Chapter 8, Theorem 8.6;
+- Nicholas J. Higham, “Computing the Polar Decomposition—with Applications,” *SIAM Journal on Scientific and Statistical Computing* 7(4), 1986, DOI `10.1137/0907079`, Theorem 1.1 on printed p. 1160 / PDF p. 2, Lemma 2.1(i)–(iv) on printed p. 1161 / PDF p. 3, Theorem 2.2 equations (2.4)–(2.5) on printed pp. 1161–1162 / PDF pp. 3–4, and Corollary 2.3 on printed p. 1162 / PDF p. 4;
+- inspected Manchester-distributed PDF SHA-256 `fc82b1617805593ef30c767a5a764ff9c2c854f77c9969eba55008608cc399a4`; the private local PDF was read-only and is not copied into this repository;
+- Gene H. Golub and Charles F. Van Loan, *Matrix Computations*, 4th ed., Johns Hopkins University Press, 2013, §9.4.3, Theorem 9.4.1, printed p. 540 / PDF p. 564, with inspected PDF SHA-256 `dab97fc189905273799b1b5d1f204af712e835bb713adeccd2db881cd0a3387f`; this later-edition real thin-SVD proof is comparison evidence and does not verify the 1983 first-edition pages cited by Higham;
+- Nicholas J. Higham, *Functions of Matrices: Theory and Computation*, SIAM, 2008, ISBN `978-0-898716-46-7`, Chapter 8, Theorem 8.6;
 - chapter DOI: `10.1137/1.9780898717778.ch8`;
-- author-maintained book metadata:
-  `https://nhigham.com/functions-of-matrices-theory-and-computation/`; and
-- author-maintained explanatory background, “What is the Polar Decomposition?”, 2020-07-28:
-  `https://nhigham.com/2020/07/28/what-is-the-polar-decomposition/`.
+- author-maintained book metadata: `https://nhigham.com/functions-of-matrices-theory-and-computation/`; and
+- author-maintained explanatory background, “What is the Polar Decomposition?”, 2020-07-28: `https://nhigham.com/2020/07/28/what-is-the-polar-decomposition/`.
 
-Higham's convention is adapted, not silently copied: the Formal objective is explicitly
-`minimize ‖candidate * gauge - reference‖_F²` with a right-acting complex unitary and cross matrix
-`candidateᴴ * reference`. The real special-orthogonal determinant constraint and generalized
-metric/indefinite polar decompositions are outside this module.
+Theorem 1.1 explicitly states existence of `A = U H`, uniqueness of the Hermitian positive-semidefinite factor, and the full-column-rank positive-definiteness and `U`-uniqueness clause. It does not print a proof beside the theorem. `MATH-MATRIX-POLAR-THM-001` uses an independent spectral/orthonormal-extension Lean derivation, consistent with the SVD formulas later printed in §2.1, and labels that proof adaptation rather than attributing it as Higham's printed proof. `MATH-MATRIX-POLAR-LEM-005` adapts Lemma 2.1(1) from square polar data to a supplied thin rectangular decomposition and identifies its positive factor with `CFC.sqrt (Aᴴ * A)`.
+
+`MATH-MATRIX-POLAR-LEM-006` formalizes Lemma 2.1(ii) at its printed square-complex-matrix, set-equality scope: $\lambda(H)=\sigma(H)=\sigma(A)$. The 2026-12-07 continuation verifies the selected PDF's same SHA-256 and visually inspects physical page 3 / printed p. 1161. The proof uses native `LinearMap.singularValues` on the Euclidean matrix realization and continuous-functional-calculus spectral mapping; its singular-value ranges stop at the matrix dimension, retaining genuine zero modes but not native trailing padding. Higham explicitly defines these expressions as sets; no ordering, multiplicity, condition-number or original-matrix eigenvalue identity is claimed. This is bounded source inspection and an explicit proof expansion, not accepted transcript production, completed full-paper reading or canonical References promotion.
+
+`MATH-MATRIX-POLAR-LEM-007` covers the finite, nonsingular, positive-dimensional case of Lemma 2.1(iii), using the source's displayed definition $\kappa_2(A)=\sigma_1(A)/\sigma_n(A)$. It explicitly requires nonempty matrix indices and injective `A.mulVec`, and proves both smallest singular values positive before equating the ratios. The locally expanded argument uses the already proved set equality, native decreasing singular-value order and native injectivity/positivity equivalence; multiplicity information is not needed to identify the two extrema. The inspected clause does not specify an empty-matrix convention or a value for division by a zero smallest singular value, so no extended-infinite/singular convention is inferred. A bounded name search found no suitable named condition-number API in the pinned Mathlib surface; the formal proposition uses the native singular-value ratio directly and does not create a new condition-number carrier or claim an inverse/operator-norm characterization.
+
+`MATH-MATRIX-POLAR-LEM-008` formalizes Lemma 2.1(iv): a square complex matrix is normal exactly when its polar factors commute. The 2026-12-07 continuation rechecks the same selected PDF hash, extracts and visually inspects physical page 3 / printed p. 1161, and preserves the source's definition $A^\dagger A=AA^\dagger$. Higham refers the proof to [13], p. 276; that referenced proof is not inspected. The locally derived argument uses native square-matrix unitarity, nonnegative conjugation and square-root uniqueness, not cancellation or invertibility of $H$. Singular and empty-index matrices are included. A current read-only Git identity check of the local Notes copy's directory fails because it is not presently a Git working tree: branch, commit and dirty state are unavailable, not clean. The immutable PDF identity remains available; no owner repository or source bytes are changed, and no accepted reading or canonical identity is inferred.
+
+Higham's Procrustes convention is adapted, not silently copied: `MATH-MATRIX-PROCRUSTES-THM-001` proves both endpoints of Theorem 2.2 equation (2.4) for a generic squared right-action Frobenius objective using an independent trace derivation. The complete proof companion is [`MATH-MATRIX-PROCRUSTES-THM-001-unitary-procrustes-endpoints.tex`](../../proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROCRUSTES-THM-001-unitary-procrustes-endpoints.tex). The BandGauge objective is explicitly `minimize ‖candidate * gauge - reference‖_F²` with cross matrix `candidateᴴ * reference`; `BG-ALIGNMENT-THM-100` is the square-cross-matrix specialization of Theorem 1.1, and `BG-ALIGNMENT-THM-044` plus `BG-ALIGNMENT-THM-101` are application adapters of the generic endpoint theorem. `MATH-MATRIX-PROCRUSTES-LEM-009` now covers equation (2.5)'s exact two-sign endpoint values, with the subtractive residual negated to match the established right-action convention. A fresh bounded extraction/render inspection of physical PDF page 4 / printed p. 1162 retains the same source hash. `MATH-MATRIX-SINGULAR-LEM-001`–`003` supply native matrix/Gram and trace identities, summing the first column-dimension singular values with multiplicities and true zeros. Equality of spectral sets alone is not used to infer a sum. The prior private square Gram bridge is extracted into its semantic singular-value module and generalized for the actual rectangular fitting inputs; prior public polar and Procrustes propositions/proof bodies are preserved. This local proof expansion needs no nonsingularity or nonempty-index assumption and performs no numerical SVD. The real special-orthogonal determinant constraint and generalized metric/indefinite polar decompositions remain separate.
+
+`MATH-MATRIX-PROCRUSTES-THM-002`, `ProjectKoios.Matrix.frobenius_polar_unitary_extrema`, now formalizes Corollary 2.3's full square-complex Frobenius chain on the same physical PDF page 4 / printed p. 1162. The source PDF hash is freshly checked; the existing bounded page rendering/text is reused and the corollary is visually inspected, not reclassified as whole-paper reading. The proof takes the identity-candidate specialization of the checked Theorem 2.2 bounds/values, uses the native Gram trace to sum the identity's squared singular values, and takes nonnegative real square roots. It includes singular and empty cases and asserts neither uniqueness nor the following tall-matrix/all-unitarily-invariant-norm remarks. The Fan–Hoffman original remains unacquired, so no claim about its exact original theorem is added. These are local proof expansions, not independent expert or human source acceptance.
 
 ### Consumer contracts
 
@@ -143,20 +150,9 @@ Rank-deficient runtime policy deliberately withholds an arbitrary null-space uni
 
 ### Mathlib feasibility and authority boundary
 
-The original API search used Mathlib commit
-`56a005855ea17e0b0958f73ec801ae140b0a1679`; the migrated implementation compiles against selected
-Mathlib commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. It uses matrix spectral decomposition,
-positive-semidefinite/positive-definite eigenvalue signs, cyclic trace identities, the finite unitary
-group, and the scoped Frobenius norm. No ready-made polar-decomposition declaration was found in the
-original search. Formal therefore accepts an exact factorization witness
-`candidateᴴ * reference = minimizer * positiveFactor`; it does not claim unconditional construction
-of that witness from an external matrix.
+The original API search used Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`; the migrated implementation compiles against selected Mathlib commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. It uses matrix spectral decomposition, positive-semidefinite/positive-definite eigenvalue signs, cyclic trace identities, the finite unitary group, and the scoped Frobenius norm. No ready-made polar-decomposition declaration was found in the original search. Formal now constructs an exact factorization witness abstractly from every exact cross matrix through `MATH-MATRIX-POLAR-THM-001` and `BG-ALIGNMENT-THM-100`; this does not authenticate, reconstruct or certify a factorization supplied by an external numerical matrix pipeline.
 
-The Lean result authenticates no NumPy SVD, binary64 matrix, floating numerical rank, tolerance,
-runtime orthonormality check, optimizer branch, null-space completion, serialization, retained
-artifact, or certificate. A positive-semidefinite witness proves mathematical global minimality.
-Uniqueness requires an explicit positive-definite factor and is not inferred in the rank-deficient
-case. The checked runtime-certificate count remains zero.
+The Lean result authenticates no NumPy SVD, binary64 matrix, floating numerical rank, tolerance, runtime orthonormality check, optimizer branch, null-space completion, serialization, retained artifact, or certificate. A positive-semidefinite witness proves mathematical global minimality and maximality at the negative polar minimizer. Uniqueness requires an explicit positive-definite factor and is not inferred in the rank-deficient case. The checked runtime-certificate count remains zero.
 
 ### Finite-mesh extension
 
@@ -860,3 +856,39 @@ assumption, ID, audit report, carrier, pin, configuration, companion or original
 changes. Active synthesis: [source map section 18](../api-maps/garrigue-2018-scalar-ucp.md#18-operator-supplied-copies-and-inspected-proof-mechanisms).
 Preservation/processing evidence: `AUD-VAL-154`. `AUD-SRC-046` remains an unchanged historical
 receipt of the earlier partial intake.
+
+<a id="aud-src-063"></a>
+
+## `AUD-SRC-063` — SMV source equations and common-window adaptation
+
+| Field | Recorded identity and boundary |
+|---|---|
+| Status | `current`: bounded source inspection, not full-paper acceptance |
+| Source | I. Souza, N. Marzari and D. Vanderbilt, *Maximally Localized Wannier Functions for Entangled Energy Bands*, PRB 65, 035109 (2001), DOI `10.1103/PhysRevB.65.035109` |
+| Selected version | Public arXiv `cond-mat/0108084v1`; local Notes PDF SHA-256 `212c45940705cbff3609926b112e1223eae97dce26c5ca44fc416a862ddb5463`, thirteen physical pages |
+| Inspected source | Physical/printed pp. 2–5; actual page images and extracted text checked during integration |
+| Display key | `SouzaMarzariVanderbilt2001`, dossier-local metadata, not canonical References identity |
+| Owner limits | Notes Git identity unavailable; selected PDF bytes/hash known; no branch/commit/cleanliness or human acceptance inferred |
+| Formal development identity | Frozen `work/smv2001-spillage`, base `4bb808e9c7de5cc973d7ed0ebdf84c52c46de06a`, thirty-eight source-only handoff files with individual hashes; reconciled against dirty shared main without changing Higham mathematics |
+
+The [preserved source equations](../../ProjectKoios/Papers/SouzaMarzariVanderbilt2001/source-equations.md) retain each display key together with exact `Eqn. (n)` numbering. [SouzaMarzariVanderbilt2001, Eqn. (1)] is explicitly adapted to normalized torus coordinates; [SouzaMarzariVanderbilt2001, Eqn. (2)] and [SouzaMarzariVanderbilt2001, Eqn. (3)] fix scalar and right-composite gauges; [SouzaMarzariVanderbilt2001, Eqn. (4)] supplies the moment expression; [SouzaMarzariVanderbilt2001, Eqn. (5)] fixes the neighbor overlap; [SouzaMarzariVanderbilt2001, Eqn. (7)], [SouzaMarzariVanderbilt2001, Eqn. (8)] and [SouzaMarzariVanderbilt2001, Eqn. (9)] supply the finite functional, naming rewrite and projector trace. The source-equation page expands each abbreviated locator with its full citekey. Completeness/integrability, physical state/fiber realization, normalization, moments, mesh/stencil authenticity and the [SouzaMarzariVanderbilt2001, Eqn. (6)] decomposition are not inferred from total definitions. Local/global gauge invariance, nonnegativity and the reader-derived zero iff projector equality carry their exact finite hypotheses. Signed stencil weights are not silently assumed positive.
+
+**Integration correction:** the frozen-neighbor theorem is an `adapts` common-window specialization of [SouzaMarzariVanderbilt2001, Eqn. (12)], [SouzaMarzariVanderbilt2001, Eqn. (17)] and [SouzaMarzariVanderbilt2001, Eqn. (18)], not the full varying-outer-window claim. Its candidates and orthonormal neighbors all lie in the same entire finite space. The source's current constraint requires an outer frame $B_k$, the compression $B_k^\dagger(\sum_bw_bP_{k+b})B_k$, a leading coefficient frame $C$, and output $B_kC$, as motivated by [SouzaMarzariVanderbilt2001, Eqn. (21)]. Merely giving common coordinates does not construct that bridge; separately projected neighbors need not remain orthonormal. The reusable Ky Fan theorem is a direct finite variational proof, not a replay of source Lagrange-multiplier differentiation or an inspected-original Fan 1949 attribution.
+
+**Current-window follow-up (`AUD-VAL-191`):** the separate `OuterWindow.lean` now supplies the finite compression/containment bridge through $Z=B_k^\dagger K B_k$, leading coefficients and output $B_kC$. It proves native bra-ket entries, exact feasibility, the constrained spillage comparison over all contained orthonormal ambient competitors, and the value from the leading compressed eigenvalues. Fresh hash verification and bounded original-page inspection confirm that [SouzaMarzariVanderbilt2001, Eqn. (21)] prints mixed inputs from [SouzaMarzariVanderbilt2001, Eqn. (20)]. The binding is therefore **adapts: finite-coordinate unmixed specialization** with $\alpha=1$; no mixing recurrence or stability is implemented. Generic operator compression remains valid for every Hermitian input, but the paper objective uses frozen projectors. Physical Bloch/window realization, current-window invariance under the ambient operator, coupled iteration and inner-window constraints are not inferred. The original common-window propositions, IDs and bodies remain unchanged.
+
+[SouzaMarzariVanderbilt2001, Eqn. (22)] is the projected-trial coefficient sum; [SouzaMarzariVanderbilt2001, Eqn. (23)] is full-Gram inverse-square-root initialization. Exact outer-frame orthonormality and positive-definite projected overlap are explicit. SMV's $S=A^\dagger A$ is not Löwdin's Gram correction. The source paragraph after Eqn. (23) writes $A=ZDV$ and $AS^{-1/2}=Z\mathbf1V$ in its own convention; no SVD theorem or numerical execution is claimed. The public propositions and IDs remain unchanged by these source-attribution corrections.
+
+The agent source review resolves these correspondence questions; no operator equation inspection is requested. This does not establish human source acceptance, independent expert review, full-paper coverage, a physical realization, source algorithm convergence, inner-window selection or scientific adequacy. No private source bytes are copied, owner source modified, or redistribution right inferred. Integrated-tree evidence is separate in [`AUD-VAL-190`](trusted-base-audit.md#aud-val-190).
+
+<a id="aud-src-064"></a>
+
+## `AUD-SRC-064` — Löwdin overlap correction and symmetric orthonormalization
+
+The inspected source is P.-O. Löwdin, *On the Non-Orthogonality Problem Connected with the Use of Atomic Wave Functions in the Theory of Molecules and Crystals*, JCP 18(3), 365–375 (1950), DOI `10.1063/1.1747632`. Selected local AIP scan `/Users/eugene/Downloads/lowdin1950.pdf`, SHA-256 `e772455104c7a2de3dd7c508a3d1a9cef4e39b01e3f920f3d56338f54ab87d35`, twelve physical pages; the publisher cover is physical p. 1. Physical pp. 2 and 4 / printed pp. 365 and 367 were visually inspected for this integration. This is bounded local-file evidence with unassessed rights, no owner-repository Git identity and no canonical-citekey, source-author or human-accepted-reading claim. `Lowdin1950NonOrthogonality` is display-only dossier metadata.
+
+The [source equations](../../ProjectKoios/Papers/Lowdin1950/source-equations.md) distinguish [Lowdin1950NonOrthogonality, Eqn. (1)]'s correction $S=F^\dagger F-I$, [Lowdin1950NonOrthogonality, Eqn. (15)]'s forward construction $\boldsymbol\varphi=\boldsymbol\phi(I+S)^{-1/2}$, and [Lowdin1950NonOrthogonality, Eqn. (17)]'s orthonormality conclusion. The source permits complex or real orbitals and starts from individual normalization. The finite complex coordinate definition is total and does not silently require that normalization. Positive-definite Gram data make the inverse-square-root identities valid; a total inverse is not a singular pseudoinverse policy.
+
+**Integration correction:** Eqn. (15) does not print a second inverse relation. The exact reconstruction by the positive Gram square root is reader-derived here from that construction. No direct attribution to an uninspected later equation is needed. [Lowdin1950NonOrthogonality, Eqn. (16)] and [Lowdin1950NonOrthogonality, Eqn. (21)] are component-series context, not proved convergence. [Lowdin1950NonOrthogonality, Eqn. (18)], [Lowdin1950NonOrthogonality, Eqn. (19)] and [Lowdin1950NonOrthogonality, Eqn. (20)] motivate molecular-orbital coefficients and transformed Hamiltonian entries but are not additional formalized conclusions. The SMV initialization bridge respects the distinct meanings of $S$ and is a reader-expanded finite-coordinate equality.
+
+No nearest-frame optimality is attributed to this source, no physical orbital representation or Hamiltonian result is supplied, and no PDF/transcript bytes, algorithm output or scientific claim enter Formal. Mathlib's pinned CFC square-root, invertibility and matrix-inverse APIs supply the proof; no dependency changes or independent expert/source/scientific acceptance follow. The source record is current at the stated immutable file hash and inspection limits, not a publication/access-rights clearance. Validation: [`AUD-VAL-190`](trusted-base-audit.md#aud-val-190).

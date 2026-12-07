@@ -1,0 +1,280 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+% Formal proof completed: 2026-12-07
+\documentclass[11pt]{article}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Matrix/projector-distance-sources.bib}
+\input{proofs/dossier-preamble.tex}
+
+\newcommand{\StatementID}{\texttt{SMV2001-SPREAD-LEM-001}}
+\newcommand{\LeanDeclaration}{\nolinkurl{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.finiteGaugeInvariantSpread_eq_weighted_neighborSpillage}}
+
+\title{Finite Gauge-Invariant Spread as a Weighted Spillage Sum\\\large \StatementID}
+\author{Eugene Joseph M. Ragasa}
+\date{Formal proof completed: 2026-12-07}
+
+\begin{document}
+\maketitle
+
+\section{Scientific question}
+
+The disentanglement method of Souza, Marzari and Vanderbilt compares selected electronic subspaces
+at neighboring crystal momenta. Its global first-stage objective must aggregate those local
+mismatches over the momentum mesh without confusing the local overlap loss with a separate fitting
+residual. The source first writes the gauge-invariant spread using overlap entries and then names
+each parenthesized overlap loss the local ``spillage.''\footcite[Eqn.~(7), printed/PDF p.~3]{SouzaMarzariVanderbilt2001}\footcite[Eqn.~(8), printed/PDF p.~4]{SouzaMarzariVanderbilt2001}
+The exact question here is whether the formal finite functional is precisely the normalized weighted
+sum of those named local spillages.
+
+\section{Model, assumptions, and validity regime}
+
+Let $K$ be a finite type of momentum-mesh points, $A$ a finite ambient label type, and $R$ a finite
+retained-band label type. Write
+\[
+  N_{\mathrm{kp}}=|K|,
+  \qquad
+  N=|R|.
+\]
+A frame field is a map
+\[
+  F:K\longrightarrow \mathbb C^{A\times R}.
+\]
+The momentum type has a supplied addition operation. For $k,b\in K$, the neighboring-frame overlap
+has the source orientation
+\[
+  M^{(k,b)}=F(k)^*F(k+b).
+\]
+Let $B\subseteq K$ be a finite displacement inventory and let $w:K\to\mathbb R$ be a supplied weight
+function. No orthonormality, positivity of $w$, nonemptiness of $K$, or periodic-closure law is needed
+for the exact rewrite proved below. A source-facing physical interpretation separately requires a
+nonempty authenticated mesh and the intended finite-difference weights.
+
+All quantities are exact finite sums. The model contains no numerical overlap array, floating-point
+weight, quadrature certificate, or finite-to-continuum limit.
+
+\section{From the source formula to the mathematical statement}
+
+Souza, Marzari and Vanderbilt write the finite gauge-invariant spread as
+\[
+  \Omega_{\mathrm I}
+  =\frac{1}{N_{\mathrm{kp}}}
+    \sum_{k,b}w_b
+      \left(N-\sum_{m,n=1}^{N}\left|M_{mn}^{(k,b)}\right|^2\right).
+  \tag{SMV 7}
+\]
+They then define
+\[
+  T_{k,b}
+  =N-\sum_{m,n=1}^{N}\left|M_{mn}^{(k,b)}\right|^2
+\]
+and rewrite the same objective as
+\[
+  \Omega_{\mathrm I}
+  =\frac{1}{N_{\mathrm{kp}}}\sum_{k,b}w_bT_{k,b}.
+  \tag{SMV 8}
+\]
+The Lean definitions retain the mesh cardinality, displacement inventory, weights, overlap
+orientation and negative loss term explicitly.
+
+\begin{lemma}[Finite weighted-spillage rewrite]
+Let $K,A,R,B,w,F$ be as above. Define
+\[
+  T_{k,b}:=|R|-\sum_{m\in R}\sum_{n\in R}
+    \left|\bigl(F(k)^*F(k+b)\bigr)_{mn}\right|^2
+\]
+and
+\[
+  \Omega_{\mathrm I}(F)
+  :=|K|^{-1}\sum_{k\in K}\sum_{b\in B}w(b)
+    \left(|R|-\sum_{m\in R}\sum_{n\in R}
+      \left|\bigl(F(k)^*F(k+b)\bigr)_{mn}\right|^2\right),
+\]
+where the inverse is taken in $\mathbb R$. Then
+\[
+  \Omega_{\mathrm I}(F)
+  =|K|^{-1}\sum_{k\in K}\sum_{b\in B}w(b)T_{k,b}.
+\]
+This is \StatementID.
+\end{lemma}
+
+\section{Proof schematic}
+
+\begin{center}
+\begin{tabular}{c}
+$M^{(k,b)}=F(k)^*F(k+b)$ \\
+$\Downarrow$ \\
+$T_{k,b}=N-\sum_{m,n}|M_{mn}^{(k,b)}|^2$ \\
+$\Downarrow$ \\
+substitute $T_{k,b}$ into every summand of the finite objective \\
+$\Downarrow$ \\
+$\Omega_{\mathrm I}=N_{\mathrm{kp}}^{-1}\sum_{k,b}w_bT_{k,b}$
+\end{tabular}
+\end{center}
+
+\section{Complete mathematical argument}
+
+\begin{proof}
+For each $k\in K$ and $b\in B$, the definition of the local spillage gives
+\[
+  T_{k,b}
+  =|R|-\sum_{m\in R}\sum_{n\in R}
+    \left|\bigl(F(k)^*F(k+b)\bigr)_{mn}\right|^2.
+  \tag{1}
+\]
+Multiplying equation (1) by the supplied real weight $w(b)$ preserves equality:
+\[
+  w(b)T_{k,b}
+  =w(b)\left(|R|-\sum_{m\in R}\sum_{n\in R}
+    \left|\bigl(F(k)^*F(k+b)\bigr)_{mn}\right|^2\right).
+  \tag{2}
+\]
+Because $B$ is finite, summing equation (2) over $b\in B$ preserves equality. Because $K$ is
+finite, summing the resulting equality over $k\in K$ also preserves equality. Hence
+\[
+\begin{aligned}
+  \sum_{k\in K}\sum_{b\in B}w(b)T_{k,b}
+  &={}\sum_{k\in K}\sum_{b\in B}w(b)
+    \left(|R|-\sum_{m\in R}\sum_{n\in R}
+      \left|\bigl(F(k)^*F(k+b)\bigr)_{mn}\right|^2\right).
+\end{aligned}
+\]
+Finally, multiply both sides by the real scalar $|K|^{-1}$. The right-hand side is exactly the
+definition of $\Omega_{\mathrm I}(F)$, so
+\[
+  |K|^{-1}\sum_{k\in K}\sum_{b\in B}w(b)T_{k,b}
+  =\Omega_{\mathrm I}(F).
+\]
+Reversing the displayed equality gives the claimed formula.
+
+The argument also covers $K=\varnothing$: Lean's field inverse makes $0^{-1}=0$, and both sides are
+zero. This totalized empty-mesh case is mathematically consistent but is not the source's intended
+physical regime, which has $N_{\mathrm{kp}}>0$.
+\end{proof}
+
+\section{Scientific interpretation and use}
+
+The lemma confirms that the formal global objective and the named local mismatch use exactly the
+same overlap-loss summands and normalization. It introduces no approximation and no new physical
+assumption. This bridge lets later results reason locally through $T_{k,b}$ and then aggregate over
+the mesh without changing the objective. This definitional lemma itself does not prove that the
+local terms are nonnegative or that the objective is gauge invariant; separate audited lemmas now
+establish local nonnegativity, conditional weighted-global nonnegativity and pointwise-unitary
+invariance. No result here proves that minimizing the objective produces smooth or localized orbitals.
+
+\clearpage
+\appendix
+\section{Identity, source, and statement relation}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Statement ID & \StatementID \\
+Lean declaration & {\raggedright\small\LeanDeclaration\par} \\
+Owning module & {\raggedright\path{ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Spillage.lean}\par} \\
+Status & proved; source-mirrored manifest and named Audit reports integrated \\
+Relation & formalizes source equation (8) as the exact rewrite of the equation (7) definition \\
+Author and license & Eugene Joseph M. Ragasa; \texttt{Apache-2.0} \\
+\bottomrule
+\end{tabularx}
+
+The inspected source is public arXiv version \texttt{cond-mat/0108084v1}, dated 4 August 2001,
+with SHA-256
+\texttt{212c45940705cbff3609926b112e1223eae97dce26c5ca44fc416a862ddb5463}. No source PDF or
+transcript bytes are stored in this repository.
+
+\section{Assumptions, conventions, and statement delta}
+
+\begin{tabularx}{\textwidth}{@{}YYY@{}}
+\toprule
+Source convention & Lean encoding & Delta or limitation \\
+\midrule
+$N_{\mathrm{kp}}$ momentum points & finite type \texttt{Momentum} & empty type is formally totalized; source use requires nonemptiness \\
+Neighbor vectors $b$ & \texttt{Finset Momentum} & no stencil or periodic closure is authenticated \\
+Weights $w_b$ & function \texttt{Momentum $\to$ $\mathbb R$} & no positivity or finite-difference consistency is assumed \\
+Overlap $F(k)^*F(k+b)$ & \texttt{neighborOverlap frame k b} & exact finite matrices only \\
+Local term $T_{k,b}$ & \texttt{neighborSpillage frame k b} & no orthonormality is needed for this rewrite \\
+Normalization $1/N_{\mathrm{kp}}$ & inverse of the real cast of \texttt{Fintype.card Momentum} & no continuum measure is identified \\
+\bottomrule
+\end{tabularx}
+
+\section{Lean realization}
+
+\begin{lstlisting}[language={}]
+lemma finiteGaugeInvariantSpread_eq_weighted_neighborSpillage
+    [Fintype Momentum]
+    (displacements : Finset Momentum) (weight : Momentum -> R)
+    (frame : Momentum -> ComplexFrame Ambient Retained) :
+    finiteGaugeInvariantSpread displacements weight frame =
+      (Fintype.card Momentum : R)^(-1) *
+        sum k, sum b in displacements,
+          weight b * neighborSpillage frame k b := by
+  rfl
+\end{lstlisting}
+
+The proof is definitional because `finiteGaugeInvariantSpread` and `neighborSpillage` share the
+same source-oriented overlap-loss expression. The finite sums, weight and normalization are not
+reassociated or approximated.
+
+\section{Validation and trusted base}
+
+Toolchain: Lean \texttt{4.36.0}; Mathlib
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}; Physlib
+\texttt{101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd}. The affected paper target and exact controls
+compiled successfully in the isolated worktree. One control evaluates a one-point mesh with a
+one-displacement inventory, weight $2$, and a zero frame to the exact value $2$, confirming that the rewrite does
+not require orthonormality. Declaration linting and minimal-import controls passed. Authoritative
+source-mirrored manifest and Audit-root replay are recorded in AUD-VAL-190 as affected-target
+validation, not a bare full build or independent expert review.
+
+\begin{verbatim}
+#print axioms ProjectKoios.Papers.SouzaMarzariVanderbilt2001.
+  finiteGaugeInvariantSpread_eq_weighted_neighborSpillage
+-- [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+
+No repository-owned axiom, \texttt{sorry}, or \texttt{admit} is used.
+
+\section{AI, automation, and comprehension record}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+AI-generated or AI-assisted material & Lean proof, documentation and dossier were substantially AI-assisted \\
+Other automation and tools & Lean elaboration, Lake target build, linters, minimal-import check, \texttt{latexmk}/\texttt{biber} rendering \\
+Exact output checked by Lean & stated lemma and named axiom report \\
+Maintainer reading/contextualization & whole-paper authored reading note and source equations (7)--(8), pp. 3--4 \\
+Independent expert review & none recorded \\
+Remaining uncertainty & canonical References identity and independent source/formal review remain pending \\
+\bottomrule
+\end{tabularx}
+
+\section{Scientific and evidence boundaries}
+
+The lemma authenticates no Bloch eigenstate, momentum mesh, displacement stencil, neighbor weight,
+overlap array, finite-difference approximation, quadrature, floating-point result, or material
+model. This lemma alone proves no nonnegativity or gauge invariance; those properties are separate
+declarations with additional hypotheses. It proves no minimizer, convergence, smoothness, topology,
+Wannier localization, interpolation accuracy, hopping locality, novelty, publication status, or
+external acceptance.
+
+\section{Integration and remaining review}
+
+\begin{itemize}
+  \item The declaration row and named Audit report are integrated in the authoritative source
+    mirror and Audit root; AUD-VAL-190 records the affected-tree replay.
+  \item Obtain independent source and formal review before any publication-facing claim.
+\end{itemize}
+
+\section{Review and revision history}
+
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Date & Revision & Reviewer or process & Outcome and limitations \\
+\midrule
+2026-12-07 & Initial isolated proof & Lean elaboration and source cross-check & proved; shared integration and independent expert review pending \\
+2026-12-07 & shared-main integration & Coordinator source review and exact-tree replay & manifest and Audit reconciled; independent expert review not claimed \\
+\bottomrule
+\end{tabularx}
+
+\printbibliography
+
+\end{document}

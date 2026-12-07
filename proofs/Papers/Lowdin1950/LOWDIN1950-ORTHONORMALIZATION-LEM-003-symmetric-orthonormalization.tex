@@ -1,0 +1,236 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+% Formal proof completed: 2026-12-07
+\documentclass[11pt]{article}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/Papers/Lowdin1950/lowdin1950-sources.bib}
+\input{proofs/dossier-preamble.tex}
+
+\title{Proof dossier for \texttt{LOWDIN1950-ORTHONORMALIZATION-LEM-003}\\Symmetric inverse-square-root orthonormalization}
+\author{Eugene Joseph M. Ragasa}
+\date{Formal proof completed: 2026-12-07}
+
+\begin{document}
+\maketitle
+
+\section{Declaration}
+
+\begin{description}
+\item[Stable ID] \texttt{LOWDIN1950-ORTHONORMALIZATION-LEM-003}
+\item[Lean name] \texttt{ProjectKoios.Papers.Lowdin1950.\allowbreak symmetricOrthonormalization\_isOrthonormal}
+\item[Kind] Source-facing supporting lemma.
+\item[Source file] \texttt{ProjectKoios/Papers/Lowdin1950/SymmetricOrthonormalization.lean}
+\item[Status] Proved without admissions; source-mirrored manifest and named Audit report integrated.
+\end{description}
+
+\section{Source claim and classification}
+
+Löwdin defines the overlap entries by
+\[
+  S_{\mu\nu}
+  =\int \phi_\mu^*(\mathbf r)\phi_\nu(\mathbf r)\,d\tau-\delta_{\mu\nu}
+\]
+in equation~(1). He then writes the row of transformed orbitals as
+\[
+  \boldsymbol\varphi=\boldsymbol\phi(1+S)^{-1/2}
+\]
+in equation~(15), expands the entries in equation~(16),\footcite[Eqn.~(16), printed p.~367]{Lowdin1950NonOrthogonality} and states in equation~(17) that
+\[
+  \int\varphi_\mu^*\varphi_\nu\,d\tau=\delta_{\mu\nu}.
+\]
+The text says that this is ``easily verified by using (1)'' but does not print the matrix multiplication\footcite[Eqn.~(1), printed p.~365]{Lowdin1950NonOrthogonality}\footcite[Eqn.~(15), printed p.~367]{Lowdin1950NonOrthogonality}\footcite[Eqn.~(17), printed p.~367]{Lowdin1950NonOrthogonality}.
+
+Equations~(18)--(21) immediately use the orthonormalized functions for the molecular-orbital expansion and the transformed Hamiltonian matrix elements, and equation~(21) restates the series form as the functions to regard as the real atomic orbitals. Those equations establish the source role of the construction but are not separate conclusions of this lemma.
+
+The Lean lemma \emph{formalizes} the finite orthonormality claim after an explicit coordinate adaptation. A rectangular matrix stores the source orbitals as columns, and positive definiteness of its Gram matrix makes the source's implicit linear-independence requirement explicit. The reusable proof expands the omitted Gram calculation using Mathlib's positive continuous-functional-calculus square root and exact nonsingular matrix inverse.
+
+\section{Finite coordinate model}
+
+Let $A$ and $N$ be finite index sets. A matrix
+\[
+  F\in\mathbb C^{A\times N}
+\]
+stores one ambient coordinate vector in each column. Its Gram matrix is
+\[
+  G=F^\dagger F\in\mathbb C^{N\times N}.
+\]
+The source overlap correction is represented by
+\[
+  S=G-I_N.
+\]
+Consequently
+\[
+  I_N+S=G.
+\]
+This is the coordinate translation of equation~(1). Löwdin does not print the notation $F^\dagger F$; the equality follows after packaging the orbital family into a finite column frame.
+
+Assume that $G$ is positive definite. Let
+\[
+  R=\sqrt{G}
+\]
+be its unique positive square root, and define
+\[
+  Q=F R^{-1}.
+\]
+The source-shaped Lean definition first writes $Q=F\sqrt{I_N+S}^{-1}$ and then proves that it equals the reusable expression above.
+
+\begin{lemma}[Löwdin symmetric orthonormalization]
+If $G=F^\dagger F$ is positive definite, then
+\[
+  Q^\dagger Q=I_N.
+\]
+\end{lemma}
+
+\section{Prerequisites}
+
+The proof uses the following exact finite facts.
+
+\begin{enumerate}
+\item Positive definiteness of $G$ implies positive semidefiniteness and invertibility of $G$.
+\item The continuous-functional-calculus square root $R=\sqrt G$ is Hermitian and satisfies
+\[
+  R^2=R R=G.
+\]
+\item Since $G$ is invertible and nonnegative, $R$ is invertible.
+\item For an invertible finite matrix, Mathlib's nonsingular inverse satisfies
+\[
+  R^{-1}R=I_N,
+  \qquad
+  RR^{-1}=I_N.
+\]
+\item Conjugate transpose reverses multiplication and commutes with the nonsingular inverse:
+\[
+  (XY)^\dagger=Y^\dagger X^\dagger,
+  \qquad
+  (R^{-1})^\dagger=(R^\dagger)^{-1}.
+\]
+\end{enumerate}
+
+The source does not state a modern positive-definite Gram hypothesis. It uses $(1+S)^{-1/2}$ as an inverse matrix, so the Lean statement records the exact finite condition needed by the formula.
+
+\section{Complete proof}
+
+\begin{proof}
+Set
+\[
+  G=F^\dagger F,
+  \qquad
+  R=\sqrt G,
+  \qquad
+  Q=F R^{-1}.
+\]
+Because $G$ is positive definite, it is nonnegative and invertible. The square-root laws give
+\[
+  R^\dagger=R,
+  \qquad
+  RR=G,
+\]
+and $R$ is invertible.
+
+First take the conjugate transpose of $Q$:
+\[
+\begin{aligned}
+  Q^\dagger
+  &=(F R^{-1})^\dagger \\
+  &=(R^{-1})^\dagger F^\dagger \\
+  &=(R^\dagger)^{-1}F^\dagger \\
+  &=R^{-1}F^\dagger.
+\end{aligned}
+\]
+Therefore
+\[
+\begin{aligned}
+  Q^\dagger Q
+  &=(R^{-1}F^\dagger)(F R^{-1}) \\
+  &=R^{-1}(F^\dagger F)R^{-1} \\
+  &=R^{-1}G R^{-1}.
+\end{aligned}
+\]
+Substitute $G=RR$:
+\[
+\begin{aligned}
+  Q^\dagger Q
+  &=R^{-1}(RR)R^{-1} \\
+  &=(R^{-1}R)(RR^{-1}) \\
+  &=I_N I_N \\
+  &=I_N.
+\end{aligned}
+\]
+Thus the columns of $Q$ are exactly orthonormal.
+\end{proof}
+
+This is precisely the matrix multiplication omitted after Löwdin's statement that equation~(17) is easily verified from equation~(1).
+
+\section{Reader-derived reconstruction and polar interpretation}
+
+The following reconstruction is derived from the construction; it is not a second relation printed in the source's equation (15).\footcite[Eqn.~(15)]{Lowdin1950NonOrthogonality}
+
+The companion lemma \texttt{LOWDIN1950-ORTHONORMALIZATION-LEM-004} proves
+\[
+  Q\sqrt{F^\dagger F}=F.
+\]
+Indeed,
+\[
+  QR=F R^{-1}R=F.
+\]
+Together with $Q^\dagger Q=I_N$ and positive definiteness of $R$, this is the full-column-rank rectangular polar factorization of $F$. That terminology is a modern interpretation. The inspected 1950 passage states the inverse-square-root orbital transformation and orthonormality, not a rectangular polar theorem or a closest-frame variational principle.
+
+\section{Assumptions and boundaries}
+
+\begin{itemize}
+\item The ambient and orbital label sets are finite, and all scalars are complex.
+\item The matrix $F$ is already a supplied common-coordinate representation of the orbital family. The theorem does not construct coordinates from abstract wave functions.
+\item The Gram matrix is exactly positive definite. No numerical rank threshold, approximate positivity, tolerance or floating-point certificate is accepted.
+\item The source begins with individually normalized orbitals, which makes the diagonal of $S$ zero. The Lean definition of $S=F^\dagger F-I$ is total and does not silently assume this normalization; the orthonormality theorem needs positive definiteness, not a separate diagonal hypothesis.
+\item Mathlib's matrix inverse is total at definition level. Positive definiteness is what makes the inverse laws used in the proof valid.
+\item The theorem does not handle a rank-deficient Gram matrix by a pseudoinverse or null-space completion.
+\item No convergence theorem for the source binomial series $(I+S)^{-1/2}=I-\frac12S+\frac38S^2-\cdots$ is formalized.
+\item No Hamiltonian transformation, molecular-orbital eigenproblem, periodic-crystal limit, Wannier localization, Heitler--London determinant, ionic-crystal calculation or scientific-validation conclusion is proved.
+\item No nearest-orthonormal-frame or Procrustes optimality statement is attributed to Löwdin (1950).
+\end{itemize}
+
+\section{Lean realization}
+
+The source leaf defines
+\begin{verbatim}
+overlapCorrection F = F.conjTranspose * F - 1
+symmetricOrthonormalization F =
+  F * inverse(CFC.sqrt (1 + overlapCorrection F))
+\end{verbatim}
+and proves $1+\operatorname{overlapCorrection}(F)=F^\dagger F$. The source lemma then rewrites to the reusable declaration
+\begin{verbatim}
+ProjectKoios.Matrix.inverseSqrtOrthonormalization_isOrthonormal
+\end{verbatim}
+whose proof establishes Hermiticity, the square identity and invertibility of the CFC square root before applying exact nonsingular-inverse cancellation.
+
+\section{Validation and trusted base}
+
+Targeted compilation covers the reusable matrix module, the Löwdin source module and exact finite controls. The identity control has $F=I_2$, hence $S=0$, and checks that the source construction returns $I_2$, has Gram matrix one and satisfies the reconstruction identity. A second control uses the invertible nonorthogonal shear frame $F=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$, proves its Gram matrix positive definite from injectivity, checks that its overlap correction is nonzero and applies the source lemma to obtain exact orthonormality.
+
+The named declarations are checked for admissions and axioms on the integrated tree. The source-mirrored manifest, Audit root, crosswalk and compendium are reconciled; exact affected-target evidence is recorded separately as AUD-VAL-190. This is not independent expert, human source or scientific acceptance.
+
+\section{Evidence and relation table}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.58\linewidth}}
+\toprule
+Item & Classification \\
+\midrule
+Löwdin equation (1) & formalized finite overlap convention \\
+Löwdin equations (15)--(17) & formalized finite orthonormality claim \\
+Expanded Gram multiplication & reader expansion of the source's verification instruction \\
+CFC square-root implementation & reusable Lean proof route \\
+Rectangular polar language & modern interpretation, not source terminology \\
+Identity and nonorthogonal-shear controls & exact regression evidence, not source numerical evidence \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{AI assistance disclosure}
+
+AI assistance was used to inspect the authored source note and page-checked transcript, identify the pinned Mathlib square-root and nonsingular-inverse APIs, develop and test the Lean proof, and draft this dossier. The Lean kernel checks the declarations. Source interpretation, assumption classification, mathematical presentation, validation review and any eventual integration remain human-review obligations.
+
+\printbibliography
+
+\end{document}

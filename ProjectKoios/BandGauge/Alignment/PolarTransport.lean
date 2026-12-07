@@ -8,6 +8,8 @@ module
 
 public import ProjectKoios.BandGauge.Alignment.UnitaryProcrustes
 
+import Mathlib.Analysis.Matrix.PosDef
+
 /-!
 # Exact finite polar frame transport
 

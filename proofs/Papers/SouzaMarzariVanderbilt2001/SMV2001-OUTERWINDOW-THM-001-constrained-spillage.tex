@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Matrix/projector-distance-sources.bib}
+\title{Retained-subspace selection inside the current outer window\\
+  \large SMV2001-OUTERWINDOW-THM-001}
+\author{Eugene Joseph M. Ragasa}
+\date{Formal proof completed: 2026-12-07}
+\begin{document}
+\maketitle
+
+\section{Scientific question}
+
+For entangled bands, selecting the most compatible neighboring subspace is not an unrestricted
+ambient eigenvector problem. The retained states at a momentum must remain inside the specified
+outer energy window at that momentum. Neighboring retained states can belong to different windows.
+The bounded question is: with neighboring subspaces frozen, which admissible orthonormal retained
+frame minimizes their weighted mismatch?
+
+The result here answers that one-block question in exact finite coordinates. It does not construct
+the Bloch states or energy window, prove a global iterative minimum, or establish localization or
+numerical accuracy. The current outer window is supplied, not authenticated by a matrix label.
+
+\section{States, coordinates and assumptions}
+
+A physical one-particle state space may be infinite-dimensional. In this formal model its relevant
+vectors are supplied in common finite orthonormal ambient coordinates of size $D$. This coordinate
+count is not a spatial dimension or retained-state count. At the selected momentum $k$, the outer
+frame is $B\in\mathbb C^{D\times W}$ with $B^\dagger B=I_W$. Its column span represents the
+current admissible window. The retained rank is $N\leq W$. Another momentum can have a different
+outer dimension; this is one fixed block, not a globally constant-window assumption.
+
+For each displacement $b$ in a finite inventory $\mathcal B$, the frozen neighboring retained
+frame $R_b\in\mathbb C^{D\times N}$ satisfies $R_b^\dagger R_b=I_N$. No condition places its
+range inside the current $B$ range. Define
+\[
+ P_b=R_bR_b^\dagger,\qquad K=\sum_{b\in\mathcal B}w_bP_b,\qquad Z=B^\dagger K B.
+\]
+Weights are supplied real numbers; the source-facing minimum assumes $w_b\geq0$. Their geometric
+units and finite-difference provenance are not enforced by Lean's real type. Single-link overlap
+loss is dimensionless; a weighted objective carries the units assigned to its weights. No physical
+measure normalization, cross-fiber identification or finite-mesh/continuum correspondence is inferred.
+
+An admissible candidate $F\in\mathbb C^{D\times N}$ satisfies
+\[
+ F^\dagger F=I_N,\qquad \operatorname{ran}F\subseteq\operatorname{ran}B.
+\]
+These are exact Gram and native matrix-linear-map range conditions, not floating-point tolerances.
+A nonorthogonal orbital basis would require a separately specified overlap metric; the theorem does
+not silently replace such a metric by the identity.
+
+\section{Numbered source equations and the adaptation}
+
+Souza, Marzari and Vanderbilt write the frozen local weighted mismatch as
+\footcite[Eqn.~(12), printed/PDF p.~4]{SouzaMarzariVanderbilt2001}
+\[
+ \omega_{\mathrm I}^{(i)}(\mathbf k)=\sum_{\mathbf b}w_bT_{\mathbf k,\mathbf b}^{(i)}
+ =\sum_{\mathbf b}w_b\sum_{m=1}^{N}\left[1-\sum_{n=1}^{N}
+   \left|\langle u_{m\mathbf k}^{(i)}\mid u_{n,\mathbf k+\mathbf b}^{(i-1)}\rangle\right|^2\right].
+ \tag{SMV 12}
+\]
+For orthonormal retained frames, their projector identity
+\footcite[Eqn.~(9), printed/PDF p.~4]{SouzaMarzariVanderbilt2001}
+\[
+ T_{\mathbf k,\mathbf b}=N-\sum_{m,n}|M_{mn}^{(\mathbf k,\mathbf b)}|^2
+ =\operatorname{tr}(\hat P_{\mathbf k}\hat Q_{\mathbf k+\mathbf b}) \tag{SMV 9}
+\]
+gives the finite real-valued objective
+\[
+ \omega(F)=\sum_{b\in\mathcal B}w_b
+ \left[N-\sum_{m,n}|(F^\dagger R_b)_{mn}|^2\right]
+ =N\sum_{b\in\mathcal B}w_b-\operatorname{Re}\operatorname{tr}(F^\dagger KF).
+ \tag{Local adaptation}
+\]
+The last equality is already checked as \texttt{SMV2001-DISENTANGLE-LEM-003}; its exact hypotheses
+are orthonormality of the candidate and frozen neighbors, with no sign condition. It follows by
+applying the checked trace identity separately to every link and distributing the finite weighted sum.
+
+The printed implementation matrix is
+\footcite[Eqn.~(21), printed/PDF p.~5]{SouzaMarzariVanderbilt2001}
+\[
+ Z_{mn}^{(i)}(\mathbf k)=\left\langle u_{m\mathbf k}\left|
+   \sum_{\mathbf b}w_b[\hat P_{\mathbf k+\mathbf b}^{(i)}]_{\mathrm{in}}
+   \right|u_{n\mathbf k}\right\rangle. \tag{SMV 21}
+\]
+The source input is mixed according to
+\footcite[Eqn.~(20), printed/PDF p.~5]{SouzaMarzariVanderbilt2001}
+\[
+ [\hat P_{\mathbf k+\mathbf b}^{(i)}]_{\mathrm{in}}
+ =\alpha\hat P_{\mathbf k+\mathbf b}^{(i-1)}
+ +(1-\alpha)[\hat P_{\mathbf k+\mathbf b}^{(i-1)}]_{\mathrm{in}},
+ \qquad 0<\alpha\leq1. \tag{SMV 20}
+\]
+Our binding specializes this to the allowed unmixed case $\alpha=1$. Then the input is the frozen
+projector family, and the finite-coordinate form of SMV 21 is precisely $Z=B^\dagger K B$.
+It does not implement the mixing recurrence or prove its stability. No claim that a mixed input is
+itself a projector is made.
+
+\section{Compressed entries and the feasible construction}
+
+\begin{lemma}[Equation (21) matrix elements]
+Writing $b_i$ for column $i$ of $B$, one has
+\[
+ Z_{ij}=\langle b_i,Kb_j\rangle.
+\]
+In particular $Z$ is Hermitian, even for signed real weights and before imposing frame Gram identities.
+\end{lemma}
+\begin{proof}
+Each raw product $R_bR_b^\dagger$ is Hermitian, so a real linear combination $K$ is Hermitian.
+For the entry formula, matrix multiplication gives
+\[
+ (B^\dagger KB)_{ij}=\sum_{a=1}^{D}\overline{B_{ai}}(KB)_{aj}
+ =\langle b_i,Kb_j\rangle,
+\]
+using conjugate-linearity in the first slot. Finally
+$Z^\dagger=B^\dagger K^\dagger B=B^\dagger KB=Z$.
+These are \texttt{SMV2001-OUTERWINDOW-LEM-001} and \texttt{LEM-002}; the entry proof reuses
+Mathlib's native matrix-column inner-product identity.
+\end{proof}
+
+Let $C_*\in\mathbb C^{W\times N}$ be the leading eigenframe of $Z$, in decreasing native
+Hermitian eigenvalue order, and set $F_*=BC_*$. Ties are allowed.
+
+\begin{lemma}[Feasibility of the lifted frame]
+The constructed frame satisfies $F_*^\dagger F_*=I_N$ and
+$\operatorname{ran}F_*\subseteq\operatorname{ran}B$.
+\end{lemma}
+\begin{proof}
+The existing leading-eigenframe theorem gives $C_*^\dagger C_*=I_N$. Therefore
+\[
+ F_*^\dagger F_*=C_*^\dagger B^\dagger BC_*=C_*^\dagger C_*=I_N.
+\]
+Every vector $F_*x=B(C_*x)$ lies in the outer range. This proves both claims. The range inclusion
+alone needs no outer Gram identity. The two formal supporting results are
+\texttt{SMV2001-OUTERWINDOW-LEM-003} and \texttt{LEM-004}.
+\end{proof}
+
+\section{Complete constrained minimum argument}
+
+\begin{theorem}[Frozen-neighbor minimum inside the current window]
+Under the model assumptions and $w_b\geq0$, every admissible candidate $F$ satisfies
+\[
+ \omega(F_*)\leq\omega(F).
+\]
+Moreover the attained value is
+\[
+ \omega(F_*)=N\sum_{b\in\mathcal B}w_b-\sum_{j=0}^{N-1}\lambda_j(Z).
+\]
+The second identity needs no sign condition on the real weights.
+\end{theorem}
+\begin{proof}
+First, containment makes $BB^\dagger F=F$. Indeed every column of $F$ has the form $Bv$, and
+$BB^\dagger Bv=Bv$. Put $C=B^\dagger F$. Then
+\[
+ BC=F,\qquad C^\dagger C=F^\dagger BB^\dagger F=F^\dagger F=I_N.
+\]
+Thus every admissible ambient competitor has an orthonormal coefficient representation. Applying
+\texttt{MATH-MATRIX-SPECTRAL-THM-001} to the Hermitian $Z$ yields
+\[
+ \operatorname{Re}\operatorname{tr}(C^\dagger ZC)
+ \leq\operatorname{Re}\operatorname{tr}(C_*^\dagger ZC_*)
+ =\sum_{j=0}^{N-1}\lambda_j(Z).
+\]
+Its exact statement covers any finite complex Hermitian matrix, any orthonormal $N$-frame and
+$N\leq W$, without a spectral-gap hypothesis. The complete imported proof is in the existing
+finite Ky Fan companion; the additional range/Gram reduction is proved in the companion
+\texttt{MATH-MATRIX-SPECTRAL-THM-002}.
+
+By associativity and conjugate transposition,
+\[
+ F^\dagger KF=C^\dagger B^\dagger KBC=C^\dagger ZC,
+ \qquad F_*^\dagger KF_*=C_*^\dagger ZC_*.
+\]
+Equivalently, the new reusable range-constrained theorem gives
+\[
+ \operatorname{Re}\operatorname{tr}(F^\dagger KF)
+ \leq\operatorname{Re}\operatorname{tr}(F_*^\dagger KF_*).
+\]
+Both ambient frames are orthonormal, and so are all frozen neighboring frames. Apply the established
+local trace/spillage identity to both sides, subtracting from the same real constant
+$N\sum_b w_b$. This reverses the trace comparison and gives $\omega(F_*)\leq\omega(F)$.
+The nonnegative-weight premise also makes $K$ positive semidefinite, supplying the source-facing
+spectral regime, although the generic Hermitian comparison itself is valid for signed weights.
+
+For the value, substitute the leading coefficient trace equality into the same identity:
+\[
+ \omega(F_*)=N\sum_b w_b-\operatorname{Re}\operatorname{tr}(C_*^\dagger ZC_*)
+ =N\sum_b w_b-\sum_{j<N}\lambda_j(Z).
+\]
+This equality uses no positivity argument. It is the equation (18) value adapted to the compressed
+current-window problem, not an equality with ambient eigenvalues.
+\footcite[Eqn.~(18), printed/PDF p.~5]{SouzaMarzariVanderbilt2001}
+If $N=0$, all retained traces and eigenvalue sums are empty and both sides are zero. An empty
+displacement inventory gives $K=Z=0$ and zero spillage. Tied eigenvalues change possible choices of
+$C_*$ but do not invalidate feasibility, the comparison or the value.
+\end{proof}
+
+\section{Interpretation and controls}
+
+The construction cannot escape the current window. It may nevertheless have positive minimum
+spillage when a neighboring subspace lies outside that window. For example, in two ambient
+coordinates take $B=e_0$ and $R=(3e_0+4e_1)/5$. Both have unit norm, but $B^\dagger R=3/5$ is not
+a unit vector, $Z=9/25$, and the candidate $B$ has spillage $16/25$. The checked constrained
+comparison applies without requiring $R$ to lie in the current window. Also $KB$ has a nonzero
+$e_1$ component $12/25$, so $KB\ne BZ$: this is not an ambient eigenvector theorem.
+
+The controls additionally exercise a proper $D=3,W=2,N=1$ window, zero-loss attainment inside it,
+the exact value and bra-ket forms, arbitrary Hermitian generic input, ties, zero retained rank,
+empty inventory/ambient indices and failure of projector fixation for a nonisometric outer matrix.
+They do not execute a scientific disentanglement calculation.
+
+\appendix
+\section{Formal ownership, source and validation}
+
+The owner is \path{ProjectKoios/Papers/SouzaMarzariVanderbilt2001/OuterWindow.lean}. Four definitions
+name the compressed operator, leading coefficients, lifted frame and compressed eigenvalue sum.
+Five supporting lemmas and the principal \texttt{leadingOuterWindowFrame\_minimizes\_weighted\_spillage}
+are audited under their exact declaration IDs. The comparison is \texttt{SMV2001-OUTERWINDOW-THM-001};
+the separate value identity is \texttt{SMV2001-OUTERWINDOW-LEM-005}. The companion's combined exposition
+does not merge these formal propositions or change their stable kinds.
+
+AUD-SRC-063 records the inspected arXiv version, original-page limits and unresolved external
+source-identity/rights boundaries. AUD-VAL-191 records exact affected compilation, standard-only
+axioms, scoped lint/import/style checks, seventeen controls, preservation and dossier/diagram renders.
+No whole-repository build or scientific validation is asserted. The original common-window theorem
+and every earlier public proposition remain unchanged; this is a new constrained result, not a
+silent strengthening of an established ID.
+
+The supplied finite-coordinate frame still needs a physical Bloch-state/window correspondence.
+The result does not prove the source's Lagrange-multiplier differentiation, a coupled mesh minimum,
+self-consistency, mixing, convergence, inner-window selection, localization, continuum consistency,
+numerical diagonalization or runtime acceptance. AI assisted source/API inspection, proof development,
+the full argument and artifact checks; coordinator review is not independent expert, human/source-owner
+or publication acceptance. The bibliography remains the existing non-authoritative display projection.
+
+\printbibliography
+\end{document}

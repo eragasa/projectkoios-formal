@@ -105,6 +105,7 @@ no declarations, theorem status or mathematical proof.
 
 Planning files organize work without changing formal status.
 
+- [`proposed_proofs/`](proposed_proofs/README.md): candidate mathematical statements, relative usefulness priorities and selection gates; not another execution queue or proof-status ledger.
 - `effort-portfolio.md`: active, ready, blocked, deferred, and completed work.
 - `module-layout.md`: semantic ownership and import direction.
 - `definition-and-lemma-inventory.md`: implemented and candidate mathematics.

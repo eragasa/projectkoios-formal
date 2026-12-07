@@ -1,0 +1,291 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+% Formal proof completed: 2026-12-07
+\documentclass[11pt]{article}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Matrix/projector-distance-sources.bib}
+\input{proofs/dossier-preamble.tex}
+
+\newcommand{\StatementID}{\texttt{MATH-MATRIX-PROJECTOR-LEM-003}}
+\newcommand{\SourceID}{\texttt{SMV2001-SPILLAGE-LEM-004}}
+\newcommand{\LeanDeclaration}{\nolinkurl{ProjectKoios.Matrix.frameSpillage_eq_zero_iff_projector_eq}}
+\newcommand{\SourceDeclaration}{\nolinkurl{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.neighborSpillage_eq_zero_iff_projector_eq}}
+
+\title{Zero Spillage Exactly Characterizes Equality of Equal-Rank Frame Projectors\\\large \StatementID}
+\author{Eugene Joseph M. Ragasa}
+\date{Formal proof completed: 2026-12-07}
+
+\begin{document}
+\maketitle
+
+\section{Scientific question}
+
+Souza, Marzari and Vanderbilt state that the neighboring-subspace spillage vanishes when the two
+retained spaces are identical.\footcite[Eqn.~(9), printed/PDF p.~4]{SouzaMarzariVanderbilt2001}
+The exact finite-coordinate question is whether zero overlap loss is equivalent to equality of the
+ambient orthogonal projector matrices represented by two equal-rank orthonormal frames.
+
+\section{Model and theorem}
+
+Let $A$ and $R$ be finite label types, and let
+\[
+  L,R_0\in\mathbb C^{A\times R},
+  \qquad
+  L^*L=I_R,
+  \qquad
+  R_0^*R_0=I_R.
+\]
+Define
+\[
+  P_L=LL^*,
+  \qquad
+  P_R=R_0R_0^*,
+\]
+and
+\[
+  \operatorname{spill}(L,R_0)
+  =|R|-\sum_{i,j\in R}\left|(L^*R_0)_{ij}\right|^2.
+\]
+
+\begin{lemma}[Zero spillage iff projector equality]
+Under the assumptions above,
+\[
+  \operatorname{spill}(L,R_0)=0
+  \quad\Longleftrightarrow\quad
+  P_L=P_R.
+\]
+This is \StatementID. The source-oriented neighboring-momentum adapter is \SourceID.
+\end{lemma}
+
+For orthonormal column frames, projector equality is the exact represented-subspace equality
+available in this matrix API. No separately constructed abstract submodule is part of the theorem.
+
+\section{Proof schematic}
+
+\begin{center}
+\begin{tabular}{c}
+$\operatorname{spill}(L,R_0)=0$ and $Q_R=I-P_R$ \\
+$\Downarrow$ \\
+$\operatorname{Re}\operatorname{tr}((Q_RL)^*(Q_RL))=0$ \\
+$\Downarrow$ \\
+positive-semidefinite Gram trace is zero, hence $Q_RL=0$ \\
+$\Downarrow$ \\
+$L=R_0U$ with $U=R_0^*L$ and $U^*U=I$ \\
+$\Downarrow$ \\
+$U$ is square unitary, so $P_L=P_R$ \\
+$\Updownarrow$ \\
+$P_L=P_R$ makes $P_L(I-P_R)=P_R-P_R^2=0$
+\end{tabular}
+\end{center}
+
+\section{Complete mathematical argument}
+
+\begin{proof}
+Set
+\[
+  Q_R=I_A-P_R=I_A-R_0R_0^*.
+\]
+Right-frame orthonormality gives $P_R^2=P_R$. Consequently $Q_R$ is Hermitian and idempotent:
+\[
+  Q_R^*=Q_R,
+  \qquad
+  Q_R^2=Q_R.
+\]
+
+Assume first that $\operatorname{spill}(L,R_0)=0$. The projector-complement identity and trace
+cyclicity give
+\[
+\begin{aligned}
+  0
+  &=\operatorname{Re}\operatorname{tr}(P_LQ_R) \\
+  &=\operatorname{Re}\operatorname{tr}(L^*Q_RL).
+\end{aligned}
+\]
+Because $Q_R^*=Q_R$ and $Q_R^2=Q_R$,
+\[
+  L^*Q_RL
+  =L^*Q_R^*Q_RL
+  =(Q_RL)^*(Q_RL).
+\]
+This Gram matrix is positive semidefinite, so its trace is real and nonnegative. Its real part is
+zero; hence its complex trace is zero. The finite Gram zero-trace criterion therefore gives
+\[
+  Q_RL=0.
+\]
+Equivalently,
+\[
+  P_RL=L.
+  \tag{1}
+\]
+Define the square overlap
+\[
+  U=R_0^*L\in\mathbb C^{R\times R}.
+\]
+Equation (1) gives
+\[
+  R_0U=R_0R_0^*L=P_RL=L.
+  \tag{2}
+\]
+Moreover,
+\[
+\begin{aligned}
+  U^*U
+  &=L^*R_0R_0^*L \\
+  &=L^*P_RL \\
+  &=L^*L=I_R.
+\end{aligned}
+\]
+Since $U$ is a square matrix over the same finite retained type, this one-sided unitary identity
+makes $U$ an element of the matrix unitary group and therefore also gives $UU^*=I_R$. Using
+(2),
+\[
+\begin{aligned}
+  P_L
+  &=LL^* \\
+  &=(R_0U)(R_0U)^* \\
+  &=R_0UU^*R_0^* \\
+  &=R_0R_0^*=P_R.
+\end{aligned}
+\]
+This proves the forward implication.
+
+Conversely, assume $P_L=P_R$. The projector-complement identity and idempotence of $P_R$ give
+\[
+\begin{aligned}
+  \operatorname{spill}(L,R_0)
+  &=\operatorname{Re}\operatorname{tr}\bigl(P_L(I_A-P_R)\bigr) \\
+  &=\operatorname{Re}\operatorname{tr}\bigl(P_R-P_R^2\bigr) \\
+  &=\operatorname{Re}\operatorname{tr}(0)=0.
+\end{aligned}
+\]
+Thus zero spillage and equality of the represented projectors are equivalent.
+\end{proof}
+
+\section{Interpretation}
+
+The result closes the exact finite mismatch interpretation: spillage is nonnegative, and its zero
+set consists precisely of pairs of equal-rank orthonormal frames that represent the same ambient
+projector. The frames themselves need not be equal. They may differ by a retained-space unitary,
+as the factor $L=R_0U$ in the proof shows.
+
+The common finite retained type is essential to the stated equivalence. Without equal rank, zero
+one-sided leakage would express containment rather than equality of the two represented subspaces.
+
+\clearpage
+\appendix
+\section{Identity, source and ownership}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Reusable statement ID & \StatementID \\
+Reusable Lean declaration & {\raggedright\small\LeanDeclaration\par} \\
+Paper adapter ID & \SourceID \\
+Paper adapter declaration & {\raggedright\small\SourceDeclaration\par} \\
+Owning modules & {\raggedright\path{ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.lean}; \path{ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Spillage.lean}\par} \\
+Status & proved; source-mirrored manifest and named Audit reports integrated \\
+Relation & reusable and paper lemmas adapt the printed one-way zero case to an iff under equal rank \\
+Author and license & Eugene Joseph M. Ragasa; \texttt{Apache-2.0} \\
+\bottomrule
+\end{tabularx}
+
+The inspected source is public arXiv version \texttt{cond-mat/0108084v1}, dated 4 August 2001,
+with SHA-256
+\texttt{212c45940705cbff3609926b112e1223eae97dce26c5ca44fc416a862ddb5463}. No source PDF or
+transcript bytes are stored in this repository.
+
+\section{Assumption and statement delta}
+
+\begin{tabularx}{\textwidth}{@{}YYY@{}}
+\toprule
+Source role & Lean encoding & Delta or limitation \\
+\midrule
+Equal rank $N$ & common finite retained label type & needed to upgrade containment to equality \\
+Orthonormal frames & exact Gram identities & no approximate or numerical orthogonality \\
+Identical spaces & equality of ambient projector matrices & no separate abstract submodule object \\
+Unitary frame relation & constructed square overlap in the proof & no gauge regularity or sewing \\
+Zero spillage & exact real equality to zero & no tolerance or threshold semantics \\
+\bottomrule
+\end{tabularx}
+
+\section{Lean realization}
+
+The forward proof converts zero real trace of a positive-semidefinite Gram matrix into zero complex
+trace, applies Mathlib's exact zero-trace Gram criterion, and constructs a matrix-unitary witness from
+the square overlap. The reverse proof substitutes projector equality into the existing equation (9)
+identity.
+
+\begin{lstlisting}[language={}]
+lemma frameSpillage_eq_zero_iff_projector_eq
+    (left right : Matrix m n C) (hleft : left^H * left = 1)
+    (hright : right^H * right = 1) :
+    frameSpillage left right = 0 <->
+      left * left^H = right * right^H := by
+  -- Q * left = 0 from the zero trace of (Q * left)^H * (Q * left)
+  -- left = right * overlap, where overlap^H * overlap = 1
+  -- the square overlap is unitary, hence the projectors are equal
+  -- the converse follows from projector idempotence
+\end{lstlisting}
+
+\section{Validation and trusted base}
+
+Toolchain: Lean \texttt{4.36.0}; Mathlib
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}; Physlib
+\texttt{101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd}. Targeted compilation covers the changed generic
+module, paper consumer and exact controls. A sign-changed rank-one frame gives a direct zero-spillage
+control with equal projectors but unequal frame matrices. Authoritative repository-wide audit
+replay is recorded in AUD-VAL-190 as affected-target validation, not a bare full build or
+independent expert review.
+
+\begin{verbatim}
+#print axioms ProjectKoios.Matrix.
+  frameSpillage_eq_zero_iff_projector_eq
+#print axioms ProjectKoios.Papers.SouzaMarzariVanderbilt2001.
+  neighborSpillage_eq_zero_iff_projector_eq
+-- [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+
+No repository-owned axiom, \texttt{sorry}, or \texttt{admit} is used.
+
+\section{AI, automation, and comprehension record}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+AI-generated or AI-assisted material & Lean proofs, documentation and dossier were substantially AI-assisted \\
+Other automation and tools & Lean elaboration, Lake target build, linters, minimal-import check, \texttt{latexmk}/\texttt{biber} rendering \\
+Exact output checked by Lean & reusable and paper equivalences, controls and named axiom reports \\
+Maintainer reading/contextualization & whole-paper authored reading note and source equation (9), p. 4 \\
+Independent expert review & none recorded \\
+Remaining uncertainty & canonical References identity and independent source/formal review remain pending \\
+\bottomrule
+\end{tabularx}
+
+\section{Evidence boundaries}
+
+The lemmas authenticate no Bloch eigenstate, abstract subspace object, projector array, momentum mesh,
+overlap matrix, numerical rank, tolerance, floating-point trace or material model. They prove no
+upper bound, equation (6), minimizer, convergence, smoothness, topology, localization, novelty,
+publication status or external acceptance.
+
+\section{Integration and remaining review}
+
+\begin{itemize}
+  \item Both declaration rows and named Audit reports are integrated in the authoritative source
+    mirrors and Audit root; AUD-VAL-190 records the affected-tree replay.
+  \item Obtain independent source and formal review before any publication-facing claim.
+\end{itemize}
+
+\section{Review and revision history}
+
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+Date & Revision & Reviewer or process & Outcome and limitations \\
+\midrule
+2026-12-07 & Initial isolated proof & Lean elaboration and source cross-check & proved; shared integration and independent review pending \\
+2026-12-07 & shared-main integration & Coordinator source review and exact-tree replay & manifest and Audit reconciled; independent expert review not claimed \\
+\bottomrule
+\end{tabularx}
+
+\printbibliography
+
+\end{document}

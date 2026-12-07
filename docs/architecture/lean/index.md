@@ -8,6 +8,19 @@ A module page documents its source's mathematical/physical role, actual declarat
 
 | Current Lean source | Mirrored module documentation |
 |---|---|
+| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/SingularValues.lean` | [SingularValues — multiplicity-sensitive Gram trace identities](ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/SingularValues.md) |
+| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.lean` | [UnitaryProcrustes — endpoint bounds and exact singular-value formulas](ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.md) |
+| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.lean` | [PolarDecomposition — exact factors, uniqueness and square spectral sets](ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.md) |
+| `ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.lean` | [Ky Fan — finite orthonormal-family maximum](ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.md) |
+| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/KyFan.lean` | [Ky Fan — matrix leading eigenframe](ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/KyFan.md) |
+| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/Orthonormalization.lean` | [Gram inverse-square-root orthonormalization](ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/Orthonormalization.md) |
+| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.lean` | [Frame spillage and projector geometry](ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.md) |
+| `ProjectKoios/Papers/Lowdin1950/SymmetricOrthonormalization.lean` | [Löwdin source adapter](ProjectKoios/Papers/Lowdin1950/SymmetricOrthonormalization.md) |
+| `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Definitions.lean` | [SMV definitions](ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Definitions.md) |
+| `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Spillage.lean` | [SMV spillage](ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Spillage.md) |
+| `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Disentanglement.lean` | [SMV common-window adaptation](ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Disentanglement.md) |
+| `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/OuterWindow.lean` | [SMV current-window constrained selection](ProjectKoios/Papers/SouzaMarzariVanderbilt2001/OuterWindow.md) |
+| `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Initialization.lean` | [SMV projected-trial initialization](ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Initialization.md) |
 | `ProjectKoios/OperatorReduction/FiniteFrame.lean` | [FiniteFrame — semantic retained states and selected subspace](ProjectKoios/OperatorReduction/FiniteFrame.md) |
 | `ProjectKoios/OperatorReduction/FrameRepresentation.lean` | [FrameRepresentation — additional coordinate data and exact binding](ProjectKoios/OperatorReduction/FrameRepresentation.md) |
 | `ProjectKoios/BandGauge/Alignment/FiniteFrame.lean` | [Legacy frame-coordinate algebra — unchanged public API](ProjectKoios/BandGauge/Alignment/FiniteFrame.md) |

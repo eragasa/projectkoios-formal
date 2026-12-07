@@ -8,8 +8,7 @@
 
 - `proofs/compendium-manifest.txt`: repository-relative standalone dossier paths grouped by owning
   Lean module.
-- `docs/theorem-manifest.md` and repository-owned Lean declarations: declaration-to-module identity;
-  stable-ID docstrings disambiguate if a short declaration name occurs in multiple modules.
+- `docs/theorem-manifest.md`, its explicitly linked source-mirrored ledgers and repository-owned Lean declarations: declaration-to-module identity; stable-ID docstrings disambiguate if a short declaration name occurs in multiple modules.
 - The LaTeX dossier sources listed by the compendium manifest.
 - A local TeX installation providing `latexmk`, `pdflatex`, `pdfpages`, `graphicx`, and, for
   bibliography-bearing dossiers, `biber`.
@@ -22,6 +21,8 @@ Each statement ID must resolve to exactly one owning Lean module, and all entrie
 must form one contiguous manifest group.
 
 When short declaration names collide, explicit `Project Koios declaration ID:` markers take precedence over incidental stable-ID citations, including references to shared dossiers. Without explicit markers, the existing stable-ID documentation fallback remains available. Conflicting or unmatched ownership markers fail closed rather than selecting the first candidate. These checks identify source ownership; they are not a full Lean namespace parser or a mathematical validation of the dossier.
+
+The shared [declaration-manifest reader](../../lean/manifest.md) follows only source-mirror links declared by the root ledger, checks their exact layout and source headers, and rejects missing, repeated or escaping links. Unlinked documents do not silently acquire authority. The compendium also rejects duplicate declaration IDs across the selected ledgers; the audit-coverage checker uses the same reader so mirrored declarations cannot escape named-axiom coverage.
 
 ## Build
 
