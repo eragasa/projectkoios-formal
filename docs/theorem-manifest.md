@@ -2520,7 +2520,7 @@ This is the authoritative declaration and proof-status ledger.
 
 ## Operator-reduction state frames and coordinate representations
 
-These are model-bound retained-state interfaces over native Mathlib structures, not renamings of the existing raw `BandGauge.Alignment.ComplexFrame` matrix alias. Scalar specializations do not add independent carriers; only the retained inventory must be finite in the semantic frame. Source/adaptation limits are `AUD-SRC-061`.
+These are model-bound retained-state interfaces over native Mathlib structures, not renamings of the existing raw `BandGauge.Alignment.ComplexFrame` matrix alias. Scalar specializations do not add independent carriers; only the retained inventory must be finite in the semantic frame. Source/adaptation limits are `AUD-SRC-061`, `AUD-SRC-062`, and `AUD-SRC-065`.
 
 | ID | Lean declaration | Kind | Status | Scope | Assumptions / audit |
 |---|---|---|---|---|---|
@@ -2558,6 +2558,27 @@ The original frame, finite adjoint definitions and all established propositions 
 | `OPRED-REPR-DEF-003` | `ProjectKoios.OperatorReduction.FiniteFrame.operatorMatrixElements` | definition | implemented | retained entries are state_i paired with operator(state_j), without ambient coordinates | finite retained labels; ambient dimension/completeness unrestricted; total linear operator |
 | `OPRED-REPR-LEM-006` | `ProjectKoios.OperatorReduction.FiniteFrame.retainedOperatorMatrix_eq_operatorMatrixElements` | lemma | proved; no admissions | preserved finite adjoint construction agrees with intrinsic state matrix elements | finite ambient dimension remains explicit only for this specialization; named axiom report |
 | `BG-ALIGNMENT-LEM-020` | `ProjectKoios.BandGauge.Alignment.compressOperator_coordinateMatrix_eq_matrixElements` | lemma | proved; no admissions | existing BandGauge coordinate compression equals actual retained state matrix elements | compatible supplied finite ambient orthonormal basis and total complex linear operator; selected subspace is not chosen by the theorem |
+
+### Retained-frame right gauges
+
+The matrix-free action and common-subspace theorem adapt the dirty working-monograph Definition 8.2 under `AUD-SRC-065`. The semantic result needs no finite-dimensional ambient space; finite matrix formulas are separate representation lemmas. Projector invariance remains `BG-ALIGNMENT-THM-004`. All ten proved declarations below report exactly `propext`, `Classical.choice`, `Quot.sound`; validation is `AUD-VAL-192`.
+
+| ID | Lean declaration | Kind | Status | Scope | Assumptions / audit |
+|---|---|---|---|---|---|
+| `OPRED-FRAME-DEF-007` | `ProjectKoios.OperatorReduction.FiniteFrame.retainedSubspaceEquiv` | definition | implemented | identify retained Euclidean coordinates isometrically with the frame's declared retained subspace | exact embedding range; no ambient coordinates or finite ambient dimension |
+| `OPRED-FRAME-DEF-008` | `ProjectKoios.OperatorReduction.FiniteFrame.rightGauge` | definition | implemented | right action by precomposition $J\mapsto J\circ G$ | native retained-coordinate linear isometry equivalence; same declared subspace |
+| `OPRED-FRAME-DEF-009` | `ProjectKoios.OperatorReduction.FiniteFrame.gaugeBetween` | definition | implemented | canonical gauge from one common-subspace frame to another | factors through the shared retained subspace; same coordinate type |
+| `OPRED-FRAME-LEM-012` | `ProjectKoios.OperatorReduction.FiniteFrame.coe_retainedSubspaceEquiv` | lemma | proved; no admissions | subspace equivalence includes as the original ambient embedding | exact range transport; named standard-only axiom report |
+| `OPRED-FRAME-LEM-013` | `ProjectKoios.OperatorReduction.FiniteFrame.rightGauge_embedding_range` | lemma | proved; no admissions | right gauges preserve the ambient embedding range | gauge surjectivity; no projector construction; named standard-only axiom report |
+| `OPRED-FRAME-LEM-014` | `ProjectKoios.OperatorReduction.FiniteFrame.rightGauge_refl` | lemma | proved; no admissions | identity gauge acts trivially | exact semantic frames; named standard-only axiom report |
+| `OPRED-FRAME-LEM-015` | `ProjectKoios.OperatorReduction.FiniteFrame.rightGauge_trans` | lemma | proved; no admissions | successive gauges compose in right-action order | Mathlib `trans` order made explicit; named standard-only axiom report |
+| `OPRED-FRAME-LEM-016` | `ProjectKoios.OperatorReduction.FiniteFrame.embedding_gaugeBetween` | lemma | proved; no admissions | canonical gauge carries the first embedding to the second | common declared subspace; named standard-only axiom report |
+| `OPRED-FRAME-LEM-017` | `ProjectKoios.OperatorReduction.FiniteFrame.rightGauge_gaugeBetween` | lemma | proved; no admissions | acting by the canonical gauge gives the second frame | frame extensionality; named standard-only axiom report |
+| `OPRED-FRAME-THM-001` | `ProjectKoios.OperatorReduction.FiniteFrame.existsUnique_gaugeBetween` | theorem | proved; no admissions | two frames of one declared retained subspace differ by a unique right gauge | ambient dimension and completeness unrestricted; no Bloch/sewing/optimization assumptions; named standard-only axiom report |
+| `OPRED-REPR-DEF-004` | `ProjectKoios.OperatorReduction.FiniteFrame.retainedGaugeMatrix` | definition | implemented | canonical-basis matrix of a native retained-coordinate gauge | exact representation, not inferred runtime data |
+| `OPRED-REPR-LEM-007` | `ProjectKoios.OperatorReduction.FiniteFrame.retainedGaugeMatrix_mem_unitaryGroup` | lemma | proved; no admissions | native gauge matrix is unitary | Mathlib isometry-equivalence matrix theorem; named standard-only axiom report |
+| `OPRED-REPR-LEM-008` | `ProjectKoios.OperatorReduction.FiniteFrame.coordinateMatrix_rightGauge` | lemma | proved; no admissions | finite ambient coordinates transform by $V\mapsto VG$ | common ambient basis and canonical retained basis; named standard-only axiom report |
+| `OPRED-REPR-LEM-009` | `ProjectKoios.OperatorReduction.FiniteFrame.retainedGaugeMatrix_gaugeBetween` | lemma | proved; no admissions | the unique common-subspace gauge matrix equals $V^\dagger W$ | supplied finite ambient orthonormal basis; no unequal-range comparison; named standard-only axiom report |
 
 A proved theorem or lemma ID remains bound to its exact Lean proposition. A different proposition receives a new declaration and ID and may use earlier declarations as dependencies.
 

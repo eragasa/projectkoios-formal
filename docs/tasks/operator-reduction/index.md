@@ -28,6 +28,7 @@ Compression, orthonormal bases and $J^*HJ$ are established mathematics, not a no
 | [Benchmark ladder and current support](benchmarks.md) | Box, Bloch cell and oscillator in 1D/2D/3D, then hydrogen; cases are not all active or fully formalized |
 | [Representation tracks](representations.md) | Physical space → computational basis → retained model; distinct localized-orbital metric and plane-wave/Bloch obligations |
 | [HF endpoint](hartree-fock.md) | Frozen-reference Fock reduction before self-consistent reduced HF; conditional helium capstone, H₂ later |
+| [Wannier-to-Dirac proof idea](../../proposed_proofs/wannier-dirac-reduction.md) | Later candidate: bound the local Dirac approximation to a two-band Wannier model separately from the Wannier interpolation error |
 
 ## Milestones and first-paper gate
 

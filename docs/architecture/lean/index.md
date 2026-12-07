@@ -8,8 +8,8 @@ A module page documents its source's mathematical/physical role, actual declarat
 
 | Current Lean source | Mirrored module documentation |
 |---|---|
-| `ProjectKoios/OperatorReduction/FiniteFrame.lean` | [FiniteFrame — semantic retained states and selected subspace](ProjectKoios/OperatorReduction/FiniteFrame.md) |
-| `ProjectKoios/OperatorReduction/FrameRepresentation.lean` | [FrameRepresentation — additional coordinate data and exact binding](ProjectKoios/OperatorReduction/FrameRepresentation.md) |
+| `ProjectKoios/OperatorReduction/FiniteFrame.lean` | [FiniteFrame — semantic retained states, selected subspace and right gauge](ProjectKoios/OperatorReduction/FiniteFrame.md) |
+| `ProjectKoios/OperatorReduction/FrameRepresentation.lean` | [FrameRepresentation — coordinate binding and matrix right action](ProjectKoios/OperatorReduction/FrameRepresentation.md) |
 | `ProjectKoios/BandGauge/Alignment/FiniteFrame.lean` | [Legacy frame-coordinate algebra — unchanged public API](ProjectKoios/BandGauge/Alignment/FiniteFrame.md) |
 | `ProjectKoios/DensityFunctionalTheory/KohnSham/LocalDensity.lean` | [LocalDensity — deferred DFT track](ProjectKoios/DensityFunctionalTheory/KohnSham/LocalDensity.md) |
 

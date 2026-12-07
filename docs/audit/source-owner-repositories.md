@@ -833,3 +833,27 @@ A separate finite ambient orthonormal basis yields the coordinate matrix. Native
 Mathlib and Physlib/Alpha remain pinned to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and `101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd`. Exact controls instantiate the adopted `QuantumMechanics.FiniteHilbertSpace` and its native basis from `Physlib/QuantumMechanics/HilbertSpaces/FiniteTarget/Basic.lean`, without constructing another physical state space. Generic mathematics and standard native APIs remain credited to their library source; the complete companion cites the inspected working-model passages as model conventions, not original mathematical discoveries. Bibliographic display labels are noncanonical. No completed Saad transcript, Notes package, accepted citation identity or full-paper formalization is implied by local TeX/API inspection.
 
 The [API map](../api-maps/operator-reduction.md) and [source-mirrored module pages](../architecture/lean/index.md) describe the actual interfaces. The existing raw `ComplexFrame` alias and all old propositions/IDs are preserved. No frame smoothness/sewing, localization, invariant-subspace selection, domain closure, physical adequacy, numerical orthogonality, eigensolver output or runtime certificate is claimed. Validation is [`AUD-VAL-181`](trusted-base-audit.md#aud-val-181). Source-owner files and unrelated working `Ragasa2026A` developments remain untouched; DFT stays deferred.
+
+<a id="aud-src-065"></a>
+
+## `AUD-SRC-065` — Retained-frame right gauge and common-subspace uniqueness
+
+| Field | Value |
+|---|---|
+| Status / source class | `current` / bounded dirty working-monograph definition and native-library adaptation |
+| Owner identity | `ksdft2effmass`, branch `docs/composite-band-exposition`, HEAD `31b2f6fefff0bdff3fb16fecc181aafdf0918411`; inspected read-only |
+| Dirty-state limitation | 21 visible repository-wide short-status entries; the source path is modified relative to HEAD and is identified only by its working-byte hash; ignored state excluded; the observed commit cannot reconstruct these bytes |
+| Source path and identity | `docs/publications/research-monograph/chapters/projection-and-retained-spaces.tex`; working SHA-256 `7928e2bda1f05940c88e1ba535f89b3e3006c00e8313904ae09afb06a40e5b2b`; HEAD-byte SHA-256 `640d1e648eefdd600c052cf008e57ba984f5f93d27f2a20a8079553964129b4c` |
+| Bounded locator | Definition 8.2, source lines 74–81, and its immediate consequences at lines 83–106; surrounding chapter context read through lines 1–180 |
+| Formal modules | additive declarations in `ProjectKoios/OperatorReduction/FiniteFrame.lean` and `FrameRepresentation.lean`; no new namespace root or BandGauge replacement |
+| Source statement | for orthonormal $V\in\mathbb C^{D\times N}$ spanning $S$, a unitary $G\in U(N)$ acts on the right by $V\mapsto VG$; another orthonormal frame $W$ for $S$ has the unique gauge $G=V^\dagger W$ |
+| Native adaptation | matrix-free action $J\mapsto J\circ G$ using `LinearIsometryEquiv`; factor both embeddings through their common declared subspace to construct and prove the unique gauge without finite-dimensional ambient assumptions; recover $V\mapsto VG$ and $G=V^\dagger W$ only after choosing a finite ambient orthonormal basis |
+| New declaration surface | three `OPRED-FRAME-DEF`, six supporting `OPRED-FRAME-LEM`, one `OPRED-FRAME-THM`, one `OPRED-REPR-DEF` and three `OPRED-REPR-LEM`; existing declarations and IDs remain unchanged |
+
+The manuscript uses complex matrices with $1\leq N\leq D$. The semantic theorem intentionally follows the operator request rather than silently inheriting finite ambient coordinates: the retained coordinate type remains finite, but the ambient inner-product space need not be finite dimensional or complete. The common declared subspace is explicit in the types. The generic `RCLike` scalar adaptation includes the source's complex case and a real mathematical specialization; it is not a new physical claim. Empty retained inventory is mathematically total, while the source's positive-rank condition remains an application-facing nontriviality premise.
+
+For frames $F,W$, the native equivalences $\bar J_F,\bar J_W:E\simeq_i S$ give $G=\bar J_F^{-1}\circ\bar J_W$. Inclusion into the ambient space proves $J_W=J_F\circ G$, and injectivity of $J_F$ proves uniqueness. Surjectivity of every gauge preserves the embedding range. Identity and composition lemmas document the right-action order. No orthogonal projector is defined or reproved at the semantic layer.
+
+With a finite ambient orthonormal basis, native matrix representation of composition gives $W=VG$, native representation of a linear isometry equivalence makes $G$ unitary, and $V^\dagger V=I$ gives $G=V^\dagger W$. The already established `BG-ALIGNMENT-THM-004` remains the projector-invariance result for represented right-unitary frames; this milestone cross-references rather than duplicates it.
+
+No Bloch periodicity, sewing, Procrustes optimization, electromagnetic gauge theory, unequal-range alignment, frame smoothness, localization, runtime matrix authentication, numerical unitarity, eigensolver output or physical adequacy is claimed. The owner repository and dirty source bytes were not modified, copied into Formal, committed, transmitted or published. Validation is [`AUD-VAL-192`](trusted-base-audit.md#aud-val-192).

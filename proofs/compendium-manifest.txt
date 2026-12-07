@@ -617,5 +617,8 @@ proofs/CondensedMatter/CM-BLOCH-SCALAR-THM-001-scalar-curvature.tex
 # Module: ProjectKoios/CondensedMatter/TightBindingChain/Dispersion.lean
 proofs/CondensedMatter/CM-TB-DISP-THM-001-chain-curvature.tex
 
+# Module: ProjectKoios/OperatorReduction/FiniteFrame.lean
+proofs/OperatorReduction/OPRED-FRAME-THM-001-retained-frame-gauge-uniqueness.tex
+
 # Module: ProjectKoios/OperatorReduction/FrameRepresentation.lean
 proofs/OperatorReduction/OPRED-REPR-LEM-005-state-coordinate-compression.tex
