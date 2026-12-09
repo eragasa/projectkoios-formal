@@ -38,7 +38,7 @@ $$
 T_{k,b}=\operatorname{Re}\operatorname{tr}\left(P_k(I-P_{k+b})\right).
 $$
 
-The proof uses the [generic equal-rank matrix identity](../../Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.md); it does not postulate the projector interpretation or introduce another projector carrier. No invertibility of $F(k)^\dagger F(k+b)$ is required. Equal-rank orthonormal frames can have zero cross-overlap.
+The proof uses the [generic equal-rank matrix identity](../../Mathematics/Analysis/Matrix/ProjectorDistance.md); it does not postulate the projector interpretation or introduce another projector carrier. No invertibility of $F(k)^\dagger F(k+b)$ is required. Equal-rank orthonormal frames can have zero cross-overlap.
 
 ## Pointwise-unitary gauge invariance
 
@@ -52,7 +52,7 @@ The [complete gauge-invariance proof](../../../../../../proofs/Papers/SouzaMarza
 
 `neighborSpillage_nonneg` proves $0\leq T_{k,b}$ for exact endpoint orthonormal frames. Its reusable matrix lemma constructs the complement $Q_{k+b}=I-P_{k+b}$ as a Hermitian idempotent, hence positive-semidefinite matrix. The sandwich $F(k)^\dagger Q_{k+b}F(k)$ is positive semidefinite and has nonnegative real trace; trace cycling and equation (9) identify that trace with the local spillage.
 
-The [complete nonnegativity proof](../../../../../../proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-002-frame-spillage-nonnegative.tex) records this inequality. No numerical tolerance or approximate projector interpretation is inferred.
+The [complete nonnegativity proof](../../../../../../proofs/Mathematics/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-002-frame-spillage-nonnegative.tex) records this inequality. No numerical tolerance or approximate projector interpretation is inferred.
 
 ## Conditional global nonnegativity
 
@@ -68,13 +68,13 @@ The paper says that $w_b$ arises from a finite-difference discretization; it doe
 
 `neighborSpillage_eq_zero_iff_projector_eq` proves that $T_{k,b}=0$ exactly when `frameProjector (frame k) = frameProjector (frame (k + b))`. The paper prints that identical spaces give zero spillage; the converse is a reader expansion derived from equation (9) and equal rank. The forward proof turns the zero local trace into $Q_{k+b}F(k)=0$, factors the left frame through the right frame, and uses the common finite retained type to obtain a square unitary overlap. The reverse implication uses projector idempotence.
 
-Projector equality is the precise endpoint supported by the current matrix representation. The theorem does not create or identify separate abstract submodule values, and it does not assign a tolerance-based meaning to approximately zero numerical spillage. The [complete zero-characterization proof](../../../../../../proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-003-frame-spillage-zero-iff-projector-equality.tex) records the full argument and source delta.
+Projector equality is the precise endpoint supported by the current matrix representation. The theorem does not create or identify separate abstract submodule values, and it does not assign a tolerance-based meaning to approximately zero numerical spillage. The [complete zero-characterization proof](../../../../../../proofs/Mathematics/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-003-frame-spillage-zero-iff-projector-equality.tex) records the full argument and source delta.
 
 ## Module dependencies
 
 `Definitions.lean` is the public dependency and supplies the source overlap and finite functional. `ProjectorDistance.lean` is a private proof dependency containing only reusable matrix mathematics. The established BandGauge frame/projector convention arrives through `Definitions.lean`. Generic mathematics does not import this paper module back.
 
-The owning Lean module contains the fenced Mermaid proof schematic, separating the equation (8) naming rewrite, the equation (9) trace proof and the conditional finite-sum inequality. The [complete weighted-sum proof](../../../../../../proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-SPREAD-LEM-001-weighted-neighbor-spillage.tex), [complete finite-spread nonnegativity proof](../../../../../../proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-SPREAD-LEM-003-finite-spread-nonnegative.tex) and [complete projector proof](../../../../../../proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-001-frame-spillage.tex) remain the human-readable arguments.
+The owning Lean module contains the fenced Mermaid proof schematic, separating the equation (8) naming rewrite, the equation (9) trace proof and the conditional finite-sum inequality. The [complete weighted-sum proof](../../../../../../proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-SPREAD-LEM-001-weighted-neighbor-spillage.tex), [complete finite-spread nonnegativity proof](../../../../../../proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-SPREAD-LEM-003-finite-spread-nonnegative.tex) and [complete projector proof](../../../../../../proofs/Mathematics/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-001-frame-spillage.tex) remain the human-readable arguments.
 
 ## Controls and unproved interpretations
 

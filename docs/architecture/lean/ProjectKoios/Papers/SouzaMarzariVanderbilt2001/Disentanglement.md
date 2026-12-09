@@ -22,7 +22,7 @@ $$
 
 ## Leading eigenspace selection
 
-`leadingFrozenNeighborFrame` takes the $N$ leading eigenvectors of $K(k)`. The reusable [matrix Ky Fan theorem](../../Mathematics/ForMathlib/Analysis/Matrix/KyFan.md) proves that this frame maximizes the compressed trace among all exact orthonormal $N$-frames. Consequently `leadingFrozenNeighborFrame_minimizes_weighted_spillage` proves a common-window adaptation of the minimum claim following [SouzaMarzariVanderbilt2001, Eqn. (17)] and [SouzaMarzariVanderbilt2001, Eqn. (18)]: every exact orthonormal candidate has at least the leading frame's frozen-neighbor spillage.
+`leadingFrozenNeighborFrame` takes the $N$ leading eigenvectors of $K(k)`. The reusable [matrix Ky Fan theorem](../../Mathematics/Analysis/Matrix/KyFan.md) proves that this frame maximizes the compressed trace among all exact orthonormal $N$-frames. Consequently `leadingFrozenNeighborFrame_minimizes_weighted_spillage` proves a common-window adaptation of the minimum claim following [SouzaMarzariVanderbilt2001, Eqn. (17)] and [SouzaMarzariVanderbilt2001, Eqn. (18)]: every exact orthonormal candidate has at least the leading frame's frozen-neighbor spillage.
 
 `leadingFrozenNeighborFrame_weighted_spillage` gives the equation (18) value
 
@@ -30,7 +30,7 @@ $$
 \omega_k(F_*)=N\sum_{b\in B}w_b-\sum_{m=0}^{N-1}\lambda_m(K(k)).
 $$
 
-The source-shaped principal theorem retains nonnegative weights, exact neighboring orthonormality and $N\leq D$. The underlying constant-minus-trace comparison is algebraically valid for signed weights because Hermiticity remains true, but that strengthening is kept in a supporting lemma rather than substituted for the source theorem. The [complete source-shaped proof](../../../../../../proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-DISENTANGLE-THM-001-leading-eigenspace-minimization.tex) and [complete reusable Ky Fan proof](../../../../../../proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-SPECTRAL-THM-001-ky-fan-maximum.tex) record the full arguments and boundaries.
+The source-shaped principal theorem retains nonnegative weights, exact neighboring orthonormality and $N\leq D$. The underlying constant-minus-trace comparison is algebraically valid for signed weights because Hermiticity remains true, but that strengthening is kept in a supporting lemma rather than substituted for the source theorem. The [complete source-shaped proof](../../../../../../proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-DISENTANGLE-THM-001-leading-eigenspace-minimization.tex) and [complete reusable Ky Fan proof](../../../../../../proofs/Mathematics/Analysis/Matrix/MATH-MATRIX-SPECTRAL-THM-001-ky-fan-maximum.tex) record the full arguments and boundaries.
 
 ## Source and proof ownership
 

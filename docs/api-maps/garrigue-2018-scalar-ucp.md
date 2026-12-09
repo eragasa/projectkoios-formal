@@ -401,8 +401,8 @@ The later milestone implements eleven supporting lemmas, without changing the se
 
 | Local module | Implemented supporting IDs | Intended upstream destination |
 |---|---|---|
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/TemperedLocalization.lean` | `ANALYSIS-TEMPERED-LEM-001`–`003`: first/second weak product rules and finite-basis Laplacian product rule for arbitrary tempered inputs | Mathlib `Analysis/Distribution/TemperedDistribution.lean`, namespace `TemperedDistribution`; local ForMathlib staging follows Physlib's generic-mathematics boundary |
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/SobolevLaplacian.lean` | `ANALYSIS-SOBOLEV-LEM-001`–`006`: Fourier-normalized Bessel identity, missing H² converse, global L²-Laplacian characterization and nonsmooth Schwartz localization | Mathlib `Analysis/Distribution/Sobolev.lean`, namespace `TemperedDistribution` |
+| `ProjectKoios/Mathematics/Analysis/Distribution/TemperedDistribution.lean` | `ANALYSIS-TEMPERED-LEM-001`–`003`: first/second weak product rules and finite-basis Laplacian product rule for arbitrary tempered inputs | Mathlib `Analysis/Distribution/TemperedDistribution.lean`, namespace `TemperedDistribution`; the local Mathematics file mirrors that subject |
+| `ProjectKoios/Mathematics/Analysis/Distribution/Sobolev.lean` | `ANALYSIS-SOBOLEV-LEM-001`–`006`: Fourier-normalized Bessel identity, missing H² converse, global L²-Laplacian characterization and nonsmooth Schwartz localization | Mathlib `Analysis/Distribution/Sobolev.lean`, namespace `TemperedDistribution` |
 | `ProjectKoios/QuantumMechanics/HilbertSpaces/SpaceD/SobolevLaplacian.lean` | `QM-SOBOLEV-LEM-001/002`: actual adopted-carrier characterization and L∞-by-L² localization | Physlib `QuantumMechanics/HilbertSpaces/SpaceD/SobolevSubmodule.lean`, namespace `QuantumMechanics.SpaceDHilbertSpace`; review whether each thin binding merits upstream inclusion |
 
 The forward regularity implication still reuses Mathlib. Alpha's
@@ -427,10 +427,10 @@ by naming an operator or supplying an uninstantiated analytic background package
 
 ## 9. Implemented ordinary weak-local bridge
 
-The owning [LocalSobolev module](../../ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/LocalSobolev.lean)
+The owning [LocalSobolev module](../../ProjectKoios/Mathematics/Analysis/Distribution/LocalSobolev.lean)
 now supplies three predicates and nineteen supporting lemmas (`ANALYSIS-LOCAL-DEF-001`–`003`,
 `ANALYSIS-LOCAL-LEM-001`–`019`). Its docstring owns the exact weak-derivative conventions and scope;
-the [complete proof companion](../../proofs/Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-LOCAL-LEM-017-local-weak-localization.tex)
+the [complete proof companion](../../proofs/Mathematics/Analysis/Distribution/ANALYSIS-LOCAL-LEM-017-local-weak-localization.tex)
 provides the derivations. This map remains supplementary.
 
 Implemented support is compact-subset local L² with a proved local-L¹ rough-product guard;
@@ -465,7 +465,7 @@ integral-mass predicate and two supporting lemmas (`GARRIGUE2018-UCP-DEF-001`, `
 section 11 records the later reverse implication and equivalence.
 The source-specific leaf is Project Koios-owned, not a generic upstream promotion candidate.
 
-Its source-neutral [weighted ball-mass bound](../../ProjectKoios/Mathematics/ForMathlib/MeasureTheory/Integral/Bochner/Set.lean)
+Its source-neutral [weighted ball-mass bound](../../ProjectKoios/Mathematics/MeasureTheory/Integral/Bochner/Set.lean)
 (`ANALYSIS-WEIGHTED-LEM-001`) targets Mathlib's `MeasureTheory/Integral/Bochner/Set.lean`.
 The source-facing module is its genuine outside consumer. Both integrals have actual integrability
 guards, and a null center is essential; the Garrigue specialization uses a nontrivial finite-dimensional
@@ -488,7 +488,7 @@ The owning [Garrigue module](../../ProjectKoios/Analysis/UniqueContinuation/Garr
 equivalence of corrected §2 Step 2 before Lemma 2.2, pp. 5–6. The original predicate, statements,
 IDs and proofs remain unchanged.
 
-The Mathlib-only [inverse-moment module](../../ProjectKoios/Mathematics/ForMathlib/Analysis/SpecialFunctions/Pow/Integral.lean)
+The Mathlib-only [inverse-moment module](../../ProjectKoios/Mathematics/Analysis/SpecialFunctions/Pow/Integral.lean)
 (`ANALYSIS-WEIGHTED-LEM-002/003`) supplies finite-measure inverse moments and actual weighted-density
 integrability. It targets Mathlib `Analysis/SpecialFunctions/Pow/Integral.lean`, namespace
 `MeasureTheory`, with the source-facing Garrigue leaf as a genuine outside consumer.
@@ -518,10 +518,10 @@ or local-energy milestone**. The owning Lean modules and complete companions rem
 
 | Owning module | Implemented mathematics | Promotion destination / actual outside consumer |
 |---|---|---|
-| [SobolevFirstOrder](../../ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/SobolevFirstOrder.lean) | global H¹ iff the input and first orthonormal-basis weak derivatives are L²; nonsmooth Schwartz localization | Mathlib `Analysis/Distribution/Sobolev.lean`, `TemperedDistribution`; adopted SpaceD approximation through same-staging Bessel support |
-| [BesselPotentialSpace](../../ProjectKoios/Mathematics/ForMathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean) | actual Bessel-norm compact smooth density; continuous original-function and first-derivative L² maps; H¹ multiplication; fixed-cutoff support approximation | Mathlib's existing Bessel file, `BesselPotentialSpace`/`SchwartzMap`; `QM-SOBOLEV-LEM-005` |
-| [ScaledCutoff](../../ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/SchwartzSpace/ScaledCutoff.lean) | fixed bump radii 1 and 3/2, strict support in B(a,2r), values in [0,1], equals one on the inner closed ball, derivative bounds C r^(-j) through j=2 | Mathlib `SchwartzSpace/CompactSupport.lean`, `SchwartzMap`; `GARRIGUE2018-UCP-LEM-005` |
-| [SobolevForm](../../ProjectKoios/Mathematics/ForMathlib/Analysis/FunctionalSpaces/SobolevForm.lean) | guarded Fatou closure of an actually integrable nonnegative compact-test form bound to H¹; weighted squared-difference convergence | proposed Mathlib `Analysis/FunctionalSpaces/SobolevForm.lean`, `MeasureTheory`/`BesselPotentialSpace`; Garrigue form preparation |
+| [Sobolev (first order)](../../ProjectKoios/Mathematics/Analysis/Distribution/Sobolev.lean) | global H¹ iff the input and first orthonormal-basis weak derivatives are L²; nonsmooth Schwartz localization | Mathlib `Analysis/Distribution/Sobolev.lean`, `TemperedDistribution`; adopted SpaceD approximation through same-staging Bessel support |
+| [BesselPotentialSpace](../../ProjectKoios/Mathematics/Analysis/FunctionalSpaces/BesselPotentialSpace.lean) | actual Bessel-norm compact smooth density; continuous original-function and first-derivative L² maps; H¹ multiplication; fixed-cutoff support approximation | Mathlib's existing Bessel file, `BesselPotentialSpace`/`SchwartzMap`; `QM-SOBOLEV-LEM-005` |
+| [CompactSupport](../../ProjectKoios/Mathematics/Analysis/Distribution/SchwartzSpace/CompactSupport.lean) | fixed bump radii 1 and 3/2, strict support in B(a,2r), values in [0,1], equals one on the inner closed ball, derivative bounds C r^(-j) through j=2 | Mathlib `SchwartzSpace/CompactSupport.lean`, `SchwartzMap`; `GARRIGUE2018-UCP-LEM-005` |
+| [SobolevForm](../../ProjectKoios/Mathematics/Analysis/FunctionalSpaces/SobolevForm.lean) | guarded Fatou closure of an actually integrable nonnegative compact-test form bound to H¹; weighted squared-difference convergence | proposed Mathlib `Analysis/FunctionalSpaces/SobolevForm.lean`, `MeasureTheory`/`BesselPotentialSpace`; Garrigue form preparation |
 
 `GARRIGUE2018-UCP-LEM-005`–`007` construct the demanded cutoffs and extend the unit-ball potential
 form bound from compact smooth tests to actual global Bessel H¹ inputs, then prove convergence of
@@ -538,8 +538,8 @@ cutoff, so a cutoff supported in an open region gives support-admissible smooth 
 This still does not identify a supplied ordinary weak-H¹-local solution with the global Bessel
 cutoff input, nor pass the complex weak equation.
 
-Complete companions: [H¹ approximation](../../proofs/Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-DENSITY-LEM-009-first-order-sobolev-approximation.tex),
-[nonnegative form closure](../../proofs/Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-FORM-LEM-003-sobolev-form-closure.tex),
+Complete companions: [H¹ approximation](../../proofs/Mathematics/Analysis/FunctionalSpaces/ANALYSIS-DENSITY-LEM-009-first-order-sobolev-approximation.tex),
+[nonnegative form closure](../../proofs/Mathematics/Analysis/FunctionalSpaces/ANALYSIS-FORM-LEM-003-sobolev-form-closure.tex),
 and [source cutoff/form preparation](../../proofs/Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-007-first-order-cutoff-form-preparation.tex).
 
 **At that precursor milestone, remaining within the authorized weak-testing target:** compact-local
@@ -556,7 +556,7 @@ Bounded validation: [`AUD-VAL-138`–`140`](../audit/trusted-base-audit.md#aud-v
 
 ## 13. Implemented weak-local first-derivative cutoff bridge
 
-The existing [LocalSobolev module](../../ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/LocalSobolev.lean)
+The existing [LocalSobolev module](../../ProjectKoios/Mathematics/Analysis/Distribution/LocalSobolev.lean)
 adds `ANALYSIS-LOCAL-LEM-020`–`023`, targeting Mathlib's proposed local-Sobolev subject file in the
 same semantic namespaces. No new module, carrier or local Sobolev notation is needed. The input
 is an actual compact-locally L² function on an open set, with actual compact-locally L² witnesses
@@ -585,7 +585,7 @@ existing adopted L² state yields actual global Bessel-H¹ cutoff states for eve
 with the same cutoff constant and strict support. That binding keeps its existing global L²
 carrier explicit; the generic result does not impose it on the original local function.
 
-The [complete proof companion](../../proofs/Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-LOCAL-LEM-023-weak-local-h1-cutoff.tex)
+The [complete proof companion](../../proofs/Mathematics/Analysis/Distribution/ANALYSIS-LOCAL-LEM-023-weak-local-h1-cutoff.tex)
 contains all four generic derivations and the source assembly, with pinned API and corrected-source
 point-of-use citations. It distinguishes this supporting formalization from Garrigue's own proof
 and from the preceding Figueiredo–Gossez attribution.
@@ -602,7 +602,7 @@ Bounded validation: [`AUD-VAL-141`–`143`](../audit/trusted-base-audit.md#aud-v
 
 ## 14. Implemented complex potential pairing
 
-The new [WeightedPairing module](../../ProjectKoios/Mathematics/ForMathlib/MeasureTheory/Integral/WeightedPairing.lean)
+The new [WeightedPairing module](../../ProjectKoios/Mathematics/MeasureTheory/Integral/WeightedPairing.lean)
 adds two supporting measure lemmas. For complex a.e. measurable V,u,v on any measure space, actual
 integrability of |V||u|² and |V||v|² gives actual integrability of V u conjugate(v), with norm
 bounded by the product of the square roots of those masses. The proof constructs real L² factors
@@ -630,7 +630,7 @@ the difference of chosen function representatives under restricted volume. Compl
 for this norm-controlled supporting step; the whole corrected source theorem is not generalized.
 Neither a < 1 nor c > 0 is used before later energy absorption.
 
-The [complete pairing companion](../../proofs/Mathematics/ForMathlib/MeasureTheory/Integral/ANALYSIS-PAIRING-LEM-002-complex-potential-pairing.tex)
+The [complete pairing companion](../../proofs/Mathematics/MeasureTheory/Integral/ANALYSIS-PAIRING-LEM-002-complex-potential-pairing.tex)
 gives all four derivations and exact pinned API citations. Nonzero atomic complex controls check
 conjugation, retention of the imaginary coefficient and convergence; other controls cover a.e.
 representative transport, zero coefficient on infinite volume and zero-dimensional source binding.
@@ -648,16 +648,16 @@ Bounded validation: [`AUD-VAL-144`–`146`](../audit/trusted-base-audit.md#aud-v
 ## 15. Mathlib-shaped path alignment
 
 The generic ball comparison now lives in
-[`MeasureTheory/Integral/Bochner/Set.lean`](../../ProjectKoios/Mathematics/ForMathlib/MeasureTheory/Integral/Bochner/Set.lean),
+[`MeasureTheory/Integral/Bochner/Set.lean`](../../ProjectKoios/Mathematics/MeasureTheory/Integral/Bochner/Set.lean),
 and the inverse-moment converse in
-[`Analysis/SpecialFunctions/Pow/Integral.lean`](../../ProjectKoios/Mathematics/ForMathlib/Analysis/SpecialFunctions/Pow/Integral.lean),
-both below the local `Mathematics/ForMathlib` staging prefix and matching their already declared
-Mathlib destinations. `WeightedPairing.lean` already matched its proposed destination and is unchanged.
+[`Analysis/SpecialFunctions/Pow/Integral.lean`](../../ProjectKoios/Mathematics/Analysis/SpecialFunctions/Pow/Integral.lean),
+both directly under the local `Mathematics/` tree, following their Mathlib subject paths.
+`WeightedPairing.lean` remains in the same integral subject under `Mathematics/`.
 After bounded placement review, the older separated-coordinate helper likewise lives in
-[`MeasureTheory/Constructions/Pi.lean`](../../ProjectKoios/Mathematics/ForMathlib/MeasureTheory/Constructions/Pi.lean).
+[`MeasureTheory/Constructions/Pi.lean`](../../ProjectKoios/Mathematics/MeasureTheory/Constructions/Pi.lean).
 
-All declarations remain in `ProjectKoios.MeasureTheory`. Subject directories follow intended
-Mathlib file ownership, not namespace names alone. These are local additions, not copies of native
+All declarations remain in `ProjectKoios.MeasureTheory`. Source directories follow Mathlib's
+subject layout; any intended ownership transfer is recorded separately. These are local additions, not copies of native
 Mathlib files or upstream contributions. No kinds, IDs, propositions, mathematical proof tokens,
 axiom reports, source claims or remaining obligations change. There are no old-path forwarding
 modules. Historical receipts retain old paths and hashes at their recorded trees; active imports
@@ -674,10 +674,10 @@ Garrigue's cutoff argument, not a competing continuation method or a replacement
 
 | Owning subject | Added IDs | Actual mathematical content |
 |---|---|---|
-| [Bessel realization](../../ProjectKoios/Mathematics/ForMathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean) | `ANALYSIS-DENSITY-LEM-013/014` | actual a.e. original-function and first weak L² derivative product identities for Schwartz multipliers; no classical differentiability of rough inputs |
-| [Sobolev forms](../../ProjectKoios/Mathematics/ForMathlib/Analysis/FunctionalSpaces/SobolevForm.lean) | `ANALYSIS-FORM-LEM-004`–`006` | actual potential/kinetic integrability, continuous complex residual, and extension of a compact-smooth weak equation to fixed-cutoff H¹ tests by proved Bessel-norm density and native dense-set extension |
-| [Auxiliary cutoff](../../ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/SchwartzSpace/ScaledCutoff.lean) | `ANALYSIS-CUTOFF-LEM-002` | real compact Schwartz cutoff equals one near a supplied compact subset of an open ball and is supported strictly inside that ball; qualitative, not a new uniform derivative estimate |
-| [Local realization](../../ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/LocalSobolev.lean) | `ANALYSIS-LOCAL-LEM-024` | first weak basis representatives give an actual cutoff H¹ carrier and exact a.e. function/derivative identities; no original global L²/H¹ or H² premise |
+| [Bessel realization](../../ProjectKoios/Mathematics/Analysis/FunctionalSpaces/BesselPotentialSpace.lean) | `ANALYSIS-DENSITY-LEM-013/014` | actual a.e. original-function and first weak L² derivative product identities for Schwartz multipliers; no classical differentiability of rough inputs |
+| [Sobolev forms](../../ProjectKoios/Mathematics/Analysis/FunctionalSpaces/SobolevForm.lean) | `ANALYSIS-FORM-LEM-004`–`006` | actual potential/kinetic integrability, continuous complex residual, and extension of a compact-smooth weak equation to fixed-cutoff H¹ tests by proved Bessel-norm density and native dense-set extension |
+| [Auxiliary cutoff](../../ProjectKoios/Mathematics/Analysis/Distribution/SchwartzSpace/CompactSupport.lean) | `ANALYSIS-CUTOFF-LEM-002` | real compact Schwartz cutoff equals one near a supplied compact subset of an open ball and is supported strictly inside that ball; qualitative, not a new uniform derivative estimate |
+| [Local realization](../../ProjectKoios/Mathematics/Analysis/Distribution/LocalSobolev.lean) | `ANALYSIS-LOCAL-LEM-024` | first weak basis representatives give an actual cutoff H¹ carrier and exact a.e. function/derivative identities; no original global L²/H¹ or H² premise |
 | [Garrigue assembly](../../ProjectKoios/Analysis/UniqueContinuation/Garrigue.lean) | `GARRIGUE2018-UCP-LEM-011` | actual η²ψ H¹ test, its weak gradient formula, genuine integrability of each original-coefficient term and the zero first-order residual |
 
 The source binding starts with compact-local L² of ψ and representatives G_i of its first ordinary
@@ -909,9 +909,9 @@ The historical Caccioppoli original is not an imported proof dependency.
 
 | Owning subject | New supporting IDs | Exact scope |
 |---|---|---|
-| [Schwartz derivative staging](../../ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/SchwartzSpace/Deriv.lean) | `ANALYSIS-SCHWARTZ-LEM-001/002` | ordinary Δ(η²) = 2Σ((Dᵢη)² + ηDᵢ²η), then genuinely integrable weighted correction and exact integral formula |
-| [Bessel staging](../../ProjectKoios/Mathematics/ForMathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean) | `ANALYSIS-DENSITY-LEM-015` | actual H¹ real Green from native Schwartz IBP and function/derivative L² approximation; no classical derivative or H² premise |
-| [Ordinary weak-local staging](../../ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/LocalSobolev.lean) | `ANALYSIS-LOCAL-LEM-025` | actual cutoff H¹ carrier, every local energy term integrable, exact Green and squared-norm corrections |
+| [Schwartz derivative staging](../../ProjectKoios/Mathematics/Analysis/Distribution/SchwartzSpace/Deriv.lean) | `ANALYSIS-SCHWARTZ-LEM-001/002` | ordinary Δ(η²) = 2Σ((Dᵢη)² + ηDᵢ²η), then genuinely integrable weighted correction and exact integral formula |
+| [Bessel staging](../../ProjectKoios/Mathematics/Analysis/FunctionalSpaces/BesselPotentialSpace.lean) | `ANALYSIS-DENSITY-LEM-015` | actual H¹ real Green from native Schwartz IBP and function/derivative L² approximation; no classical derivative or H² premise |
+| [Ordinary weak-local staging](../../ProjectKoios/Mathematics/Analysis/Distribution/LocalSobolev.lean) | `ANALYSIS-LOCAL-LEM-025` | actual cutoff H¹ carrier, every local energy term integrable, exact Green and squared-norm corrections |
 | [Garrigue assembly](../../ProjectKoios/Analysis/UniqueContinuation/Garrigue.lean) | `GARRIGUE2018-UCP-LEM-012/013` | exact real weak energy and norm identity, fixed-form absorption, then one positive constant for every 0 < r ≤ 1/2 |
 
 Write A = Σ∫‖ηGᵢ‖², J = Σ∫‖(Dᵢη)ψ‖², L = Σ∫ηDᵢ²η‖ψ‖² and
@@ -996,7 +996,7 @@ validation and publication authority are not conferred by the kernel or bounded 
 
 A dimension-restricted Sobolev prerequisite for Proposition 2.1 is now proved. Let n > 2,
 q > 0 and 1/q = 1/2 − 1/n. The generic additions live in the Mathlib-shaped
-[`Analysis/FunctionalSpaces/SobolevInequality.lean`](../../ProjectKoios/Mathematics/ForMathlib/Analysis/FunctionalSpaces/SobolevInequality.lean),
+[`Analysis/FunctionalSpaces/SobolevInequality.lean`](../../ProjectKoios/Mathematics/Analysis/FunctionalSpaces/SobolevInequality.lean),
 not a new wavefunction or Sobolev framework.
 
 | Supporting ID | Proved content |
@@ -1081,7 +1081,7 @@ measurability/L²/H¹/H², classical derivatives and original zero boundary trac
 ### 22.2. Native finite-set Hölder and actual a.e. zero transport
 
 The new Mathlib-shaped subject
-`ProjectKoios/Mathematics/ForMathlib/MeasureTheory/Function/LpSeminorm/CompareExp.lean`
+`ProjectKoios/Mathematics/MeasureTheory/Function/LpSeminorm/CompareExp.lean`
 contains `ANALYSIS-HOLDER-LEM-001/002` in semantic `ProjectKoios.MeasureTheory`.
 For arbitrary μ and normed additive codomain, actual global MemLp f q μ with finite q ≥ 2 and
 μ(s) finite gives actual square integrability and
@@ -1277,10 +1277,10 @@ supporting lemmas and one principal theorem, not fourteen principal theorem prom
 | `GARRIGUE2018-UCP-THM-001` | `exists_infinite_order_mass_point_of_positive_measure_zero_set` | one point before all real orders; real V, n>2, explicit weak interface |
 
 Generic results live in
-[`Pow/Asymptotics.lean`](../../ProjectKoios/Mathematics/ForMathlib/Analysis/SpecialFunctions/Pow/Asymptotics.lean),
-[`Bochner/Set.lean`](../../ProjectKoios/Mathematics/ForMathlib/MeasureTheory/Integral/Bochner/Set.lean),
-[`SobolevInequality.lean`](../../ProjectKoios/Mathematics/ForMathlib/Analysis/FunctionalSpaces/SobolevInequality.lean)
-and [`LocalSobolev.lean`](../../ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/LocalSobolev.lean),
+[`Pow/Asymptotics.lean`](../../ProjectKoios/Mathematics/Analysis/SpecialFunctions/Pow/Asymptotics.lean),
+[`Bochner/Set.lean`](../../ProjectKoios/Mathematics/MeasureTheory/Integral/Bochner/Set.lean),
+[`SobolevInequality.lean`](../../ProjectKoios/Mathematics/Analysis/FunctionalSpaces/SobolevInequality.lean)
+and [`LocalSobolev.lean`](../../ProjectKoios/Mathematics/Analysis/Distribution/LocalSobolev.lean),
 using native carriers and only Mathlib/same-staging imports, with real consumers. These are not
 upstream-accepted placements. Source assembly remains in Garrigue, not the DFT core.
 
@@ -1301,7 +1301,7 @@ common-ground-state/degeneracy hypotheses. No scientific-validation or uniquenes
 
 ### Complete proofs and separate evidence
 
-The [complete generic five-proof companion](../../proofs/Mathematics/ForMathlib/Analysis/SpecialFunctions/Pow/ANALYSIS-DYADIC-LEM-001-centered-norm-mass.tex)
+The [complete generic five-proof companion](../../proofs/Mathematics/Analysis/SpecialFunctions/Pow/ANALYSIS-DYADIC-LEM-001-centered-norm-mass.tex)
 and [complete source nine-proof companion](../../proofs/Analysis/UniqueContinuation/GARRIGUE2018-UCP-THM-001-centered-positive-measure-reduction.tex)
 explain every ingredient. Only the prior volume/density companion's scope appendix changes.
 Exact native candidates, immutable hashes and source locators are

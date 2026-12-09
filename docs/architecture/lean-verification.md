@@ -28,7 +28,7 @@ Lean source remains under `ProjectKoios/`, not a new `lean/src/` tree. The [modu
 
 | Surface | Role |
 |---|---|
-| Current `Mathematics/ForMathlib/` and adopted mathematical APIs | subject-shaped reusable continuous/discrete mathematics; target grouping `Math/<Mathlib subject suffix>`, not migrated here |
+| `Mathematics/` and adopted mathematical APIs | reusable continuous and discrete mathematics, following relative Mathlib subject paths; see [Lean source placement](../policy/lean/index.md) |
 | Current physical subjects, including `QuantumMechanics/`, `CondensedMatter/` and `DensityFunctionalTheory/` | adopted physical carriers and exact model/representation bridges; target grouping `Physics/<Physlib or Alpha subject suffix>`, not migrated here |
 | `BandGauge/` and `Numerics/` | their existing exact algebra, application, numerical and certificate subjects as distinguished in the module map; not blanket labels for approximate computation |
 | `Papers/<Work>/` | identified work-specific arguments for all authors, including Kohn–Sham and Ragasa; root documentation only, no new work `.lean` module, per-work child or migration |

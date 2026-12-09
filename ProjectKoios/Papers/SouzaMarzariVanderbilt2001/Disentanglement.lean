@@ -7,8 +7,8 @@ Formal proof completed: 2026-12-07
 module
 
 public import ProjectKoios.BandGauge.Alignment.FiniteFrame
-public import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.KyFan
-public import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.ProjectorDistance
+public import ProjectKoios.Mathematics.Analysis.Matrix.KyFan
+public import ProjectKoios.Mathematics.Analysis.Matrix.ProjectorDistance
 
 /-!
 # Frozen-neighbor leading-eigenspace update

@@ -1,0 +1,524 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+% Formal proof completed: 2026-12-07
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=authoryear,sorting=nyt]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Mathematics/Analysis/Matrix/polar-decomposition-sources.bib}
+
+\newcommand{\StatementID}{MATH-MATRIX-PROCRUSTES-THM-001}
+\newcommand{\StatementStatus}{proved; no admissions}
+\newcommand{\LeanDeclaration}{ProjectKoios.Matrix.rightUnitary\_frobeniusPower\_polar\_endpoints}
+\newcommand{\LeanModule}{ProjectKoios/Mathematics/Analysis/Matrix/UnitaryProcrustes.lean}
+\newcommand{\ProofAuthor}{Eugene Joseph M. Ragasa}
+\newcommand{\ProofCompleted}{2026-12-07}
+\newcommand{\C}{\mathbb C}
+\newcommand{\adj}{^{\dagger}}
+\newcommand{\Frob}{\mathrm F}
+
+\title{Complex Procrustes Endpoints and Unitary Approximation\\\large \StatementID}
+\author{\ProofAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{center}\texttt{\StatementID}\end{center}
+\tableofcontents
+
+\section{Mathematical role and downstream question}
+
+The theorem is exact finite-dimensional complex matrix mathematics. Its established Project Koios
+consumer aligns one finite column frame to another by right multiplication with a unitary matrix.
+The theorem answers the following question: once the cross matrix has an exact polar factorization,
+which unitary gives the smallest squared Frobenius residual, and what is the corresponding largest
+endpoint over all unitary competitors?
+
+The result supplies both endpoint inequalities needed by the BandGauge alignment adapters. It does
+not choose a numerical singular-value decomposition, infer a floating rank, authenticate a runtime
+matrix, or establish that frame alignment is scientifically adequate for a particular material.
+
+The additional value question asks how large the two endpoint residuals are. Higham's equation
+(2.5) expresses them exactly using the singular values of the fitting matrices and their cross
+matrix. This requires multiplicity-sensitive sums, not merely equality of spectral sets. The square
+identity-candidate specialization then gives Corollary 2.3: the polar unitary is a nearest unitary
+matrix, its negative is a farthest one, and both unsquared distances have explicit shifted-singular-value
+formulas.
+
+\section{Ambient objects, assumptions, and conventions}
+
+Let $m$ and $n$ be finite index sets. Let $A,B\in\C^{m\times n}$, and let $U,Z\in\C^{n\times n}$
+be unitary:
+\[
+ U\adj U=UU\adj=I_n,\qquad Z\adj Z=ZZ\adj=I_n.
+\]
+Suppose that the cross matrix has the exact factorization
+\[
+ A\adj B=UH,
+\]
+where $H\in\C^{n\times n}$ is Hermitian positive semidefinite. Define squared Frobenius power by
+\[
+ \Phi(X)=\lVert X\rVert_{\Frob}^{2}
+ =\operatorname{Re}\operatorname{tr}(X\adj X).
+\]
+No nonsingularity or positive-definiteness assumption is imposed. In particular, $H$ may be rank
+deficient and $U$ need not be unique.
+
+\section{Exact statement}
+
+\begin{theorem}[Right-unitary Procrustes endpoint bounds]\label{thm:endpoints}
+Under the assumptions above, every unitary $Z$ satisfies
+\[
+ \Phi(AU-B)\le \Phi(AZ-B)\le \Phi(AU+B).
+\]
+\end{theorem}
+
+This is the exact mathematical content of
+\texttt{ProjectKoios.Matrix.rightUnitary\_frobeniusPower\_polar\_endpoints}. Lean represents the
+finite dimensions by arbitrary finite index types and packages $U$ and $Z$ as elements of
+\texttt{Matrix.unitaryGroup}.
+
+\section{Source relation and proof ownership}
+
+\texttt{Higham1986}, eq.~(2.4), states
+\[
+ \lVert A-BU\rVert_{\Frob}\le \lVert A-BZ\rVert_{\Frob}
+ \le \lVert A+BU\rVert_{\Frob}.
+\]
+\footcite[eq.~(2.4)]{Higham1986}
+The Lean theorem exchanges $A,B$, uses a right action, and squares the norms. The proof is
+independent because Higham gives no proof there.
+
+Higham's next displayed formula, equation (2.5), is
+\[
+ \lVert A_{\mathrm s}\pm B_{\mathrm s}U\rVert_{\Frob}^2
+ =\sum_{i=1}^{n}\bigl(\sigma_i(A_{\mathrm s})^2
+   \pm2\sigma_i(B_{\mathrm s}\adj A_{\mathrm s})+\sigma_i(B_{\mathrm s})^2\bigr).
+\]
+\footcite[Theorem 2.2, eq.~(2.5), printed p.~1162 / PDF p.~4]{Higham1986}
+Here the source letters are distinguished from this dossier's convention:
+$(A_{\mathrm s},B_{\mathrm s})=(B,A)$. The subtractive residual $AU-B$ is the negative of
+$B-AU$, which has the same squared Frobenius norm. The additive residual agrees by commutativity.
+The locally expanded proof below does not attribute an unprinted adjacent argument to Higham.
+
+\section{Prior art and contribution boundary}
+
+Higham calls the result a complex extension of earlier Procrustes work.
+\footcite[Section 2.2]{Higham1986}
+Only the Lean formalization and right-action adaptation are claimed here; no novelty or priority is
+claimed.
+
+\section{Proof schematic}
+
+\begin{center}
+\begin{tabular}{c}
+$A\adj B=UH$, with $H\succeq0$ \\
+$\Downarrow$ \\
+$\Phi(AZ-B)=\Phi(A)+\Phi(B)-2\operatorname{Re}\operatorname{tr}(Z\adj UH)$ \\
+$\Downarrow$ \\
+$W=Z\adj U$ is unitary \\
+$\Downarrow$ \\
+$-\operatorname{tr}(H)\le\operatorname{Re}\operatorname{tr}(WH)
+\le\operatorname{tr}(H)$ \\
+$\Downarrow$ \\
+$Z=U$ gives the lower residual endpoint and $Z=-U$ gives the upper one \\
+$\Downarrow$ \\
+$\Phi(AU-B)\le\Phi(AZ-B)\le\Phi(AU+B)$
+\end{tabular}
+\end{center}
+
+\section{Complete mathematical argument}
+
+\begin{lemma}[Frobenius polarization]\label{lem:polarization}
+For $X,Y\in\C^{m\times n}$,
+\[
+ \Phi(X-Y)=\Phi(X)+\Phi(Y)-2\operatorname{Re}\operatorname{tr}(X\adj Y).
+\]
+If $Q\in\C^{n\times n}$ is unitary, then $\Phi(XQ)=\Phi(X)$.
+\end{lemma}
+
+\begin{proof}
+Expanding the product gives
+\[
+ (X-Y)\adj(X-Y)=X\adj X+Y\adj Y-X\adj Y-Y\adj X.
+\]
+The traces of the final two terms are complex conjugates because
+$(X\adj Y)\adj=Y\adj X$ and conjugate transpose conjugates the trace. Taking real parts therefore
+gives the displayed identity. For the invariance statement,
+\[
+ \Phi(XQ)=\operatorname{Re}\operatorname{tr}(Q\adj X\adj XQ)
+ =\operatorname{Re}\operatorname{tr}(QQ\adj X\adj X)
+ =\Phi(X),
+\]
+where cyclicity of trace and $QQ\adj=I_n$ were used.
+\end{proof}
+
+\begin{lemma}[Two-sided positive-semidefinite trace bound]\label{lem:trace}
+If $H\succeq0$ and $W$ is unitary, then
+\[
+ -\operatorname{tr}(H)\le
+ \operatorname{Re}\operatorname{tr}(WH)\le
+ \operatorname{tr}(H).
+\]
+The trace of $H$ is real and nonnegative.
+\end{lemma}
+
+\begin{proof}
+By the finite-dimensional Hermitian spectral theorem, there are a unitary $V$ and real numbers
+$h_i\ge0$ such that
+\[
+ H=V\operatorname{diag}(h_i)V\adj.
+\]
+Set $\widetilde W=V\adj WV$, which is unitary. Cyclicity of trace yields
+\[
+ \operatorname{Re}\operatorname{tr}(WH)
+ =\operatorname{Re}\operatorname{tr}
+   \bigl(\widetilde W\operatorname{diag}(h_i)\bigr)
+ =\sum_i h_i\operatorname{Re}(\widetilde W_{ii}).
+\]
+Every entry of a unitary matrix has modulus at most one: the squared moduli in each column sum to
+one. Hence
+\[
+ -1\le\operatorname{Re}(\widetilde W_{ii})\le1.
+\]
+Multiplying by $h_i\ge0$ and summing gives
+\[
+ -\sum_i h_i\le
+ \operatorname{Re}\operatorname{tr}(WH)
+ \le\sum_i h_i.
+\]
+Finally, $\operatorname{tr}(H)=\sum_i h_i$, proving all claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:endpoints}]
+By Lemma~\ref{lem:polarization} and unitary invariance,
+\begin{equation}\label{eq:objective}
+ \Phi(AZ-B)=\Phi(A)+\Phi(B)
+ -2\operatorname{Re}\operatorname{tr}(Z\adj A\adj B).
+\end{equation}
+Using $A\adj B=UH$ and setting $W=Z\adj U$, we obtain
+\[
+ \operatorname{Re}\operatorname{tr}(Z\adj A\adj B)
+ =\operatorname{Re}\operatorname{tr}(WH).
+\]
+The matrix $W$ is unitary. Lemma~\ref{lem:trace} therefore gives
+\[
+ -\operatorname{tr}(H)\le
+ \operatorname{Re}\operatorname{tr}(Z\adj A\adj B)
+ \le\operatorname{tr}(H).
+\]
+For $Z=U$, the score equals
+\[
+ \operatorname{Re}\operatorname{tr}(U\adj UH)
+ =\operatorname{tr}(H),
+\]
+so equation~\eqref{eq:objective} is minimized. Thus
+\[
+ \Phi(AU-B)\le\Phi(AZ-B).
+\]
+For $Z=-U$, the score is $-\operatorname{tr}(H)$, so the same equation is maximized. Moreover,
+\[
+ A(-U)-B=-(AU+B),
+\]
+and Frobenius power is unchanged by an overall minus sign. Hence
+\[
+ \Phi(AZ-B)\le\Phi(A(-U)-B)=\Phi(AU+B).
+\]
+Combining the inequalities proves the theorem.
+\end{proof}
+
+\subsection{Multiplicity-sensitive singular-value identities}
+
+For $X\in\C^{m\times n}$, write $s_j(X)$ for the native zero-indexed singular-value sequence,
+restricted to $0\le j<n$. These are the $n$ eigenvalue positions of the column-space Gram matrix,
+including kernel zeros. Positions after $n-1$ are excluded native padding. This notation does not
+introduce a second singular-value definition, and $n=0$ gives an empty sum.
+
+\begin{lemma}[Native Gram singular-value bridge]\label{lem:singular-gram}
+Let $G_X=X\adj X$, and let $\lambda_j(G_X)$ be its real eigenvalues in decreasing order,
+repeated with multiplicity. Then, for $0\le j<n$,
+\[
+ s_j(X)=\sqrt{\lambda_j(G_X)}.
+\]
+\end{lemma}
+
+\begin{proof}
+The Euclidean realization of $X$ respects composition and adjoints, so the endomorphism
+$X^*X$ in the native linear-map singular-value definition is exactly the Euclidean realization of
+the matrix $X\adj X$. Its sorted eigenvalue list is therefore the Gram list, with the same
+characteristic polynomial and multiplicities. The native singular-value definition takes the
+nonnegative real square roots of those eigenvalues, proving the equality. Positivity holds since
+$x\adj G_Xx=\lVert Xx\rVert^2\ge0$. This also explains why no square-shape assumption on $X$
+is needed. In dimension zero there is no index to check.
+\end{proof}
+
+This is \texttt{MATH-MATRIX-SINGULAR-LEM-001}; it extracts and extends the previously private
+square-matrix bridge needed by the polar module.
+\footcite[Finite-dimensional singular values, matrix spectral theory and Euclidean realization at the inspected revision]{MathlibPinnedPolarDisplay}
+
+\begin{lemma}[Gram trace as a squared singular-value sum]\label{lem:gram-trace}
+For every $X\in\C^{m\times n}$,
+\[
+ \Phi(X)=\operatorname{Re}\operatorname{tr}(X\adj X)=\sum_{j=0}^{n-1}s_j(X)^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Diagonalize the Hermitian nonnegative matrix as $G_X=Q\operatorname{diag}(\lambda_j)Q\adj$,
+where $Q$ is unitary and $\lambda_j\ge0$. Cyclicity of trace gives
+\[
+ \operatorname{Re}\operatorname{tr}(G_X)
+ =\operatorname{Re}\operatorname{tr}\bigl(\operatorname{diag}(\lambda_j)\bigr)
+ =\sum_j\lambda_j.
+\]
+Lemma~\ref{lem:singular-gram} and nonnegativity give $s_j(X)^2=\lambda_j$. Substitution gives
+the result. The finite reindexing from matrix labels to $0,\ldots,n-1$ is a bijection, so repeated
+eigenvalues are counted rather than collapsed to a set. Empty matrices have zero trace and an
+empty sum, and zero eigenvalues cause no division or rank condition.
+\end{proof}
+
+\begin{lemma}[Gram-root trace as a singular-value sum]\label{lem:root-trace}
+For every $X\in\C^{m\times n}$,
+\[
+ \operatorname{Re}\operatorname{tr}\bigl((X\adj X)^{1/2}\bigr)
+ =\sum_{j=0}^{n-1}s_j(X).
+\]
+\end{lemma}
+
+\begin{proof}
+In the same spectral decomposition, Hermitian continuous functional calculus gives
+\[
+ (X\adj X)^{1/2}=Q\operatorname{diag}(\sqrt{\lambda_j})Q\adj.
+\]
+Cyclicity of trace and $Q\adj Q=I_n$ give
+\[
+ \operatorname{Re}\operatorname{tr}\bigl((X\adj X)^{1/2}\bigr)
+ =\sum_j\sqrt{\lambda_j}=\sum_j s_j(X),
+\]
+where the final equality is Lemma~\ref{lem:singular-gram}. Every spectral-list position is retained,
+so multiplicities and true zeros are preserved. The zero-dimensional case again has zero trace
+and an empty sum.
+\end{proof}
+
+\begin{lemma}[Exact two-sign endpoint values]\label{lem:endpoint-values}
+With $A\adj B=UH$, $U$ unitary and $H\succeq0$, the exact endpoint values are
+\begin{align*}
+ \Phi(AU-B)&=\sum_{j=0}^{n-1}
+  \bigl(s_j(B)^2-2s_j(A\adj B)+s_j(A)^2\bigr),\\
+ \Phi(AU+B)&=\sum_{j=0}^{n-1}
+  \bigl(s_j(B)^2+2s_j(A\adj B)+s_j(A)^2\bigr).
+\end{align*}
+No nonsingularity or positive-dimension assumption is imposed.
+\end{lemma}
+
+\begin{proof}
+Put $C=A\adj B$. The factorization and Hermiticity of $H$ give
+\[
+ C\adj C=(UH)\adj(UH)=HU\adj UH=H^2.
+\]
+Since $H\succeq0$, uniqueness of the nonnegative square root gives
+$H=(C\adj C)^{1/2}$. Lemma~\ref{lem:root-trace} therefore gives
+\[
+ \operatorname{tr}(H)=\sum_{j=0}^{n-1}s_j(C).
+\]
+The trace is real because $H$ is Hermitian. Also,
+\[
+ \operatorname{Re}\operatorname{tr}\bigl((AU)\adj B\bigr)
+ =\operatorname{Re}\operatorname{tr}(U\adj C)
+ =\operatorname{Re}\operatorname{tr}(U\adj UH)=\operatorname{tr}(H).
+\]
+Lemma~\ref{lem:polarization} and right-unitary invariance now give
+\[
+ \Phi(AU-B)=\Phi(A)+\Phi(B)-2\operatorname{tr}(H).
+\]
+Applying the same polarization identity to $AU$ and $-B$, using $\Phi(-B)=\Phi(B)$ and
+$\operatorname{Re}\operatorname{tr}((AU)\adj(-B))=-\operatorname{tr}(H)$, gives
+\[
+ \Phi(AU+B)=\Phi(A)+\Phi(B)+2\operatorname{tr}(H).
+\]
+Substitute Lemma~\ref{lem:gram-trace} for the two squared powers and the displayed singular-value
+sum for the trace of $H$. Distributing the finite sums yields both formulas. All sums have the same
+column-space index, and no smallest singular value or inverse of $H$ is used.
+\end{proof}
+
+The final lemma is \texttt{MATH-MATRIX-PROCRUSTES-LEM-009}. It adapts Higham's displayed equation
+(2.5) only through the established source-letter and subtraction-sign conventions. The two trace
+lemmas are \texttt{MATH-MATRIX-SINGULAR-LEM-002/003} and are owned by the semantic
+\path{Analysis/Matrix/SingularValues.lean} module, not a paper-specific wrapper.
+
+\subsection{Nearest and farthest unitary matrices: Corollary 2.3}
+
+For this specialization, let $C\in\C^{n\times n}$ have a supplied polar factorization $C=UH$,
+with $U$ unitary and $H\succeq0$. The letter $C$ distinguishes this input from the fitting pair
+$A,B$ used above. In Higham's Corollary 2.3, $C$ is the matrix called $A$.
+\footcite[Corollary 2.3, printed p.~1162 / PDF p.~4]{Higham1986}
+
+\begin{theorem}[Nearest and farthest unitary matrices]\label{thm:unitary-extrema}
+For every unitary $Z\in\C^{n\times n}$,
+\begin{align*}
+ \left(\sum_{j=0}^{n-1}(s_j(C)-1)^2\right)^{1/2}&=\lVert C-U\rVert_{\Frob},\\
+ \lVert C-U\rVert_{\Frob}&\le\lVert C-Z\rVert_{\Frob}\le\lVert C+U\rVert_{\Frob},\\
+ \lVert C+U\rVert_{\Frob}&=\left(\sum_{j=0}^{n-1}(s_j(C)+1)^2\right)^{1/2}.
+\end{align*}
+There is no nonsingularity, positive-dimension or uniqueness assumption.
+\end{theorem}
+
+\begin{proof}
+Set the earlier fitting candidate to $A=I_n$ and its reference to $B=C$. Their cross matrix is
+$I_n\adj C=C=UH$, so Theorem~\ref{thm:endpoints} applies and gives
+\[
+ \Phi(U-C)\le\Phi(Z-C)\le\Phi(U+C).
+\]
+Since $\Phi(X)=\lVert X\rVert_{\Frob}^2$, negating a residual leaves its power unchanged, and
+matrix addition is commutative, this is
+\[
+ \lVert C-U\rVert_{\Frob}^2\le\lVert C-Z\rVert_{\Frob}^2
+ \le\lVert C+U\rVert_{\Frob}^2.
+\]
+All three norms are nonnegative. Taking the nonnegative square root therefore proves the two
+unsquared inequalities in the statement.
+
+It remains to identify both endpoint distances. Lemma~\ref{lem:endpoint-values}, with the same
+identity candidate, gives
+\begin{align*}
+ \Phi(C-U)&=\sum_j s_j(C)^2-2\sum_j s_j(C)+\sum_j s_j(I_n)^2,\\
+ \Phi(C+U)&=\sum_j s_j(C)^2+2\sum_j s_j(C)+\sum_j s_j(I_n)^2.
+\end{align*}
+Here the cross matrix is $C$ itself, so the middle sums are exactly its native singular values.
+Lemma~\ref{lem:gram-trace} applied to $I_n$ gives, without requiring a separate pointwise
+singular-value theorem for the identity,
+\[
+ \sum_{j=0}^{n-1}s_j(I_n)^2
+ =\operatorname{Re}\operatorname{tr}(I_n\adj I_n)=n
+ =\sum_{j=0}^{n-1}1.
+\]
+Substituting and distributing the finite sums yields
+\[
+ \Phi(C-U)=\sum_{j=0}^{n-1}(s_j(C)-1)^2,\qquad
+ \Phi(C+U)=\sum_{j=0}^{n-1}(s_j(C)+1)^2.
+\]
+Each sum is nonnegative because all terms are squares. Taking nonnegative real square roots,
+using $\sqrt{\lVert X\rVert_{\Frob}^2}=\lVert X\rVert_{\Frob}$, gives both endpoint equalities.
+This completes the full chain, including the empty case, when every sum and norm is zero.
+\end{proof}
+
+This theorem is \texttt{MATH-MATRIX-PROCRUSTES-THM-002},
+\path{ProjectKoios.Matrix.frobenius_polar_unitary_extrema}. The upper endpoint is attained by
+$-U$ because $\lVert C-(-U)\rVert_{\Frob}=\lVert C+U\rVert_{\Frob}$. No uniqueness is claimed:
+for example, when $C=0$, every unitary has distance $\sqrt n$. The result is the square Frobenius
+statement only. It does not formalize Higham's following tall-isometry remark or his attribution
+to Fan and Hoffman for all unitarily invariant norms; the original Fan--Hoffman paper remains
+unacquired in the source record.
+
+\section{Mathematical and scientific interpretation}
+
+The theorem identifies exact extremal residual values once an exact polar factorization of the
+cross matrix is available. Rank deficiency does not obstruct either inequality, although it may
+make the minimizing polar unitary nonunique. The result is suitable as a mathematical component of
+finite band-frame alignment, but it does not establish that a numerically computed factorization is
+exact, that a selected rank tolerance is appropriate, that a mesh is physically adequate, or that
+a resulting gauge is smooth or closes around a loop.
+
+\clearpage
+\appendix
+\section{Identity and status}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Statement ID & \StatementID \\
+Status & \StatementStatus \\
+Lean declaration & \texttt{\LeanDeclaration} \\
+Owning module & \path{ProjectKoios/Mathematics/Analysis/Matrix/UnitaryProcrustes.lean} \\
+Author & \ProofAuthor \\
+License & Apache License, Version 2.0 (\texttt{Apache-2.0}) \\
+Formal proof completed & \ProofCompleted \\
+\bottomrule
+\end{tabularx}
+
+\section{Assumptions, conventions, and statement delta}
+
+\begin{tabularx}{\textwidth}{@{}YYY@{}}
+\toprule
+Source convention & Lean encoding & Delta or limitation \\
+\midrule
+$A,B\in\C^{m\times n}$ & Arbitrary finite row and column index types & Same finite complex matrix setting \\
+Unitary competitor & \texttt{Matrix.unitaryGroup} & Exact unitarity only \\
+$B\adj A=UH$ & \texttt{candidate\^{}H * reference = minimizer * positive} after exchanging source letters & Explicit right-action adaptation \\
+Frobenius norm inequality & Squared Frobenius power inequality & General Theorem 2.2 bound remains squared; square Corollary 2.3 is separately stated in the actual Frobenius norm \\
+Positive-semidefinite polar factor & \texttt{Matrix.PosSemidef} & No full-rank or positive-definite assumption \\
+Equation (2.5) endpoint values & \path{rightUnitary_frobeniusPower_polar_values} & Same right-action convention; native finite prefix preserves zero modes and multiplicities; includes empty cases \\
+Corollary 2.3 nearest/farthest unitary & \path{frobenius_polar_unitary_extrema} & Exact unsquared square-complex chain, singular and empty cases; no uniqueness, tall-isometry or other-norm extension \\
+\bottomrule
+\end{tabularx}
+
+\section{Lean realization}
+
+\begin{lstlisting}[language={}]
+theorem rightUnitary_frobeniusPower_polar_endpoints
+    (candidate reference : Matrix m n C)
+    (minimizer gauge : Matrix.unitaryGroup n C)
+    (positive : Matrix n n C) (hpositive : positive.PosSemidef)
+    (hcross : candidate^H * reference = minimizer * positive) :
+    frobeniusPower (candidate * minimizer - reference) <=
+        frobeniusPower (candidate * gauge - reference) /\
+      frobeniusPower (candidate * gauge - reference) <=
+        frobeniusPower (candidate * minimizer + reference)
+\end{lstlisting}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Lean toolchain & Lean 4.36.0 \\
+Mathlib revision & \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842} \\
+Additional dependencies & Same-staging polar and singular-value modules; no new external dependency \\
+Imports & Native singular values and matrix norms publicly; same-staging polar and singular-value proof helpers privately \\
+Affected validation & Owning module, BandGauge adapters and bounded downstream consumers built successfully \\
+\bottomrule
+\end{tabularx}
+
+\section{Trusted base and axiom report}
+
+\begin{verbatim}
+#print axioms ProjectKoios.Matrix.
+  rightUnitary_frobeniusPower_polar_endpoints
+-- [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+
+No repository-owned axiom, \texttt{sorry}, \texttt{admit}, or external numerical oracle occurs.
+The use of classical choice comes from finite-dimensional spectral and basis infrastructure.
+The three singular-value bridges and the endpoint-value lemma have the same standard-only named
+axiom reports, recorded individually by the audit target. The Corollary 2.3 theorem also has the
+same three standard axioms, with no additional assumption or external oracle.
+
+\section{AI, automation, and comprehension record}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+AI-generated or AI-assisted material & Lean proof development, documentation and dossier drafting were substantially AI-assisted \\
+Other automation and tools & Lean elaboration, Lake affected-target builds, declaration linters, style linting and LaTeX rendering \\
+Exact outputs checked by Lean & The theorem and every supporting declaration in the owning module \\
+Maintainer reading/contextualization & Higham 1986 statement and exact source locators were manually reviewed against the inspected source record \\
+Equation (2.5) continuation & Agent-inspected original PDF p.~4, explicit finite-prefix/multiplicity conventions, three native trace bridges and a locally expanded two-sign proof; no human source-acceptance claim \\
+Corollary 2.3 continuation & Agent-inspected original PDF p.~4, reuse of checked equations (2.4)--(2.5), identity Gram trace and nonnegative square roots; no new source acceptance or numerical claim \\
+Independent expert review & None recorded \\
+Remaining uncertainty & No claim of novelty, upstream acceptance, numerical verification or scientific validation \\
+\bottomrule
+\end{tabularx}
+
+\section{Evidence and publication boundaries}
+
+This dossier proves exact matrix inequalities and endpoint-value identities only. It contains no source-publication bytes,
+runtime matrix, floating-point calculation, SVD transcript, rank threshold, enclosure, certificate,
+material dataset or empirical comparison. Lean acceptance does not establish physical relevance,
+scientific adequacy, novelty, publication readiness or upstream Mathlib acceptance. Any future
+upstream communication must be human-authored and disclose substantial AI assistance.
+
+\section{Audit result}
+
+The declaration compiles against the pinned toolchain, has no admissions, is present in the
+source-mirrored theorem manifest and audit target, and depends only on
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The established BandGauge
+lower and upper endpoint theorems consume this generic result without moving their stable IDs.
+
+\printbibliography[title={Works Cited}]
+\end{document}

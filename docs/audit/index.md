@@ -32,6 +32,8 @@ Current records supersede historical records only for the scope they explicitly 
 validation must not be read as current-tree evidence, and source records must not be read as theorem
 or publication status.
 
+The [Mathematics path migration](mathematics-path-migration.md) maps former `ForMathlib/` paths to current source and dossier paths. Resolve historical paths and relative links at the revision of the audit that recorded them.
+
 ## Derived audit views
 
 | Document | Purpose | Authority boundary |

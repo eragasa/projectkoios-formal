@@ -6,7 +6,7 @@
 
 ## Current support and usefulness
 
-The existing [polar module](../../ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.lean) already provides thin rectangular polar data, existence under a row/column cardinality condition, and the canonical identity $H=(A^\dagger A)^{1/2}$. `MATH-MATRIX-POLAR-LEM-006` records the square spectral-set equality; `MATH-MATRIX-POLAR-LEM-007` records the finite condition-number identity for nonempty nonsingular square matrices, including positivity of both smallest singular values. Exact status belongs to the [source-mirrored manifest](../theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.md), not this proposal page.
+The existing [polar module](../../ProjectKoios/Mathematics/Analysis/Matrix/PolarDecomposition.lean) already provides thin rectangular polar data, existence under a row/column cardinality condition, and the canonical identity $H=(A^\dagger A)^{1/2}$. `MATH-MATRIX-POLAR-LEM-006` records the square spectral-set equality; `MATH-MATRIX-POLAR-LEM-007` records the finite condition-number identity for nonempty nonsingular square matrices, including positivity of both smallest singular values. Exact status belongs to the [source-mirrored manifest](../theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/PolarDecomposition.md), not this proposal page.
 
 A nonempty orthonormal synthesis frame already has condition number $1$. The potentially ill-conditioned alignment cross matrix is square, so the existing finite square result already addresses that mathematical shape. None of the extensions below is therefore a prerequisite for the first controlled benchmark merely because it is more general.
 

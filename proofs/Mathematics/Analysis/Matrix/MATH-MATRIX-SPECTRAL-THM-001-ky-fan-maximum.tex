@@ -1,0 +1,148 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+% Formal proof completed: 2026-12-07
+\documentclass[11pt]{article}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/Mathematics/Analysis/Matrix/projector-distance-sources.bib}
+\input{proofs/dossier-preamble.tex}
+
+\title{Proof dossier for \texttt{MATH-MATRIX-SPECTRAL-THM-001}\\Finite matrix Ky Fan maximum principle}
+\author{Eugene Joseph M. Ragasa}
+\date{Formal proof completed: 2026-12-07}
+
+\begin{document}
+\maketitle
+
+\section{Declaration}
+
+\begin{description}
+\item[Stable ID] \texttt{MATH-MATRIX-SPECTRAL-THM-001}
+\item[Lean name] \texttt{ProjectKoios.Matrix.\allowbreak re\_trace\_compression\_le\_leadingEigenframe}
+\item[Kind] Principal reusable theorem.
+\item[Source files] \texttt{ProjectKoios/Mathematics/Analysis/InnerProductSpace/KyFan.lean} and \texttt{ProjectKoios/Mathematics/Analysis/Matrix/KyFan.lean}
+\item[Status] Proved without admissions.
+\end{description}
+
+\section{Source question and classification}
+
+Fan's 1949 paper is historical bibliography for variational eigenvalue-sum principles; its original theorem is not inspected here.\footcite{Fan1949KyFan} The Lean result is an independently reconstructed finite complex matrix theorem against the pinned Mathlib spectral API, not a line-by-line transcription or a claim that the precise library formulation appears verbatim in that article. Souza, Marzari and Vanderbilt use the corresponding leading-eigenspace selection in their local disentanglement step\footcite[Eqn.~(17), printed/PDF p.~5]{SouzaMarzariVanderbilt2001}\footcite[Eqn.~(18), printed/PDF p.~5]{SouzaMarzariVanderbilt2001}; that paper is a consumer motivation rather than the authority for the generic matrix theorem.
+
+\section{Exact formal statement}
+
+\begin{theorem}[Finite matrix Ky Fan maximum]
+Let $A\in\mathbb C^{D\times D}$ be Hermitian, let $r\leq D$, and let $F\in\mathbb C^{D\times r}$ satisfy $F^\dagger F=I_r$. Mathlib supplies decreasing ordered eigenvalues $\lambda_0\geq\cdots\geq\lambda_{D-1}$ and an orthonormal eigenbasis. Let $F_*$ be the matrix whose columns are the first $r$ eigenvectors. Then
+\[
+  \operatorname{Re}\operatorname{tr}(F^\dagger A F)
+  \leq
+  \operatorname{Re}\operatorname{tr}(F_*^\dagger A F_*).
+\]
+The companion lemma \texttt{leadingEigenframe\_score} proves
+\[
+  \operatorname{Re}\operatorname{tr}(F_*^\dagger A F_*)
+  =\sum_{j=0}^{r-1}\lambda_j.
+\]
+Repeated eigenvalues, including a tie at the retained cutoff, are permitted. No equality-case classification or uniqueness conclusion is included.
+\end{theorem}
+
+\section{Prerequisites}
+
+The proof uses Mathlib's finite-dimensional spectral theorem for symmetric complex linear maps, its decreasing eigenvalue ordering, orthonormal-basis Parseval identity, Bessel inequality for finite orthonormal families, finite matrix trace identities, and the Euclidean linear-map realization of a matrix. The staged helper theorem \texttt{MATH-INNERPRODUCT-SPECTRAL-THM-001} provides the family form of the Ky Fan inequality.
+
+\section{Complete proof}
+
+\begin{proof}
+\textbf{Family theorem.}\quad
+Let $A$ first be a symmetric complex linear map on a $D$-dimensional inner-product space, with decreasing orthonormal eigenbasis $(e_i)_{i<D}$ and eigenvalues $(\lambda_i)_{i<D}$. For any vector $v$, expand in that basis. Symmetry and the eigenvector equation give
+\[
+  \operatorname{Re}\langle Av,v\rangle
+  =\sum_{i=0}^{D-1}\lambda_i|\langle e_i,v\rangle|^2.
+\]
+This is the Lean lemma \texttt{symmetric\_re\_inner\_eq\_eigenvalue\_sum}.
+
+Now let $(v_j)_{j<r}$ be orthonormal and set
+\[
+  p_i=\sum_{j=0}^{r-1}|\langle e_i,v_j\rangle|^2.
+\]
+Each $p_i$ is nonnegative. Bessel's inequality applied to the family $(v_j)$ and the unit vector $e_i$ gives $p_i\leq1$. Interchanging the two finite sums and applying Parseval to each unit vector $v_j$ gives
+\[
+  \sum_{i=0}^{D-1}p_i
+  =\sum_{j=0}^{r-1}\sum_{i=0}^{D-1}|\langle e_i,v_j\rangle|^2
+  =r.
+\]
+Therefore
+\[
+  \sum_{j=0}^{r-1}\operatorname{Re}\langle Av_j,v_j\rangle
+  =\sum_{i=0}^{D-1}\lambda_i p_i.
+\]
+
+It remains to prove the finite weighted majorization inequality
+\[
+  \sum_{i=0}^{D-1}\lambda_i p_i\leq\sum_{i=0}^{r-1}\lambda_i
+\]
+from $\lambda_0\geq\cdots\geq\lambda_{D-1}$, $0\leq p_i\leq1$, and $\sum_i p_i=r$. If $r=0$, nonnegativity and $\sum_i p_i=0$ give $p_i=0$ for every $i$, and both sides of the desired inequality are zero. Otherwise, let $S=\{0,\ldots,r-1\}$ and choose an index $a\in S$ whose eigenvalue is minimal on this nonempty finite set. Every eigenvalue outside $S$ is at most $\lambda_a$, while every eigenvalue inside $S$ is at least $\lambda_a$. The total weight outside $S$ equals the missing unit weight inside $S$:
+\[
+  \sum_{i\notin S}p_i=\sum_{i\in S}(1-p_i).
+\]
+Hence
+\[
+  \sum_{i\notin S}\lambda_i p_i
+  \leq \lambda_a\sum_{i\notin S}p_i
+  =\lambda_a\sum_{i\in S}(1-p_i)
+  \leq\sum_{i\in S}\lambda_i(1-p_i).
+\]
+Adding $\sum_{i\in S}\lambda_i p_i$ proves the desired leading-sum bound. This is the entire finite majorization argument used by \texttt{MATH-INNERPRODUCT-SPECTRAL-THM-001}.
+
+For the leading family $v_j=e_j$, orthonormality is inherited from the eigenbasis and the spectral expansion collapses to the single eigenvalue $\lambda_j$. Thus the leading family attains the bound.
+
+\textbf{Matrix specialization.}\quad
+
+Given $F\in\mathbb C^{D\times r}$, realize its $j$th column as a vector $f_j$ in the finite Euclidean space. The Gram identity identifies the matrix condition $F^\dagger F=I_r$ with orthonormality of $(f_j)_{j<r}$. Direct expansion of the diagonal trace gives
+\[
+  \operatorname{Re}\operatorname{tr}(F^\dagger A F)
+  =\sum_{j=0}^{r-1}\operatorname{Re}\langle Af_j,f_j\rangle.
+\]
+Apply the family theorem to obtain the leading-eigenvalue upper bound. The matrix \texttt{leadingEigenframe} uses the same first $r$ eigenvectors as columns, so its trace equals the leading eigenvalue sum. Substitution yields the declared matrix inequality.
+\end{proof}
+
+\section{Assumptions and boundaries}
+
+\begin{itemize}
+\item The index types are finite and the scalar field is $\mathbb C$.
+\item Hermiticity is exact and the candidate frame has exact Gram identity.
+\item The theorem supplies noncomputable exact spectral data, not a numerical eigensolver, eigenvalue-ordering certificate, rank threshold, spectral-gap estimate or floating-point error bound.
+\item Degenerate leading eigenspaces are allowed. The selected Mathlib eigenbasis gives one maximizer; no assertion is made that it is the only one.
+\item No infinite-dimensional, measurable, perturbative, continuity or convergence statement is included.
+\end{itemize}
+
+\section{Audit and validation}
+
+Both staged Ky Fan modules compile at the pinned toolchain, pass namespace lint and minimal-import checks, and contain no admissions. The named theorem's axiom report is
+\[
+  [\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}].
+\]
+The same standard-only report holds for the supporting spectral-expansion, leading-family and matrix-score lemmas. The authoritative source-mirrored manifests and Audit root are integrated; AUD-VAL-190 records fresh affected-tree replay. Independent expert review, human source acceptance and scientific acceptance are not claimed.
+
+\section{Evidence and relation table}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.60\linewidth}}
+\toprule
+Item & Classification \\
+\midrule
+Fan 1949 & bibliography-backed mathematical background \\
+Finite weighted majorization proof & independently checked Lean proof dependency \\
+Matrix trace specialization & independently checked reusable adaptation \\
+SMV leading-eigenspace update & real external consumer; source-specific theorem is separate \\
+Runtime eigensolver output & outside theorem and validation scope \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{AI assistance disclosure}
+
+AI assistance was used to inspect pinned APIs, develop and test the finite proof, and draft this dossier. The Lean kernel checks the declarations. Bibliographic identity, mathematical classification, scope review and any eventual integration remain human-review obligations.
+
+\printbibliography
+
+\end{document}

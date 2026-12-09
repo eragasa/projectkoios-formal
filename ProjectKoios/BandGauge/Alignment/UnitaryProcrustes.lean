@@ -9,8 +9,8 @@ module
 public import ProjectKoios.BandGauge.Alignment.FiniteFrame
 
 import Mathlib.Analysis.Matrix.PosDef
-import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.PolarDecomposition
-import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.UnitaryProcrustes
+import ProjectKoios.Mathematics.Analysis.Matrix.PolarDecomposition
+import ProjectKoios.Mathematics.Analysis.Matrix.UnitaryProcrustes
 
 /-!
 # Exact complex-unitary right Procrustes algebra
@@ -36,7 +36,7 @@ numerical gauge or uniqueness.
 
 The reusable matrix endpoint theorem is
 `ProjectKoios.Matrix.rightUnitary_frobeniusPower_polar_endpoints`, staged for Mathlib in
-`Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.lean`. This established BandGauge module
+`Mathematics/Analysis/Matrix/UnitaryProcrustes.lean`. This established BandGauge module
 owns the application-facing witness and objective adapters. A future physical upstream binding
 would target stable Physlib `CondensedMatter/BandTheory`, not PhyslibAlpha `CondensedMatter/Bloch`,
 unless it actually consumes Alpha Bloch carriers. No existing namespace or stable ID is migrated by

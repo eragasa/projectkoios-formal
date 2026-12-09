@@ -51,28 +51,16 @@ upstream semantic declaration namespace beneath the `ProjectKoios` root.
   namespaces when the adopted declaration itself uses a semantic namespace such as
   `QuantumMechanics`.
 
-Mirroring is intentional preparation for promotion to the appropriate upstream semantic space,
-not merely a visual resemblance. New reusable extensions must identify their intended library,
-source-file home and declaration namespace in the module overview. Keep declaration namespaces
-semantic: `Physlib` and `PhyslibAlpha` are repository/library destinations, not extra namespace
-components beneath `ProjectKoios`.
+Mirroring follows the adopted library's subject organization; it does not assign a future owner. Keep declaration namespaces semantic: `Physlib` and `PhyslibAlpha` are library names, not extra namespace components beneath `ProjectKoios`. Record intended ownership transfers in separate ownership or migration documentation.
 
-| Local semantic space | Intended promotion home | Boundary |
+| Local semantic space | Subject reference | Boundary |
 |---|---|---|
-| `ProjectKoios/Mathematics/ForMathlib/` | Mathlib; an interim Physlib `Mathematics/ForMathlib` placement may support physics consumers | generic mathematics; local dependencies stay in this staging space, and at least one real consumer must live outside it |
-| Matching subject paths such as `ProjectKoios/QuantumMechanics/HilbertSpaces/SpaceD/` | corresponding Physlib file, preferably an existing one | reuse adopted carriers; avoid thin duplicate modules or competing state/operator systems |
-| A matching physics subject path with an explicit PhyslibAlpha target | corresponding `PhyslibAlpha` subject/file | Alpha is a stated review/maintenance tier, not a new mathematical namespace; record the exact destination rather than silently treating Alpha and core as interchangeable |
-| Paper-specific leaves and Koios evidence/audit metadata | Project Koios only | do not export application assumptions, stable-ID governance or publication authority as generic upstream mathematics |
+| `ProjectKoios/Mathematics/` | relative Mathlib subject and file path | generic mathematics; no local physics or paper dependencies, and at least one real consumer outside this space |
+| Historical `ProjectKoios/Mathematics/ForMathlib/` paths | former Mathlib-shaped staging layout | retain these paths in revision-bound records; current imports use `ProjectKoios.Mathematics` without `ForMathlib` |
+| Physical subject paths such as `ProjectKoios/QuantumMechanics/HilbertSpaces/SpaceD/` | corresponding Physlib or PhyslibAlpha subject | reuse adopted carriers; distinguish core and Alpha rather than introducing competing state/operator systems |
+| Paper-specific leaves and Koios evidence/audit metadata | Project Koios | do not export application assumptions, stable-ID governance or publication authority as generic mathematics |
 
-For new generic staging files and explicitly authorized path alignments, mirror the **intended
-Mathlib subject/file path** below `ProjectKoios/Mathematics/ForMathlib/`, including the filename.
-A staged file owns only the local additions; do not copy the upstream file or leave an old-path
-forwarding facade. Declaration namespaces remain semantic: `ProjectKoios.MeasureTheory` may live
-under `Analysis/SpecialFunctions/Pow/Integral.lean`, just as Mathlib's `MeasureTheory` declarations
-do. A namespace alone does not determine a source directory. Review the precise destination of
-older helpers before moving them; this is not a direction to mass-migrate all established APIs.
-Current selected alignments and preserved historical paths are recorded in
-[`AUD-SRC-044`](audit/source-library-provenance.md#aud-src-044).
+For new Mathematics modules, mirror the relative Mathlib subject path below `ProjectKoios/Mathematics/`, including the filename where there is an appropriate counterpart. Own only the local additions; do not copy the upstream file or add a forwarding facade. Declaration namespaces remain semantic: `ProjectKoios.MeasureTheory` may live under `Analysis/SpecialFunctions/Pow/Integral.lean`, just as Mathlib's `MeasureTheory` declarations do. A namespace alone does not determine a source directory. Historical paths and earlier placement decisions remain recorded in [`AUD-SRC-044`](audit/source-library-provenance.md#aud-src-044). See [Lean source placement](policy/lean/index.md) for the distinction between layout and ownership transfer.
 
 The generic Sobolev/Laplacian and localization candidates target Mathlib's
 `Analysis/Distribution/{Sobolev,TemperedDistribution}.lean`; their Physlib carrier bindings target
@@ -91,7 +79,7 @@ without mass-renaming established work or leaving forwarding compatibility facad
 
 ## Scientific layers and work-specific attribution
 
-Apply the [scientific layer cake](architecture/scientific-layers.md) prospectively: distinguish generic mathematics, exact physical models, actual representations/approximation bridges, numerical mathematics, finite-precision semantics and application bindings. Continuum versus exact finite/discrete objects is a separate axis from physics versus mathematics; a finite physical system is not automatically a discretization, and a matrix representation is not already a verified numerical algorithm. The architecture records target filesystem groupings `Math/` and `Physics/`, mirroring the relative Mathlib and Physlib/Alpha subject paths; this pass does not migrate current staging/subject paths or override the existing placement rules. No global `Physics/Finite/` bucket is introduced. `Numerics/` reuses the appropriate qualified mathematical/arithmetic/checker APIs rather than mirroring one whole external library; pure mathematical numerical-analysis results retain their native Mathlib promotion home.
+Apply the [scientific layer cake](architecture/scientific-layers.md) prospectively: distinguish generic mathematics, exact physical models, actual representations/approximation bridges, numerical mathematics, finite-precision semantics and application bindings. Continuum versus exact finite/discrete objects is a separate axis from physics versus mathematics; a finite physical system is not automatically a discretization, and a matrix representation is not already a verified numerical algorithm. Mathematics follows relative Mathlib subject paths. `Physics/` remains a target grouping for Physlib/Alpha-shaped subjects; existing source paths have not moved. No global `Physics/Finite/` bucket is introduced. `Numerics/` reuses the appropriate qualified mathematical/arithmetic/checker APIs rather than mirroring one whole external library; pure mathematical numerical-analysis results retain their native Mathlib promotion home.
 
 New work-specific argument formalizations target the common [`ProjectKoios/Papers/<Work>/`](../ProjectKoios/Papers/README.md), with prospective leaves such as `KohnSham1965/` and `Ragasa2026a/`, regardless of author. Authorship, faithful implementation, adaptations and original contributions remain explicit provenance rather than separate `Publications/` Lean responsibilities. A same-conclusion proof is not automatically argument-faithful: record actual source-step, assumption and adaptation correspondence without claiming full-paper completion from partial coverage. Work authorship/version/locator and the source-to-Lean delta remain explicit; source authorship is distinct from Lean implementation authorship. Only root directory documentation is introduced here, with no work Lean module or implicit canonical References identity. Reusable modules retain citations and adaptation history after extraction, and source-independent foundations do not import back from work leaves. A work leaf must own genuine argument-specific mathematics or instantiation, not an import-only credit facade or assumed proof endpoint.
 

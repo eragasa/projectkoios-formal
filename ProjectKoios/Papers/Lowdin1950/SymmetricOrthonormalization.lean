@@ -7,7 +7,7 @@ Initial formalization completed: 2026-12-07
 module
 
 public import ProjectKoios.BandGauge.Alignment.FiniteFrame
-public import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.Orthonormalization
+public import ProjectKoios.Mathematics.Analysis.Matrix.Orthonormalization
 
 /-!
 # Löwdin 1950 symmetric orthonormalization

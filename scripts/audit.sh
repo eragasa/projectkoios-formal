@@ -9,7 +9,7 @@ if rg -n --glob '*.lean' '\b(sorry|admit|axiom)\b' ProjectKoios ProjectKoios.lea
 fi
 
 python3 scripts/check-audit-coverage.py
-lake --no-cache --wfail build ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.PolarDecomposition ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.UnitaryProcrustes
+lake --no-cache --wfail build ProjectKoios.Mathematics.Analysis.Matrix.PolarDecomposition ProjectKoios.Mathematics.Analysis.Matrix.UnitaryProcrustes
 lake env lean -j 1 tests/lean/HighamPolar.lean
 lake --no-cache --wfail build ProjectKoios.Papers.SouzaMarzariVanderbilt2001.Spillage ProjectKoios.Papers.SouzaMarzariVanderbilt2001.Disentanglement ProjectKoios.Papers.SouzaMarzariVanderbilt2001.Initialization ProjectKoios.Papers.SouzaMarzariVanderbilt2001.OuterWindow
 lake env lean -j 1 tests/lean/SMVDefinitions.lean
@@ -27,6 +27,7 @@ lake --no-cache --wfail build ProjectKoios.Numerics.Blas.DotProduct
 lake env lean -j 1 tests/lean/CheckedDot.lean
 lake --no-cache --wfail build ProjectKoios.CondensedMatter.TightBindingChain.Dispersion ProjectKoios.BandGauge.Bloch.ScalarHopping
 lake env lean -j 1 tests/lean/BlochCurvature.lean
+lake --no-cache build ProjectKoios.Audit
 lake env lean ProjectKoios/Audit.lean
 
 echo "audit passed: no admitted declaration markers in repository-owned Lean sources"

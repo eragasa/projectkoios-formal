@@ -4,7 +4,7 @@ Directories define semantic ownership only. A Lean API exists only when `docs/th
 
 ## Scientific roles and paper attribution
 
-The [scientific layer cake](architecture/scientific-layers.md) separates mathematics from physical models and distinguishes continuum objects, exact finite/discrete objects, numerical approximation and finite-precision execution. It is a semantic dependency map, not a replacement directory hierarchy or proof-status ledger. A finite index, finite matrix or `ℝ` scalar does not alone determine the scientific role of a declaration. Target local groupings are `Math/<Mathlib subject suffix>` and `Physics/<Physlib or Alpha subject suffix>`; current source paths and promotion-staging rules remain unchanged pending a bounded migration/layout amendment. Finite physical subjects stay within their subjects, not a global `Physics/Finite/` bucket. `Numerics/` has no single upstream mirror and owns distinct arithmetic/refinement responsibilities rather than all finite mathematics.
+The [scientific layer cake](architecture/scientific-layers.md) separates mathematics from physical models and distinguishes continuum objects, exact finite/discrete objects, numerical approximation and finite-precision execution. It is a semantic dependency map, not a replacement directory hierarchy or proof-status ledger. A finite index, finite matrix or `ℝ` scalar does not alone determine the scientific role of a declaration. See [Lean source placement](policy/lean/index.md) for new Mathematics modules and the status of legacy `ForMathlib` paths. `Physics/<Physlib or Alpha subject suffix>` remains a target grouping; existing subject paths have not moved. Finite physical subjects stay within their subjects, not a global `Physics/Finite/` bucket. `Numerics/` has no single upstream mirror and owns distinct arithmetic/refinement responsibilities rather than all finite mathematics.
 
 [`ProjectKoios/Papers/<Work>/`](../ProjectKoios/Papers/README.md) is the single work-specific argument layer for all authors, including the documentation-only [`Higham1986/`](../ProjectKoios/Papers/Higham1986/README.md) crosswalk and prospective `KohnSham1965/` and `Ragasa2026a/` leaves. Authorship and original/adapted/source-faithful contribution roles are provenance, not separate `Publications/` Lean responsibilities. No work-specific Lean module, umbrella import, alias theorem or declaration migration is introduced by the Higham leaf: reusable polar and Procrustes declarations remain in their semantic homes, and the leaf records source identity, relation and uncovered scope. Reusable mathematical/physical/numerical APIs stay in their semantic homes with citations retained; work leaves depend on them, not the reverse. Source argument fidelity requires actual step/assumption correspondence, not merely the same proved conclusion. The [current operator-reduction slice](architecture/scientific-layers.md#current-operator-reduction-slice) drives the architecture work; DFT is future/deferred. The [deferred Kohn–Sham role map](architecture/scientific-layers.md#kohnsham-worked-example) keeps the current `DensityFunctionalTheory/KohnSham/` family separate from prospective `Papers/KohnSham1965/` source bindings and from later results' own attribution. Existing paths, propositions and stable IDs remain unchanged.
 
@@ -20,30 +20,19 @@ The [source-mirrored frame](architecture/lean/ProjectKoios/OperatorReduction/Fin
 |---|---|---|
 | `specification/certificates/` | source-neutral normative certificate byte grammars, semantic decoding, lifecycle, dispositions, and conformance fixtures | consumer-specific adapters, checker implementations, runtime evidence, and scientific admission |
 
-## Mathematics and promotion staging
+## Mathematics: existing paths
 
-`Mathematics/ForMathlib/Analysis/InnerProductSpace/PiL2.lean` mirrors Mathlib `Analysis/InnerProductSpace/PiL2.lean` in semantic namespace `ProjectKoios.Orthonormal`. It owns the reusable extension of an orthonormal family along an explicit embedding to a full basis, importing Mathlib only; `Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.lean` is its real outside consumer.
+`Mathematics/Analysis/InnerProductSpace/PiL2.lean` mirrors Mathlib `Analysis/InnerProductSpace/PiL2.lean` in semantic namespace `ProjectKoios.Orthonormal`. It owns the reusable extension of an orthonormal family along an explicit embedding to a full basis, importing Mathlib only; `Mathematics/Analysis/Matrix/PolarDecomposition.lean` is its real outside consumer.
 
-`Mathematics/ForMathlib/Analysis/Matrix/SingularValues.lean` targets Mathlib `Analysis/Matrix/SingularValues.lean`, semantic namespace `ProjectKoios.Matrix`. It owns native matrix/Euclidean Gram singular-value and multiplicity-sensitive trace bridges, importing Mathlib only. The polar and Procrustes modules consume these helpers, with the established BandGauge Procrustes adapters as outside application consumers; no new singular-value or norm carrier is introduced.
+`Mathematics/Analysis/Matrix/SingularValues.lean` targets Mathlib `Analysis/Matrix/SingularValues.lean`, semantic namespace `ProjectKoios.Matrix`. It owns native matrix/Euclidean Gram singular-value and multiplicity-sensitive trace bridges, importing Mathlib only. The polar and Procrustes modules consume these helpers, with the established BandGauge Procrustes adapters as outside application consumers; no new singular-value or norm carrier is introduced.
 
-`Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.lean` targets a proposed Mathlib `Analysis/Matrix/PolarDecomposition.lean` in semantic namespace `ProjectKoios.Matrix`. It owns exact thin complex polar-decomposition data and Higham's existence/uniqueness theorem, imports Mathlib plus same-staging orthonormal-extension and singular-value utilities, and has `BandGauge/Alignment/UnitaryProcrustes.lean` as its real outside consumer. The staging mathematics includes the recorded finite condition-number identity; numerical SVD algorithms, quantitative conditioning estimates, floating-point errors, runtime rank decisions and computed-factor authentication remain outside it.
+`Mathematics/Analysis/Matrix/PolarDecomposition.lean` targets a proposed Mathlib `Analysis/Matrix/PolarDecomposition.lean` in semantic namespace `ProjectKoios.Matrix`. It owns exact thin complex polar-decomposition data and Higham's existence/uniqueness theorem, imports Mathlib plus same-staging orthonormal-extension and singular-value utilities, and has `BandGauge/Alignment/UnitaryProcrustes.lean` as its real outside consumer. The staging mathematics includes the recorded finite condition-number identity; numerical SVD algorithms, quantitative conditioning estimates, floating-point errors, runtime rank decisions and computed-factor authentication remain outside it.
 
-`Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.lean` targets a proposed Mathlib `Analysis/Matrix/UnitaryProcrustes.lean` in semantic namespace `ProjectKoios.Matrix`. It owns the generic complex right-unitary squared-Frobenius endpoint theorem, the exact endpoint-value formulas and their trace/Frobenius supporting lemmas. The established `BandGauge/Alignment/UnitaryProcrustes.lean` declarations are application adapters and real outside consumers. A future physical band-frame binding would target stable Physlib `CondensedMatter/BandTheory`, not PhyslibAlpha `CondensedMatter/Bloch`, unless it consumes Alpha Bloch carriers directly; no existing BandGauge namespace or stable ID is migrated by that target.
+`Mathematics/Analysis/Matrix/UnitaryProcrustes.lean` targets a proposed Mathlib `Analysis/Matrix/UnitaryProcrustes.lean` in semantic namespace `ProjectKoios.Matrix`. It owns the generic complex right-unitary squared-Frobenius endpoint theorem, the exact endpoint-value formulas and their trace/Frobenius supporting lemmas. The established `BandGauge/Alignment/UnitaryProcrustes.lean` declarations are application adapters and real outside consumers. A future physical band-frame binding would target stable Physlib `CondensedMatter/BandTheory`, not PhyslibAlpha `CondensedMatter/Bloch`, unless it consumes Alpha Bloch carriers directly; no existing BandGauge namespace or stable ID is migrated by that target.
 
-`Mathematics/ForMathlib/Analysis/Distribution/` mirrors Physlib's generic-mathematics staging
-space while retaining Mathlib-shaped analysis subjects. `TemperedLocalization.lean` owns weak
-Schwartz-multiplier product rules for arbitrary tempered distributions; `SobolevLaplacian.lean`
-owns global H²/L²-Laplacian compatibility and nonsmooth Schwartz localization. Both intentionally
-target Mathlib's existing `Analysis/Distribution` files and import only Mathlib or this same local
-staging space. `LocalSobolev.lean` adds compact-subset local L² and ordinary weak H²-local
-predicates, guarded rough potential products, ordinary-distribution cutoff calculus and the
-global-to-weak-local H² bridge. It imports Mathlib and same-staging foundations only and targets the proposed Mathlib
-`Analysis/Distribution/LocalSobolev.lean`, in `MeasureTheory`/`Distribution` namespaces.
-The SpaceD carrier module below is a real consumer outside `ForMathlib` for all three modules.
+`Mathematics/Analysis/Distribution/` follows the pinned Mathlib distribution files. `TemperedDistribution.lean` owns weak Schwartz-multiplier product rules for arbitrary tempered distributions. `Sobolev.lean` owns both global characterizations (H¹ by weak first derivatives and H² by the weak Laplacian) and nonsmooth Schwartz localization. `LocalSobolev.lean` is a separate local subject: compact-subset local L², ordinary weak H²-local predicates, guarded rough potential products, ordinary-distribution cutoff calculus and the global-to-weak-local H² bridge. These modules depend only on Mathlib and local Mathematics; the SpaceD carrier module below uses them outside `Mathematics/`.
 
-`SobolevFirstOrder.lean` adds the global H¹/first-weak-derivative characterization and nonsmooth
-H¹ localization, targeting Mathlib `Analysis/Distribution/Sobolev.lean`. The matching
-`Analysis/FunctionalSpaces/BesselPotentialSpace.lean` staging module owns actual Bessel-norm
+`Analysis/FunctionalSpaces/BesselPotentialSpace.lean` owns actual Bessel-norm
 smooth density, continuous original-function and first-derivative L² realizations, continuous H¹
 cutoff multiplication and fixed-cutoff support approximation. It targets Mathlib's existing Bessel
 file and has the adopted SpaceD carrier binding as a real outside consumer. No new Sobolev carrier
@@ -51,9 +40,7 @@ or physical partial operator is introduced. `Analysis/FunctionalSpaces/SobolevFo
 nonnegative form closure, weighted-difference convergence, actual complex weak-form continuity
 and extension from compact smooth equations to fixed-cutoff H¹ tests. It targets a proposed
 Mathlib file of that name and has the Garrigue leaf as its actual outside consumer.
-`Analysis/Distribution/SchwartzSpace/ScaledCutoff.lean` owns radius-uniform bounds through derivative
-order two with strict outer support, targeting Mathlib's `SchwartzSpace/CompactSupport.lean`; its
-actual outside consumer is likewise Garrigue. These four modules import Mathlib and same-staging
+`Analysis/Distribution/SchwartzSpace/CompactSupport.lean` mirrors Mathlib's compactly supported Schwartz subject. It owns compact cutoff constructions and radius-uniform derivative bounds through order two, and Garrigue uses it. These four modules import Mathlib and same-staging
 foundations only. The ordinary `LocalSobolev.lean` module now supplies the needed local-first-derivative to cutoff
 Bessel-H¹ direction, with explicit real/complex test reflection and no global L² or H² premise
 on the original function. It now also constructs an actual cutoff H¹ element with its a.e.
@@ -69,14 +56,14 @@ its genuinely integrable correction, targeting the existing Mathlib file and `Sc
 namespace. It imports Mathlib only and has the Garrigue energy calculation as its real outside
 consumer. These are source-neutral prerequisites, not a competing weak-function carrier.
 
-`Mathematics/ForMathlib/MeasureTheory/Integral/Bochner/Set.lean` owns a source-neutral
+`Mathematics/MeasureTheory/Integral/Bochner/Set.lean` owns a source-neutral
 inverse-moment bound on smaller-ball mass, with actual integrability and a null-center hypothesis.
 Its path now mirrors the intended existing Mathlib file; its real outside consumer is the
-source-facing Garrigue leaf below. `Mathematics/ForMathlib/Analysis/SpecialFunctions/Pow/Integral.lean`
+source-facing Garrigue leaf below. `Mathematics/Analysis/SpecialFunctions/Pow/Integral.lean`
 owns the reverse finite-measure and density-integrability estimates via Tonelli/layer cake,
 likewise mirroring its intended existing Mathlib file. Both retain `ProjectKoios.MeasureTheory`
 namespaces despite different subject directories, and have the same source-facing leaf as a
-real consumer. `Mathematics/ForMathlib/MeasureTheory/Integral/WeightedPairing.lean` owns actual
+real consumer. `Mathematics/MeasureTheory/Integral/WeightedPairing.lean` owns actual
 complex integrability, weighted Cauchy–Schwarz and fixed-first-slot
 convergence from vanishing weighted squared differences on an arbitrary measure space. It targets
 proposed Mathlib `MeasureTheory/Integral/WeightedPairing.lean`, namespace `MeasureTheory`, not
@@ -89,7 +76,7 @@ see [the promotion conventions](conventions.md#adopted-library-namespace-mirrori
 is not injected into semantic declaration namespaces. Promotion intent is not an upstream port,
 acceptance or permission to alter dependency checkouts. Established paths are not mass-migrated.
 
-The new `Mathematics/ForMathlib/Analysis/FunctionalSpaces/SobolevInequality.lean` extends the
+The new `Mathematics/Analysis/FunctionalSpaces/SobolevInequality.lean` extends the
 matching Mathlib subject, in semantic `ProjectKoios.MeasureTheory` and
 `ProjectKoios.BesselPotentialSpace` namespaces. It proves the smooth basis-derivative L²
 comparison, native critical GNS with actual power integrability, and guarded H¹ closure with
@@ -97,20 +84,20 @@ actual original-function Lq membership. Its critical ingredient explicitly requi
 only the derivative comparison includes an empty basis. Garrigue is the actual outside consumer.
 No new carrier, wrapper framework, local boundary trace or assumed Sobolev endpoint is introduced.
 
-`Mathematics/ForMathlib/MeasureTheory/Function/LpSeminorm/CompareExp.lean` extends native
+`Mathematics/MeasureTheory/Function/LpSeminorm/CompareExp.lean` extends native
 finite-set exponent comparison in semantic `ProjectKoios.MeasureTheory`: actual square
 integrability, finite-measure Hölder, and measurable a.e. zero-set removal. Only the set
 measure is finite, not the ambient measure; q = 2 and null sets are included. It imports only
 Mathlib and has an actual Garrigue consumer. No new Lp or boundary framework is introduced.
 
-`Mathematics/ForMathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean` owns critical Haar
+`Mathematics/MeasureTheory/Measure/Lebesgue/EqHaar.lean` owns critical Haar
 volume-factor cancellation using only open/closed inclusion and actual finite measures.
-`Mathematics/ForMathlib/MeasureTheory/Covering/DensityTheorem.lean` instantiates native Haar
+`Mathematics/MeasureTheory/Covering/DensityTheorem.lean` instantiates native Haar
 density to select one fixed point, then derives all positive complement thresholds at uniform
 smaller radii. Both import only Mathlib, in semantic `ProjectKoios.MeasureTheory`, with actual
 Garrigue consumers. No new density/measure predicate or assumed endpoint is introduced.
 
-`Mathematics/ForMathlib/Analysis/SpecialFunctions/Pow/Asymptotics.lean` now owns the proved
+`Mathematics/Analysis/SpecialFunctions/Pow/Asymptotics.lean` now owns the proved
 finite dyadic real-power upper-bound principle, in semantic `ProjectKoios.Asymptotics`, importing
 only Mathlib. Bochner `Set.lean` is its actual generic consumer: bounded-radius actual square-norm
 mass monotonicity and all-real-order centered mass decay for any normed additive codomain and
@@ -186,7 +173,7 @@ is implied by the paper-facing filename. Source/native delta and complete compan
 
 ## Measure theory
 
-`Mathematics/ForMathlib/MeasureTheory/Constructions/Pi.lean` owns source-neutral a.e. rigidity
+`Mathematics/MeasureTheory/Constructions/Pi.lean` owns source-neutral a.e. rigidity
 of finite sums of a common one-coordinate real function. Its reviewed promotion home is Mathlib's
 existing `MeasureTheory/Constructions/Pi.lean`, which owns the finite indexed product, coordinate
 lifting and coordinate-split APIs used here. The real outside consumer is the a.e. HK foundation.
@@ -386,7 +373,7 @@ flowchart TD
     qhoResidual --> qhoCertificate["HarmonicOscillator/FiniteResidualCertificate"]
 
     variational["DFT/Foundations/Variational"] --> hk["DFT/Foundations/HohenbergKohn"]
-    separatedCoordinates["ForMathlib/MeasureTheory/Constructions/Pi"] --> hkShared["DFT/Foundations/SharedEigenstate"]
+    separatedCoordinates["Mathematics/MeasureTheory/Constructions/Pi"] --> hkShared["DFT/Foundations/SharedEigenstate"]
     physlibSpaceD --> sharedEigenstate["Operator/SharedEigenstate"]
     sharedEigenstate --> hkShared
     variational --> hk1964Potential["DFT/HohenbergKohn1964/DensityPotential"]
@@ -427,7 +414,7 @@ bindings. They do not rename or replace the older foundations or change namespac
 
 ## SMV and Löwdin source-shaped additions
 
-The source-neutral additions are `Analysis/InnerProductSpace/KyFan.lean` and `Analysis/Matrix/{KyFan,ProjectorDistance,Orthonormalization}.lean` beneath `ProjectKoios/Mathematics/ForMathlib/`. They import Mathlib and same-staging helpers only; the paper adapters are their real outside consumers. [Löwdin](../ProjectKoios/Papers/Lowdin1950/README.md) owns the overlap-correction convention, and [SMV](../ProjectKoios/Papers/SouzaMarzariVanderbilt2001/README.md) owns definitions, spillage, the common-window spectral adaptation and projected-trial initialization. The separate SMV `OuterWindow.lean` adds finite current-window compression and constrained selection for unmixed frozen inputs, reusing the range-constrained extension in generic matrix `KyFan.lean`; it does not implement mixing or physical window authentication. Ten narrow direct Audit imports expose these modules; no package initializer, namespace root or dependency pin changes.
+The source-neutral additions are `Analysis/InnerProductSpace/KyFan.lean` and `Analysis/Matrix/{KyFan,ProjectorDistance,Orthonormalization}.lean` beneath `ProjectKoios/Mathematics/`. They import Mathlib and same-staging helpers only; the paper adapters are their real outside consumers. [Löwdin](../ProjectKoios/Papers/Lowdin1950/README.md) owns the overlap-correction convention, and [SMV](../ProjectKoios/Papers/SouzaMarzariVanderbilt2001/README.md) owns definitions, spillage, the common-window spectral adaptation and projected-trial initialization. The separate SMV `OuterWindow.lean` adds finite current-window compression and constrained selection for unmixed frozen inputs, reusing the range-constrained extension in generic matrix `KyFan.lean`; it does not implement mixing or physical window authentication. Ten narrow direct Audit imports expose these modules; no package initializer, namespace root or dependency pin changes.
 
 ## Promotion
 

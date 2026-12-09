@@ -1,8 +1,8 @@
 import ProjectKoios.Formal.Authority
-import ProjectKoios.Mathematics.ForMathlib.Analysis.InnerProductSpace.KyFan
-import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.KyFan
-import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.Orthonormalization
-import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.ProjectorDistance
+import ProjectKoios.Mathematics.Analysis.InnerProductSpace.KyFan
+import ProjectKoios.Mathematics.Analysis.Matrix.KyFan
+import ProjectKoios.Mathematics.Analysis.Matrix.Orthonormalization
+import ProjectKoios.Mathematics.Analysis.Matrix.ProjectorDistance
 import ProjectKoios.Papers.Lowdin1950.SymmetricOrthonormalization
 import ProjectKoios.Papers.SouzaMarzariVanderbilt2001.Definitions
 import ProjectKoios.Papers.SouzaMarzariVanderbilt2001.Spillage
@@ -15,7 +15,7 @@ import ProjectKoios.BandGauge.Bloch.ScalarHopping
 import ProjectKoios.Numerics.Blas.DotProduct
 import ProjectKoios.Analysis.UniqueContinuation.Garrigue
 import ProjectKoios.QuantumMechanics.HilbertSpaces.SpaceD.SobolevLaplacian
-import ProjectKoios.Mathematics.ForMathlib.MeasureTheory.Constructions.Pi
+import ProjectKoios.Mathematics.MeasureTheory.Constructions.Pi
 import ProjectKoios.QuantumMechanics.Operator.SharedEigenstate
 import ProjectKoios.DensityFunctionalTheory.Foundations.Variational
 import ProjectKoios.DensityFunctionalTheory.Foundations.HohenbergKohn

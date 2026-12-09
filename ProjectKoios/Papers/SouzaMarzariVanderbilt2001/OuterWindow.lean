@@ -34,7 +34,7 @@ dimension at another invocation. Native `Matrix.mulVecLin` ranges encode finite-
 containment; no new state/subspace carrier is introduced. Energy-window membership and Bloch-state
 realization remain caller obligations. This module is a local paper binding, not an upstream module;
 its reusable range-constrained Ky Fan mathematics lives in
-`Mathematics/ForMathlib/Analysis/Matrix/KyFan.lean`, targeting Mathlib's corresponding semantic space.
+`Mathematics/Analysis/Matrix/KyFan.lean`, targeting Mathlib's corresponding semantic space.
 
 ## ii. Key results
 

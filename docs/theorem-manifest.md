@@ -12,15 +12,15 @@ This is the authoritative declaration and proof-status ledger.
 
 | Lean source | Declaration manifest |
 |---|---|
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/PiL2.lean` | [PiL2](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/PiL2.md) |
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/SingularValues.lean` | [SingularValues](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/SingularValues.md) |
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.lean` | [PolarDecomposition](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.md) |
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.lean` | [UnitaryProcrustes](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.md) |
+| `ProjectKoios/Mathematics/Analysis/InnerProductSpace/PiL2.lean` | [PiL2](theorem-manifest/ProjectKoios/Mathematics/Analysis/InnerProductSpace/PiL2.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/SingularValues.lean` | [SingularValues](theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/SingularValues.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/PolarDecomposition.lean` | [PolarDecomposition](theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/PolarDecomposition.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/UnitaryProcrustes.lean` | [UnitaryProcrustes](theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/UnitaryProcrustes.md) |
 | `ProjectKoios/BandGauge/Alignment/UnitaryProcrustes.lean` | [UnitaryProcrustes](theorem-manifest/ProjectKoios/BandGauge/Alignment/UnitaryProcrustes.md) |
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.lean` | [Inner-product-space Ky Fan](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.md) |
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/KyFan.lean` | [Matrix Ky Fan](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/KyFan.md) |
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/Orthonormalization.lean` | [Orthonormalization](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/Orthonormalization.md) |
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.lean` | [ProjectorDistance](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.md) |
+| `ProjectKoios/Mathematics/Analysis/InnerProductSpace/KyFan.lean` | [Inner-product-space Ky Fan](theorem-manifest/ProjectKoios/Mathematics/Analysis/InnerProductSpace/KyFan.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/KyFan.lean` | [Matrix Ky Fan](theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/KyFan.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/Orthonormalization.lean` | [Orthonormalization](theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/Orthonormalization.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/ProjectorDistance.lean` | [ProjectorDistance](theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/ProjectorDistance.md) |
 | `ProjectKoios/Papers/Lowdin1950/SymmetricOrthonormalization.lean` | [Löwdin symmetric orthonormalization](theorem-manifest/ProjectKoios/Papers/Lowdin1950/SymmetricOrthonormalization.md) |
 | `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Definitions.lean` | [SMV definitions](theorem-manifest/ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Definitions.md) |
 | `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Spillage.lean` | [SMV spillage](theorem-manifest/ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Spillage.md) |

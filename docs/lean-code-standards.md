@@ -4,11 +4,11 @@ These standards apply to repository-owned `.lean` files. They complement Mathlib
 repository's [formalization conventions](conventions.md), declaration-ID policy, and authority
 boundaries. Their presentation is intentionally compatible with the adopted Physlib and
 PhyslibAlpha APIs, while Project Koios retains its own namespace, audit metadata, and stable
-declaration IDs. Reusable additions intentionally target promotion into the appropriate Mathlib,
-Physlib or PhyslibAlpha semantic space, following the placement rules in
-[conventions.md](conventions.md#adopted-library-namespace-mirroring). State the intended library,
-file and namespace in each candidate module overview. Promotion intent is not port readiness,
-upstream acceptance or permission for external repository operations.
+declaration IDs. Place reusable additions in the appropriate semantic subject space under the
+[placement conventions](conventions.md#adopted-library-namespace-mirroring). Describe their
+local role and adopted APIs in the module overview. Record intended ownership transfers separately.
+Transfer intent is not port readiness, upstream acceptance or permission for external repository
+operations.
 
 ## Source documentation
 

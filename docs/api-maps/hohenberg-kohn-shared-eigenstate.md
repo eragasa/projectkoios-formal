@@ -22,7 +22,7 @@ The new supporting lemmas do not establish the full continuum HK theorem.
 
 | Owning module | New supporting IDs | Role |
 |---|---|---|
-| `ProjectKoios/Mathematics/ForMathlib/MeasureTheory/Constructions/Pi.lean` | `MEASURE-SEPARATED-LEM-001`–`003` | source-neutral finite-product measure rigidity |
+| `ProjectKoios/Mathematics/MeasureTheory/Constructions/Pi.lean` | `MEASURE-SEPARATED-LEM-001`–`003` | source-neutral finite-product measure rigidity |
 | `ProjectKoios/QuantumMechanics/Operator/SharedEigenstate.lean` | `QM-SHARED-EIGENSTATE-LEM-001`–`003` | actual partial-map cancellation, a.e. residual, and cancellation under explicit nonvanishing |
 | `ProjectKoios/DensityFunctionalTheory/Foundations/SharedEigenstate.lean` | `DFT-HK-SHARED-LEM-001/002` | separated one-body potential shifts and their operator-bound composition |
 

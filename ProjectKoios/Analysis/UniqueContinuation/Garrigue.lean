@@ -5,19 +5,19 @@ Author: Eugene Joseph M. Ragasa
 -/
 module
 
-public import ProjectKoios.Mathematics.ForMathlib.MeasureTheory.Integral.Bochner.Set
-public import ProjectKoios.Mathematics.ForMathlib.Analysis.SpecialFunctions.Pow.Integral
-public import ProjectKoios.Mathematics.ForMathlib.MeasureTheory.Integral.WeightedPairing
-public import ProjectKoios.Mathematics.ForMathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-public import ProjectKoios.Mathematics.ForMathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-public import ProjectKoios.Mathematics.ForMathlib.MeasureTheory.Covering.DensityTheorem
-public import ProjectKoios.Mathematics.ForMathlib.Analysis.FunctionalSpaces.SobolevForm
-public import ProjectKoios.Mathematics.ForMathlib.Analysis.FunctionalSpaces.SobolevInequality
-public import ProjectKoios.Mathematics.ForMathlib.Analysis.Distribution.LocalSobolev
-public import ProjectKoios.Mathematics.ForMathlib.Analysis.Distribution.SchwartzSpace.ScaledCutoff
-public import ProjectKoios.Mathematics.ForMathlib.Analysis.Distribution.SchwartzSpace.Deriv
-public import ProjectKoios.Mathematics.ForMathlib.Analysis.Normed.Group.Basic
-public import ProjectKoios.Mathematics.ForMathlib.MeasureTheory.Function.L2Space
+public import ProjectKoios.Mathematics.MeasureTheory.Integral.Bochner.Set
+public import ProjectKoios.Mathematics.Analysis.SpecialFunctions.Pow.Integral
+public import ProjectKoios.Mathematics.MeasureTheory.Integral.WeightedPairing
+public import ProjectKoios.Mathematics.MeasureTheory.Function.LpSeminorm.CompareExp
+public import ProjectKoios.Mathematics.MeasureTheory.Measure.Lebesgue.EqHaar
+public import ProjectKoios.Mathematics.MeasureTheory.Covering.DensityTheorem
+public import ProjectKoios.Mathematics.Analysis.FunctionalSpaces.SobolevForm
+public import ProjectKoios.Mathematics.Analysis.FunctionalSpaces.SobolevInequality
+public import ProjectKoios.Mathematics.Analysis.Distribution.LocalSobolev
+public import ProjectKoios.Mathematics.Analysis.Distribution.SchwartzSpace.CompactSupport
+public import ProjectKoios.Mathematics.Analysis.Distribution.SchwartzSpace.Deriv
+public import ProjectKoios.Mathematics.Analysis.Normed.Group.Basic
+public import ProjectKoios.Mathematics.MeasureTheory.Function.L2Space
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -47,8 +47,8 @@ Hamiltonian, spin/sector selection or Schrödinger equation is needed for this p
 The zero is an integral-mass property at the origin, not a pointwise representative value.
 
 The generic integral comparison is owned in the Mathlib-shaped staging file
-`Mathematics/ForMathlib/MeasureTheory/Integral/Bochner/Set.lean`; the inverse-moment converse is
-in `Mathematics/ForMathlib/Analysis/SpecialFunctions/Pow/Integral.lean`. Both retain the semantic
+`Mathematics/MeasureTheory/Integral/Bochner/Set.lean`; the inverse-moment converse is
+in `Mathematics/Analysis/SpecialFunctions/Pow/Integral.lean`. Both retain the semantic
 `ProjectKoios.MeasureTheory` namespace. This source-facing leaf is Project Koios-owned; it is
 not itself an upstream promotion candidate.
 Its semantic home is `Analysis/UniqueContinuation`, not the HK1964 historical argument or the

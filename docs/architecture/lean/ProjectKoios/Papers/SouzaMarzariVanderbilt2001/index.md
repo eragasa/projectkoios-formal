@@ -90,7 +90,7 @@ $$
 F(k)^\dagger F(k)=I_N,\qquad F(k+b)^\dagger F(k+b)=I_N.
 $$
 
-Then $P_k=F(k)F(k)^\dagger$ and $P_{k+b}$ are the corresponding orthogonal projectors. The [generic matrix identity](../../Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.md), consumed by the [paper adapter](Spillage.md#projector-complement-identity), gives
+Then $P_k=F(k)F(k)^\dagger$ and $P_{k+b}$ are the corresponding orthogonal projectors. The [generic matrix identity](../../Mathematics/Analysis/Matrix/ProjectorDistance.md), consumed by the [paper adapter](Spillage.md#projector-complement-identity), gives
 
 $$
 T_{k,b}=N-\sum_{m,n}|M_{mn}^{(k,b)}|^2=\operatorname{Re}\operatorname{tr}\bigl(P_k(I-P_{k+b})\bigr).
@@ -144,7 +144,7 @@ $$
 \omega_k(F)=N\sum_{b\in B}w_b-\operatorname{Re}\operatorname{tr}(F^\dagger K(k)F).
 $$
 
-[`Disentanglement.lean`](Disentanglement.md) proves that $K(k)$ is Hermitian, and positive semidefinite when the explicit weights are nonnegative. The reusable finite [matrix Ky Fan theorem](../../Mathematics/ForMathlib/Analysis/Matrix/KyFan.md) shows that the frame formed from the $N$ largest-eigenvalue eigenvectors maximizes the compressed trace and therefore minimizes the exact weighted frozen-neighbor spillage. The attained value is $N\sum_bw_b-\sum_{m=0}^{N-1}\lambda_m(K(k))$, matching equation (18).
+[`Disentanglement.lean`](Disentanglement.md) proves that $K(k)$ is Hermitian, and positive semidefinite when the explicit weights are nonnegative. The reusable finite [matrix Ky Fan theorem](../../Mathematics/Analysis/Matrix/KyFan.md) shows that the frame formed from the $N$ largest-eigenvalue eigenvectors maximizes the compressed trace and therefore minimizes the exact weighted frozen-neighbor spillage. The attained value is $N\sum_bw_b-\sum_{m=0}^{N-1}\lambda_m(K(k))$, matching equation (18).
 
 This is one exact block minimization with neighbors frozen. It is not a proof that the simultaneous iteration converges, that linear mixing is stable, that the numerical matrix in equation (21) was assembled or diagonalized correctly, or that the resulting manifold is physically adequate. Eigenvalue ties are allowed, so the theorem proves a minimizer without claiming uniqueness.
 
@@ -228,6 +228,6 @@ The local leading-eigenframe theorem adapts [SouzaMarzariVanderbilt2001, Eqn. (1
 
 ## Documentation as the mathematics grows
 
-The owning Lean docstrings remain the primary record of implemented definitions and exact propositions. This walkthrough explains their physical roles and missing bridges; the source-path pages for [Definitions](Definitions.md), [Spillage](Spillage.md), [Disentanglement](Disentanglement.md), [OuterWindow](OuterWindow.md), [Initialization](Initialization.md), [ProjectorDistance](../../Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.md) and [Matrix Ky Fan](../../Mathematics/ForMathlib/Analysis/Matrix/KyFan.md) record the actual module dependencies and consumers. Complete proof companions remain linked from the source leaf, rather than being replaced by a diagram or a tactic narrative.
+The owning Lean docstrings remain the primary record of implemented definitions and exact propositions. This walkthrough explains their physical roles and missing bridges; the source-path pages for [Definitions](Definitions.md), [Spillage](Spillage.md), [Disentanglement](Disentanglement.md), [OuterWindow](OuterWindow.md), [Initialization](Initialization.md), [ProjectorDistance](../../Mathematics/Analysis/Matrix/ProjectorDistance.md) and [Matrix Ky Fan](../../Mathematics/Analysis/Matrix/KyFan.md) record the actual module dependencies and consumers. Complete proof companions remain linked from the source leaf, rather than being replaced by a diagram or a tactic narrative.
 
 When the next source step is implemented, update the corresponding explanation with its exact hypotheses and proof dependency, keeping unresolved arrows explicit. This is not a new execution queue or authority for theorem status. Authoritative manifest/Audit integration, human source acceptance, independent expert review, numerical correspondence and scientific adequacy remain distinct gates.

@@ -8,7 +8,7 @@ module
 
 public import ProjectKoios.Papers.SouzaMarzariVanderbilt2001.Definitions
 
-import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.ProjectorDistance
+import ProjectKoios.Mathematics.Analysis.Matrix.ProjectorDistance
 
 /-!
 # Souza--Marzari--Vanderbilt neighboring-subspace spillage
@@ -29,7 +29,7 @@ entrywise power of this overlap from the retained rank. For orthonormal frames a
 it equals the real trace of the projector at `k` against the complementary projector at `k + b`.
 
 This work-specific module consumes reusable matrix mathematics from
-`Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.lean` and the established BandGauge
+`Mathematics/Analysis/Matrix/ProjectorDistance.lean` and the established BandGauge
 column-frame/projector conventions. It owns the source momentum-neighbor binding, not a second
 projector or Frobenius framework.
 

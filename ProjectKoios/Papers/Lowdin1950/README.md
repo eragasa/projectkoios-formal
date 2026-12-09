@@ -45,7 +45,7 @@ The positive-definiteness premise is the finite exact full-column-rank condition
 
 ## Formal ownership
 
-Reusable source-neutral mathematics is in [`Orthonormalization.lean`](../../Mathematics/ForMathlib/Analysis/Matrix/Orthonormalization.lean):
+Reusable source-neutral mathematics is in [`Orthonormalization.lean`](../../Mathematics/Analysis/Matrix/Orthonormalization.lean):
 
 - `MATH-MATRIX-ORTHONORMALIZATION-DEF-001` — `ProjectKoios.Matrix.inverseSqrtOrthonormalization`.
 - `MATH-MATRIX-ORTHONORMALIZATION-LEM-001` — `ProjectKoios.Matrix.inverseSqrtOrthonormalization_isOrthonormal`.

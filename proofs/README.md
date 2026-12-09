@@ -88,6 +88,8 @@ source and limitations, retain no private source bytes or absolute asset paths, 
 rewrite or promote a References-owned entry. The Hermite pair uses
 `QuantumMechanics/HarmonicOscillator/harmonic-oscillator-sources.bib` with this explicit boundary.
 
+Mathematics dossiers live under `proofs/Mathematics/`, with subject paths matching the sources under `ProjectKoios/Mathematics/`. The migration removed `ForMathlib/` from both trees and retained the theorem-ID filenames. See the [migration record](../docs/audit/mathematics-path-migration.md) for historical paths and citation pins.
+
 Compile bibliography-bearing dossiers from the repository root with `latexmk`/`biber` and keep
 outputs under `/tmp` or ignored build storage. Check resolved citations as well as equation references.
 The unfilled template illustrates the required commands but asserts no source or completed bibliography.
@@ -165,23 +167,23 @@ have not adopted structured statements are not declared migrated merely by loadi
 
 The following new companions contain complete proofs for the bounded first-order preparation slice:
 
-- [`ANALYSIS-DENSITY-LEM-009-first-order-sobolev-approximation.tex`](Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-DENSITY-LEM-009-first-order-sobolev-approximation.tex): global H¹ characterization, actual Bessel-norm smooth density, closed-graph L² realizations, continuous H¹ multiplication, fixed-cutoff support control and the adopted SpaceD binding.
-- [`ANALYSIS-FORM-LEM-003-sobolev-form-closure.tex`](Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-FORM-LEM-003-sobolev-form-closure.tex): guarded nonnegative Fatou closure, extension from genuinely integrable compact smooth tests, and weighted squared-difference convergence.
+- [`ANALYSIS-DENSITY-LEM-009-first-order-sobolev-approximation.tex`](Mathematics/Analysis/FunctionalSpaces/ANALYSIS-DENSITY-LEM-009-first-order-sobolev-approximation.tex): global H¹ characterization, actual Bessel-norm smooth density, closed-graph L² realizations, continuous H¹ multiplication, fixed-cutoff support control and the adopted SpaceD binding.
+- [`ANALYSIS-FORM-LEM-003-sobolev-form-closure.tex`](Mathematics/Analysis/FunctionalSpaces/ANALYSIS-FORM-LEM-003-sobolev-form-closure.tex): guarded nonnegative Fatou closure, extension from genuinely integrable compact smooth tests, and weighted squared-difference convergence.
 - [`GARRIGUE2018-UCP-LEM-007-first-order-cutoff-form-preparation.tex`](Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-007-first-order-cutoff-form-preparation.tex): actual uniformly scaled cutoffs with strict outer support, source potential-form guard/closure and difference-mass convergence for corrected Lemma 2.2(i), pp. 5–6.
 
-The further [`ANALYSIS-LOCAL-LEM-023-weak-local-h1-cutoff.tex`](Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-LOCAL-LEM-023-weak-local-h1-cutoff.tex)
+The further [`ANALYSIS-LOCAL-LEM-023-weak-local-h1-cutoff.tex`](Mathematics/Analysis/Distribution/ANALYSIS-LOCAL-LEM-023-weak-local-h1-cutoff.tex)
 companion now gives complete proofs of compact-product global L², ordinary-to-tempered derivative
 reflection, local-to-global cutoff derivative testing and the needed weak-local-to-cutoff Bessel-H¹
 direction, together with `GARRIGUE2018-UCP-LEM-008`. It needs no global L² or H² of the original
 local function. The full local characterization and admissible weak energy testing remain separate.
 
-The further [`ANALYSIS-PAIRING-LEM-002-complex-potential-pairing.tex`](Mathematics/ForMathlib/MeasureTheory/Integral/ANALYSIS-PAIRING-LEM-002-complex-potential-pairing.tex)
+The further [`ANALYSIS-PAIRING-LEM-002-complex-potential-pairing.tex`](Mathematics/MeasureTheory/Integral/ANALYSIS-PAIRING-LEM-002-complex-potential-pairing.tex)
 companion gives complete proofs of actual complex pairing integrability, the weighted
 Cauchy–Schwarz bound, fixed-first-slot convergence from weighted squared differences, and the
 unit-ball H¹ bindings `GARRIGUE2018-UCP-LEM-009/010`. It explicitly transports actual L²
 representatives rather than identifying Bessel toLp with the original function.
 
-The shared [local display bibliography](Mathematics/ForMathlib/Analysis/FunctionalSpaces/sobolev-first-order-sources.bib)
+The shared [local display bibliography](Mathematics/Analysis/FunctionalSpaces/sobolev-first-order-sources.bib)
 is not a canonical References identity registry. The further
 [`GARRIGUE2018-UCP-LEM-011-admissible-cutoff-testing.tex`](Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-011-admissible-cutoff-testing.tex)
 companion gives eight complete supporting derivations: actual weak products, integrable continuous
@@ -235,7 +237,7 @@ transport and finite dyadic decay remain unproved. The preceding companion chang
 scope appendix. Exact source/native fit is `AUD-SRC-052`, separate validation/rendering is
 `AUD-VAL-167`–`169`, not a repository-wide build or full-corpus typesetting.
 The next coherent centered batch has two complete companions:
-[`ANALYSIS-DYADIC-LEM-001-centered-norm-mass.tex`](Mathematics/ForMathlib/Analysis/SpecialFunctions/Pow/ANALYSIS-DYADIC-LEM-001-centered-norm-mass.tex)
+[`ANALYSIS-DYADIC-LEM-001-centered-norm-mass.tex`](Mathematics/Analysis/SpecialFunctions/Pow/ANALYSIS-DYADIC-LEM-001-centered-norm-mass.tex)
 proves the five generic ingredients (finite real-order iteration, guarded norm-mass monotonicity/
 decay, positive finite critical q and native weak-test restriction), and
 [`GARRIGUE2018-UCP-THM-001-centered-positive-measure-reduction.tex`](Analysis/UniqueContinuation/GARRIGUE2018-UCP-THM-001-centered-positive-measure-reduction.tex)
@@ -250,10 +252,10 @@ and scientific/publication acceptance remain separate; no full-corpus render is 
 
 The authorized second-order batch adds five complete companions for all 31 new supporting
 proofs and three native constructions:
-[actual H² realizations/approximation/Green](Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-DENSITY-LEM-021-second-order-sobolev-approximation.tex),
-[same-state local H² cutoff and guarded trace](Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-LOCAL-LEM-027-weak-local-h2-cutoff.tex),
-[signed squared-Laplacian form extension](Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-FORM-LEM-007-squared-laplacian-form-closure.tex),
-[nine norm/L²/real-profile proofs](Mathematics/ForMathlib/Analysis/Normed/Group/ANALYSIS-NORM-LEM-001-h2-localization-estimates.tex),
+[actual H² realizations/approximation/Green](Mathematics/Analysis/FunctionalSpaces/ANALYSIS-DENSITY-LEM-021-second-order-sobolev-approximation.tex),
+[same-state local H² cutoff and guarded trace](Mathematics/Analysis/Distribution/ANALYSIS-LOCAL-LEM-027-weak-local-h2-cutoff.tex),
+[signed squared-Laplacian form extension](Mathematics/Analysis/FunctionalSpaces/ANALYSIS-FORM-LEM-007-squared-laplacian-form-closure.tex),
+[nine norm/L²/real-profile proofs](Mathematics/Analysis/Normed/Group/ANALYSIS-NORM-LEM-001-h2-localization-estimates.tex),
 and [nine centered source proofs](Analysis/UniqueContinuation/GARRIGUE2018-UCP-LEM-036-centered-derivative-decay.tex).
 The last closes the selected ordinary weak-H² Lemma 2.2(ii) derivative-mass implication, with
 a compact closed-ball window guard, original coordinates, all real orders and unit endpoint.
@@ -355,7 +357,7 @@ the API map.
 
 ## Sobolev/Laplacian and localization support
 
-The three companions under `Mathematics/ForMathlib/Analysis/Distribution/` give complete
+The three companions under `Mathematics/Analysis/Distribution/` give complete
 source-neutral proofs for `ANALYSIS-TEMPERED-LEM-003`, `ANALYSIS-SOBOLEV-LEM-004` and
 `ANALYSIS-SOBOLEV-LEM-006`: weak Laplacian product expansion, global H² characterization by
 an L² weak Laplacian, and nonsmooth Schwartz localization. They retain supporting `LEM` IDs,
@@ -588,19 +590,19 @@ publication status.
 
 ## Rectangular polar decomposition
 
-[`MATH-MATRIX-POLAR-THM-001-rectangular-polar-decomposition.tex`](Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-POLAR-THM-001-rectangular-polar-decomposition.tex) gives the complete spectral/orthonormal-extension proof of thin complex rectangular polar decomposition, the canonical Gram-matrix square-root identity, Higham's square-matrix spectral-set equality using native finite-prefix singular values, the finite nonsingular condition-number identity with positive denominator guards, the square normality/commutation equivalence including singular and empty matrices, unconditional positive-factor uniqueness, and the full-column-rank positive-definiteness and isometric-factor uniqueness clauses. It separates Higham's printed statement, the independent Lean proof, and the later real thin-SVD comparison in Golub--Van Loan's fourth edition. The extracted native Gram/singular-value bridge is now reused from the same-staging singular-value module without changing the public polar statements or proof bodies. It proves exact finite-dimensional algebra only, not a numerical SVD algorithm, floating rank policy, computed-factor certificate, scientific validation, novelty, or upstream Mathlib acceptance.
+[`MATH-MATRIX-POLAR-THM-001-rectangular-polar-decomposition.tex`](Mathematics/Analysis/Matrix/MATH-MATRIX-POLAR-THM-001-rectangular-polar-decomposition.tex) gives the complete spectral/orthonormal-extension proof of thin complex rectangular polar decomposition, the canonical Gram-matrix square-root identity, Higham's square-matrix spectral-set equality using native finite-prefix singular values, the finite nonsingular condition-number identity with positive denominator guards, the square normality/commutation equivalence including singular and empty matrices, unconditional positive-factor uniqueness, and the full-column-rank positive-definiteness and isometric-factor uniqueness clauses. It separates Higham's printed statement, the independent Lean proof, and the later real thin-SVD comparison in Golub--Van Loan's fourth edition. The extracted native Gram/singular-value bridge is now reused from the same-staging singular-value module without changing the public polar statements or proof bodies. It proves exact finite-dimensional algebra only, not a numerical SVD algorithm, floating rank policy, computed-factor certificate, scientific validation, novelty, or upstream Mathlib acceptance.
 
 ## Selected complex-unitary Procrustes tranche
 
-[`MATH-MATRIX-PROCRUSTES-THM-001-unitary-procrustes-endpoints.tex`](Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROCRUSTES-THM-001-unitary-procrustes-endpoints.tex) gives the complete trace proof of the reusable two-sided squared endpoint theorem `MATH-MATRIX-PROCRUSTES-THM-001` in Mathlib-shaped matrix staging. It also contains complete multiplicity-sensitive Gram/trace proofs for `MATH-MATRIX-SINGULAR-LEM-001`–`003` and the exact endpoint-value identity `MATH-MATRIX-PROCRUSTES-LEM-009`, Higham's equation (2.5), including the right-action subtraction-sign convention and empty/singular cases. The same companion also proves `MATH-MATRIX-PROCRUSTES-THM-002`, Higham's Corollary 2.3: the full nearest/farthest-unitary Frobenius chain with exact unsquared endpoint distances, including the identity Gram trace and nonnegative-square-root steps. The established BandGauge declarations `BG-ALIGNMENT-THM-044` and `BG-ALIGNMENT-THM-101` adapt its lower and upper halves to `rightUnitaryProcrustesObjective`; the selected existing dossiers remain `BG-ALIGNMENT-THM-044` and the positive-definite uniqueness result `BG-ALIGNMENT-THM-045`. Generic Frobenius/trace identities, unitary entry bounds and positive-semidefinite trace inequalities are recorded in Lean and the source-mirrored manifest without separate dossiers.
+[`MATH-MATRIX-PROCRUSTES-THM-001-unitary-procrustes-endpoints.tex`](Mathematics/Analysis/Matrix/MATH-MATRIX-PROCRUSTES-THM-001-unitary-procrustes-endpoints.tex) gives the complete trace proof of the reusable two-sided squared endpoint theorem `MATH-MATRIX-PROCRUSTES-THM-001` in Mathlib-shaped matrix staging. It also contains complete multiplicity-sensitive Gram/trace proofs for `MATH-MATRIX-SINGULAR-LEM-001`–`003` and the exact endpoint-value identity `MATH-MATRIX-PROCRUSTES-LEM-009`, Higham's equation (2.5), including the right-action subtraction-sign convention and empty/singular cases. The same companion also proves `MATH-MATRIX-PROCRUSTES-THM-002`, Higham's Corollary 2.3: the full nearest/farthest-unitary Frobenius chain with exact unsquared endpoint distances, including the identity Gram trace and nonnegative-square-root steps. The established BandGauge declarations `BG-ALIGNMENT-THM-044` and `BG-ALIGNMENT-THM-101` adapt its lower and upper halves to `rightUnitaryProcrustesObjective`; the selected existing dossiers remain `BG-ALIGNMENT-THM-044` and the positive-definite uniqueness result `BG-ALIGNMENT-THM-045`. Generic Frobenius/trace identities, unitary entry bounds and positive-semidefinite trace inequalities are recorded in Lean and the source-mirrored manifest without separate dossiers.
 
 The objective is explicitly `‖candidate * gauge - reference‖_F²`, with a right-acting complex unitary and cross matrix `candidateᴴ * reference`. Exact polar existence is abstractly constructed from the matrix theorem, but no result authenticates a runtime frame, orthonormality check, NumPy SVD, floating rank, tolerance, optimizer branch, null-space completion, serialization, enclosure or certificate. Positive-semidefinite rank-deficient factors prove both endpoint inequalities but do not imply uniqueness.
 
 ## SMV and Löwdin finite-frame companions
 
-Ten additional complete companions cover the [three reusable projector lemmas](Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-001-frame-spillage.tex), their [nonnegativity](Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-002-frame-spillage-nonnegative.tex) and [zero/projector-equality](Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-003-frame-spillage-zero-iff-projector-equality.tex) cases; [finite Ky Fan](Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-SPECTRAL-THM-001-ky-fan-maximum.tex); [Löwdin orthonormalization](Papers/Lowdin1950/LOWDIN1950-ORTHONORMALIZATION-LEM-003-symmetric-orthonormalization.tex); SMV's [weighted rewrite](Papers/SouzaMarzariVanderbilt2001/SMV2001-SPREAD-LEM-001-weighted-neighbor-spillage.tex), [gauge invariance](Papers/SouzaMarzariVanderbilt2001/SMV2001-SPREAD-LEM-002-finite-spread-gauge-invariance.tex), [conditional weighted nonnegativity](Papers/SouzaMarzariVanderbilt2001/SMV2001-SPREAD-LEM-003-finite-spread-nonnegative.tex), [common-window minimum](Papers/SouzaMarzariVanderbilt2001/SMV2001-DISENTANGLE-THM-001-leading-eigenspace-minimization.tex), and [projected-trial initialization](Papers/SouzaMarzariVanderbilt2001/SMV2001-INITIALIZATION-LEM-004-lowdin-initial-frame.tex).
+Ten additional complete companions cover the [three reusable projector lemmas](Mathematics/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-001-frame-spillage.tex), their [nonnegativity](Mathematics/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-002-frame-spillage-nonnegative.tex) and [zero/projector-equality](Mathematics/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-003-frame-spillage-zero-iff-projector-equality.tex) cases; [finite Ky Fan](Mathematics/Analysis/Matrix/MATH-MATRIX-SPECTRAL-THM-001-ky-fan-maximum.tex); [Löwdin orthonormalization](Papers/Lowdin1950/LOWDIN1950-ORTHONORMALIZATION-LEM-003-symmetric-orthonormalization.tex); SMV's [weighted rewrite](Papers/SouzaMarzariVanderbilt2001/SMV2001-SPREAD-LEM-001-weighted-neighbor-spillage.tex), [gauge invariance](Papers/SouzaMarzariVanderbilt2001/SMV2001-SPREAD-LEM-002-finite-spread-gauge-invariance.tex), [conditional weighted nonnegativity](Papers/SouzaMarzariVanderbilt2001/SMV2001-SPREAD-LEM-003-finite-spread-nonnegative.tex), [common-window minimum](Papers/SouzaMarzariVanderbilt2001/SMV2001-DISENTANGLE-THM-001-leading-eigenspace-minimization.tex), and [projected-trial initialization](Papers/SouzaMarzariVanderbilt2001/SMV2001-INITIALIZATION-LEM-004-lowdin-initial-frame.tex).
 
-Source references preserve citekey plus exact `Eqn. (n)` numbering, with bibliography-backed point-of-use footnotes. The spectral/minimum/nonnegativity companions contain literal `amsthm` statement and proof environments, including the empty-rank case in the finite majorization argument. The original frozen-neighbor result remains a **common-window adaptation**. Two later companions prove [range-constrained Ky Fan](Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-SPECTRAL-THM-002-outer-range-ky-fan.tex) and the [current-window constrained spillage minimum](Papers/SouzaMarzariVanderbilt2001/SMV2001-OUTERWINDOW-THM-001-constrained-spillage.tex), with all supporting range/Gram and feasibility arguments. This supplies the finite equation (21) bridge only for the unmixed $\alpha=1$ specialization of [SouzaMarzariVanderbilt2001, Eqn. (20)]; it is not a mixing/convergence theorem. Its affected evidence is [`AUD-VAL-191`](../docs/audit/trusted-base-audit.md#aud-val-191). Reconstruction is reader-derived from [Lowdin1950NonOrthogonality, Eqn. (15)], not a second printed inverse identity. Definition-only declarations and routine supporting proofs remain source-manifest/Audit-covered without inventing duplicate dossiers. Integrated evidence is [`AUD-VAL-190`](../docs/audit/trusted-base-audit.md#aud-val-190), not independent expert, scientific or publication acceptance.
+Source references preserve citekey plus exact `Eqn. (n)` numbering, with bibliography-backed point-of-use footnotes. The spectral/minimum/nonnegativity companions contain literal `amsthm` statement and proof environments, including the empty-rank case in the finite majorization argument. The original frozen-neighbor result remains a **common-window adaptation**. Two later companions prove [range-constrained Ky Fan](Mathematics/Analysis/Matrix/MATH-MATRIX-SPECTRAL-THM-002-outer-range-ky-fan.tex) and the [current-window constrained spillage minimum](Papers/SouzaMarzariVanderbilt2001/SMV2001-OUTERWINDOW-THM-001-constrained-spillage.tex), with all supporting range/Gram and feasibility arguments. This supplies the finite equation (21) bridge only for the unmixed $\alpha=1$ specialization of [SouzaMarzariVanderbilt2001, Eqn. (20)]; it is not a mixing/convergence theorem. Its affected evidence is [`AUD-VAL-191`](../docs/audit/trusted-base-audit.md#aud-val-191). Reconstruction is reader-derived from [Lowdin1950NonOrthogonality, Eqn. (15)], not a second printed inverse identity. Definition-only declarations and routine supporting proofs remain source-manifest/Audit-covered without inventing duplicate dossiers. Integrated evidence is [`AUD-VAL-190`](../docs/audit/trusted-base-audit.md#aud-val-190), not independent expert, scientific or publication acceptance.
 
 ## Selected finite-mesh Procrustes tranche
 

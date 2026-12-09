@@ -5,7 +5,7 @@ Author: Eugene Joseph M. Ragasa
 -/
 module
 
-public import ProjectKoios.Mathematics.ForMathlib.MeasureTheory.Constructions.Pi
+public import ProjectKoios.Mathematics.MeasureTheory.Constructions.Pi
 public import ProjectKoios.QuantumMechanics.Operator.SharedEigenstate
 
 /-!
@@ -59,7 +59,7 @@ optional, separately justified regularity/representative bridge, not an inferred
   shared-Schrödinger-state step immediately before the two strict variational inequalities.
   This is a conditional operator/measure-theoretic reduction of that step, not a full source-model
   formalization. It uses no partial-summation or response-kernel approximation.
-- `ProjectKoios.Mathematics.ForMathlib.MeasureTheory.Constructions.Pi`: source-neutral
+- `ProjectKoios.Mathematics.MeasureTheory.Constructions.Pi`: source-neutral
   finite-product rigidity, mirroring Mathlib's indexed-product-measure subject. Declaration
   namespaces and the proved a.e. recovery propositions are unchanged by the path alignment.
 - `ProjectKoios.QuantumMechanics.Operator.SharedEigenstate`: domain-aware potential cancellation.

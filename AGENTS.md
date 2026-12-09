@@ -89,13 +89,14 @@ Keep formal, computational, scientific, and publication authority separate.
 
 ## Upstream-shaped semantic placement
 
-New reusable work must intentionally target the appropriate Mathlib, Physlib or PhyslibAlpha
-semantic space. Follow `docs/conventions.md`: mirror subject paths beneath `ProjectKoios`, keep
-namespaces semantic, and record the target library, source file and namespace in the module
-overview. Generic mathematics belongs in `Mathematics/ForMathlib` staging, importing Mathlib and
-its foundations or same-staging local utilities, with a real consumer outside that space and no
-local physics/paper dependency. Keep paper bindings and
-Koios audit metadata local. Apply this prospectively; do not mass-rename established APIs or add
+Place reusable work by semantic subject. Follow `docs/conventions.md` and
+`docs/policy/lean/index.md`: mirror relevant subject paths beneath `ProjectKoios` and keep
+namespaces semantic. New generic mathematics belongs under `Mathematics/` in the corresponding
+Mathlib subject layout, with a real consumer outside that space and no local physics or paper
+dependency. Do not reintroduce the legacy `Mathematics/ForMathlib/` source directory. Preserve
+historical references and record intended transfers in separate ownership or migration
+documentation.
+Keep paper bindings and Koios audit metadata local. Apply this prospectively; do not mass-rename established APIs or add
 forwarding facades. Promotion intent does not authorize changes to `.lake/packages`, external
 ports, commits, pushes, maintainer contact or contribution submission.
 

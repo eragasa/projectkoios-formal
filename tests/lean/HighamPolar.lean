@@ -1,5 +1,5 @@
-import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.PolarDecomposition
-import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.UnitaryProcrustes
+import ProjectKoios.Mathematics.Analysis.Matrix.PolarDecomposition
+import ProjectKoios.Mathematics.Analysis.Matrix.UnitaryProcrustes
 
 /-! Exact controls for Higham 1986 Lemma 2.1(ii)–(iv), eq. (2.5) and Corollary 2.3; no runtime experiments. -/
 

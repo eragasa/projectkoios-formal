@@ -8,13 +8,13 @@ A module page documents its source's mathematical/physical role, actual declarat
 
 | Current Lean source | Mirrored module documentation |
 |---|---|
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/SingularValues.lean` | [SingularValues — multiplicity-sensitive Gram trace identities](ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/SingularValues.md) |
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.lean` | [UnitaryProcrustes — endpoint bounds and exact singular-value formulas](ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.md) |
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.lean` | [PolarDecomposition — exact factors, uniqueness and square spectral sets](ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.md) |
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.lean` | [Ky Fan — finite orthonormal-family maximum](ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.md) |
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/KyFan.lean` | [Ky Fan — matrix leading eigenframe](ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/KyFan.md) |
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/Orthonormalization.lean` | [Gram inverse-square-root orthonormalization](ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/Orthonormalization.md) |
-| `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.lean` | [Frame spillage and projector geometry](ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/SingularValues.lean` | [SingularValues — multiplicity-sensitive Gram trace identities](ProjectKoios/Mathematics/Analysis/Matrix/SingularValues.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/UnitaryProcrustes.lean` | [UnitaryProcrustes — endpoint bounds and exact singular-value formulas](ProjectKoios/Mathematics/Analysis/Matrix/UnitaryProcrustes.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/PolarDecomposition.lean` | [PolarDecomposition — exact factors, uniqueness and square spectral sets](ProjectKoios/Mathematics/Analysis/Matrix/PolarDecomposition.md) |
+| `ProjectKoios/Mathematics/Analysis/InnerProductSpace/KyFan.lean` | [Ky Fan — finite orthonormal-family maximum](ProjectKoios/Mathematics/Analysis/InnerProductSpace/KyFan.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/KyFan.lean` | [Ky Fan — matrix leading eigenframe](ProjectKoios/Mathematics/Analysis/Matrix/KyFan.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/Orthonormalization.lean` | [Gram inverse-square-root orthonormalization](ProjectKoios/Mathematics/Analysis/Matrix/Orthonormalization.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/ProjectorDistance.lean` | [Frame spillage and projector geometry](ProjectKoios/Mathematics/Analysis/Matrix/ProjectorDistance.md) |
 | `ProjectKoios/Papers/Lowdin1950/SymmetricOrthonormalization.lean` | [Löwdin source adapter](ProjectKoios/Papers/Lowdin1950/SymmetricOrthonormalization.md) |
 | `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Definitions.lean` | [SMV definitions](ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Definitions.md) |
 | `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Spillage.lean` | [SMV spillage](ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Spillage.md) |

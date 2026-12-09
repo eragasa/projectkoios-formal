@@ -1,0 +1,244 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[ragged]{footmisc}
+\addbibresource{proofs/Mathematics/Analysis/Distribution/distribution-sobolev-sources.bib}
+\title{Local weak Sobolev regularity and cutoff localization\\\large Guarded ordinary distributions and the adopted complex L\texorpdfstring{$^2$}{2} carrier}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\texttt{ANALYSIS-LOCAL-LEM-017}\end{center}
+
+\section{Question, source and exact scope}
+A local Schr\"odinger argument must multiply a possibly rough wavefunction by a potential and
+localize its equation without treating an undefined classical derivative or a totalized integral
+as evidence of regularity. Garrigue's corrected Theorem 1.1 assumes an H$^2_{\rm loc}$ solution
+of $-\Delta f+vf=0$; local cutoff calculations occur in Proposition 2.1 and the first two steps
+of the proof.\footcite[Theorem 1.1, pp. 2--3; Proposition 2.1 and \S2, Steps 1--2, pp. 5--6;
+corrected arXiv version 7]{GarrigueCorrectedDisplay}
+We supply supporting weak calculus and local integrability results, not the continuation theorem,
+a Coulomb estimate or a concrete electronic Hamiltonian. Here $v$ is the real residual potential;
+when writing an eigenvalue equation it would stand for $V-E$, whose admissibility must still be
+proved. We introduce no physical mass or Planck-constant normalization beyond the source convention
+that the kinetic term is $-\Delta$.
+
+Let $E$ be a finite-dimensional real inner-product space, $\Omega\subseteq E$ open, and $F$ a
+complete real normed vector space. The main scalar wavefunction application uses $F=\mathbb C$
+regarded as a real vector space. Lebesgue volume is denoted by $\mathrm dx$.
+Ordinary distributions act on real compactly supported smooth tests:
+\[
+ \langle D_mT,\varphi\rangle=-\langle T,D_m\varphi\rangle,
+ \qquad \varphi\in C_c^\infty(\Omega;\mathbb R).
+\]
+For a locally integrable $f:E\to F$, write $T_f$ for its regular distribution,
+$\langle T_f,\varphi\rangle=\int\varphi(x)f(x)\,\mathrm dx$.
+Mathlib's \texttt{ofFun} returns zero for a function that fails its local-integrability guard.
+Its injectivity theorem therefore requires local integrability of both functions. All uses below
+supply these hypotheses.\footcite[\texttt{Analysis/Distribution/Distribution.lean},
+\texttt{ofFun\_apply}, \texttt{ofFun\_eq\_zero}, \texttt{ofFun\_injective}]{MathlibPinnedDisplay}
+
+\section{Local square integrability and the rough product guard}
+\begin{definition}[Compact-subset local square integrability]
+For an explicit measure $\mu$, a function $f$ is locally square integrable on $\Omega$ when
+$f\in L^2(\mu|_K)$ for every compact $K\subseteq\Omega$. This is
+\texttt{ANALYSIS-LOCAL-DEF-001}, a predicate on existing functions, not a new quotient.
+\end{definition}
+\begin{lemma}[Actual local integrability]
+If $\mu$ is finite on compact sets and $f$ satisfies this predicate, then $f$ is locally integrable
+on $\Omega$. If $v$ is real-valued and $v,f$ both satisfy the predicate, then $vf$ is locally
+integrable, without requiring $\mu$ finite on compact sets for this second conclusion.
+\end{lemma}
+\begin{proof}
+For any compact $K\subseteq\Omega$, the first claim follows from
+\[
+ \int_K\|f\|\,\mathrm d\mu
+ \le \mu(K)^{1/2}\left(\int_K\|f\|^2\,\mathrm d\mu\right)^{1/2}<\infty.
+\]
+The zero-measure case also satisfies this inequality. For the second claim, H\"older on each
+compact restriction gives
+\[
+ \int_K\|v(x)f(x)\|\,\mathrm d\mu
+ \le \left(\int_K|v|^2\,\mathrm d\mu\right)^{1/2}
+      \left(\int_K\|f\|^2\,\mathrm d\mu\right)^{1/2}<\infty.
+\]
+The product is strongly measurable up to a null set by the existing product theorem. Local
+integrability on an open set is equivalent to integrability on all its compact subsets, giving
+both conclusions.\footcite[\texttt{MeasureTheory/Function/LocallyIntegrable.lean},
+\texttt{locallyIntegrableOn\_iff}; L$^p$ H\"older with exponents $2,2,1$]{MathlibPinnedDisplay}
+These are \texttt{ANALYSIS-LOCAL-LEM-002/003}. Global L$^2$ implies the local predicate by
+restriction (\texttt{LEM-001}). Local square integrability is closed under addition and constant
+real scalar multiplication. If $g$ is real Schwartz, its boundedness gives
+$\int_K\|gf\|^2\le\|g\|_\infty^2\int_K\|f\|^2$, proving cutoff stability
+(\texttt{LEM-004--006}). No L$^2$ product conclusion follows from H\"older alone.
+\end{proof}
+
+\section{Ordinary weak product rules}
+For $g\in\mathcal S(E;\mathbb R)$ define $M_gT$ by
+$\langle M_gT,\varphi\rangle=\langle T,g\varphi\rangle$. This notation denotes the adopted
+continuous test-multiplication transpose, not a second distribution multiplication API.
+The product $g\varphi$ is a smooth compact test supported inside the support of $\varphi$.
+The native construction is \texttt{TestFunction.bilinLeftCLM} followed by
+\texttt{ContinuousLinearMap.precompCompactConvergenceCLM}.\footcite[
+\texttt{Analysis/Distribution/TestFunction.lean}, \texttt{bilinLeftCLM};
+\texttt{Distribution.lean}, weak directional derivative]{MathlibPinnedDisplay}
+If $f$ is locally integrable, then $gf$ is locally integrable and
+\[
+ \langle T_{gf},\varphi\rangle=\int\varphi gf
+ =\int(g\varphi)f=\langle M_gT_f,\varphi\rangle.
+\]
+This proves \texttt{LEM-007}, including its representative identification.
+
+\begin{lemma}[First and mixed second product rules]
+For any ordinary distribution $T$ and real directions $m,n$,
+\begin{align}
+ D_m(M_gT)&=M_gD_mT+M_{D_mg}T,\label{eq:first}\\
+ D_nD_m(M_gT)&=M_gD_nD_mT+M_{D_ng}D_mT
+              +M_{D_mg}D_nT+M_{D_nD_mg}T.\label{eq:mixed}
+\end{align}
+The input need not be tempered or represented by a smooth function.
+\end{lemma}
+\begin{proof}
+For an arbitrary real compact test $\varphi$, classical product differentiation of the smooth
+test and multiplier gives $D_m(g\varphi)=gD_m\varphi+(D_mg)\varphi$. Hence
+\begin{align*}
+ \langle D_mM_gT,\varphi\rangle
+ &=-\langle T,gD_m\varphi\rangle\\
+ &=-\langle T,D_m(g\varphi)\rangle+\langle T,(D_mg)\varphi\rangle\\
+ &=\langle M_gD_mT+M_{D_mg}T,\varphi\rangle.
+\end{align*}
+Equality on every test proves \eqref{eq:first}. Apply $D_n$ to its two summands and use the same
+first rule on each: the four resulting terms are exactly \eqref{eq:mixed}. Their derivative
+order is preserved; no commutation of mixed derivatives was used. These are \texttt{LEM-008/009}.
+\end{proof}
+
+Choose a finite orthonormal basis $(b_i)_{i\in I}$ and write
+$\Delta_bT=\sum_iD_{b_i}D_{b_i}T$. This is the ordinary weak Laplacian expressed as a trace;
+this milestone does not add a new bundled Laplacian or a basis-change API.
+\begin{lemma}[Finite trace rule]
+\[
+ \Delta_b(M_gT)=M_g\Delta_bT
+ +2\sum_i M_{D_{b_i}g}D_{b_i}T+M_{\Delta g}T.
+\]
+\end{lemma}
+\begin{proof}
+Put $m=n=b_i$ in \eqref{eq:mixed} and sum. Linearity moves the finite sum through $M_g$.
+The two identical first-derivative sums combine to give the factor two. Test multiplication is
+linear in its multiplier, so the last sum is
+$M_{\sum_iD_{b_i}D_{b_i}g}T=M_{\Delta g}T$ by the adopted Schwartz orthonormal-trace formula.
+The cross term is bilinear, with no complex conjugation. If $I$ is empty, all sums and the cutoff
+Laplacian vanish, and the same equalities apply. This proves \texttt{LEM-010}.
+\end{proof}
+
+\section{Weak local Sobolev regularity and faithfulness}
+\begin{definition}[Local representatives and weak local H$^2$]
+A distribution $T$ is locally L$^2$-representable when $T=T_f$ for some function $f$ satisfying
+the compact-subset local L$^2$ predicate with Lebesgue volume. It is weakly H$^2$-local when this
+holds for $T$, every $D_mT$, and every $D_nD_mT$. These are
+\texttt{ANALYSIS-LOCAL-DEF-002/003}; both first and mixed second derivatives are required.
+\end{definition}
+\begin{lemma}[Faithfulness and cutoff stability]
+For a locally integrable $f$, $T_f$ is locally L$^2$-representable if and only if $f$ itself is
+locally L$^2$. Multiplication by a real Schwartz function preserves weak local H$^2$.
+\end{lemma}
+\begin{proof}
+For the nontrivial first implication, write $T_f=T_h$ with $h$ locally L$^2$. The local
+integrability lemma proves $h$ locally integrable, so guarded injectivity of regular distributions
+gives $f=h$ a.e. on $\Omega$. Restricting this a.e. equality to any compact $K\subseteq\Omega$
+transports $h\in L^2(K)$ to $f\in L^2(K)$. Conversely take the representative $h=f$.
+This is \texttt{LEM-015}; it does not reflect an unguarded totalized distribution back to a function.
+
+Representable local distributions are closed under sums, constant real scalars and $M_g$, because
+their actual representative functions have these closure properties and their regular distributions
+have the corresponding linear/product identities (\texttt{LEM-011--013}). For a weakly
+H$^2$-local $T$, every term of \eqref{eq:first} and \eqref{eq:mixed} is thus locally
+L$^2$-representable. Their finite sums prove this for every first and mixed second derivative
+of $M_gT$, as well as $M_gT$ itself. This is \texttt{LEM-014}.
+\end{proof}
+
+\section{The guarded Schr\"odinger consequences}
+\begin{lemma}[Product regularity supplied by the equation]
+Suppose $v,f$ are locally L$^2$, $T_f$ is weakly H$^2$-local and $\Delta_bT_f=T_{vf}$.
+Then $vf$ is locally L$^2$.
+\end{lemma}
+\begin{proof}
+Each $D_{b_i}D_{b_i}T_f$ has a local L$^2$ representative by hypothesis. Their finite sum
+therefore has one, including the empty sum represented by zero. By the equation this sum is
+$T_{vf}$. The rough-product guard proves $vf$ actually locally integrable. The faithfulness
+lemma then transfers local L$^2$ representability of $T_{vf}$ to $vf$ itself. This proves
+\texttt{LEM-016}; it is not an inference of H$^2$ regularity from an operator domain.
+\end{proof}
+
+\begin{lemma}[Exact localized weak equation]
+Suppose $v,f$ are locally L$^2$ and $\Delta_bT_f=T_{vf}$. For real Schwartz $g$,
+\[
+ \Delta_bT_{gf}=T_{g(vf)}+
+ 2\sum_i M_{D_{b_i}g}D_{b_i}T_f+T_{(\Delta g)f}.
+\]
+\end{lemma}
+\begin{proof}
+Local square integrability gives local integrability of $f$ and $vf$. Multiplication by each
+smooth Schwartz multiplier preserves their local integrability. Thus the representative identity
+$T_{gf}=M_gT_f$ and the trace rule give
+\begin{align*}
+ \Delta_bT_{gf}
+ &=M_g\Delta_bT_f+2\sum_i M_{D_{b_i}g}D_{b_i}T_f+M_{\Delta g}T_f\\
+ &=M_gT_{vf}+2\sum_i M_{D_{b_i}g}D_{b_i}T_f+M_{\Delta g}T_f\\
+ &=T_{g(vf)}+2\sum_i M_{D_{b_i}g}D_{b_i}T_f+T_{(\Delta g)f}.
+\end{align*}
+The middle line uses the supplied weak equation; the final line uses the guarded representative
+identity twice. No classical derivative of $f$ was introduced. This is the exact
+\texttt{ANALYSIS-LOCAL-LEM-017}. The identity itself does not require weak local H$^2$;
+its derivative terms remain distributions unless additional regularity is supplied.
+\end{proof}
+
+\section{Compatibility with the adopted global carrier}
+\begin{lemma}[Global to weak local regularity]
+For an actual complex L$^2$ class $u$ with global Bessel H$^2$ membership, the regular distribution
+$T_u$ on any open $\Omega$ satisfies the weak H$^2$-local predicate defined above.
+\end{lemma}
+\begin{proof}
+For complex L$^2$ classes $u,w$, suppose $D_m u=w$ in the tempered-distribution embedding.
+Let $\varphi\in C_c^\infty(\Omega;\mathbb R)$ and let
+$\varphi_{\mathbb C}(x)=\varphi(x)+0i$, regarded as a complex Schwartz function by the existing
+compact-support construction. Smoothness of the test gives
+$D_m\varphi_{\mathbb C}=(D_m\varphi)+0i$. Evaluate the supplied tempered equality on this test:
+\[
+ -\int (D_m\varphi_{\mathbb C})u=\int\varphi_{\mathbb C}w.
+\]
+Real scalar multiplication on $\mathbb C$ agrees with multiplication by the real coercion.
+Both classes are locally integrable since they are L$^2$. Consequently the displayed identity
+is exactly the compact-test definition of $D_mT_u=T_w$ on $\Omega$. This proves
+\texttt{LEM-018}, without assuming either function classically smooth.
+
+For a global H$^2$ class, the pinned Sobolev API supplies first derivative H$^1$ classes and mixed
+second derivative H$^0$ classes.\footcite[\texttt{Sobolev.lean}, \texttt{MemSobolev.lineDerivOp},
+\texttt{MemSobolev.mono}, \texttt{memSobolev\_zero\_iff}]{MathlibPinnedDisplay}
+Choose their actual L$^2$ representatives. Apply the compact-test transport once for first
+derivatives and twice for mixed second derivatives. Restricting each global L$^2$ representative
+to compact subsets proves the weak local H$^2$ predicate (\texttt{LEM-019}).
+Unfolding the adopted Physlib Sobolev-submodule membership gives
+\texttt{QM-SOBOLEV-LEM-003}; its L$^2$ carrier also instantiates the rough potential-product guard
+as \texttt{QM-SOBOLEV-LEM-004}.\footcite[\texttt{SobolevSubmodule.lean},
+\texttt{mem\_sobolevSubmodule\_iff}]{PhyslibPinnedDisplay}
+\end{proof}
+
+\appendix
+\section{Formal scope, promotion and remaining work}
+The owning generic module is
+\path{ProjectKoios/Mathematics/Analysis/Distribution/LocalSobolev.lean}, with three
+predicates and nineteen supporting lemmas. The two additional adopted-carrier bindings stay in
+\path{ProjectKoios/QuantumMechanics/HilbertSpaces/SpaceD/SobolevLaplacian.lean}.
+Exact audit evidence is recorded under \texttt{AUD-SRC-038} and \texttt{AUD-VAL-129--131}.
+The generic target is Mathlib's proposed \texttt{Analysis/Distribution/LocalSobolev.lean}; the
+carrier target is Physlib's existing \texttt{SobolevSubmodule.lean}. These are promotion intentions,
+not external submissions or acceptance. AI assisted development and exposition; local kernel
+checks and agent rereview do not supply independent expert or human reference certification.
+
+The converse equivalence between this weak-local predicate and compact-cutoff Bessel H$^2$ is
+not proved. Neither are local H$^2$ from a physical operator/form domain, quantitative cutoff
+bounds, local-energy or fractional/Carleman estimates, continuation, a.e. nonvanishing, concrete
+electronic HK, or a pointwise recovery upgrade. No actual partial Laplacian is constructed.
+The historical HK1964 argument and both existing HK interfaces are unchanged.
+\printbibliography
+\end{document}

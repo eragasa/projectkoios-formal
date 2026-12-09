@@ -5,9 +5,9 @@ Author: Eugene Joseph M. Ragasa
 -/
 module
 
-public import ProjectKoios.Mathematics.ForMathlib.Analysis.Distribution.SobolevLaplacian
-public import ProjectKoios.Mathematics.ForMathlib.Analysis.Distribution.LocalSobolev
-public import ProjectKoios.Mathematics.ForMathlib.Analysis.FunctionalSpaces.BesselPotentialSpace
+public import ProjectKoios.Mathematics.Analysis.Distribution.Sobolev
+public import ProjectKoios.Mathematics.Analysis.Distribution.LocalSobolev
+public import ProjectKoios.Mathematics.Analysis.FunctionalSpaces.BesselPotentialSpace
 public import Physlib.QuantumMechanics.HilbertSpaces.SpaceD.SobolevSubmodule
 
 /-!
@@ -45,7 +45,7 @@ This is not a domain characterization of Physlib's Schwartz-core momentum square
 self-adjointness, local PDE regularity from a physical domain or unique continuation. The global
 to weak-local implication is proved, but the converse compact-cutoff Bessel-H² characterization
 remains separate. The source-neutral characterization and localization proofs are explained under
-`proofs/Mathematics/ForMathlib/Analysis/Distribution/`.
+`proofs/Mathematics/Analysis/Distribution/`.
 
 ## ii. Key results
 
@@ -66,9 +66,9 @@ remains separate. The source-neutral characterization and localization proofs ar
   `mem_sobolevSubmodule_iff`; the Sobolev submodule is defined using Mathlib `MemSobolev`.
 - Pinned Mathlib `MeasureTheory.Lp.toTemperedDistribution_smul_eq`: compatibility of the actual
   L∞-by-L² product with multiplication of distributions.
-- `ProjectKoios.Mathematics.ForMathlib.Analysis.Distribution.SobolevLaplacian`: source-neutral
+- `ProjectKoios.Mathematics.Analysis.Distribution.Sobolev`: source-neutral
   proofs; `AUD-SRC-037`.
-- `ProjectKoios.Mathematics.ForMathlib.Analysis.Distribution.LocalSobolev`: ordinary compact-test
+- `ProjectKoios.Mathematics.Analysis.Distribution.LocalSobolev`: ordinary compact-test
   derivative transport and local L² product guards; `AUD-SRC-038`.
 
 ## A. Carrier bindings

@@ -5,34 +5,34 @@
 
 # Domain: Mathematics
 
-# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/TemperedLocalization.lean
-proofs/Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-TEMPERED-LEM-003-laplacian-localization.tex
+# Module: ProjectKoios/Mathematics/Analysis/Distribution/TemperedDistribution.lean
+proofs/Mathematics/Analysis/Distribution/ANALYSIS-TEMPERED-LEM-003-laplacian-localization.tex
 
-# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/SobolevLaplacian.lean
-proofs/Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-SOBOLEV-LEM-004-h2-laplacian-characterization.tex
-proofs/Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-SOBOLEV-LEM-006-h2-localization.tex
+# Module: ProjectKoios/Mathematics/Analysis/Distribution/Sobolev.lean
+proofs/Mathematics/Analysis/Distribution/ANALYSIS-SOBOLEV-LEM-004-h2-laplacian-characterization.tex
+proofs/Mathematics/Analysis/Distribution/ANALYSIS-SOBOLEV-LEM-006-h2-localization.tex
 
-# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Distribution/LocalSobolev.lean
-proofs/Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-LOCAL-LEM-017-local-weak-localization.tex
-proofs/Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-LOCAL-LEM-023-weak-local-h1-cutoff.tex
-proofs/Mathematics/ForMathlib/Analysis/Distribution/ANALYSIS-LOCAL-LEM-027-weak-local-h2-cutoff.tex
+# Module: ProjectKoios/Mathematics/Analysis/Distribution/LocalSobolev.lean
+proofs/Mathematics/Analysis/Distribution/ANALYSIS-LOCAL-LEM-017-local-weak-localization.tex
+proofs/Mathematics/Analysis/Distribution/ANALYSIS-LOCAL-LEM-023-weak-local-h1-cutoff.tex
+proofs/Mathematics/Analysis/Distribution/ANALYSIS-LOCAL-LEM-027-weak-local-h2-cutoff.tex
 
-# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean
-proofs/Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-DENSITY-LEM-009-first-order-sobolev-approximation.tex
-proofs/Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-DENSITY-LEM-021-second-order-sobolev-approximation.tex
+# Module: ProjectKoios/Mathematics/Analysis/FunctionalSpaces/BesselPotentialSpace.lean
+proofs/Mathematics/Analysis/FunctionalSpaces/ANALYSIS-DENSITY-LEM-009-first-order-sobolev-approximation.tex
+proofs/Mathematics/Analysis/FunctionalSpaces/ANALYSIS-DENSITY-LEM-021-second-order-sobolev-approximation.tex
 
-# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/FunctionalSpaces/SobolevForm.lean
-proofs/Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-FORM-LEM-003-sobolev-form-closure.tex
-proofs/Mathematics/ForMathlib/Analysis/FunctionalSpaces/ANALYSIS-FORM-LEM-007-squared-laplacian-form-closure.tex
+# Module: ProjectKoios/Mathematics/Analysis/FunctionalSpaces/SobolevForm.lean
+proofs/Mathematics/Analysis/FunctionalSpaces/ANALYSIS-FORM-LEM-003-sobolev-form-closure.tex
+proofs/Mathematics/Analysis/FunctionalSpaces/ANALYSIS-FORM-LEM-007-squared-laplacian-form-closure.tex
 
-# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Normed/Group/Basic.lean
-proofs/Mathematics/ForMathlib/Analysis/Normed/Group/ANALYSIS-NORM-LEM-001-h2-localization-estimates.tex
+# Module: ProjectKoios/Mathematics/Analysis/Normed/Group/Basic.lean
+proofs/Mathematics/Analysis/Normed/Group/ANALYSIS-NORM-LEM-001-h2-localization-estimates.tex
 
-# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/SpecialFunctions/Pow/Asymptotics.lean
-proofs/Mathematics/ForMathlib/Analysis/SpecialFunctions/Pow/ANALYSIS-DYADIC-LEM-001-centered-norm-mass.tex
+# Module: ProjectKoios/Mathematics/Analysis/SpecialFunctions/Pow/Asymptotics.lean
+proofs/Mathematics/Analysis/SpecialFunctions/Pow/ANALYSIS-DYADIC-LEM-001-centered-norm-mass.tex
 
-# Module: ProjectKoios/Mathematics/ForMathlib/MeasureTheory/Integral/WeightedPairing.lean
-proofs/Mathematics/ForMathlib/MeasureTheory/Integral/ANALYSIS-PAIRING-LEM-002-complex-potential-pairing.tex
+# Module: ProjectKoios/Mathematics/MeasureTheory/Integral/WeightedPairing.lean
+proofs/Mathematics/MeasureTheory/Integral/ANALYSIS-PAIRING-LEM-002-complex-potential-pairing.tex
 
 # Domain: Analysis
 
@@ -620,20 +620,20 @@ proofs/CondensedMatter/CM-TB-DISP-THM-001-chain-curvature.tex
 # Module: ProjectKoios/OperatorReduction/FrameRepresentation.lean
 proofs/OperatorReduction/OPRED-REPR-LEM-005-state-coordinate-compression.tex
 
-# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.lean
-proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-POLAR-THM-001-rectangular-polar-decomposition.tex
+# Module: ProjectKoios/Mathematics/Analysis/Matrix/PolarDecomposition.lean
+proofs/Mathematics/Analysis/Matrix/MATH-MATRIX-POLAR-THM-001-rectangular-polar-decomposition.tex
 
-# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.lean
-proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROCRUSTES-THM-001-unitary-procrustes-endpoints.tex
+# Module: ProjectKoios/Mathematics/Analysis/Matrix/UnitaryProcrustes.lean
+proofs/Mathematics/Analysis/Matrix/MATH-MATRIX-PROCRUSTES-THM-001-unitary-procrustes-endpoints.tex
 
-# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.lean
-proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-001-frame-spillage.tex
-proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-002-frame-spillage-nonnegative.tex
-proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-003-frame-spillage-zero-iff-projector-equality.tex
+# Module: ProjectKoios/Mathematics/Analysis/Matrix/ProjectorDistance.lean
+proofs/Mathematics/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-001-frame-spillage.tex
+proofs/Mathematics/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-002-frame-spillage-nonnegative.tex
+proofs/Mathematics/Analysis/Matrix/MATH-MATRIX-PROJECTOR-LEM-003-frame-spillage-zero-iff-projector-equality.tex
 
-# Module: ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/KyFan.lean
-proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-SPECTRAL-THM-001-ky-fan-maximum.tex
-proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-SPECTRAL-THM-002-outer-range-ky-fan.tex
+# Module: ProjectKoios/Mathematics/Analysis/Matrix/KyFan.lean
+proofs/Mathematics/Analysis/Matrix/MATH-MATRIX-SPECTRAL-THM-001-ky-fan-maximum.tex
+proofs/Mathematics/Analysis/Matrix/MATH-MATRIX-SPECTRAL-THM-002-outer-range-ky-fan.tex
 
 # Domain: Papers
 # Module: ProjectKoios/Papers/Lowdin1950/SymmetricOrthonormalization.lean
