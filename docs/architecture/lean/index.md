@@ -21,8 +21,8 @@ A module page documents its source's mathematical/physical role, actual declarat
 | `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Disentanglement.lean` | [SMV common-window adaptation](ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Disentanglement.md) |
 | `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/OuterWindow.lean` | [SMV current-window constrained selection](ProjectKoios/Papers/SouzaMarzariVanderbilt2001/OuterWindow.md) |
 | `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Initialization.lean` | [SMV projected-trial initialization](ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Initialization.md) |
-| `ProjectKoios/OperatorReduction/FiniteFrame.lean` | [FiniteFrame — semantic retained states and selected subspace](ProjectKoios/OperatorReduction/FiniteFrame.md) |
-| `ProjectKoios/OperatorReduction/FrameRepresentation.lean` | [FrameRepresentation — additional coordinate data and exact binding](ProjectKoios/OperatorReduction/FrameRepresentation.md) |
+| `ProjectKoios/OperatorReduction/FiniteFrame.lean` | [FiniteFrame — semantic retained states, selected subspace and right gauge](ProjectKoios/OperatorReduction/FiniteFrame.md) |
+| `ProjectKoios/OperatorReduction/FrameRepresentation.lean` | [FrameRepresentation — coordinate binding and matrix right action](ProjectKoios/OperatorReduction/FrameRepresentation.md) |
 | `ProjectKoios/BandGauge/Alignment/FiniteFrame.lean` | [Legacy frame-coordinate algebra — unchanged public API](ProjectKoios/BandGauge/Alignment/FiniteFrame.md) |
 | `ProjectKoios/DensityFunctionalTheory/KohnSham/LocalDensity.lean` | [LocalDensity — deferred DFT track](ProjectKoios/DensityFunctionalTheory/KohnSham/LocalDensity.md) |
 

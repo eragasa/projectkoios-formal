@@ -5,7 +5,6 @@ Author: Eugene Joseph M. Ragasa
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Subspace
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
@@ -33,9 +32,12 @@ This is the local `OperatorReduction` domain interface selected by the operator.
 payload is Mathlib's existing `LinearIsometry`, `EuclideanSpace`, submodule and basis machinery.
 Native `OrthonormalBasis Retained 𝕜 retainedSpace` carries the same geometric data. Explicit
 conversions below preserve the states and round-trip in both directions; the original embedding
-presentation remains available. Retained finite-dimensionality is derived, not an ambient-space
-assumption. The semantic subject is retained-state geometry alongside existing Physlib/Alpha
-quantum state/operator models, with no competing Hilbert-space or Hamiltonian carrier.
+presentation remains available. A retained-coordinate linear isometry equivalence acts from the
+right by precomposition, `J ↦ J ∘ G`. Any two frames of the same declared retained subspace have
+a unique such gauge, constructed through that common subspace without finite-dimensional ambient
+hypotheses. Retained finite-dimensionality is derived, not an ambient-space assumption. The
+semantic subject is retained-state geometry alongside existing Physlib/Alpha quantum state/operator
+models, with no competing Hilbert-space or Hamiltonian carrier.
 
 ## ii. Key results
 
@@ -46,6 +48,10 @@ quantum state/operator models, with no competing Hilbert-space or Hamiltonian ca
   subspace and its dimension is the retained label count.
 - `FiniteFrame.ofOrthonormalBasis`, `toOrthonormalBasis`: state-preserving native interoperability
   with both round trips proved; `finiteDimensional_retainedSpace` supplies native instance evidence.
+- `FiniteFrame.rightGauge`: matrix-free right action by a retained-coordinate linear isometry
+  equivalence, preserving the embedding range.
+- `FiniteFrame.gaugeBetween` and `existsUnique_gaugeBetween`: construction, existence, and
+  uniqueness of the right gauge between frames of the same declared retained subspace.
 
 ## iii. Table of contents
 
@@ -61,11 +67,16 @@ quantum state/operator models, with no competing Hilbert-space or Hamiltonian ca
   interoperability with `OrthonormalBasis.repr`.
 - Koios working monograph, owner revision `4835e7bf9161729cc8f0537bcc13db083896a6ae`:
   `chapters/finite-dimensional-foundations.tex`, opening retained-frame definition;
-  `chapters/projection-and-retained-spaces.tex`, orthogonal projection and compression sections.
-  These model passages distinguish selected states/subspace from their column storage. This
-  interface uses a native isometric state embedding instead of taking the coordinate matrix as
-  the scientific object. The real specialization is a mathematical real-inner-product model,
-  not a claim that a complex quantum system has a real-state realization.
+  the then-clean projection and compression passages in
+  `chapters/projection-and-retained-spaces.tex`.
+- Koios working monograph, branch `docs/composite-band-exposition`, HEAD
+  `31b2f6fefff0bdff3fb16fecc181aafdf0918411`, dirty working-byte SHA-256
+  `7928e2bda1f05940c88e1ba535f89b3e3006c00e8313904ae09afb06a40e5b2b`:
+  `chapters/projection-and-retained-spaces.tex`, Definition 8.2 and the immediately following
+  existence/uniqueness discussion. The source defines the complex finite-matrix right action
+  `V ↦ VG`; this module adapts it to native isometric embeddings and arbitrary ambient dimension.
+  The real specialization is a mathematical real-inner-product model, not a claim that a complex
+  quantum system has a real-state realization.
 
 ## A. Source meaning and scope
 
@@ -73,9 +84,14 @@ Subspace selection is supplied, not proved scientifically adequate. Orthogonalit
 of that selected subspace are part of the frame contract. There is no parent spectral-selection
 rule, Bloch smoothness or sewing condition, unit calibration, unbounded operator-domain bridge,
 runtime array authentication, or numerical orthogonality claim. A raw matrix cannot construct this
-object without an exact isometry and selected-range binding. The coordinate representation lives
-separately in `OperatorReduction.FrameRepresentation`. Existing BandGauge matrix APIs and IDs are
-not renamed or strengthened. Full proof companion: `OPRED-REPR-LEM-005-state-coordinate-compression`.
+object without an exact isometry and selected-range binding. The gauge is a coordinate change on one
+fixed retained type and one fixed declared subspace; no Bloch periodicity, sewing, Procrustes
+optimization, electromagnetic gauge field, or comparison of unequal ranges is included. The
+coordinate representation lives separately in `OperatorReduction.FrameRepresentation`. Existing
+BandGauge matrix APIs and IDs are not renamed or strengthened. Its established
+`BG-ALIGNMENT-THM-004` remains the matrix projector-invariance result and is cross-referenced rather
+than duplicated here. Full proof companions: `OPRED-REPR-LEM-005-state-coordinate-compression` and
+`OPRED-FRAME-THM-001-retained-frame-gauge-uniqueness`.
 
 ## B. Proof schematic
 
@@ -88,6 +104,9 @@ flowchart TD
     coverage["OPRED-FRAME-LEM-004, 005, 007<br/>span exactly S and native finite dimension"]
     basis["OPRED-FRAME-DEF-005, 006<br/>native orthonormal basis of S"]
     interop["OPRED-FRAME-LEM-008 to 011<br/>same states and both round trips"]
+    subspace["OPRED-FRAME-DEF-007<br/>coordinates ≃ᵢ retained subspace"]
+    action["OPRED-FRAME-DEF-008<br/>right action J ↦ J ∘ G"]
+    unique["OPRED-FRAME-DEF-009 / THM-001<br/>unique gauge through common S"]
     basis <--> frame
     basis --> interop
     frame --> interop
@@ -95,6 +114,10 @@ flowchart TD
     frame --> states
     states --> properties
     frame --> coverage
+    frame --> subspace
+    subspace --> unique
+    frame --> action
+    action --> unique
 ```
 -/
 
@@ -272,6 +295,50 @@ noncomputable def toOrthonormalBasis (frame : FiniteFrame 𝕜 retainedSpace Ret
   exact OrthonormalBasis.ofRepr e.symm
 
 /--
+The retained coordinates identified isometrically with the frame's declared retained subspace.
+
+Project Koios declaration ID: `OPRED-FRAME-DEF-007`.
+
+This factors the embedding through its exact range. It introduces no ambient coordinate basis and
+requires no finite-dimensional ambient space.
+-/
+noncomputable def retainedSubspaceEquiv
+    (frame : FiniteFrame 𝕜 retainedSpace Retained) :
+    EuclideanSpace 𝕜 Retained ≃ₗᵢ[𝕜] retainedSpace := by
+  rw [← frame.range_eq]
+  exact frame.embedding.equivRange
+
+/--
+The matrix-free retained-coordinate right gauge action on a semantic frame.
+
+Project Koios declaration ID: `OPRED-FRAME-DEF-008`.
+
+The action direction is precomposition, `J ↦ J ∘ G`, corresponding to the manuscript's
+column-frame convention `V ↦ VG`. The gauge is Mathlib's native linear isometry equivalence on the
+Euclidean coordinate space. Its surjectivity preserves the embedding range exactly.
+-/
+noncomputable def rightGauge (frame : FiniteFrame 𝕜 retainedSpace Retained)
+    (gauge : EuclideanSpace 𝕜 Retained ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 Retained) :
+    FiniteFrame 𝕜 retainedSpace Retained where
+  embedding := frame.embedding.comp gauge.toLinearIsometry
+  range_eq := by
+    change (frame.embedding.toLinearMap.comp gauge.toLinearEquiv.toLinearMap).range = retainedSpace
+    rw [LinearMap.range_comp_of_range_eq_top _ gauge.toLinearEquiv.range]
+    exact frame.range_eq
+
+/--
+The canonical retained-coordinate gauge carrying `frame` to `other` through their common subspace.
+
+Project Koios declaration ID: `OPRED-FRAME-DEF-009`.
+
+The composite first synthesizes with `other` into the declared retained subspace, then applies
+`frame`'s inverse subspace equivalence. Thus `frame.embedding ∘ gaugeBetween = other.embedding`.
+-/
+noncomputable def gaugeBetween (frame other : FiniteFrame 𝕜 retainedSpace Retained) :
+    EuclideanSpace 𝕜 Retained ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 Retained :=
+  other.retainedSubspaceEquiv.trans frame.retainedSubspaceEquiv.symm
+
+/--
 The selected retained space is finite dimensional even when its ambient space is not.
 
 Project Koios declaration ID: `OPRED-FRAME-LEM-007`.
@@ -333,6 +400,106 @@ lemma ofOrthonormalBasis_toOrthonormalBasis (frame : FiniteFrame 𝕜 retainedSp
     change (ofOrthonormalBasis frame.toOrthonormalBasis).state i = frame.state i
     rw [state_ofOrthonormalBasis, toOrthonormalBasis_apply]
   exact ext_embedding he
+
+/--
+The common-subspace equivalence includes into the ambient space as the original embedding.
+
+Project Koios declaration ID: `OPRED-FRAME-LEM-012`.
+-/
+@[simp] lemma coe_retainedSubspaceEquiv
+    (frame : FiniteFrame 𝕜 retainedSpace Retained) (x : EuclideanSpace 𝕜 Retained) :
+    (frame.retainedSubspaceEquiv x : H) = frame.embedding x := by
+  cases frame with
+  | mk embedding range_eq =>
+      subst retainedSpace
+      rfl
+
+/--
+A retained-coordinate right gauge preserves the exact ambient embedding range.
+
+Project Koios declaration ID: `OPRED-FRAME-LEM-013`.
+
+This is the matrix-free range statement. Matrix projector invariance remains the established
+`BG-ALIGNMENT-THM-004` and is not reproved here.
+-/
+lemma rightGauge_embedding_range (frame : FiniteFrame 𝕜 retainedSpace Retained)
+    (gauge : EuclideanSpace 𝕜 Retained ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 Retained) :
+    (frame.rightGauge gauge).embedding.toLinearMap.range = frame.embedding.toLinearMap.range :=
+  (frame.rightGauge gauge).range_eq.trans frame.range_eq.symm
+
+/--
+The identity retained-coordinate equivalence acts trivially.
+
+Project Koios declaration ID: `OPRED-FRAME-LEM-014`.
+-/
+@[simp] lemma rightGauge_refl (frame : FiniteFrame 𝕜 retainedSpace Retained) :
+    frame.rightGauge (LinearIsometryEquiv.refl 𝕜 (EuclideanSpace 𝕜 Retained)) = frame := by
+  apply ext_embedding
+  rfl
+
+/--
+Successive right gauges compose in right-action order.
+
+Project Koios declaration ID: `OPRED-FRAME-LEM-015`.
+
+Applying `gauge₁` and then `gauge₂` gives precomposition by `gauge₁ ∘ gauge₂`, represented
+in Mathlib's forward `trans` notation as `gauge₂.trans gauge₁`.
+-/
+lemma rightGauge_trans (frame : FiniteFrame 𝕜 retainedSpace Retained)
+    (gauge₁ gauge₂ :
+      EuclideanSpace 𝕜 Retained ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 Retained) :
+    (frame.rightGauge gauge₁).rightGauge gauge₂ =
+      frame.rightGauge (gauge₂.trans gauge₁) := by
+  apply ext_embedding
+  rfl
+
+/--
+The canonical common-subspace gauge carries the first embedding to the second.
+
+Project Koios declaration ID: `OPRED-FRAME-LEM-016`.
+-/
+lemma embedding_gaugeBetween (frame other : FiniteFrame 𝕜 retainedSpace Retained) :
+    other.embedding = frame.embedding.comp (frame.gaugeBetween other).toLinearIsometry := by
+  apply LinearIsometry.ext
+  intro x
+  change other.embedding x =
+    frame.embedding (frame.retainedSubspaceEquiv.symm (other.retainedSubspaceEquiv x))
+  rw [← coe_retainedSubspaceEquiv frame, LinearIsometryEquiv.apply_symm_apply,
+    coe_retainedSubspaceEquiv]
+
+/--
+Acting by the canonical common-subspace gauge gives the second semantic frame.
+
+Project Koios declaration ID: `OPRED-FRAME-LEM-017`.
+-/
+@[simp] lemma rightGauge_gaugeBetween (frame other : FiniteFrame 𝕜 retainedSpace Retained) :
+    frame.rightGauge (frame.gaugeBetween other) = other := by
+  apply ext_embedding
+  exact (embedding_gaugeBetween frame other).symm
+
+/--
+Two frames of the same declared retained subspace differ by a unique right gauge.
+
+Project Koios declaration ID: `OPRED-FRAME-THM-001`.
+
+The witness factors through the common retained subspace and uniqueness follows from injectivity of
+the first embedding. No finite-dimensional ambient-space, completeness, Bloch-periodicity, sewing,
+or optimization hypothesis is used. This is the native embedding form of the retained-frame gauge
+statement following Definition 8.2 in the inspected working monograph; the source's positive complex
+matrix dimensions are not needed for this exact common-subspace result.
+-/
+theorem existsUnique_gaugeBetween (frame other : FiniteFrame 𝕜 retainedSpace Retained) :
+    ∃! gauge : EuclideanSpace 𝕜 Retained ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 Retained,
+      other.embedding = frame.embedding.comp gauge.toLinearIsometry := by
+  refine ⟨frame.gaugeBetween other, embedding_gaugeBetween frame other, ?_⟩
+  intro gauge hgauge
+  apply LinearIsometryEquiv.ext
+  intro x
+  apply frame.embedding.injective
+  have hgauge_x := congrArg (fun embedding => embedding x) hgauge
+  have hcanonical_x := congrArg (fun embedding => embedding x)
+    (embedding_gaugeBetween frame other)
+  exact hgauge_x.symm.trans hcanonical_x
 
 end FiniteFrame
 end ProjectKoios.OperatorReduction

@@ -1,0 +1,20 @@
+# Proof idea: from a Wannier Hamiltonian to a local Dirac model
+
+**Status:** Proposed, not implemented. This is a later [operator-reduction benchmark](../tasks/operator-reduction/index.md), not a scheduled run, an accuracy claim, or a proof dossier.
+
+## Question
+
+Use the Wannier Hamiltonian for interpolation across a declared energy and momentum window. Near an isolated two-band crossing, ask a narrower question: over what momentum radius does a linear Dirac Hamiltonian reproduce the two energies within a specified tolerance? Use the full Wannier model as the reference for this second reduction, after checking it separately against the first-principles bands.
+
+## Candidate argument
+
+1. **Fix the comparison.** Choose a crossing momentum $\mathbf k_0$, an energy reference, and a two-state orthonormal frame on a neighborhood of $\mathbf k_0$. Supply the pair as an isolated cluster relative to the other bands there, or supply a justified two-state compression with its own error bound. Do not require a gap *between* the two retained bands at the crossing. Compare matrices in the same frame; if comparing energies alone, compare the ordered pair rather than matching individual eigenvectors through the degeneracy.
+2. **Linearize the reduced Hamiltonian.** In a fixed smooth local frame, let $H_W(\mathbf k)$ denote the Hermitian $2\times2$ Wannier Hamiltonian for the pair. Assume an exact crossing $H_W(\mathbf k_0)=E_0 I$ and a twice continuously differentiable matrix family on a ball of radius $r$. Define $H_D(\mathbf q)=E_0 I+\mathrm D H_W(\mathbf k_0)[\mathbf q]$. An untilted isotropic cone such as $E_0 I+\hbar v_F(q_x\sigma_x+q_y\sigma_y)$ is a special case; the linear term need not have this form. To conclude that the bands split linearly in all directions, require a positive lower bound on the traceless linear term's magnitude on unit momentum directions.
+3. **Bound the local energy error.** If $\|\mathrm D^2 H_W(\mathbf k)[\mathbf u,\mathbf u]\|_{\mathrm{op}}\le M\|\mathbf u\|^2$ throughout the ball, use the Taylor remainder along each ray to bound the matrix error by $M\|\mathbf q\|^2/2$. Transfer this to both ordered eigenvalues via the [existing finite Hermitian Weyl bound](../../ProjectKoios/BandGauge/Foundations/HermitianEigenvaluePerturbation.lean) (`BG-FOUNDATION-THM-043`). The radius then follows from the part of the tolerance allocated to linearization; this step needs no separation between the two retained eigenvalues.
+4. **Keep the two errors separate.** Compare Wannier and first-principles bands on withheld momentum points, including near the crossing. A sampled comparison is a diagnostic, not a uniform bound. If a separate uniform parent-to-Wannier error $\varepsilon_W$ is established for the same ordered pair on the ball, the proposed combined energy error is $\varepsilon_W+M\|\mathbf q\|^2/2$. Any additional reduction to two states, data/rounding error, or crossing mislocation must be accounted for rather than absorbed into the Taylor term.
+
+## Sources and limits
+
+The [Wannier90 methodology](https://wannier90.readthedocs.io/en/latest/user_guide/wannier90/methodology/) supplies the distinction between disentanglement and gauge choice. The [graphene tutorial](https://wannier90.readthedocs.io/en/latest/tutorials/tutorial_34/) illustrates comparison of first-principles and Wannier-interpolated bands; it is not a theorem about a Dirac approximation radius. The local Dirac error statement above is a proposed follow-on, not a claim attributed to either page. The [retained-frame gauge dossier](../../proofs/OperatorReduction/OPRED-FRAME-THM-001-retained-frame-gauge-uniqueness.tex) explains coordinate changes within a supplied subspace; it does not select the cluster, supply a smooth local frame, or certify Wannier90 output.
+
+**Selection gate:** Choose an explicit crossing, matching coordinate conventions, a tolerance, and a reference data/model contract before implementation or numerical execution. Begin with the conditional exact finite-matrix remainder and eigenvalue bound; keep the physical model and numerical checks separate.

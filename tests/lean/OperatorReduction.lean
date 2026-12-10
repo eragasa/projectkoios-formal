@@ -18,6 +18,57 @@ private noncomputable def complexPhysicalFrame :
   range_eq := LinearMap.range_eq_top.mpr
     QuantumMechanics.FiniteHilbertSpace.isometryEquivEuclidean.symm.surjective
 
+private noncomputable def negativeGauge :
+    EuclideanSpace ℂ (Fin 2) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Fin 2) :=
+  LinearIsometryEquiv.neg ℂ
+
+private noncomputable def negativePhysicalFrame :=
+  complexPhysicalFrame.rightGauge negativeGauge
+
+-- The right action is precomposition; the negative gauge changes every represented state's sign.
+example (i : Fin 2) : negativePhysicalFrame.state i = -complexPhysicalFrame.state i := by
+  rfl
+
+example : negativePhysicalFrame.embedding.toLinearMap.range =
+    complexPhysicalFrame.embedding.toLinearMap.range :=
+  complexPhysicalFrame.rightGauge_embedding_range negativeGauge
+
+-- Existence and uniqueness require no finite-dimensional or complete ambient state space.
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    {S : Submodule ℂ H} (frame other : FiniteComplexFrame S (Fin 2)) :
+    ∃! gauge : EuclideanSpace ℂ (Fin 2) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Fin 2),
+      other.embedding = frame.embedding.comp gauge.toLinearIsometry :=
+  frame.existsUnique_gaugeBetween other
+
+example : negativePhysicalFrame.coordinateMatrix
+      (QuantumMechanics.FiniteHilbertSpace.basisFun (Fin 2)) =
+    complexPhysicalFrame.coordinateMatrix
+        (QuantumMechanics.FiniteHilbertSpace.basisFun (Fin 2)) *
+      FiniteFrame.retainedGaugeMatrix negativeGauge :=
+  complexPhysicalFrame.coordinateMatrix_rightGauge _ negativeGauge
+
+example : FiniteFrame.retainedGaugeMatrix
+      (complexPhysicalFrame.gaugeBetween negativePhysicalFrame) =
+    (complexPhysicalFrame.coordinateMatrix
+      (QuantumMechanics.FiniteHilbertSpace.basisFun (Fin 2)))ᴴ *
+      negativePhysicalFrame.coordinateMatrix
+        (QuantumMechanics.FiniteHilbertSpace.basisFun (Fin 2)) :=
+  complexPhysicalFrame.retainedGaugeMatrix_gaugeBetween negativePhysicalFrame _
+
+-- Integrated boundary replay: zero retained rank and the full (not only negative) action order.
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    {S : Submodule ℝ H} (frame other : FiniteRealFrame S (Fin 0)) :
+    ∃! gauge : EuclideanSpace ℝ (Fin 0) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 0),
+      other.embedding = frame.embedding.comp gauge.toLinearIsometry :=
+  frame.existsUnique_gaugeBetween other
+
+example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    {S : Submodule ℂ H} (frame : FiniteComplexFrame S (Fin 2))
+    (gauge₁ gauge₂ : EuclideanSpace ℂ (Fin 2) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Fin 2)) :
+    (frame.rightGauge gauge₁).rightGauge gauge₂ =
+      frame.rightGauge (gauge₂.trans gauge₁) :=
+  frame.rightGauge_trans gauge₁ gauge₂
+
 -- A raw matrix does not supply the semantic frame's isometry and selected-range contract.
 example : True := by
   fail_if_success

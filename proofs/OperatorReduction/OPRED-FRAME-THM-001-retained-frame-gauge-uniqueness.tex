@@ -1,0 +1,254 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\DeclareFieldFormat{version}{\newline Version\addspace\nolinkurl{#1}}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\addbibresource{proofs/OperatorReduction/operator-reduction.bib}
+\addbibresource{proofs/BandGauge/Alignment/alignment-sources.bib}
+\addbibresource{proofs/Papers/Lowdin1950/lowdin1950-sources.bib}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Matrix/projector-distance-sources.bib}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\input{proofs/fragments/theorem-style.tex}
+\title{Retained-Frame Right Gauge:\\Common-Subspace Existence and Uniqueness}
+\author{Eugene Joseph M. Ragasa}
+\date{2026-12-07}
+\DeclareRobustCommand{\nativecode}[1]{\nolinkurl{#1}}
+\newcommand{\K}{\mathbb K}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Hsp}{\mathcal H}
+\newcommand{\Ssp}{\mathcal S}
+\begin{document}\maketitle
+
+\section{Scientific question and model role}
+In a retained-state reduction, a model specifies a finite-dimensional subspace $\Ssp$ of an inner product space $\Hsp$. The ambient space $\Hsp$ may be finite- or infinite-dimensional. This dossier takes the selected subspace as given; it neither constructs the reduction from $\Hsp$ to $\Ssp$ nor proves that it is an accurate approximation.
+
+Different orthonormal bases can describe the same $\Ssp$. The question is whether two such frames are related by a unique linear, norm-preserving change of retained coordinates. The theorem answers this without choosing an ambient basis. When a finite ambient orthonormal basis is supplied, the coordinate change is represented by right matrix multiplication.
+
+\section{Model, assumptions, and formal scope}
+Let $\Hsp$ be the \emph{ambient state space}: the inner product space in which the model's state vectors live. The model gives us a subspace $\Ssp\subseteq\Hsp$, the part of that space we retain. The argument works over the real or complex numbers. Lean expresses both cases by assuming that the scalar field $\K$ carries Mathlib's \path{RCLike} structure.
+
+Let $I$ be a finite set of labels, one for each vector in a retained frame $F$. For example, $I=\{1,\ldots,N\}$ labels a frame with $N$ vectors. A list of \emph{retained amplitudes} $\mathbf{x}=(x_i)_{i\in I}\in\E=\K^I$ assigns a scalar coefficient $x_i$ to each label. If the frame vectors are $\phi_i$, the frame gives us a linear map $J_F:\E\to\Hsp$ that sends those amplitudes to the state
+\[
+ J_F\mathbf{x}=\sum_{i\in I}x_i\phi_i.
+\]
+Equivalently, $\phi_i=J_F\mathbf{e}_i$, where the coordinate vector $\mathbf{e}_i$ has a $1$ at label $i$ and zeros elsewhere. The two conditions on this map do different jobs:
+\begin{itemize}
+ \item \textbf{Isometry:} $J_F$ preserves the norm of the amplitude vector, so $\|J_F\mathbf{x}\|^2=\sum_{i\in I}|x_i|^2$. The vectors $\phi_i$ are therefore orthonormal.
+ \item \textbf{Exact range:} $J_F$ reaches every state in $\Ssp$ and no state outside it, so $\operatorname{Ran}J_F=\Ssp$.
+\end{itemize}
+
+The finite label set makes the coordinate space finite-dimensional. Because $J_F$ identifies it with $\Ssp$, the retained subspace is finite-dimensional too. That is not a separate assumption in the Lean theorem, and it says nothing about the dimension or completeness of $\Hsp$. If the label set is empty, the only amplitude vector is zero and the range is the zero subspace.
+
+\section{Definitions and source boundary}
+\subsection{State synthesis}\label{sec:state-synthesis}
+The synthesis formula $J_F\mathbf{x}=\sum_{i\in I}x_i\phi_i$ produces one state from one list of amplitudes. To produce a family of states, use a matrix of coefficients: each column supplies the amplitudes for one output state. Taking a linear combination does not in itself require the input vectors to be orthonormal; orthonormality is what makes synthesis a linear isometry for the Euclidean norm on amplitudes.
+
+\paragraph{Conjugate transpose.} For a matrix $M$, the conjugate transpose $M^\dagger$ swaps rows and columns and conjugates each entry: $(M^\dagger)_{ji}=\overline{M_{ij}}$. Over $\mathbb R$ this is the ordinary transpose.
+
+Löwdin~\cite{Lowdin1950NonOrthogonality} gives a concrete example of this synthesis rule: after obtaining orthonormal orbitals by $\boldsymbol\varphi=\boldsymbol\phi(I+S)^{-1/2}$,\footcite[Eqn.~(15), printed p.~367 (PDF p.~4)]{Lowdin1950NonOrthogonality} he writes a molecular orbital as $\psi_j=\sum_\mu C_{\mu j}\varphi_\mu$.\footcite[Eqn.~(19), printed p.~367 (PDF p.~4)]{Lowdin1950NonOrthogonality} In modern matrix notation, write $A$ for the matrix of input orbital columns. Then Löwdin's $I+S$ is the Gram matrix $A^\dagger A$, so Eqn.~(15) takes the form $A(A^\dagger A)^{-1/2}$ when the Gram matrix is positive definite.\footnote{See the Lean source-to-Gram bridge \path{LOWDIN1950-ORTHONORMALIZATION-LEM-002} in the Löwdin paper adapter.}
+
+The Gram matrix expresses the inner product of two synthesized states in terms of their input amplitudes. With the inner product conjugate-linear in its first argument,
+\[
+ \langle A\mathbf{x},A\mathbf{y}\rangle
+ =\mathbf{x}^{\dagger}(A^\dagger A)\mathbf{y}.
+\]
+If $A$ has full column rank, this is a positive-definite metric on the amplitude space. For orthonormal input orbitals, $A^\dagger A$ is the identity. The gauge between two orthonormal frames, introduced in the next subsection, changes coordinates while preserving the Euclidean inner product on their amplitudes. It is not itself a metric matrix.
+
+Souza, Marzari, and Vanderbilt~\cite{SouzaMarzariVanderbilt2001} likewise expand each projected trial orbital in the Bloch eigenstates of the energy window,\footcite[Eqn.~(22), arXiv v1, p.~5]{SouzaMarzariVanderbilt2001} then expand each orthonormalized initial state in that same family with coefficients from $AS^{-1/2}$.\footcite[Eqn.~(23), arXiv v1, p.~5]{SouzaMarzariVanderbilt2001} Here $A$ instead denotes SMV's matrix of projection coefficients, and their $S=A^\dagger A$ is the full projected Gram matrix, not an overlap correction.\footnote{For the Lean equivalence, see \path{SMV2001-INITIALIZATION-LEM-003} in the SMV initialization adapter.} These are examples of state synthesis.
+
+\subsection{Retained-frame gauges}
+The working monograph's Definition 8.2 instead begins in finite complex ambient coordinates and defines the right matrix action $V\mapsto VG$ for $G\in U(N)$, followed by the statement that two orthonormal frames of the same retained subspace differ by the unique $G=V^\dagger W$.\footcite[Definition 8.2 and immediate discussion, source lines 74--106]{KoiosRetainedGaugeWorking} The Lean development is a documented native adaptation: it starts with the isometric embedding, quantifies over a Mathlib \path{RCLike} scalar, avoids a finite-dimensional ambient assumption, and introduces matrices only after choosing a finite ambient orthonormal basis. The real specialization is mathematical; it is not a claim that the source's complex quantum-state model has been replaced by a real one.
+
+\begin{definition}[Synthesis onto the retained subspace]
+Write $\bar J_F$ for $J_F$ with $\Ssp$ as its target. If $\iota:\Ssp\hookrightarrow\Hsp$ denotes inclusion, then
+\[
+ \bar J_F:\E\simeq_i\Ssp,
+ \qquad \iota\circ\bar J_F=J_F.
+\]
+This is \texttt{OPRED-FRAME-DEF-007}.
+\end{definition}
+
+\paragraph{Discussion.} Changing the target from $\Hsp$ to $\Ssp$ does not change the state produced by an amplitude vector. It makes explicit that $\bar J_F$ is \emph{surjective} (onto $\Ssp$): every retained state is the output for some amplitude vector. Linearity and norm preservation make that vector unique. Thus $\bar J_F$ synthesizes a retained state and $\bar J_F^{-1}$ reads off its amplitudes in frame $F$.
+
+\begin{definition}[Right gauge action]
+For a retained-coordinate linear isometry equivalence $G:\E\simeq_i\E$, define the right action $F\mathbin{\triangleleft}G$ by its embedding:
+\[
+ J_{F\mathbin{\triangleleft}G}=J_F\circ G.
+\]
+This is \texttt{OPRED-FRAME-DEF-008}.
+\end{definition}
+
+\paragraph{Discussion.} The right action changes how amplitudes are interpreted: $G$ acts on the amplitudes before $J_F$ synthesizes the state. It is not an operator acting on the ambient state after synthesis. In the finite matrix notation of the monograph, this is why $G$ multiplies the frame on the right: $V\mapsto VG$.
+
+\begin{definition}[Gauge between common-subspace frames]
+Let $W$ be another frame for $\Ssp$ with the same coordinate labels $I$. To convert amplitudes from frame $W$ to frame $F$, first form the state using $W$, then read off its amplitudes using $F$:
+\[
+ G_{F,W}=\bar J_F^{-1}\circ\bar J_W:\E\simeq_i\E.
+\]
+This is \texttt{OPRED-FRAME-DEF-009}.
+\end{definition}
+
+If $\mathbf{x}_W$ describes a state in frame $W$, then $\mathbf{x}_F=G_{F,W}\mathbf{x}_W$ describes the same state in frame $F$.
+
+\section{Range preservation and action order}
+\begin{lemma}[Right gauges preserve the selected range]
+For every retained-coordinate gauge $G$,
+\[
+ \operatorname{Ran}(J_F\circ G)=\operatorname{Ran}J_F=\Ssp.
+\]
+This is \texttt{OPRED-FRAME-LEM-013}.
+\end{lemma}
+\begin{proof}
+The new frame produces states of the form $J_F(G\mathbf{x})$, so its range is contained in the original range. Conversely, take any state $J_F\mathbf{y}$ in the original range. The gauge $G$ is surjective: every amplitude vector $\mathbf{y}$ is $G\mathbf{x}$ for some $\mathbf{x}$. Since $G$ has an inverse, take $\mathbf{x}=G^{-1}\mathbf{y}$. Then $J_F(G\mathbf{x})=J_F\mathbf{y}$, so the new frame reaches every state in the original range. Thus the two ranges are equal.
+\end{proof}
+
+\paragraph{Discussion.} Surjectivity is what prevents loss of range. Norm preservation plays a different role: it keeps the new frame orthonormal.
+
+In Lean, the \path{rightGauge} constructor uses the range-of-composition theorem and the fact that the linear equivalence has range top. The lemma \path{rightGauge_embedding_range} then combines the new and original frames' stored range equalities.
+
+\begin{lemma}[Identity and composition]
+The identity gauge leaves the frame unchanged, and two successive right actions compose as follows:
+\[
+ F\mathbin{\triangleleft}\operatorname{id}=F,
+ \qquad
+ (F\mathbin{\triangleleft}G_1)\mathbin{\triangleleft}G_2
+ =F\mathbin{\triangleleft}(G_1\circ G_2).
+\]
+These are \texttt{OPRED-FRAME-LEM-014} and \texttt{015}.
+\end{lemma}
+\begin{proof}
+The identity action has embedding $J_F\circ\operatorname{id}=J_F$. After the two successive actions, the embedding is
+\[
+ (J_F\circ G_1)\circ G_2=J_F\circ(G_1\circ G_2),
+\]
+which is the embedding for the single action by $G_1\circ G_2$. For a fixed retained subspace and label set, equality of the embeddings gives equality of the frames.
+\end{proof}
+
+\paragraph{Discussion.} We change the frame by $G_1$ first and $G_2$ second. Amplitudes in the final frame travel in the opposite order: $G_2$ converts them to amplitudes in the intermediate frame, and $G_1$ converts those to amplitudes in the original frame. This is why the combined gauge is $G_1\circ G_2$, a product in the order $G_1G_2$ when written as matrices. Mathlib writes this composite as \texttt{G2.trans G1}, since \texttt{trans} names the map applied first on the left.
+
+\section{Existence and uniqueness}
+\begin{theorem}[Unique change of retained coordinates]
+Let $F$ and $W$ be frames for the same retained subspace $\Ssp$, indexed by the same finite label set $I$. There is exactly one bijective linear isometry $G:\E\to\E$ satisfying
+\[
+ J_W=J_F\circ G.
+\]
+It is $G=\bar J_F^{-1}\circ\bar J_W$.
+\end{theorem}
+\begin{proof}
+\textbf{Existence.} Both $\bar J_W$ and $\bar J_F^{-1}$ are bijective linear isometries, so their composition $G_{F,W}$ is one as well. Since $\bar J_F\circ\bar J_F^{-1}$ is the identity on $\Ssp$, we have
+\[
+\begin{aligned}
+ J_F\circ G_{F,W}
+ &=\iota\circ\bar J_F\circ\bar J_F^{-1}\circ\bar J_W\\
+ &=\iota\circ\bar J_W\\
+ &=J_W.
+\end{aligned}
+\]
+
+\textbf{Uniqueness.} If $G$ also satisfies $J_F\circ G=J_W$, then for every $\mathbf{x}\in\E$,
+\[
+ J_F(G\mathbf{x})=J_W\mathbf{x}=J_F(G_{F,W}\mathbf{x}).
+\]
+Since $J_F$ is injective, $G\mathbf{x}=G_{F,W}\mathbf{x}$ for every $\mathbf{x}$. Thus $G=G_{F,W}$.
+\end{proof}
+
+\paragraph{Discussion.} The two frames synthesize the same state when their amplitudes are related by $G_{F,W}$. Equivalently, $F\mathbin{\triangleleft}G_{F,W}=W$: the two frames have equal embeddings. The shared subspace matters; the range-preservation lemma rules out such a gauge when the ranges differ.
+
+No ambient basis or completeness assumption is needed. The theorem includes the empty label set, when the retained subspace is zero and the only gauge is the identity.
+
+\section{Finite matrix representation}
+For this section, choose a finite orthonormal basis $(b_a)_{a\in L}$ of $\Hsp$: these are mutually orthogonal unit vectors that span the ambient space. We use the inner product that is conjugate-linear in its first argument.
+
+\begin{definition}[Coordinate matrix of a frame]
+The matrix $V_F$ has rows indexed by the ambient labels $a\in L$ and columns indexed by the retained labels $i\in I$. Its entries are
+\[
+ (V_F)_{ai}=\langle b_a,J_F\mathbf{e}_i\rangle.
+\]
+Define $V_W$ in the same way, using the same ambient basis. This construction is \texttt{OPRED-REPR-DEF-001}.
+\end{definition}
+
+\begin{definition}[Coordinate matrix of a gauge]
+For a gauge $G:\E\simeq_i\E$, the matrix $[G]$ has both rows and columns indexed by $I$. Its entries in the canonical retained basis are
+\[
+ [G]_{ij}=\langle\mathbf{e}_i,G\mathbf{e}_j\rangle_{\E}.
+\]
+This is \texttt{OPRED-REPR-DEF-004}. Unlike $V_F$ and $V_W$, the matrix $[G]$ does not use the ambient basis.
+\end{definition}
+
+As in Section~\ref{sec:state-synthesis}, $\dagger$ denotes conjugate transpose.
+
+\begin{lemma}[Matrix of the right gauge action]
+For a retained gauge $G$, its matrix satisfies $[G]^\dagger=[G]^{-1}$, and the new frame has coordinate matrix
+\[
+ V_{F\mathbin{\triangleleft}G}=V_F[G].
+\]
+\end{lemma}
+\begin{proof}
+The columns of $[G]$ are the coordinates of the vectors $G\mathbf{e}_j$. Those vectors are orthonormal because $G$ is an isometry, so $[G]^\dagger[G]=I$. Since $G$ is invertible, this makes $[G]^\dagger$ its inverse. The $j$th column of the new frame matrix represents $J_F(G\mathbf{e}_j)$. Applying $J_F$ to the retained amplitudes in column $j$ of $[G]$ multiplies that column by $V_F$. Hence the new frame matrix is $V_F[G]$.
+\end{proof}
+
+\paragraph{Discussion.} The gauge matrix is unitary over $\mathbb C$ and orthogonal over $\mathbb R$. Lean uses Mathlib's matrix theorem for linear isometry equivalences and its matrix-of-composition identity.\footcite[\nativecode{Analysis/InnerProductSpace/PiL2.lean}, matrix unitarity; \nativecode{LinearAlgebra/Matrix/ToLin.lean}, matrix of composition]{MathlibPinnedOperatorReduction}
+
+\begin{lemma}[Recovering the gauge matrix from the two frames]
+For two frames $F,W$ of the same retained subspace, with the same retained labels, the unique gauge matrix is
+\[
+ [G_{F,W}]=V_F^\dagger V_W.
+\]
+\end{lemma}
+\begin{proof}
+Theorem 1 and the matrix right action give $V_W=V_F[G_{F,W}]$. Since $J_F$ is an isometry, the columns of $V_F$ are orthonormal, so $V_F^\dagger V_F=I$. Multiplying on the left by $V_F^\dagger$ gives
+\[
+ V_F^\dagger V_W=V_F^\dagger V_F[G_{F,W}]=[G_{F,W}].\qedhere
+\]
+\end{proof}
+
+\paragraph{Discussion.} The finite ambient orthonormal basis is needed for this matrix representation, not for the existence or uniqueness of the gauge. The gauge tells us how the two frames describe the same states. Write $\phi_i^{(F)}=J_F\mathbf{e}_i$ and $\phi_j^{(W)}=J_W\mathbf{e}_j$ for their frame vectors. Column $j$ of $[G_{F,W}]=V_F^\dagger V_W$ gives the amplitudes of the $j$th vector of $W$ in $F$:
+\[
+ [G_{F,W}]_{ij}=\langle\phi_i^{(F)},\phi_j^{(W)}\rangle,
+ \qquad
+ \phi_j^{(W)}=\sum_{i\in I}[G_{F,W}]_{ij}\,\phi_i^{(F)}.
+\]
+The inner product is conjugate-linear in its first argument. Thus the gauge matrix is the overlap matrix of the two frames. It changes the coordinates used to describe a state, not the state itself or the retained subspace.
+
+In the complex case, the represented gauge is unitary, so the already established Project Koios Formal theorem \texttt{BG-ALIGNMENT-THM-004}, \path{frameProjector_rightUnitaryFrame}, applies to give matrix projector invariance. This dossier deliberately cross-references that theorem instead of reproducing another projector-invariance declaration.
+
+\section{Scientific interpretation and use}
+Within one already selected retained sector, the theorem shows that an orthonormal frame is coordinate data rather than additional physical state-space content. Replacing $F$ by another exact frame $W$ of the same $\Ssp$ changes retained coordinates by one and only one norm-preserving automorphism. The finite matrices consequently satisfy $V_W=V_F[G_{F,W}]$. In the complex case, the existing projector-invariance theorem identifies their represented projectors.
+
+This conclusion supports coordinate-independent operator reduction, but it does not establish that $\Ssp$ contains all scientifically relevant states, that a numerical eigensolver found the intended subspace, or that a computed matrix is exactly isometric. Unequal retained ranges require a different alignment problem. Bloch-periodic sewing, regularity, localization, topology, numerical thresholds, and material adequacy are also outside this theorem.
+
+\appendix
+\section{Declaration crosswalk}
+The canonical gauge matrix $[G]$ is \texttt{OPRED-REPR-DEF-004}. The exposition groups closely related statements, while the formal source keeps the following proved declarations separate.
+\begin{description}
+  \setlength{\itemsep}{2pt}
+  \item[\texttt{OPRED-FRAME-LEM-012}] The inclusion of $\bar J_F\mathbf{x}\in\Ssp$ into $\Hsp$ equals $J_F\mathbf{x}$; this is the identity in Definition 1 and the first and last steps of the existence calculation.
+  \item[\texttt{OPRED-FRAME-LEM-013}] $\operatorname{Ran}(J_F\circ G)=\operatorname{Ran}J_F$; proved in the range-preservation lemma.
+  \item[\texttt{OPRED-FRAME-LEM-014}] $F\mathbin{\triangleleft}\operatorname{id}=F$; the first identity in Lemma 2.
+  \item[\texttt{OPRED-FRAME-LEM-015}] $(F\mathbin{\triangleleft}G_1)\mathbin{\triangleleft}G_2=F\mathbin{\triangleleft}(G_1\circ G_2)$; the composition identity in Lemma 2.
+  \item[\texttt{OPRED-FRAME-LEM-016}] $J_W=J_F\circ G_{F,W}$; the existence calculation in Theorem 1.
+  \item[\texttt{OPRED-FRAME-LEM-017}] $F\mathbin{\triangleleft}G_{F,W}=W$; obtained from the preceding embedding equality by frame extensionality.
+  \item[\texttt{OPRED-FRAME-THM-001}] Theorem 1 gives the unique change of retained coordinates. Lean: \path{FiniteFrame.existsUnique_gaugeBetween}.
+  \item[\texttt{OPRED-REPR-LEM-007}] The canonical matrix $[G]$ lies in Mathlib's star-unitary matrix group; Lemma 3.
+  \item[\texttt{OPRED-REPR-LEM-008}] Coordinate representation turns precomposition into $V_{F\mathbin{\triangleleft}G}=V_F[G]$; Lemma 3.
+  \item[\texttt{OPRED-REPR-LEM-009}] The canonical common-subspace gauge has matrix $[G_{F,W}]=V_F^\dagger V_W$; Lemma 4.
+\end{description}
+
+\section{Validation and exclusions}
+The formal source contains three new semantic definitions, six supporting semantic lemmas, one principal theorem, one representation definition and three representation lemmas. All ten proved declarations have named axiom reports containing only \path{propext}, \path{Classical.choice}, and \path{Quot.sound}; there are no admissions. Isolated author evidence is recorded by \texttt{AUD-VAL-192}; the separate integrated-main replay is \texttt{AUD-VAL-193}. The source observation and its dirty-byte limitation are \texttt{AUD-SRC-065}.
+
+The proof and exposition are AI-assisted. Generated artifacts remain private; this is not independent review, scientific validation, or publication acceptance.
+
+\printbibliography
+\end{document}
