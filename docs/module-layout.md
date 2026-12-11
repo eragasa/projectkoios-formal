@@ -4,7 +4,7 @@ Directories define semantic ownership only. A Lean API exists only when `docs/th
 
 ## Scientific roles and paper attribution
 
-The [scientific layer cake](architecture/scientific-layers.md) separates mathematics from physical models and distinguishes continuum objects, exact finite/discrete objects, numerical approximation and finite-precision execution. It is a semantic dependency map, not a replacement directory hierarchy or proof-status ledger. A finite index, finite matrix or `ℝ` scalar does not alone determine the scientific role of a declaration. Target local groupings are `Math/<Mathlib subject suffix>` and `Physics/<Physlib or Alpha subject suffix>`; current source paths and promotion-staging rules remain unchanged pending a bounded migration/layout amendment. Finite physical subjects stay within their subjects, not a global `Physics/Finite/` bucket. `Numerics/` has no single upstream mirror and owns distinct arithmetic/refinement responsibilities rather than all finite mathematics.
+The [scientific layer cake](architecture/scientific-layers.md) separates mathematics from physical models and distinguishes continuum objects, exact finite/discrete objects, numerical approximation and finite-precision execution. It is a semantic dependency map, not a replacement directory hierarchy or proof-status ledger. A finite index, finite matrix or `ℝ` scalar does not alone determine the scientific role of a declaration. See [Lean source placement](policy/lean/index.md) for new Mathematics modules and the status of legacy `ForMathlib` paths. `Physics/<Physlib or Alpha subject suffix>` remains a target grouping; existing subject paths have not moved. Finite physical subjects stay within their subjects, not a global `Physics/Finite/` bucket. `Numerics/` has no single upstream mirror and owns distinct arithmetic/refinement responsibilities rather than all finite mathematics.
 
 [`ProjectKoios/Papers/<Work>/`](../ProjectKoios/Papers/README.md) is the single work-specific argument layer for all authors, including the documentation-only [`Higham1986/`](../ProjectKoios/Papers/Higham1986/README.md) crosswalk and prospective `KohnSham1965/` and `Ragasa2026a/` leaves. Authorship and original/adapted/source-faithful contribution roles are provenance, not separate `Publications/` Lean responsibilities. No work-specific Lean module, umbrella import, alias theorem or declaration migration is introduced by the Higham leaf: reusable polar and Procrustes declarations remain in their semantic homes, and the leaf records source identity, relation and uncovered scope. Reusable mathematical/physical/numerical APIs stay in their semantic homes with citations retained; work leaves depend on them, not the reverse. Source argument fidelity requires actual step/assumption correspondence, not merely the same proved conclusion. The [current operator-reduction slice](architecture/scientific-layers.md#current-operator-reduction-slice) drives the architecture work; DFT is future/deferred. The [deferred Kohn–Sham role map](architecture/scientific-layers.md#kohnsham-worked-example) keeps the current `DensityFunctionalTheory/KohnSham/` family separate from prospective `Papers/KohnSham1965/` source bindings and from later results' own attribution. Existing paths, propositions and stable IDs remain unchanged.
 
@@ -20,7 +20,9 @@ The [source-mirrored frame](architecture/lean/ProjectKoios/OperatorReduction/Fin
 |---|---|---|
 | `specification/certificates/` | source-neutral normative certificate byte grammars, semantic decoding, lifecycle, dispositions, and conformance fixtures | consumer-specific adapters, checker implementations, runtime evidence, and scientific admission |
 
-## Mathematics and promotion staging
+<a id="mathematics-and-promotion-staging"></a>
+
+## Mathematics: existing paths
 
 `Mathematics/ForMathlib/Analysis/InnerProductSpace/PiL2.lean` mirrors Mathlib `Analysis/InnerProductSpace/PiL2.lean` in semantic namespace `ProjectKoios.Orthonormal`. It owns the reusable extension of an orthonormal family along an explicit embedding to a full basis, importing Mathlib only; `Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.lean` is its real outside consumer.
 
@@ -84,10 +86,7 @@ Physlib/PhyslibAlpha. It imports Mathlib only and has the Garrigue H¹ binding a
 consumer. `ProjectKoios.MeasureTheory` mirrors the mathematical namespace; it is not a library-tier
 label, new carrier or claim of upstream acceptance.
 
-Every new reusable module records its intended Mathlib, Physlib or PhyslibAlpha file/namespace;
-see [the promotion conventions](conventions.md#adopted-library-namespace-mirroring). Library tier
-is not injected into semantic declaration namespaces. Promotion intent is not an upstream port,
-acceptance or permission to alter dependency checkouts. Established paths are not mass-migrated.
+New reusable modules describe their local role, semantic namespace and adopted APIs in the module overview; see [the placement conventions](conventions.md#adopted-library-namespace-mirroring). Record any intended ownership transfer in separate ownership or migration documentation. Library tier is not injected into semantic declaration namespaces. Transfer intent is not an upstream port, acceptance or permission to alter dependency checkouts. Established paths are not mass-migrated.
 
 The new `Mathematics/ForMathlib/Analysis/FunctionalSpaces/SobolevInequality.lean` extends the
 matching Mathlib subject, in semantic `ProjectKoios.MeasureTheory` and

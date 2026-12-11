@@ -1,14 +1,6 @@
 # Lean code standards
 
-These standards apply to repository-owned `.lean` files. They complement Mathlib style, the
-repository's [formalization conventions](conventions.md), declaration-ID policy, and authority
-boundaries. Their presentation is intentionally compatible with the adopted Physlib and
-PhyslibAlpha APIs, while Project Koios retains its own namespace, audit metadata, and stable
-declaration IDs. Reusable additions intentionally target promotion into the appropriate Mathlib,
-Physlib or PhyslibAlpha semantic space, following the placement rules in
-[conventions.md](conventions.md#adopted-library-namespace-mirroring). State the intended library,
-file and namespace in each candidate module overview. Promotion intent is not port readiness,
-upstream acceptance or permission for external repository operations.
+These standards apply to repository-owned `.lean` files. They complement Mathlib style, the repository's [formalization conventions](conventions.md), declaration-ID policy, and authority boundaries. Their presentation is intentionally compatible with the adopted Physlib and PhyslibAlpha APIs, while Project Koios retains its own namespace, audit metadata, and stable declaration IDs. Place reusable additions in the appropriate semantic subject space under the [placement conventions](conventions.md#adopted-library-namespace-mirroring). Describe their local role and adopted APIs in the module overview. Record intended ownership transfers separately. Transfer intent is not port readiness, upstream acceptance or permission for external repository operations.
 
 ## Source documentation
 
@@ -265,10 +257,7 @@ stable ID metadata sentence, and one explanatory sentence.
 - Use `theorem` only for a principal result that is well known or presented as a main result in the
   relevant physics or mathematics literature. Public importance, a proof dossier, or audit status
   alone does not justify `theorem`.
-- Preserve established local declaration names and stable IDs unless a separately reviewed migration
-  authorizes a change. Make promotion destinations explicit for new reusable work, but treat the
-  actual upstream port as a separate validation/review operation; it may not silently change local
-  propositions or presentation.
+- Preserve established local declaration names and stable IDs unless a separately reviewed migration authorizes a change. Record any intended ownership transfer in separate ownership or migration documentation; an actual upstream port remains a separate validation/review operation and may not silently change local propositions or presentation.
 - Keep proofs concise. A proof materially longer than roughly 50 lines should be reviewed for
   extraction of independently meaningful lemmas, weaker-hypothesis results, branch lemmas, named
   calculations, or reusable constructions.

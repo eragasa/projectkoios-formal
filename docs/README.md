@@ -31,6 +31,7 @@ Policy files define evidence and workflow boundaries.
 - `reference-crosswalk-policy.md`: literature identity and relation policy.
 - `conventions.md`: required theorem-family conventions.
 - `lean-code-standards.md`: Lean module and declaration documentation standards.
+- [Lean source placement](policy/lean/index.md): what `ForMathlib` means and how to choose a semantic home.
 - `agent-workflow.md`: bounded development and promotion procedure.
 
 ## Derived audit views
