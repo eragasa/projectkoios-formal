@@ -26,7 +26,7 @@
 
 \section{Source question and classification}
 
-Fan's 1949 paper is historical bibliography for variational eigenvalue-sum principles; its original theorem is not inspected here.\footcite{Fan1949KyFan} The Lean result is an independently reconstructed finite complex matrix theorem against the pinned Mathlib spectral API, not a line-by-line transcription or a claim that the precise library formulation appears verbatim in that article. Souza, Marzari and Vanderbilt use the corresponding leading-eigenspace selection in their local disentanglement step\footcite[Eqn.~(17), printed/PDF p.~5]{SouzaMarzariVanderbilt2001}\footcite[Eqn.~(18), printed/PDF p.~5]{SouzaMarzariVanderbilt2001}; that paper is a consumer motivation rather than the authority for the generic matrix theorem.
+The preserved bounded source observation locates Fan's maximum and minimum over orthonormal $r$-tuples for $1\leq r\leq D$, and his equivalent projection-trace formulation.\footcite[Theorem~1, printed p.~653 (PDF p.~2); footnote~3, printed p.~655 (PDF p.~4)]{Fan1949KyFan} For a column frame $F$, take $P=FF^\dagger$ and use $\operatorname{tr}(AP)=\operatorname{tr}(F^\dagger AF)$. Lean proves only the maximum and includes rank zero. Fan's Part~II invokes Part~I, and Moslehian uses the row-frame trace convention.\footcite[Section~3, printed p.~34 (PDF p.~4), after Eqn.~(9)]{Fan1950KyFanMaximum}\footcite[Section~3, printed/PDF p.~3]{Moslehian2011KyFanInequalities} The Lean result is an independently reconstructed finite complex matrix theorem against the pinned Mathlib spectral API, not a line-by-line transcription or a claim that the precise library formulation appears verbatim in that article. Souza, Marzari and Vanderbilt use the corresponding leading-eigenspace selection in their local disentanglement step\footcite[Eqn.~(17), printed/PDF p.~5]{SouzaMarzariVanderbilt2001}\footcite[Eqn.~(18), printed/PDF p.~5]{SouzaMarzariVanderbilt2001}; that paper is a consumer motivation rather than the authority for the generic matrix theorem.
 
 \section{Exact formal statement}
 
@@ -130,7 +130,7 @@ The same standard-only report holds for the supporting spectral-expansion, leadi
 \toprule
 Item & Classification \\
 \midrule
-Fan 1949 & bibliography-backed mathematical background \\
+Fan 1949 & bounded original maximum observation; column-frame and rank-zero adaptations \\
 Finite weighted majorization proof & independently checked Lean proof dependency \\
 Matrix trace specialization & independently checked reusable adaptation \\
 SMV leading-eigenspace update & real external consumer; source-specific theorem is separate \\

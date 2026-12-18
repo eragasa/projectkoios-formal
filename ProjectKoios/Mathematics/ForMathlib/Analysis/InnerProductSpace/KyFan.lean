@@ -41,12 +41,12 @@ imports Mathlib only and has no paper, BandGauge, audit, or application dependen
 ## iv. References
 
 - K. Fan, *On a theorem of Weyl concerning eigenvalues of linear transformations I*, Proceedings
-  of the National Academy of Sciences **35** (1949), 652--655.
+  of the National Academy of Sciences **35** (1949), 652--655, Theorem 1, p. 653.
+  This module proves the maximum side and includes rank zero.
 - I. Souza, N. Marzari and D. Vanderbilt, *Maximally Localized Wannier Functions for Entangled
   Energy Bands*, Physical Review B **65** (2001), 035109,
   `[SouzaMarzariVanderbilt2001, Eqn. (17)]` and
   `[SouzaMarzariVanderbilt2001, Eqn. (18)]`, as application context.
-  Fan 1949 is historical bibliography, not a claim of original-source inspection.
 
 ## A. Proof schematic
 

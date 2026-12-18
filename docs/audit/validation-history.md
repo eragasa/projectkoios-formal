@@ -15,6 +15,13 @@ current-tree validation and do not establish scientific validity or publication 
 | [`AUD-HIST-005`](#aud-hist-005) | Hermitian Hoffman--Wielandt and RMS compression, 2026-11-04 |
 | [`AUD-HIST-006`](#aud-hist-006) | Isolated SMV 2001 / Löwdin 1950 development, 2026-12-07 |
 | [`AUD-HIST-007`](#aud-hist-007) | Isolated Higham Hermitian-polar and clipping development; original candidate `AUD-VAL-194`–`199` source-qualified at 2026-12 integration |
+| [`AUD-HIST-008`](#aud-hist-008) | Isolated Wannier mixing/initialization development; candidate `AUD-VAL-200`–`205` remain source-qualified, with the old numerical capture historical only |
+
+<a id="aud-hist-008"></a>
+
+## `AUD-HIST-008` — Isolated Wannier-initialization and mixed-input development
+
+The [qualified history](wannier-isolated-history.md) preserves six isolated validation records and three bounded source observations from the dirty `work/smv-initialization-witness` checkout at HEAD `a52078ca45737fc9b71c47bee2d7d69889a0b88c`. Canonical finite-well IDs are not overwritten. Candidate `AUD-SRC-067/068/069` map to [AUD-SRC-075/076/077](source-literature.md#aud-src-075); fresh integrated validation belongs to [AUD-VAL-229](trusted-base-audit.md#aud-val-229). Original bytes, branch, dirty contents and cache remain preserved. The old untracked KSD protocol hash is not repaired or rebound, and the historical synthetic numerical call is not rerun. Python infrastructure, core-policy adoption and source-reader changes remain a separate unmerged scope.
 
 <a id="aud-hist-007"></a>
 

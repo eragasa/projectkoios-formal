@@ -1,0 +1,90 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+\documentclass[11pt]{article}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Matrix/projector-distance-sources.bib}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\par\noindent\ProofAlias{#1}\quad\texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\StatementID}{\texttt{SMV2001-MIXING-THM-001}}
+
+\title{Bounds on the Mixed Disentanglement Input}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Scientific question and model}
+
+At each crystal momentum the disentanglement step returns a selected subspace. Its orthogonal projector is the output, but the next input used by Souza, Marzari and Vanderbilt~\cite{SouzaMarzariVanderbilt2001} is not just that projector: it is a mixture of the output and the preceding input.\footcite[Eqn.~(20), \S III.C, printed/PDF p.~5]{SouzaMarzariVanderbilt2001} When the input is no longer a projector, what exact bound can still be used in constructing the next Hermitian score matrix?
+
+Work at one momentum in fixed finite orthonormal ambient coordinates $\mathbb C^D$. For a Hermitian matrix $H$, write $0\preceq H$ if $v^\dagger H v\geq0$ for every vector $v$. Write $H\preceq K$ when $K-H$ is positive semidefinite. A \emph{positive contraction} is a matrix $Q$ with $0\preceq Q\preceq I_D$. The source output, an orthogonal projector $P$, is a positive contraction: $v^\dagger Pv=\|Pv\|^2\geq0$ and $v^\dagger(I_D-P)v=\|(I_D-P)v\|^2\geq0$. The theorem needs only these bounds on the supplied outputs, not idempotence or a prescribed output rank.
+
+\begin{definition}[Mixed input history]\label{def:mixed-history}
+Let $P_i$ be the supplied output at step $i\geq0$, and let $Q_0$ be a supplied seed. For a fixed real weight $\alpha$, define the next input recursively by
+\[
+  Q_{i+1}=\alpha P_i+(1-\alpha)Q_i\qquad (i\geq0).
+\]
+Here $P_i$ is an output while $Q_i$ is an input; they need not be equal. The recurrence is Eqn.~(20) with zero-based history and an explicit seed.
+\end{definition}
+
+\section{Preservation of the bounds}
+
+\begin{theorem}[The mixed input remains a positive contraction]
+In Definition~\ref{def:mixed-history}, assume $0\leq\alpha\leq1$, $0\preceq Q_0\preceq I_D$, and $0\preceq P_i\preceq I_D$ for every $i\geq0$. Then $0\preceq Q_i\preceq I_D$ for every $i\geq0$.
+\end{theorem}
+
+\begin{proof}
+Set $\beta=1-\alpha$. Both $\alpha$ and $\beta$ are nonnegative, and $\alpha+\beta=1$. The seed satisfies the bounds by assumption. Suppose $Q_i$ satisfies them. The two terms in $Q_{i+1}=\alpha P_i+\beta Q_i$ are positive semidefinite, since multiplication by a nonnegative real number preserves Hermiticity and the sign of every quadratic form. Their sum is therefore positive semidefinite. For the upper bound, use
+\[
+  I_D-Q_{i+1}=\alpha(I_D-P_i)+\beta(I_D-Q_i).
+\]
+Both terms on the right are positive semidefinite for the same reason, now using the upper bounds on $P_i$ and $Q_i$. Hence $Q_{i+1}\preceq I_D$. Induction gives both bounds at every step.\qedhere
+\end{proof}
+
+\section{Proof map and reading aliases}
+\ProofAlias{MIX} is the single convex combination, \ProofAlias{STEP} its two semidefinite bounds, \ProofAlias{HISTORY} the supplied-output recurrence, and \ProofAlias{BOUND} the inductive invariant. These are reading aliases, not additional declarations. The weight and seed/output bounds are the hypotheses stated above; exact names and IDs are in Appendix~\ref{app:aliases}.
+\iffalse
+```mermaid
+flowchart TD
+    MIX["MIX: combine previous output and input"]
+    STEP["STEP: preserve both semidefinite bounds"]
+    HISTORY["HISTORY: iterate from the supplied seed"]
+    BOUND["BOUND: all mixed inputs are positive contractions"]
+    MIX --> STEP
+    MIX --> HISTORY
+    STEP --> BOUND
+    HISTORY --> BOUND
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[node distance=10mm and 12mm,every node/.style={draw,rounded corners,align=center,text width=45mm,font=\small,inner sep=5pt},>={Stealth}]
+\node (MIX) {\ProofAlias{MIX}\\Combine previous\\output and input};
+\node[below left=of MIX] (STEP) {\ProofAlias{STEP}\\Preserve both\\semidefinite bounds};
+\node[below right=of MIX] (HISTORY) {\ProofAlias{HISTORY}\\Iterate from the\\supplied seed};
+\node[below=22mm of MIX] (BOUND) {\ProofAlias{BOUND}\\All mixed inputs are\\positive contractions};
+\draw[->] (MIX) -- (STEP);
+\draw[->] (MIX) -- (HISTORY);
+\draw[->] (STEP) -- (BOUND);
+\draw[->] (HISTORY) -- (BOUND);
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Discussion.} The bounds imply Hermiticity but not idempotence. For example, with $Q_0=\operatorname{diag}(1,0)$, $P_0=\operatorname{diag}(0,1)$ and $\alpha=1/2$, the new input is $I_2/2$, whose square is $I_2/4$. Both inputs in this example are rank-one projectors. The source takes $0<\alpha\leq1$; Lean also covers $\alpha=0$, which simply holds the input fixed. At $\alpha=1$, the next input equals the preceding output. The bounds hold even when the outputs are supplied independently of the inputs, so they do not imply that the coupled method converges or that its spillage decreases.
+
+\appendix
+\section{Exact declaration crosswalk}\label{app:aliases}
+The map groups the mathematical dependencies; it is not another status ledger.
+\begingroup\small\raggedright
+\AliasEntry{MIX}{SMV2001-MIXING-DEF-001}{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.mixProjectorInput}
+\AliasEntry{STEP}{SMV2001-MIXING-LEM-002}{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.mixProjectorInput_mem_Icc}
+\AliasEntry{HISTORY}{SMV2001-MIXING-DEF-002}{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.mixedInputHistory}
+\AliasEntry{BOUND}{SMV2001-MIXING-THM-001}{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.mixedInputHistory_mem_Icc}
+\endgroup
+
+\printbibliography
+\end{document}

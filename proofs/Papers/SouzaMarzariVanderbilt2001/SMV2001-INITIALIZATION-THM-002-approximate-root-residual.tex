@@ -1,0 +1,115 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+\documentclass[11pt]{article}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Matrix/projector-distance-sources.bib}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad\texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\StatementID}{\texttt{SMV2001-INITIALIZATION-THM-002}}
+
+\title{Two Residuals for the Projected-Trial Initial Frame}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Scientific question and model}
+
+The initial frame in Souza, Marzari and Vanderbilt~\cite{SouzaMarzariVanderbilt2001} comes from projecting trial orbitals into an outer energy window, then applying symmetric inverse-square-root orthonormalization.\footcite[\S III.D, Eqns.~(22)--(23), printed/PDF p.~5]{SouzaMarzariVanderbilt2001} If a supplied root only approximates the exact positive root, reconstructing the projected trials with that root alone does not identify the source frame. How much does the residual of the square enter the frame-error bound?
+
+Work in common finite orthonormal ambient coordinates. Let $B\in\mathbb C^{D\times W}$ satisfy $B^\dagger B=I_W$, with $\dagger$ denoting conjugate transpose, and let $T\in\mathbb C^{D\times r}$ be the ordered trial columns. Let $H\succeq0$ mean Hermitian positive semidefinite, $H\succ0$ mean positive definite, and $H\succeq K$ mean $H-K\succeq0$. The Frobenius norm satisfies $\|Y\|_F^2=\operatorname{Re}\operatorname{tr}(YY^\dagger)$, and its real inner product is $\langle U,V\rangle_F=\operatorname{Re}\operatorname{tr}(VU^\dagger)$.
+
+\begin{definition}[Reference frame and residuals]\label{def:residuals}
+Let $A=B^\dagger T$ be the trial coefficients, $X=BA$ the projected trials from Eqn.~(22), and $S=A^\dagger A$ the overlap from Eqn.~(23). Assume $S\succ0$ and write $H=\sqrt S$ for the positive square root. Then $F_0=XH^{-1}$ is the reference frame in Eqn.~(23). For a supplied candidate $\widehat F\in\mathbb C^{D\times r}$ and a supplied root candidate $R\in\mathbb C^{r\times r}$, define the reconstruction residual $\widehat F R-X$ and the square residual $R^2-S$.
+\end{definition}
+
+\section{Error with a nonexact root}
+
+\begin{theorem}[Frame-error bound using both residuals]
+Use Definition~\ref{def:residuals} with exact outer-frame orthonormality and positive definite $S$. If $R\succeq\rho I_r$ for a real $\rho>0$, then
+\[
+ \rho^2\|\widehat F-F_0\|_F\leq\rho\|\widehat F R-X\|_F+\|R^2-S\|_F.
+\]
+There is no assumption that $R$ commutes with $H$, or that $\widehat F$ is orthonormal.
+\end{theorem}
+
+\begin{proof}
+Put $D_R=R-H$. Expanding the two products gives $RD_R+D_RH=R^2-H^2=R^2-S$ without commuting the factors. By cyclicity of trace,
+\[
+ \langle D_R,RD_R+D_RH\rangle_F-\rho\|D_R\|_F^2
+ =\operatorname{Re}\operatorname{tr}\bigl(D_R^\dagger(R-\rho I_r)D_R\bigr)
+  +\operatorname{Re}\operatorname{tr}\bigl(D_RH D_R^\dagger\bigr)\geq0.
+\]
+Both traces are nonnegative because their matrices are congruences of positive semidefinite matrices. Cauchy--Schwarz bounds the pairing above by $\|D_R\|_F\|R^2-S\|_F$. Dividing by $\|D_R\|_F$ if it is nonzero, or taking $D_R=0$ separately, gives $\rho\|D_R\|_F\leq\|R^2-S\|_F$.
+
+Set $E=\widehat F-F_0$. Since $F_0H=X$,
+\[
+ ER=(\widehat F R-X)-F_0D_R.
+\]
+The source frame satisfies $F_0^\dagger F_0=H^{-1}X^\dagger XH^{-1}=I_r$, since $X^\dagger X=S=H^2$. Hence $\|F_0D_R\|_F=\|D_R\|_F$ by cyclicity of trace and the Gram identity. Also $R^2-\rho^2I_r=(R-\rho I_r)^2+2\rho(R-\rho I_r)\succeq0$. The trace of its congruence by $E$ is $\|ER\|_F^2-\rho^2\|E\|_F^2\geq0$, using $R^\dagger=R$. Taking nonnegative square roots and applying the triangle inequality gives
+\[
+ \rho\|E\|_F\leq\|ER\|_F\leq\|\widehat F R-X\|_F+\|D_R\|_F.
+\]
+Multiply by $\rho$ and use the root-difference bound to conclude.\qedhere
+\end{proof}
+
+\section{Proof map and reading aliases}
+\ProofAlias{ROOT} is the Sylvester estimate for the root difference. \ProofAlias{SQUARE} and \ProofAlias{ACTION} control right multiplication, while \ProofAlias{GRAM} and \ProofAlias{ISOMETRY} control left multiplication by the reference frame. \ProofAlias{RECONSTRUCT} supplies its exact reconstruction; \ProofAlias{BOUND} combines both residuals. The exact outer Gram, independently positive overlap and positive root floor remain the hypotheses above; the map does not infer full projected rank from a small residual. Appendix~\ref{app:aliases} gives the exact names and IDs.
+\iffalse
+```mermaid
+flowchart TD
+    ROOT["ROOT: Sylvester bound for the root difference"]
+    SQUARE["SQUARE: squared scalar floor"]
+    ACTION["ACTION: right multiplication lower bound"]
+    GRAM["GRAM: reference-frame column identity"]
+    ISOMETRY["ISOMETRY: left multiplication preserves norm"]
+    RECONSTRUCT["RECONSTRUCT: exact reference reconstruction"]
+    BOUND["BOUND: both residuals control frame error"]
+    SQUARE --> ACTION
+    GRAM --> ISOMETRY
+    ROOT --> BOUND
+    ACTION --> BOUND
+    ISOMETRY --> BOUND
+    RECONSTRUCT --> BOUND
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[node distance=10mm and 8mm,every node/.style={draw,rounded corners,align=center,text width=37mm,font=\small,inner sep=5pt},>={Stealth}]
+\node (SQUARE) {\ProofAlias{SQUARE}\\Squared scalar floor};
+\node[right=of SQUARE] (GRAM) {\ProofAlias{GRAM}\\Reference-frame\\column identity};
+\node[right=of GRAM] (ROOT) {\ProofAlias{ROOT}\\Sylvester bound for\\the root difference};
+\node[below=of SQUARE] (ACTION) {\ProofAlias{ACTION}\\Right multiplication\\lower bound};
+\node[below=of GRAM] (ISOMETRY) {\ProofAlias{ISOMETRY}\\Left multiplication\\preserves norm};
+\node[below=of ROOT] (RECONSTRUCT) {\ProofAlias{RECONSTRUCT}\\Exact reference\\reconstruction};
+\node[below=of ISOMETRY] (BOUND) {\ProofAlias{BOUND}\\Both residuals\\control frame error};
+\draw[->] (SQUARE) -- (ACTION);
+\draw[->] (GRAM) -- (ISOMETRY);
+\draw[->] (ROOT.east) -- ++(5mm,0) |- (BOUND.east);
+\draw[->] (ACTION) -- (BOUND);
+\draw[->] (ISOMETRY) -- (BOUND);
+\draw[->] (RECONSTRUCT) -- (BOUND);
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Discussion.} The reconstruction residual alone can vanish even for a wrong frame: for $R=2H$ and $\widehat F=F_0/2$, the product is $X$, but the square residual is $3S$. The additional term is therefore essential to this comparison. Full projected rank remains an independent premise for this approximate-root bound; neither a floor on $R$ nor a reported small residual is substituted for it. The estimate is reader-derived, not stated by SMV. It operates on exact matrices and does not bound the arithmetic used to report residuals, decode submitted words, or certify a run.
+
+\appendix
+\section{Exact declaration crosswalk}\label{app:aliases}
+The root-difference estimate requires no commutation of the two roots. These aliases group actual mathematical ingredients, not new formal declarations.
+\begingroup\small\raggedright
+\AliasEntry{ROOT}{MATH-MATRIX-NORM-LEM-003}{ProjectKoios.Matrix.mul_frobenius_norm_le_sylvester}
+\AliasEntry{SQUARE}{MATH-MATRIX-POSDEF-LEM-002}{ProjectKoios.Matrix.posSemidef_mul_self_sub_sq_smul_one}
+\AliasEntry{ACTION}{MATH-MATRIX-NORM-LEM-001}{ProjectKoios.Matrix.mul_frobenius_norm_sq_le_of_posSemidef}
+\AliasEntry{GRAM}{SMV2001-INITIALIZATION-LEM-004}{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.lowdinInitialFrame_isOrthonormal}
+\AliasEntry{ISOMETRY}{MATH-MATRIX-NORM-LEM-002}{ProjectKoios.Matrix.frobenius_norm_mul_of_conjTranspose_mul_eq_one}
+\AliasEntry{RECONSTRUCT}{SMV2001-INITIALIZATION-LEM-005}{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.lowdinInitialFrame_mul_sqrt_overlap}
+\AliasEntry{BOUND}{SMV2001-INITIALIZATION-THM-002}{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.lowdinInitialFrame_residual_bound_of_approximate_root}
+\endgroup
+
+\printbibliography
+\end{document}

@@ -1,0 +1,101 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+\documentclass[11pt]{article}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Matrix/projector-distance-sources.bib}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\par\noindent\ProofAlias{#1}\quad\texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\StatementID}{\texttt{SMV2001-INITIALIZATION-THM-001}}
+
+\title{An Exact-Root Residual Bound for the Projected-Trial Initial Frame}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Scientific question and model}
+
+To initialize disentanglement at a crystal momentum, Souza, Marzari and Vanderbilt~\cite{SouzaMarzariVanderbilt2001} project localized trial orbitals into the outer energy window, then symmetrically orthonormalize the projected columns.\footcite[\S III.D, Eqns.~(22)--(23), printed/PDF p.~5]{SouzaMarzariVanderbilt2001} A candidate can have orthonormal columns or the right subspace and still differ from the frame selected by those particular trials. Can a reconstruction residual bound the error in the \emph{specific frame}, without taking another inverse square root in the error test?
+
+Work in common finite orthonormal ambient coordinates of dimension $D$. Write $B\in\mathbb C^{D\times W}$ for the supplied outer-window frame, with $B^\dagger B=I_W$, and $T\in\mathbb C^{D\times r}$ for the supplied ordered trial columns. Here $\dagger$ denotes conjugate transpose. These data do not authenticate a physical energy window or certify localization. For Hermitian matrices, $H\succeq0$ means $u^\dagger H u\geq0$ for every vector $u$; $H\succ0$ means strict positivity for nonzero $u$. Write $H\succeq K$ when $H-K\succeq0$. For any rectangular matrix $Y$, the Frobenius norm satisfies $\|Y\|_F^2=\sum_{i,j}|Y_{ij}|^2=\operatorname{Re}\operatorname{tr}(YY^\dagger)$.
+
+\begin{definition}[Projected trials and initial frame]\label{def:projected}
+Let $A=B^\dagger T$ be the trial coefficient matrix. The projected trial columns and their overlap matrix are
+\[
+ X=BA\quad\text{(SMV Eqn.~(22))},\qquad S=A^\dagger A\quad\text{(SMV Eqn.~(23))}.
+\]
+Since $B^\dagger B=I_W$, $X^\dagger X=S$. When $S\succ0$, the Löwdin initial frame specified by Eqn.~(23) is $F_0=X(\sqrt S)^{-1}$, where $\sqrt S$ denotes the unique positive semidefinite square root of $S$. Thus $F_0\sqrt S=X$.
+\end{definition}
+
+\section{What the reconstruction residual bounds}
+
+\begin{theorem}[Error from an exact positive root witness]
+Let $B,T,X,S$ be as in Definition~\ref{def:projected}, and let $\widehat F\in\mathbb C^{D\times r}$ be any candidate in the same coordinates and trial column order. Suppose $R\in\mathbb C^{r\times r}$ and $\rho>0$ satisfy $R^2=S$ and $R\succeq\rho I_r$. Then $S\succ0$, so $F_0$ is defined by the nonsingular construction, and
+\[
+ \rho^2\|\widehat F-F_0\|_F^2\leq\|\widehat F R-X\|_F^2.
+\]
+Positive definiteness is an intermediate conclusion in the Lean proof, not a separate conjunct of the declared bound.
+\end{theorem}
+
+\begin{proof}
+Set $Q=R-\rho I_r$. The floor hypothesis says $Q\succeq0$. For a nonzero $u$, $u^\dagger R u=u^\dagger Q u+\rho\|u\|^2>0$, so $R\succ0$ and $R^\dagger=R$. Expanding the square of the scalar shift gives
+\[
+ R^2-\rho^2 I_r=Q^2+2\rho Q\succeq0,
+\]
+since $Q^2=Q^\dagger Q\succeq0$ and $2\rho\geq0$. As $S=R^2$, the same positive-scalar-floor argument gives $S\succ0$. The uniqueness of the positive square root now identifies $R=\sqrt S$, hence $F_0R=X$.
+
+Set $E=\widehat F-F_0$. The matrix $E(R^2-\rho^2 I_r)E^\dagger$ is positive semidefinite, since its quadratic form at $v$ equals that of $R^2-\rho^2 I_r$ at $E^\dagger v$. Its real trace is nonnegative. By $R^\dagger=R$ and the row-Gram trace formula, this trace equals $\|ER\|_F^2-\rho^2\|E\|_F^2$. Finally, $ER=\widehat F R-X$. Substituting proves the bound.\qedhere
+\end{proof}
+
+\section{Proof map and reading aliases}
+Under the exact outer Gram and root identity $R^2=S$ stated above, \ProofAlias{SQUARE} transports the scalar floor to the square, and \ProofAlias{FLOOR} gives strict positivity. This identifies the positive root used in \ProofAlias{RECONSTRUCT}. \ProofAlias{ACTION} bounds right multiplication below, and \ProofAlias{BOUND} substitutes the reconstruction residual. Exact names and IDs are isolated in Appendix~\ref{app:aliases}.
+\iffalse
+```mermaid
+flowchart TD
+    SQUARE["SQUARE: scalar floor for the squared root"]
+    FLOOR["FLOOR: root and overlap positivity"]
+    RECONSTRUCT["RECONSTRUCT: identified root recovers projected trials"]
+    ACTION["ACTION: right multiplication bounds frame error"]
+    BOUND["BOUND: reconstruction residual controls the specific frame"]
+    SQUARE --> FLOOR
+    FLOOR --> RECONSTRUCT
+    SQUARE --> ACTION
+    RECONSTRUCT --> BOUND
+    ACTION --> BOUND
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[node distance=10mm and 12mm,every node/.style={draw,rounded corners,align=center,text width=48mm,font=\small,inner sep=5pt},>={Stealth}]
+\node (SQUARE) {\ProofAlias{SQUARE}\\Scalar floor for the\\squared root};
+\node[left=of SQUARE] (FLOOR) {\ProofAlias{FLOOR}\\Root and overlap positivity};
+\node[below=of FLOOR] (RECONSTRUCT) {\ProofAlias{RECONSTRUCT}\\Identified root recovers\\projected trials};
+\node[below=of SQUARE] (ACTION) {\ProofAlias{ACTION}\\Right multiplication\\bounds frame error};
+\node[below=of RECONSTRUCT] (BOUND) {\ProofAlias{BOUND}\\Reconstruction residual\\controls the specific frame};
+\draw[->] (SQUARE) -- (FLOOR);
+\draw[->] (FLOOR) -- (RECONSTRUCT);
+\draw[->] (SQUARE) -- (ACTION);
+\draw[->] (RECONSTRUCT) -- (BOUND);
+\draw[->] (ACTION) -- (BOUND);
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Discussion.} With a positive floor, a zero residual forces equality with $F_0$, not just equality of projectors. The floor also identifies the conditioning: dividing the unsquared residual by $\rho$ bounds the frame error, and a small $\rho$ weakens that guarantee. The estimate is a reader-derived consequence of Eqns.~(22)--(23), not a bound stated by Souza, Marzari and Vanderbilt. An ordinary rounded root need not satisfy $R^2=S$. This dossier's bound does not accept such a root, authenticate delivered bytes, or certify a numerical run.
+
+\appendix
+\section{Exact declaration crosswalk}\label{app:aliases}
+The aliases distinguish scalar-floor algebra from source-frame reconstruction; they do not create declarations.
+\begingroup\small\raggedright
+\AliasEntry{SQUARE}{MATH-MATRIX-POSDEF-LEM-002}{ProjectKoios.Matrix.posSemidef_mul_self_sub_sq_smul_one}
+\AliasEntry{FLOOR}{MATH-MATRIX-POSDEF-LEM-001}{ProjectKoios.Matrix.posDef_of_posSemidef_sub_smul_one}
+\AliasEntry{RECONSTRUCT}{SMV2001-INITIALIZATION-LEM-005}{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.lowdinInitialFrame_mul_sqrt_overlap}
+\AliasEntry{ACTION}{MATH-MATRIX-NORM-LEM-001}{ProjectKoios.Matrix.mul_frobenius_norm_sq_le_of_posSemidef}
+\AliasEntry{BOUND}{SMV2001-INITIALIZATION-THM-001}{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.lowdinInitialFrame_residual_bound}
+\endgroup
+
+\printbibliography
+\end{document}

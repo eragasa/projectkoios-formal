@@ -1,0 +1,100 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+\documentclass[11pt]{article}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Matrix/projector-distance-sources.bib}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\par\noindent\ProofAlias{#1}\quad\texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\StatementID}{\texttt{SMV2001-MIXING-THM-002}}
+
+\title{Optimal Retained Frame for a Frozen Mixed Input}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Scientific question and model}
+
+When bands are entangled, the selected states at a momentum must lie in that momentum's outer energy window. The mixed inputs from neighboring momenta, however, need not be supported in that same window. Souza, Marzari and Vanderbilt~\cite{SouzaMarzariVanderbilt2001} form a weighted ambient operator from those inputs and diagonalize its matrix in the current window.\footcite[Eqns.~(19)--(21), \S III.C, printed/PDF p.~5]{SouzaMarzariVanderbilt2001} With the neighbors held fixed, does selecting the leading eigenvectors of that smaller matrix give the best admissible retained frame?
+
+Work in common finite orthonormal ambient coordinates $\mathbb C^D$. Fix a momentum $k$, a finite set $\mathcal B$ of displacements with supplied neighbors $k+b$, and real weights $w_b$. Write $Q(k+b)\in\mathbb C^{D\times D}$ for the input at a neighbor, frozen for this block. These inputs may come from the bounded history of Eqn.~(20); the present theorem only needs each of them to be Hermitian. Let $B\in\mathbb C^{D\times W}$ have orthonormal columns, so $B^\dagger B=I_W$ and $\operatorname{ran} B$ is the current outer window. Here $\dagger$ denotes conjugate transpose; $\langle u,v\rangle=u^\dagger v$ is conjugate-linear in the first slot. The retained count $r$ satisfies $0\leq r\leq W$.
+
+\begin{definition}[Ambient mixed operator, compression and score]\label{def:mixed-score}
+For the frozen inputs and current outer frame, put
+\[
+   K=\sum_{b\in\mathcal B} w_b Q(k+b),\qquad Z=B^\dagger KB.
+\]
+A candidate frame $F\in\mathbb C^{D\times r}$ is \emph{admissible} if $F^\dagger F=I_r$ and $\operatorname{ran}F\subseteq\operatorname{ran}B$. Its mixed score is
+\[
+   s(F)=\operatorname{Re}\operatorname{tr}(F^\dagger KF).
+\]
+The operator $K$ is the one used in Eqn.~(19). If $b_i$ is column $i$ of $B$, then $Z_{ij}=b_i^\dagger Kb_j=\langle b_i,Kb_j\rangle$, the bra-ket entry in Eqn.~(21).
+\end{definition}
+
+\section{The frozen-window maximum}
+
+\begin{theorem}[The lifted leading frame is admissible and maximizes the score]
+In Definition~\ref{def:mixed-score}, let $C_*$ have as columns the first $r$ vectors of an orthonormal eigenbasis of $Z$ with eigenvalues in decreasing order. Then $F_*=BC_*$ is admissible, and $s(F)\leq s(F_*)$ for every admissible $F$.
+\end{theorem}
+
+\begin{proof}
+Real weighting preserves Hermiticity: $K^\dagger=\sum_{b\in\mathcal B}w_b Q(k+b)^\dagger=K$. Hence $Z^\dagger=B^\dagger K^\dagger B=Z$, so the finite spectral theorem supplies the indicated orthonormal eigenbasis, with any choice within ties. The lift has Gram matrix $F_*^\dagger F_*=C_*^\dagger B^\dagger BC_*=C_*^\dagger C_*=I_r$, and by construction its columns lie in $\operatorname{ran}B$.
+
+For any admissible $F$, set $C=B^\dagger F$. Because $B^\dagger B=I_W$, the map $BB^\dagger$ fixes each vector in $\operatorname{ran}B$: it sends $Bx$ to $B(B^\dagger B)x=Bx$. Thus $BC=BB^\dagger F=F$. Consequently
+\[
+   C^\dagger C=F^\dagger BB^\dagger F=F^\dagger F=I_r,
+   \qquad F^\dagger KF=C^\dagger ZC.
+\]
+Apply Fan's finite maximum principle~\cite{Fan1949KyFan} to $Z$ and its orthonormal coefficient frames:\footcite[Theorem~1, printed p.~653 (PDF p.~2); footnote~3, printed p.~655 (PDF p.~4)]{Fan1949KyFan}
+\[
+  \operatorname{Re}\operatorname{tr}(C^\dagger ZC)
+  \leq \operatorname{Re}\operatorname{tr}(C_*^\dagger ZC_*).
+\]
+The right side is $s(F_*)$ because $F_*^\dagger KF_*=C_*^\dagger ZC_*$. This proves the desired inequality, including rank zero where both traces are empty sums.\qedhere
+\end{proof}
+
+\section{Proof map and reading aliases}
+\ProofAlias{HERMITIAN} forms the frozen Hermitian sum. \ProofAlias{LIFT} chooses leading compressed eigenvectors and lifts them, while \ProofAlias{COMPARE} reduces every contained competitor to window coefficients and applies the finite maximum principle. \ProofAlias{MAXIMUM} combines feasibility with the score comparison. The outer Gram, retained-rank and candidate-containment assumptions are those stated above; Appendix~\ref{app:aliases} gives the exact declaration crosswalk.
+\iffalse
+```mermaid
+flowchart TD
+    HERMITIAN["HERMITIAN: real weighted frozen sum"]
+    LIFT["LIFT: leading compressed frame in ambient coordinates"]
+    COMPARE["COMPARE: all contained competitors reduce to coefficients"]
+    MAXIMUM["MAXIMUM: feasibility and frozen score optimality"]
+    HERMITIAN --> LIFT
+    LIFT --> MAXIMUM
+    COMPARE --> MAXIMUM
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[node distance=10mm and 12mm,every node/.style={draw,rounded corners,align=center,text width=48mm,font=\small,inner sep=5pt},>={Stealth}]
+\node (HERMITIAN) {\ProofAlias{HERMITIAN}\\Real weighted frozen sum};
+\node[below=of HERMITIAN] (LIFT) {\ProofAlias{LIFT}\\Leading compressed frame\\in ambient coordinates};
+\node[right=of LIFT] (COMPARE) {\ProofAlias{COMPARE}\\All contained competitors\\reduce to coefficients};
+\node[below=of LIFT] (MAXIMUM) {\ProofAlias{MAXIMUM}\\Feasibility and frozen\\score optimality};
+\draw[->] (HERMITIAN) -- (LIFT);
+\draw[->] (LIFT) -- (MAXIMUM);
+\draw[->] (COMPARE) -- (MAXIMUM);
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Discussion.} The best score is the sum of the $r$ largest eigenvalues of $Z$ by the eigenbasis construction. This exact value formula is not a separate conjunct of the Lean statement. No spectral gap, positive weight, or invariance of the current window under $K$ is needed. In particular, $Zc=\lambda c$ only implies $BB^\dagger K(Bc)=\lambda Bc$; the component of $K(Bc)$ outside the window can be nonzero. Minimizing a fixed constant minus $s(F)$ is equivalent to this block maximum, but it is not a descent result for the original unmixed spillage once the inputs and windows change. The theorem does not identify a unique maximizer, solve the ambient equation (19), certify a floating-point output, or prove stability or convergence.
+
+\appendix
+\section{Exact declaration crosswalk}\label{app:aliases}
+These aliases separate the paper construction from its reusable variational comparison.
+\begingroup\small\raggedright
+\AliasEntry{HERMITIAN}{SMV2001-MIXING-LEM-003}{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.mixedNeighborOperator_isHermitian}
+\AliasEntry{LIFT}{SMV2001-MIXING-DEF-005}{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.leadingMixedOuterWindowFrame}
+\AliasEntry{COMPARE}{MATH-MATRIX-SPECTRAL-THM-002}{ProjectKoios.Matrix.re_trace_compression_le_lifted_leadingEigenframe}
+\AliasEntry{MAXIMUM}{SMV2001-MIXING-THM-002}{ProjectKoios.Papers.SouzaMarzariVanderbilt2001.leadingMixedOuterWindowFrame_maximizes_score}
+\endgroup
+
+\printbibliography
+\end{document}

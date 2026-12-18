@@ -23,6 +23,13 @@ lake env lean -j 1 tests/lean/SMVDisentanglement.lean
 lake env lean -j 1 tests/lean/Lowdin1950.lean
 lake env lean -j 1 tests/lean/SMVInitialization.lean
 lake env lean -j 1 tests/lean/SMVOuterWindow.lean
+lake --no-cache --wfail build ProjectKoios.Papers.SouzaMarzariVanderbilt2001.MixedOuterWindow
+lake env lean -j 1 tests/lean/SMVMixedOuterWindow.lean
+lake --no-cache --wfail build ProjectKoios.Papers.SouzaMarzariVanderbilt2001.InitializationWitness
+lake env lean -j 1 tests/lean/SMVInitializationWitness.lean
+lake --no-cache --wfail build ProjectKoios.Numerics.Certificates.SMVInitialization
+lake env lean -j 1 tests/lean/SMVInitializationCertificate.lean
+lake env lean -j 1 tests/lean/SMVInitializationCallReplay.lean
 lake --no-cache --wfail build ProjectKoios.OperatorReduction.FrameRepresentation Physlib.QuantumMechanics.HilbertSpaces.FiniteTarget.Basic
 lake env lean -j 1 tests/lean/OperatorReduction.lean
 # This target inherits the recorded warning in unchanged CenteredDirichlet1D.

@@ -44,6 +44,8 @@ or publication status.
 
 The bounded Higham successor is recorded in [AUD-VAL-228](trusted-base-audit.md#aud-val-228), with preserved isolated evidence under [AUD-HIST-007](validation-history.md#aud-hist-007). Original candidate IDs are source-qualified in [the historical projection](higham-isolated-history.md), not aliases for the canonical finite-well records.
 
+The bounded Wannier-initialization successor is recorded in [AUD-VAL-229](trusted-base-audit.md#aud-val-229), with [AUD-HIST-008](validation-history.md#aud-hist-008) routing its qualified original history. Existing mathematical/checker code is adopted selectively; the Python-policy/source-reader migration and historical numerical-capture wrapper remain preserved outside this batch.
+
 ## Related authoritative records
 
 - [`../theorem-manifest.md`](../theorem-manifest.md): declaration identity, presentation kind, and

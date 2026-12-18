@@ -671,4 +671,14 @@ proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-DISENTANGLE-THM-001-leading-eig
 
 # Module: ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Initialization.lean
 proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-INITIALIZATION-LEM-004-lowdin-initial-frame.tex
+
+# Module: ProjectKoios/Papers/SouzaMarzariVanderbilt2001/OuterWindow.lean
 proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-OUTERWINDOW-THM-001-constrained-spillage.tex
+
+# Module: ProjectKoios/Papers/SouzaMarzariVanderbilt2001/MixedOuterWindow.lean
+proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-MIXING-THM-001-mixed-input-bounds.tex
+proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-MIXING-THM-002-frozen-mixed-window-score.tex
+
+# Module: ProjectKoios/Papers/SouzaMarzariVanderbilt2001/InitializationWitness.lean
+proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-INITIALIZATION-THM-001-exact-root-residual.tex
+proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-INITIALIZATION-THM-002-approximate-root-residual.tex

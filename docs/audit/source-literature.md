@@ -901,3 +901,27 @@ This preserves the bounded source observation originally called `AUD-SRC-066` in
 Source: Nicholas J. Higham, *Computing the Polar Decomposition—with Applications* (1986), DOI `10.1137/0907079`, [Manchester deposit](https://eprints.maths.manchester.ac.uk/694/1/high86p.pdf), SHA-256 `fc82b1617805593ef30c767a5a764ff9c2c854f77c9969eba55008608cc399a4`. The isolated observation inspected printed pp. 1162–1163 / physical PDF pp. 4–5 for §2.3, Eqns. (2.6)–(2.11), and Lemma 2.4. It matches the earlier Higham file identity. PDF/extraction bytes are not placed in Formal.
 
 The [adapter](../../ProjectKoios/Papers/Higham1986/HermitianPolarFactor.lean) retains its established names, IDs, statements and proof bodies for Lemma 2.4(i)–(iv). The norm is Euclidean operator norm, not Frobenius; the perturbation minimum is expressed over resulting PSD matrices, the lower bound uses native self-adjoint order instead of the paper's Courant–Fischer step, and the explicit value supplies the last native decreasing eigenvalue. No minimizer uniqueness, alternative uniform-shift theorem or unitary sign choice at zero is added. The three newly adopted generic modules use the current `Mathematics/Analysis/` subject layout without moving established legacy modules or changing semantic namespaces. The separate word/snapshot certificates retain exact decoded-data, Gram and squared-Frobenius budget hypotheses; they do not verify an eigensolver or scientific input. Fresh integrated checking is [AUD-VAL-228](trusted-base-audit.md#aud-val-228), separate from the preserved source inspection and isolated native/owner probes.
+
+<a id="aud-src-075"></a>
+
+## `AUD-SRC-075` — Preserved mixed-input and frozen-window source observation
+
+This preserves isolated candidate `AUD-SRC-067` from the dirty Wannier-initialization checkout at HEAD `a52078ca45737fc9b71c47bee2d7d69889a0b88c`; [the qualified original](wannier-isolated-history.md#wannier-src-067) retains its exact observation and limits. It concerns arXiv `cond-mat/0108084v1`, §III.C, equations (19)–(21), printed/PDF p. 5, PDF SHA-256 `212c45940705cbff3609926b112e1223eae97dce26c5ca44fc416a862ddb5463`. No fresh source reading, whole-paper acceptance or source-owner operation is claimed at integration.
+
+The recurrence distinguishes preceding output from preceding input. The formal supplied history includes the disclosed constant-input endpoint $\alpha=0$, beyond the source's $0<\alpha\le1$. Positive-contraction preservation does not give idempotence. Current-window selection compresses the frozen Hermitian neighbor sum before diagonalization and maximizes its real trace score over contained orthonormal competitors, with real weights even if signed. This is not coupled descent, convergence, uniqueness or the full ambient eigenvector equation. [AUD-VAL-229](trusted-base-audit.md#aud-val-229) owns the integrated checks.
+
+<a id="aud-src-076"></a>
+
+## `AUD-SRC-076` — Preserved source location for the Hermitian Ky Fan maximum
+
+This preserves isolated candidate `AUD-SRC-068`, not canonical sine-basis `AUD-SRC-068`. [The qualified original](wannier-isolated-history.md#wannier-src-068) records Fan (1949), DOI `10.1073/pnas.35.11.652`, Theorem 1, printed p. 653/PDF p. 2, and footnote 3, printed p. 655/PDF p. 4; four-page PDF SHA-256 `e9e21ddebaf42694938f0e84389c601f30233baab75363f6a75a7eeb79486be8`. It also retains the separately identified Fan (1950) and Moslehian survey observations. Their canonical References identity remains unresolved in that observation; bibliography labels do not resolve it, establish rights or certify accepted whole-reading. No fresh external inspection is claimed here.
+
+The local proof establishes the maximum with leading-frame attainment, not Fan's minimum or uniqueness. It includes rank zero and zero-based indices; the column-frame projector trace follows by cyclicity. Restriction to a supplied outer range is a separate proved compression/Gram argument, not a claim attributed to Fan. The established generic propositions, declaration IDs and Lean proof bodies are unchanged.
+
+<a id="aud-src-077"></a>
+
+## `AUD-SRC-077` — Preserved reader-derived initialization bounds
+
+This preserves isolated candidate `AUD-SRC-069`, not canonical three-state-box `AUD-SRC-069`. [The qualified original](wannier-isolated-history.md#wannier-src-069) locates the construction in arXiv `cond-mat/0108084v1`, §III.D, equations (22)–(23), printed/PDF p. 5, with the immutable SMV PDF hash in [AUD-SRC-075](#aud-src-075). The source projects ordered trial orbitals and uses the inverse square root of their projected overlap; finite coordinates do not authenticate localized physical trials or Bloch windows.
+
+Both residual estimates are reader-derived consequences, not bounds printed by the source authors. The exact-root theorem assumes $R^2=S$ and a strictly positive floor on $R$, deriving positive definiteness of the projected overlap. The approximate-root theorem adds the square residual and requires that overlap positivity independently; a small residual or a floor on $R$ is not substituted for full projected rank. Frobenius frame error is measured in the same coordinates and trial-column order. The separate logical-word checkers independently verify exact hypotheses and declared residual enclosures, not the accuracy of an SVD or authenticity of a runtime return. Historical KSD/capture observations remain qualified and unchanged, without a source move or provenance repair.

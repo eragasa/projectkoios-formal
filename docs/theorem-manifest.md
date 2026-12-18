@@ -33,6 +33,12 @@ This is the authoritative declaration and proof-status ledger.
 | `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Disentanglement.lean` | [SMV common-window adaptation](theorem-manifest/ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Disentanglement.md) |
 | `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/OuterWindow.lean` | [SMV current-window constrained selection](theorem-manifest/ProjectKoios/Papers/SouzaMarzariVanderbilt2001/OuterWindow.md) |
 | `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Initialization.lean` | [SMV projected-trial initialization](theorem-manifest/ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Initialization.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/PosDef.lean` | [Matrix scalar floors](theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/PosDef.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/Normed.lean` | [Frobenius multiplication and Sylvester bounds](theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/Normed.md) |
+| `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/MixedOuterWindow.lean` | [Mixed input and current-window score](theorem-manifest/ProjectKoios/Papers/SouzaMarzariVanderbilt2001/MixedOuterWindow.md) |
+| `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/InitializationWitness.lean` | [Initialization residual bounds](theorem-manifest/ProjectKoios/Papers/SouzaMarzariVanderbilt2001/InitializationWitness.md) |
+| `ProjectKoios/Numerics/Certificates/ComplexBinary64.lean` | [Complex binary64 matrix words](theorem-manifest/ProjectKoios/Numerics/Certificates/ComplexBinary64.md) |
+| `ProjectKoios/Numerics/Certificates/SMVInitialization.lean` | [Exact- and approximate-root initialization checkers](theorem-manifest/ProjectKoios/Numerics/Certificates/SMVInitialization.md) |
 
 ## Legacy flat manifest
 

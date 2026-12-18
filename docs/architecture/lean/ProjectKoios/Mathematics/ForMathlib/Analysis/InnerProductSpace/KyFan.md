@@ -2,7 +2,7 @@
 
 Source: [`ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.lean`](../../../../../../../../ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.lean). Namespace: `ProjectKoios.LinearMap`. The intended upstream-shaped home is Mathlib `Analysis/InnerProductSpace/KyFan.lean`, namespace `LinearMap.IsSymmetric`; no upstream-readiness or submission claim is made.
 
-This page explains the reusable finite-dimensional theorem. Its matrix consumer is [`Matrix/KyFan.lean`](../Matrix/KyFan.md), and its paper consumer is the [SMV frozen-neighbor update](../../../../Papers/SouzaMarzariVanderbilt2001/Disentanglement.md). The root-linked source manifest and Audit own declaration status; the paper leaf links the integrated-tree evidence. Fan 1949 remains historical bibliography, not inspected original-source theorem coverage.
+This page explains the reusable finite-dimensional theorem. Its matrix consumer is [`Matrix/KyFan.lean`](../Matrix/KyFan.md), and its paper consumer is the [SMV frozen-neighbor update](../../../../Papers/SouzaMarzariVanderbilt2001/Disentanglement.md). The root-linked source manifest and Audit own declaration status; the paper leaf links the integrated-tree evidence. The preserved observation [AUD-SRC-076](../../../../../../../audit/source-literature.md#aud-src-076) locates Fan (1949), Theorem 1, printed p. 653/PDF p. 2. This module includes rank zero and proves the maximum, not Fan's minimum; the transfer does not establish accepted whole-reading or canonical identity.
 
 ## Statement
 
@@ -20,4 +20,4 @@ $$
 
 ## Placement and boundary
 
-The module imports Mathlib only and has no BandGauge, paper, audit or physical-model dependency. It stages generic mathematics with a real consumer outside `Mathematics/ForMathlib`. It proves no measurable, infinite-dimensional, perturbative, convergence or runtime-ordering result. The original Fan citation supplies mathematical background; the implementation proof is independently reconstructed against the pinned Mathlib spectral API.
+The module imports Mathlib only and has no BandGauge, paper, audit or physical-model dependency. It stages generic mathematics with a real consumer outside `Mathematics/ForMathlib`. It proves no measurable, infinite-dimensional, perturbative, convergence or runtime-ordering result. The implementation proves the maximum against the pinned Mathlib spectral API; it does not assume the cited source theorem.

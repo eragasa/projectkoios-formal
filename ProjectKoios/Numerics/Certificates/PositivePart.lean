@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
 public import ProjectKoios.Mathematics.Analysis.Matrix.PositivePartError
-public import ProjectKoios.Numerics.Certificates.DotProduct
+public import ProjectKoios.Numerics.Certificates.ComplexBinary64
 
 /-!
 # A word-level certificate for spectral clipping
@@ -150,21 +150,15 @@ def Certificate.check {n : ℕ} (cert : Certificate n) : Bool :=
     0 ≤ cert.toleranceSq ∧ budget A B C ≤ cert.toleranceSq)
 
 private noncomputable def toComplex : RationalComplex →+* ℂ :=
-  (QuadraticAlgebra.lift (R := ℚ) (a := -1) (b := 0) (A := ℂ)
-    ⟨Complex.I, by rw [Complex.I_mul_I]; norm_num [Algebra.smul_def]⟩).toRingHom
+  ComplexBinary64.embed
 
 private lemma toComplex_apply (z : RationalComplex) :
-    toComplex z = ⟨(z.re : ℝ), (z.im : ℝ)⟩ := by
-  change (QuadraticAlgebra.lift _) z = _
-  rw [QuadraticAlgebra.lift_apply_apply]
-  apply Complex.ext <;> simp [Algebra.smul_def, Complex.mul_re, Complex.mul_im]
+    toComplex z = ⟨(z.re : ℝ), (z.im : ℝ)⟩ :=
+  ComplexBinary64.embed_apply z
 
 private lemma map_conjTranspose {m n : Type*} (X : Matrix m n RationalComplex) :
-    Xᴴ.map toComplex = (X.map toComplex)ᴴ := by
-  ext i j
-  change toComplex (star (X j i)) = star (toComplex (X j i))
-  rw [toComplex_apply, toComplex_apply]
-  apply Complex.ext <;> simp [QuadraticAlgebra.re_star, QuadraticAlgebra.im_star]
+    Xᴴ.map toComplex = (X.map toComplex)ᴴ :=
+  ComplexBinary64.map_adjoint X
 
 private lemma map_gram {m n : Type*} [Fintype m] (X : Matrix m n RationalComplex) :
     (Xᴴ * X).map toComplex = (X.map toComplex)ᴴ * X.map toComplex := by
@@ -187,13 +181,8 @@ private lemma budget_correct {n : ℕ} (A B C : Matrix (Fin n) (Fin n) RationalC
   rw [Matrix.map_mul (L := B) (M := C), map_gram, map_sub_matrix, map_sub_matrix]
 
 private lemma map_rationalMatrix {n : ℕ} {W : Matrix (Fin n) (Fin n) (ℕ × ℕ)}
-    (hW : validWords W = true) : (rationalMatrix W).map toComplex = wordMatrix W := by
-  simp only [validWords, decide_eq_true_eq] at hW
-  ext i j
-  change toComplex (rationalMatrix W i j) = wordMatrix W i j
-  rw [toComplex_apply]
-  exact Complex.ext (DotProduct.validWord_sound (hW i j).1).2.2.symm
-    (DotProduct.validWord_sound (hW i j).2).2.2.symm
+    (hW : validWords W = true) : (rationalMatrix W).map toComplex = wordMatrix W :=
+  ComplexBinary64.map_decode_eq_denote hW
 
 /-- Acceptance proves that the original decoded input is Hermitian and that the actual decoded
 candidate is PSD and within the supplied squared Frobenius error of spectral clipping. No property

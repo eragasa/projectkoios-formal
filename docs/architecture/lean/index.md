@@ -41,6 +41,12 @@ A module page documents its source's mathematical/physical role, actual declarat
 | `ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/SineBasis.lean` | [Explicit finite sine basis — normalization, span and energy levels](ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/SineBasis.md) |
 | `ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/Units.lean` | [Unit-aware finite box — quantities, covariance and scalar bridge](ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/Units.md) |
 | `ProjectKoios/DensityFunctionalTheory/KohnSham/LocalDensity.lean` | [LocalDensity — deferred DFT track](ProjectKoios/DensityFunctionalTheory/KohnSham/LocalDensity.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/PosDef.lean` | [Matrix scalar floors](ProjectKoios/Mathematics/Analysis/Matrix/PosDef.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/Normed.lean` | [Frobenius multiplication and Sylvester bounds](ProjectKoios/Mathematics/Analysis/Matrix/Normed.md) |
+| `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/MixedOuterWindow.lean` | [Mixed input and frozen current-window selection](ProjectKoios/Papers/SouzaMarzariVanderbilt2001/MixedOuterWindow.md) |
+| `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/InitializationWitness.lean` | [Initialization residual bounds](ProjectKoios/Papers/SouzaMarzariVanderbilt2001/InitializationWitness.md) |
+| `ProjectKoios/Numerics/Certificates/ComplexBinary64.lean` | [Complex binary64 matrix words](ProjectKoios/Numerics/Certificates/ComplexBinary64.md) |
+| `ProjectKoios/Numerics/Certificates/SMVInitialization.lean` | [Exact- and approximate-root initialization checkers](ProjectKoios/Numerics/Certificates/SMVInitialization.md) |
 
 Only the listed modules have mirrored pages from these bounded inspections; this is not complete coverage of the Lean tree. No `Math/`, `Physics/` or per-work Papers source move is performed by documenting a module. When an authorized source path changes, update its mirror with the same exact path mapping and review all inbound links rather than retaining a misleading old-path facade.
 
