@@ -38,6 +38,10 @@ or publication status.
 |---|---|---|
 | [`declaration-dependency-graph.md`](declaration-dependency-graph.md) | procedure and interpretation for generating a read-only dependency graph from an already validated compiled audit environment | derived graph view only; the Lean environment and declaration manifest remain authoritative |
 
+## Local integration receipts
+
+- [`worktree-consolidation-2026-12.md`](worktree-consolidation-2026-12.md): the 2026-12-18 local finite-well integration, exact preservation of other dirty checkouts, source-qualified audit-ID collisions and pruning of nonexistent-worktree administration; a point-in-time receipt, not a competing status ledger or a claim that every feature tree is merged.
+
 ## Related authoritative records
 
 - [`../theorem-manifest.md`](../theorem-manifest.md): declaration identity, presentation kind, and
