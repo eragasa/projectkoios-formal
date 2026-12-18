@@ -1,0 +1,5 @@
+module
+public import ProjectKoios.FiniteMatrix.QuantumMechanics.InfiniteSquareWell.DirichletProblem
+public import ProjectKoios.FiniteMatrix.QuantumMechanics.InfiniteSquareWell.TimeEvolution
+public import ProjectKoios.FiniteMatrix.QuantumMechanics.InfiniteSquareWell.SpectralDecomposition
+public import ProjectKoios.FiniteMatrix.QuantumMechanics.InfiniteSquareWell.RectangularSpectrum

@@ -1,0 +1,206 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\DeclareFieldFormat{version}{\newline Version\addspace\nolinkurl{#1}}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\addbibresource{proofs/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/piab1d-units-sources.bib}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\input{proofs/fragments/theorem-style.tex}
+\title{Concrete Three-State Retention\\in the Eight-Coordinate Dirichlet Box}
+\author{Eugene Joseph M. Ragasa}\date{2026-12-13}
+\begin{document}\maketitle
+
+\section{Selected states before matrix storage}
+The source control retains the first three sine states in an eight-coordinate finite box. Its span, state geometry and operator representation must be established before treating stored columns as a physical retained sector. Appendix D distinguishes the ambient embedded operator from its smaller retained-coordinate matrix.\footcite[Lines 158--223; commutation at lines 258--272]{KoiosBoxRetentionWorking} This companion constructs the actual finite sector, without assuming an endpoint isometry, basis or projector package. It does not authenticate runtime states or define a continuum spectral projection.
+
+Let $E=\mathbb C^8$ with the standard conjugate-first counting inner product. The preceding finite sine-basis result supplies the actual vectors
+\[
+ v_n(j)=\sqrt{2/9}\sin(jn\pi/9),\qquad 1\leq j,n\leq8,
+\]
+which are orthonormal and span $E$. The source states the real-valued family; the preceding formalization proves its complexification.\footcite[Lines 738--797]{KoiosFiniteSineChapterWorking} Write $s_i=v_{i+1}$ for retained labels $i=0,1,2$.
+
+\begin{definition}[Actual selected sector: DEF-001/002]
+The selected family is $(s_0,s_1,s_2)$ and its independently specified target subspace is
+\[
+ S=\operatorname{span}_{\mathbb C}\{s_0,s_1,s_2\}\subset E.
+\]
+The definition selects prescribed source states, not a subspace inferred from an arbitrary array. All abbreviated IDs below have prefix \path{PIAB1D-RETAINED-}.
+\end{definition}
+
+\begin{lemma}[Selected orthonormality: LEM-001]
+The actual family $(s_i)_{i=0}^2$ is orthonormal.
+\end{lemma}
+\begin{proof}
+The inclusion of labels $0,1,2$ into the eight source labels is injective. Restricting the proved full-family identity $\langle v_n,v_r\rangle=\delta_{nr}$ along that inclusion gives $\langle s_i,s_j\rangle=\delta_{ij}$. Thus no new Gram hypothesis is required.
+\end{proof}
+
+\begin{definition}[Native selected basis: DEF-003]
+Use the native basis of the span of a linearly independent family, and then its orthonormal-basis conversion for the induced subspace inner product, to construct $b_i\in S$ with ambient image $s_i$.
+\end{definition}
+\begin{lemma}[Actual subspace-basis columns: LEM-002]
+The inclusion $S\hookrightarrow E$ sends each $b_i$ to exactly $s_i$.
+\end{lemma}
+\begin{proof}
+Orthonormality implies linear independence. Native \path{Module.Basis.span} produces a basis of precisely the span defining $S$, with column $\langle s_i,s_i\in S\rangle$. The induced subspace inner product is the ambient inner product restricted to those vectors, so they remain orthonormal. Conversion to \path{OrthonormalBasis} preserves the family itself. Therefore its ambient columns equal the prescribed states, with no phase or permutation change. These are the native span and orthonormal conversion identities, not a choice of an unrelated basis.\footcite[\nolinkurl{LinearAlgebra/Basis/Basic.lean}: \nolinkurl{Module.Basis.span}, \nolinkurl{coe_span_apply}; \nolinkurl{Analysis/InnerProductSpace/Subspace.lean}: \nolinkurl{orthonormal_span}; \nolinkurl{Analysis/InnerProductSpace/PiL2.lean}: basis conversion]{MathlibFiniteSinePinned}
+\end{proof}
+
+\section{Semantic frame and actual range}
+\begin{definition}[Semantic frame: DEF-004]
+The native inverse coordinate isometry of $b$ maps $\mathbb C^3$ onto $S$. Compose it with the subspace inclusion to obtain the retained state embedding $J_{\mathrm{sem}}:\mathbb C^3\to E$. This is the existing \path{FiniteFrame.ofOrthonormalBasis} construction applied to the proved selected basis.
+\end{definition}
+\begin{lemma}[States, dimension and properness: LEM-003/004/005]
+The semantic frame states are exactly $s_i$, its embedding range is $S$, and
+\[
+ \dim_{\mathbb C}S=3,\qquad S\neq E.
+\]
+\end{lemma}
+\begin{proof}
+The inverse basis coordinate isometry sends the $i$th canonical coordinate vector to $b_i$, whose ambient image is $s_i$. Surjectivity onto $S$ gives the actual range equality. Because the map into $E$ is isometric, its coordinate domain and range are linearly isomorphic, so the complex dimension of $S$ is three. The ambient complex dimension is eight, hence $S$ cannot be the whole ambient space. Equivalently, the three actual orthonormal states are independent and span $S$ by its definition. None of these statements depends on the physical energy scale.
+\end{proof}
+
+\section{Compatible matrix and orthogonal projector}
+\begin{definition}[Ambient coordinate representation: DEF-005]
+Represent $J_{\mathrm{sem}}$ in the canonical ambient coordinate basis and canonical retained coordinate basis. This gives an eight-by-three matrix $J$.
+\end{definition}
+\begin{lemma}[Columns, synthesis and Gram identity: LEM-006/008/007]
+The matrix satisfies
+\[
+ J_{ji}=s_i(j),\qquad J^{\mathrm{lin}}=J_{\mathrm{sem}},\qquad J^\dagger J=I_3.
+\]
+\end{lemma}
+\begin{proof}
+A representation matrix's $i$th column is the ambient coordinate vector of the image of the $i$th canonical retained basis vector. That image is the proved state $s_i$, giving the column formula. Native matrix synthesis recovers the linear map represented in those two bases, giving the second identity. Finally,
+\[
+ (J^\dagger J)_{ir}=\sum_{j=1}^8\overline{s_i(j)}s_r(j)
+ =\langle s_i,s_r\rangle=\delta_{ir}.
+\]
+The existing semantic frame representation API proves these same statements through native basis/adjoint identities. This is not a numerical orthonormality check or a replacement of the semantic frame by raw storage.
+\end{proof}
+
+\begin{definition}[Ambient projection: DEF-006]
+Define the dimensionless eight-by-eight matrix $P=JJ^\dagger$.
+\end{definition}
+\begin{lemma}[Hermitian idempotent and exact range: LEM-009/010/011]
+One has
+\[
+ P^\dagger=P,\qquad P^2=P,\qquad \operatorname{range}P^{\mathrm{lin}}=S.
+\]
+\end{lemma}
+\begin{proof}
+Conjugate-transpose multiplication gives $(JJ^\dagger)^\dagger=JJ^\dagger$. The actual Gram identity gives
+\[
+ P^2=J(J^\dagger J)J^\dagger=JI_3J^\dagger=P.
+\]
+For the range, every $Px=J(J^\dagger x)$ lies in the actual range of $J$, which equals $S$. Conversely, if $y=Ju\in S$, then $Py=J(J^\dagger J)u=Ju=y$, so $y$ is in the range of $P$. Thus the range is exactly $S$, not merely a subspace of equal or bounded dimension.
+
+Lean uses the native finite-dimensional identity \path{LinearMap.range_self_comp_adjoint} and the proved equality of matrix synthesis with the actual frame embedding.\footcite[\nolinkurl{Analysis/InnerProductSpace/Adjoint.lean}: native adjoint range identity]{MathlibFiniteSinePinned} It yields the same exact range statement. Therefore the projector's linear-map rank is three and it is neither zero nor the ambient identity. No rank assertion about a compressed Hamiltonian follows just from this projector rank.
+\end{proof}
+
+\section{Actual parent and retained energies}
+Fix one common unit context and supplied dimension-typed length $L$, mass $m$ and action $a$. Write $E_0=a^2/(mL^2)$ for the extracted energy-scale coordinate, retaining the earlier totalized algebraic zero cases. The input action is not identified with an authenticated SI constant. The finite units construction and explicit sine-basis result give the actual parent and levels
+\[
+ H=E_0\frac{81}{2}T_8,\qquad
+ \mathcal E_n=E_0\frac{81}{2}\bigl(2-2\cos(n\pi/9)\bigr),\quad
+ Hv_n=\mathcal E_nv_n,
+\]
+where $T_8$ is the negative Dirichlet difference matrix. The Hamiltonian is extracted and complexified in that same context.\footcite[Native dimensions and scalar actions; exact finite binding is AUD-SRC-067]{PhyslibUnitsPinned}
+
+\begin{definition}[Parent and retained energy readouts: DEF-007/008]
+Use that actual eight-coordinate parent $H$ and define the three-coordinate matrix
+\[
+ D=\operatorname{diag}(\mathcal E_1,\mathcal E_2,\mathcal E_3).
+\]
+The entries of $D$ are numerical readouts of the existing energy-tagged levels. These are not new scalar or coherent-quantity carriers. The dimensionless convention displayed in the source case requires numerical $E_0=1$; arbitrary physical energy coordinates retain their scale.
+\end{definition}
+
+\begin{lemma}[Hermitian operators and actual intertwining: LEM-012/013/014]
+The actual matrices satisfy $H^\dagger=H$, $D^\dagger=D$, and $HJ=JD$.
+\end{lemma}
+\begin{proof}
+The Dirichlet stencil is real and symmetric, and multiplication by the real scalar $E_0$ preserves symmetry. Complexification therefore gives a Hermitian parent. The entries of $D$ are complexifications of real coordinates, so its diagonal is Hermitian. Neither statement requires positivity. Column $i$ of $HJ$ is $Hs_i=\mathcal E_{i+1}s_i$ by the actual previously proved unit-aware sine eigen-equation; column $i$ of $JD$ is exactly the same vector. Equality of all entries proves $HJ=JD$. Invariance is thus established from actual states and their equations rather than inserted as a final field.
+\end{proof}
+
+\begin{lemma}[Retained compression: LEM-015]
+The actual retained-coordinate parent satisfies $J^\dagger HJ=D$.
+\end{lemma}
+\begin{proof}
+Associate the products and apply the proved intertwining and Gram identity:
+\[
+ J^\dagger HJ=J^\dagger(JD)=(J^\dagger J)D=I_3D=D.
+\]
+\end{proof}
+
+\begin{lemma}[Commutation and ambient reconstruction: LEM-016/017]
+One has $PH=HP$ and $PHP=JDJ^\dagger$, all as eight-coordinate identities.
+\end{lemma}
+\begin{proof}
+Taking adjoints of $HJ=JD$ and using actual Hermitian symmetry gives $J^\dagger H=DJ^\dagger$. Consequently
+\[
+ PH=J(J^\dagger H)=JDJ^\dagger=(HJ)J^\dagger=HP.
+\]
+Using compatible dimensions and retained compression,
+\[
+ PHP=J(J^\dagger HJ)J^\dagger=JDJ^\dagger.
+\]
+No subtraction between the three-by-three retained matrix and the eight-by-eight parent is made.
+\end{proof}
+
+\begin{lemma}[Intrinsic state/operator pairings: LEM-018]
+The intrinsic retained matrix of the actual semantic states and finite parent equals $D$:
+\[
+ \bigl(\langle s_i,Hs_r\rangle\bigr)_{ir}=D.
+\]
+\end{lemma}
+\begin{proof}
+Expand each pairing in the canonical ambient basis. The resulting entry is $(J^\dagger HJ)_{ir}$, which is $D_{ir}$ by retained compression. The established \path{FiniteFrame.retainedOperatorMatrix_eq_operatorMatrixElements} and coordinate-compression correspondence give exactly this identity for the native everywhere-defined Euclidean linear map of $H$. No partial-domain or runtime-state correspondence is supplied by that finite algebraic operator API.
+\end{proof}
+
+\section{Principal finite retention result and limits}
+\begin{theorem}[Concrete invariant-mode retention: THM-001]
+The actually constructed $P$ is Hermitian and idempotent, its native linear-map range is exactly $S$, and it commutes with the actual unit-aware parent $H$.
+\end{theorem}
+\begin{proof}
+The Hermitian, idempotent and exact-range statements are LEM-009/010/011. The parent commutation statement is LEM-016. These facts concern the same constructed states, subspace, matrix and parent, so they establish all four claims simultaneously.
+\end{proof}
+
+For positive $L,m,a$, the earlier finite energy-order theorem gives strictly increasing source levels. In that physical regime this is the source's first-three-mode spectral oracle/control, not a new selection algorithm. The formal principal proposition does not identify a native spectral measure or decreasing eigenvalue list. This distinction matters at zero scale: $H=0$ can coexist with the proper rank-three $P$, and commutation alone is not a spectral-measure-projector identification for that degenerate operator. Likewise the state/projector rank does not make the zero Hamiltonian rank three.
+
+The numerical producer's columns, sorting and stored parameters are not authenticated. Continuum sampling, physical amplitude/measure normalization, partial domains and continuum spectral projections remain separate. The source-real residual APIs still need their appropriate real/complex concrete adapter; fitting, observables, tolerances and scientific acceptance are not completed by these finite operator identities. Runtime scientific-certificate count remains zero.
+
+\section{Same adopted parent, full basis and retained columns}
+The preceding parameterized theorem is unchanged. For one adopted physical well $Q$, let $G_8$ be its existing DirichletGrid representation with eight interior nodes. This selects a count, not another mass or pair of walls. Set $L=b-a$, use the adopted mass, and explicitly specialize the supplied action to the construction's existing SI scalar $\hbar$.
+
+\begin{lemma}[Actual construction and selected-column binding: LEM-019/020/021]
+The specialized old control parent equals $G_8$'s actual Hamiltonian. If $U$ is the full square normalized mode matrix of that same construction and $R=[e_0,e_1,e_2]$ is the first-three coordinate inclusion, then $J=UR$ and $J^\dagger HJ$ is precisely the established three-level retained energy matrix.
+\end{lemma}
+\begin{proof}
+The construction-level width/mass/action correspondence identifies the specialized quantity factory with $G_8$'s actual Hamiltonian, giving LEM-019. The full normalized mode-matrix entry at $(j,k)$ is the prescribed sine coefficient. The retained entry is that same coefficient with $k=0,1,2$, by its unchanged source-label inclusion. Hence every entry of $J$ equals the corresponding first-three column entry of $U$, proving LEM-020, or equivalently $J=UR$.
+
+The earlier retained compression holds for all supplied physical inputs. Substituting these same adopted inputs and the proved actual-parent equality gives LEM-021 directly, without changing its $J$. The full decomposition and exact energy correspondence also make the distinction explicit:
+\[
+ J^\dagger HJ=R^\dagger U^\dagger(U\operatorname{diag}(E)U^\dagger)UR
+ =R^\dagger\operatorname{diag}(E)R.
+\]
+The last matrix is the first-three energy diagonal because $R$ selects exactly those coordinates. This is consistent compression of the same $H$, not construction of another parent from selected eigenvalues. The state/projection rank remains three while $U$ is a full eight-coordinate inverse.
+\end{proof}
+
+The full reconstruction theorem is FM-ISW-SPECTRAL-THM-001 in the same finite-well subject. This explicit SI specialization is not runtime word authentication, continuum sampling or scientific acceptance.
+
+\appendix
+\section{Formal ownership and validation}
+The owner is \path{ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/RetainedControl.lean}, semantic namespace \path{ProjectKoios.QuantumMechanics.Piab1d}. The original eight constructions, eighteen supporting results and principal THM-001 retain their exact IDs/propositions. The added fixed-grid abbreviation has DEF-009; the same-parent, selected-column and compression correspondences have LEM-019/020/021. The authoritative manifest supplies each exact declaration name/kind; grouped statements above provide the full mathematical proofs of their components. Existing frame, basis, adjoint and quantity carriers are reused without a compatibility facade.
+
+Source and bounded adaptation identity is AUD-SRC-069: the inspected appendix/chapter match owner commit 678aa63193ca3292eeba5a39c10257f1cfa29fbc with unrelated dirty state excluded from any clean-owner claim. The finite real-source family is complexified explicitly. Local bibliography entries are display metadata, not canonical References identity or accepted whole-work reading. The earlier isolated affected validation remains AUD-VAL-196. Construction/spectral consolidation and fresh integrated validation are separately AUD-SRC-071 and AUD-VAL-198, under unchanged Lean 4.36.0 and dependency pins. This is AI-assisted author work, not independent expert, scientific or publication acceptance.
+\printbibliography
+\end{document}

@@ -1,0 +1,264 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\par\noindent\ProofAlias{#1}\quad\nolinkurl{#2}\par\nopagebreak\noindent\path{#3}\par\smallskip}
+\tikzset{proofbox/.style={draw,rounded corners=2pt,align=center,text width=5.3cm,minimum height=1.1cm,font=\small},proofedge/.style={-{Stealth[length=2mm]},semithick}}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\DeclareFieldFormat{version}{\newline Version\addspace\nolinkurl{#1}}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\addbibresource{proofs/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/finite-well-sources.bib}
+\addbibresource{proofs/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/piab1d-units-sources.bib}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\input{proofs/fragments/theorem-style.tex}
+\title{Full Spectral Reconstruction of the Constructed Finite Well}
+\author{Eugene Joseph M. Ragasa}
+\date{2026-12-14}
+\begin{document}\maketitle
+
+\section{Physical question and fixed model}
+A particle confined between two impenetrable walls has standing-wave states. After replacing space by a finite interior grid, the kinetic energy becomes a tridiagonal matrix. The question here is whether the proposed discrete standing waves describe that already constructed matrix completely: can every grid state be expanded in those waves, and does their energy list reconstruct the original Hamiltonian?
+
+The answer has two logically different parts. An eigenvector equation tells us how the Hamiltonian acts on each proposed wave. Completeness tells us that these waves leave no other directions unaccounted for. Together they give a full change of coordinates and hence reconstruct the Hamiltonian. This is an exact statement about the finite model, not a new reduction algorithm or experimental validation.
+
+Fix a well with mass $m>0$ and endpoints $a<b$. Choose $N\geq1$ interior nodes, without changing the mass or walls. The construction interprets the numerical endpoints and mass in SI units and uses its existing scalar reduced Planck constant $\hbar_{\rm SI}$. This convention is explicit; a dimension tag alone would not establish it. The adopted well data and finite-target framework are native imported specifications.\footcite[\nolinkurl{InfiniteSquareWell/Basic.lean}; the finite construction uses \nolinkurl{PlanckConstant.lean}]{PhyslibInfiniteWellPinned}
+
+Set $L=b-a$, $n=N+1$, $h=L/n$, and $x_j=a+(j+1)h$, $0\leq j<N$. The actual previously constructed Hamiltonian is
+\[
+ H_{j\ell}=\frac{\hbar_{\rm SI}^{\,2}}{2mh^2}
+ \bigl(2\delta_{j\ell}-\delta_{j,\ell+1}-\delta_{j+1,\ell}\bigr).
+\]
+The construction first uses the extended hard-wall potential: zero inside and infinite at/beyond the walls. The full nodal admissibility condition is equivalent to zero endpoint values. At the interior nodes the potential is finite and zero, so its finite matrix contribution is zero. The displayed $H$ is thus the actual kinetic-plus-potential matrix, not an assumed spectrum or a continuum Galerkin compression. Its coefficient space is $\mathbb C^N$ with ordinary counting inner product.
+
+\clearpage
+\section{Proof map and reading aliases}
+The short aliases below name mathematical steps, not additional Lean declarations. We use the same aliases in the proof headings; Appendix~\ref{app:aliases} maps them to the existing Lean names and stable identifiers. Solid arrows mean that a result supplies a mathematical ingredient for the next step.
+
+% Canonical dependency source. The self-contained TikZ rendering below mirrors these alias edges.
+\iffalse
+```mermaid
+flowchart TD
+    BIND["BIND: same well, operator and energies"]
+    BASIS["BASIS: normalized complete sine family"]
+    ACTION["ACTION: Hamiltonian acts by each energy"]
+    UNITARY["UNITARY: full basis change has an inverse"]
+    COORD["COORD: eigen-action becomes a diagonal matrix"]
+    FULL["FULL: reconstruct the original Hamiltonian"]
+    BIND --> ACTION
+    BASIS --> ACTION
+    BASIS --> UNITARY
+    BASIS --> COORD
+    ACTION --> COORD
+    COORD --> FULL
+    UNITARY --> FULL
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[proofbox] (BIND) at (0,0) {\ProofAlias{BIND}\\Same well, operator\\and energies};
+\node[proofbox] (BASIS) at (6.8,0) {\ProofAlias{BASIS}\\Normalized complete\\sine family};
+\node[proofbox] (ACTION) at (0,-2) {\ProofAlias{ACTION}\\Hamiltonian acts\\by each energy};
+\node[proofbox] (UNITARY) at (6.8,-2) {\ProofAlias{UNITARY}\\Full basis change\\has an inverse};
+\node[proofbox] (COORD) at (0,-4) {\ProofAlias{COORD}\\Eigen-action becomes\\a diagonal matrix};
+\node[proofbox] (FULL) at (3.4,-6) {\ProofAlias{FULL}\\Reconstruct the\\original Hamiltonian};
+\draw[proofedge] (BIND) -- (ACTION);
+\draw[proofedge] (BASIS.west) -- (ACTION.north east);
+\draw[proofedge] (BASIS) -- (UNITARY);
+\draw[proofedge] (BASIS.west) -- (3.4,0) -- (3.4,-4) -- (COORD.east);
+\draw[proofedge] (ACTION) -- (COORD);
+\draw[proofedge] (COORD) -- (FULL);
+\draw[proofedge] (UNITARY) -- (FULL);
+\end{tikzpicture}
+\end{center}
+
+Read the left branch as an identification argument: \ProofAlias{BIND} prevents us from switching to a different operator, \ProofAlias{ACTION} gives the response of the original Hamiltonian to each wave, and \ProofAlias{COORD} expresses that response in basis coordinates. The right branch supplies the missing inverse: \ProofAlias{BASIS} makes the columns a full basis, so \ProofAlias{UNITARY} gives an ambient inverse rather than only a left inverse. \ProofAlias{FULL} needs both branches.
+
+The diagram is a guide to the complete argument below, not a substitute for it. In particular, an eigenvector list without completeness would not justify the final reconstruction.
+
+\section{Matching the physical parameters: BIND}
+There are two useful ways to write the kinetic matrix: directly in physical grid units, as above, or as an energy scale times a dimensionless matrix. Let $K=\operatorname{tridiag}(-1,2,-1)$ and introduce
+\[
+ E_0=\frac{\alpha^2}{mL^2},\qquad
+ \overline H=\frac{n^2}{2}K,\qquad
+ \widetilde H=E_0\overline H.
+\]
+The previously proved unit-aware construction has exactly this form.\footcite[Dimension conventions and the exact signed-stencil identity, PIAB1D-UNITS-LEM-004]{PhyslibUnitsPinned} Here we set $\alpha=\hbar_{\rm SI}$ and use the same $L,m,N$ as in the physical construction. The next step checks that these are genuinely two descriptions of the same operator, not two models with similar names.
+
+\begin{lemma}[\ProofAlias{BIND}: the operator and position]
+With those same parameters, $\widetilde H=H$. The relative grid coordinate becomes the original physical point after restoring the left-wall offset:
+\[
+ x_j=a+L\frac{j+1}{N+1}.
+\]
+\end{lemma}
+\begin{proof}
+The width $L$, mass $m$ and integer $n=N+1$ are positive, so the denominators below are nonzero. The coefficient of $K$ is
+\[
+ E_0\frac{n^2}{2}=\frac{\hbar_{\rm SI}^{\,2}n^2}{2mL^2}
+ =\frac{\hbar_{\rm SI}^{\,2}}{2m(L/n)^2}
+ =\frac{\hbar_{\rm SI}^{\,2}}{2mh^2}.
+\]
+This is the coefficient in the original kinetic matrix, and the interior potential is zero, so $\widetilde H=H$. The position identity follows from $x_j=a+(j+1)h$ and $h=L/n$. Thus both the operator and the physical coordinate origin agree before any spectral comparison.
+\end{proof}
+This step fixes the operator and coordinate origin used throughout the proof. Agreement of matrix sizes or energy labels alone would not establish it.
+
+\section{Standing waves, normalization and completeness}
+For $0\leq k<N$, put $\theta_k=(k+1)\pi/n$ and
+\[
+ w_k(j)=\sin((j+1)\theta_k),\qquad
+ u_k(j)=\sqrt{2/n}\,w_k(j),\qquad
+ E_k=\frac{\hbar_{\rm SI}^{\,2}}{2mh^2}(2-2\cos\theta_k).
+\]
+The vector $w_k$ is the unnormalized standing wave. The factor $\sqrt{2/n}$ is a counting-norm normalization, not the continuum factor $\sqrt{2/L}$: here the squared norm of a coefficient list is $\sum_j|u(j)|^2$, with no grid-spacing weight.
+
+\begin{lemma}[\ProofAlias{BASIS}: the normalized waves form a complete basis]
+The $N$ vectors $u_0,\ldots,u_{N-1}$ are orthonormal and span $\mathbb C^N$.
+\end{lemma}
+\begin{proof}
+For $0\leq k<N$, the finite sine-sum identity gives
+\[
+ \sum_{j=0}^{N-1}\sin^2((j+1)\theta_k)=\frac n2,
+ \qquad \sum_{j=0}^{N-1}|u_k(j)|^2=\frac2n\frac n2=1.
+\]
+The first identity is the previously proved finite trigonometric normalization result; its admissible mode range is exactly $1\leq k+1\leq N$.\footnote{The exact finite sum is MATH-TRIG-FINITE-LEM-002; its full derivation and the complete sine-family argument are in the finite-sine-basis dossier PIAB1D-SINE-THM-001. This is an imported mathematical identity, not a numerical normalization.}\footcite[Finite sine geometry and \nolinkurl{Analysis/InnerProductSpace/PiL2.lean} basis APIs]{MathlibFiniteSinePinned}
+
+To see cross-orthogonality, use the real symmetric matrix $K=\operatorname{tridiag}(-1,2,-1)$. The sine addition formula, with zero endpoint values, gives $Ku_k=\lambda_k u_k$, where $\lambda_k=2-2\cos\theta_k$. The angles increase strictly inside $(0,\pi)$, so the $\lambda_k$ are distinct. Self-adjointness of $K$ gives
+\[
+ (\lambda_\ell-\lambda_k)\langle u_k,u_\ell\rangle
+ =\langle u_k,Ku_\ell\rangle-\langle Ku_k,u_\ell\rangle=0.
+\]
+For $k\ne\ell$, the nonzero factor forces $\langle u_k,u_\ell\rangle=0$. Thus the normalized family is orthonormal. Pairing any zero linear combination with $u_k$ shows that every coefficient vanishes, so it is linearly independent. There are $N$ vectors in the $N$-dimensional space $\mathbb C^N$, hence they span it. This last dimension argument is the completeness step; orthogonality alone would not suffice for an incomplete list.
+\end{proof}
+
+\begin{lemma}[\ProofAlias{BIND}: energies and normalization]
+The specialized energy is exactly the constructed Hamiltonian's $E_k$, and its normalized vector is exactly $\sqrt{2/n}$ times the original mode.
+\end{lemma}
+\begin{proof}
+The tagged level extracts to
+\[
+ \frac{\hbar_{\rm SI}^{\,2}}{mL^2}\frac{n^2}{2}
+ (2-2\cos\theta_k).
+\]
+Substituting $h=L/n$ and cancelling the nonzero positive width and $n$ gives the displayed $E_k$. The original exponential convention was already proved equal to $w_k$; the normalized finite mode was already proved to multiply that exact old vector by $\sqrt{2/n}$. Hence neither correspondence renames or changes the old mode or energy.
+\end{proof}
+
+\begin{lemma}[\ProofAlias{ACTION}: action on a standing wave]
+Let $T$ be the actual constructed Hamiltonian acting on the finite coefficient Hilbert space. Then $T u_k=E_k u_k$ before introducing eigenbasis matrix coordinates.
+\end{lemma}
+\begin{proof}
+Let $K=\operatorname{tridiag}(-1,2,-1)$, so $H=\hbar_{\rm SI}^{\,2}K/(2mh^2)$. The addition formula for sine gives
+\[
+ 2u_k(j)-u_k(j-1)-u_k(j+1)
+ =(2-2\cos\theta_k)u_k(j).
+\]
+At the left ghost node the sine is $\sin 0=0$; at the right ghost node it is $\sin(n\theta_k)=\sin((k+1)\pi)=0$. Thus the same formula holds in the first and last matrix rows with Dirichlet values. Multiplication by $\hbar_{\rm SI}^{\,2}/(2mh^2)$ gives $Hu_k=E_ku_k$. The parameter and energy identifications in \ProofAlias{BIND} ensure that this is also the already formalized unit-aware equation for this very operator. Writing the finite vectors as Hilbert-space states rather than coefficient lists changes neither the action nor the equality.
+\end{proof}
+
+\section{Why eigen-action gives a diagonal matrix: COORD}
+The following elementary argument also applies to the rectangular box. Let $\mathcal B=(b_k)$ and $\mathcal C=(c_j)$ be complete finite orthonormal bases of the same real or complex inner-product space. The coordinate vector $\operatorname{coord}_{\mathcal B}(v)$ is the list of coefficients in the unique expansion $v=\sum_k s_k b_k$. Let $T$ be a linear map on the whole space with $Tb_k=e_kb_k$. Define
+\[
+ A\operatorname{coord}_{\mathcal C}(v)=\operatorname{coord}_{\mathcal C}(Tv),\qquad
+ U\operatorname{coord}_{\mathcal B}(v)=\operatorname{coord}_{\mathcal C}(v),\qquad
+ D=\operatorname{diag}(e_k).
+\]
+Thus $A$ is an operator matrix, while $U$ changes coordinates without changing the state. The calligraphic basis symbols are unrelated to the physical wall positions $a,b$. Diagonal coordinates and intertwining use only algebraic bases and linearity; orthonormality enters only when the coordinate inverse is identified with $U^\dagger$.
+
+\begin{lemma}[\ProofAlias{COORD}: a complete eigenbasis determines the matrix]
+The matrix of $T$ in $\mathcal B$ is $D$, the two coordinate descriptions satisfy $AU=UD$, and $A=UDU^\dagger$.
+\end{lemma}
+\begin{proof}
+For an arbitrary coefficient vector $s$, set $v=\sum_k s_kb_k$. Linearity and the given eigenvector equations give
+\[
+ Tv=\sum_k s_ke_kb_k,\qquad
+ \operatorname{coord}_{\mathcal B}(Tv)=Ds.
+\]
+This proves diagonality in $\mathcal B$. Expressing the very same state $Tv$ in $\mathcal C$ in two ways gives
+\[
+ AU s=\operatorname{coord}_{\mathcal C}(Tv)=UDs.
+\]
+Since this holds for every $s$, $AU=UD$. Orthonormality gives $(U^\dagger U)_{ik}=\langle b_i,b_k\rangle=\delta_{ik}$. Completeness makes $U$ onto: every state, and therefore every $\mathcal C$ coordinate vector, has a $\mathcal B$ expansion. For any $y=Us$, we consequently have $UU^\dagger y=U(U^\dagger U)s=Us=y$. Hence $UU^\dagger=I$, and
+\[
+ A=A(UU^\dagger)=(AU)U^\dagger=UDU^\dagger.
+\]
+No distinctness or ordering of the $e_k$ is needed for this coordinate argument. It also holds for empty bases. The decisive hypotheses are the actual eigen-action and two complete orthonormal bases, not a matrix postulated to have the desired spectrum.
+\end{proof}
+
+\begin{definition}[The full change-of-basis matrix]
+Let $U$ contain the standing-wave coefficients as columns: $U_{jk}=u_k(j)$. If $s$ lists a state's amplitudes in the standing-wave basis, $Us$ is the same state in interior-grid coordinates.
+\end{definition}
+\begin{lemma}[\ProofAlias{UNITARY}: completeness supplies the inverse]
+The full $N\times N$ matrix $U$ has precisely those columns and satisfies
+\[
+ U^\dagger U=I_N,\qquad UU^\dagger=I_N.
+\]
+\end{lemma}
+\begin{proof}
+The column formula is the definition of $U$. By \ProofAlias{BASIS}, its Gram matrix is $U^\dagger U=I_N$. Every grid state is an expansion of the $u_k$, so $U$ is onto. The onto argument in \ProofAlias{COORD} then gives $UU^\dagger=I_N$. This is precisely where completeness matters: a matrix with fewer orthonormal columns would still satisfy the first Gram identity, but its other product would be a proper projection, not $I_N$.
+\end{proof}
+
+\begin{lemma}[\ProofAlias{COORD}: diagonal action of the original Hamiltonian]
+With $D=\operatorname{diag}(E_k)$, the actual constructed parent satisfies $HU=UD$.
+\end{lemma}
+\begin{proof}
+Apply \ProofAlias{COORD} with $\mathcal B=(u_k)$, $\mathcal C$ the interior-grid basis, and $T$ the Hamiltonian from \ProofAlias{BIND}. Its equations $Tu_k=E_ku_k$ are \ProofAlias{ACTION}, and its complete orthonormal eigenbasis is \ProofAlias{BASIS}. By the definitions of the operator and $U$, their matrices in grid coordinates are exactly $H$ and $U$. Hence $HU=UD$. This is a change of coordinates for the original operator, not the definition of a new one.
+\end{proof}
+
+\section{Full reconstruction and the distinct reduction layer}
+\begin{theorem}[\ProofAlias{FULL}: reconstruction of the original Hamiltonian]
+The actual constructed finite Hamiltonian has its full prescribed unitary reconstruction:
+\[
+ \boxed{H=U\operatorname{diag}(E_k)U^\dagger.}
+\]
+\end{theorem}
+\begin{proof}
+Use the proved ambient inverse and actual diagonal action:
+\[
+ H=H I_N=H(UU^\dagger)=(HU)U^\dagger=(UD)U^\dagger.
+\]
+All factors refer to the same adopted well, finite coordinates, parameter context and complete normalized columns.
+\end{proof}
+
+The result describes the action on every grid state, not just the energy list. Given $f$, its standing-wave amplitudes are $s=U^\dagger f$, so
+\[
+ f=\sum_k s_ku_k,\qquad Hf=\sum_k E_ks_ku_k.
+\]
+This is why completeness is indispensable: without it, an eigenvector equation on selected columns would leave the action on the missing directions undetermined.
+
+For the eight-node control, the separate retained layer uses only the first three columns, forming an $8\times3$ matrix $J$. Its compression $J^\dagger HJ$ describes that selected sector, and $JJ^\dagger$ projects onto it. This projection is not $I_8$. The full reconstruction in \ProofAlias{FULL} therefore must not be read as a claim that a truncated $J$ reconstructs the ambient Hamiltonian.
+
+\appendix
+\section{Alias-to-Lean crosswalk}\label{app:aliases}
+These local reading aliases group existing constructions or proved results; they introduce no Lean aliases, stable IDs or theorem-status changes. \ProofAlias{COORD} names the common coordinate argument and its one-dimensional application; \ProofAlias{FULL} names the resulting physical-model reconstruction. The exact declaration manifest remains authoritative.
+
+\AliasEntry{BIND}{FM-ISW-UNITS-LEM-001}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.DirichletGrid.typedHamiltonian_eq_hamiltonianMatrix}
+\AliasEntry{BIND}{FM-ISW-UNITS-LEM-002}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.DirichletGrid.interiorPoint_eq_sideLengthSI}
+\AliasEntry{BIND}{FM-ISW-SPECTRAL-LEM-001}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.DirichletGrid.typedEnergy_eq_modeEnergy}
+\AliasEntry{BIND}{FM-ISW-SPECTRAL-LEM-002}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.DirichletGrid.normalizedSineMode_eq_smul_mode}
+\AliasEntry{BASIS}{PIAB1D-SINE-THM-001}{ProjectKoios.QuantumMechanics.Piab1d.dirichletSineMode_basis_properties}
+\AliasEntry{ACTION}{FM-ISW-SPECTRAL-LEM-006}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.DirichletGrid.hamiltonianMatrix_apply_normalizedSineMode}
+\AliasEntry{COORD}{FM-ISW-SPECTRAL-DEF-001}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.DirichletGrid.modeMatrix}
+\AliasEntry{COORD}{MATH-EIGENBASIS-LEM-004}{ProjectKoios.Module.Basis.matrix_diagonal}
+\AliasEntry{COORD}{MATH-EIGENBASIS-LEM-005}{ProjectKoios.Module.Basis.matrix_intertwining}
+\AliasEntry{COORD}{MATH-EIGENBASIS-LEM-001}{ProjectKoios.OrthonormalBasis.toMatrix_eq_diagonal_of_apply_eq_smul}
+\AliasEntry{COORD}{MATH-EIGENBASIS-LEM-002}{ProjectKoios.OrthonormalBasis.toMatrix_mul_basisToMatrix_of_apply_eq_smul}
+\AliasEntry{COORD}{FM-ISW-SPECTRAL-LEM-005}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.DirichletGrid.hamiltonianMatrix_mul_modeMatrix}
+\AliasEntry{UNITARY}{FM-ISW-SPECTRAL-LEM-004}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.DirichletGrid.modeMatrix_mem_unitaryGroup}
+\AliasEntry{FULL}{MATH-EIGENBASIS-LEM-003}{ProjectKoios.OrthonormalBasis.toMatrix_eq_basisToMatrix_diagonal_conjTranspose_of_apply_eq_smul}
+\AliasEntry{FULL}{FM-ISW-SPECTRAL-THM-001}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.DirichletGrid.hamiltonianMatrix_spectralDecomposition}
+
+\section{Formal ownership and evidence boundary}
+The SI specialization is not runtime word authentication, a coherent-constant implementation, a continuum operator/domain/state/measure transport or a scientific certificate. The reader-facing revision changed exposition and schematic navigation only. The subsequent bounded Lean improvement pass factors algebraic coordinates below orthonormal reconstruction and shortens a nonzero-mode proof by reuse, without changing any established statement or ID; AUD-SRC-073 and AUD-VAL-200 record that separate implementation evidence.
+The theorem owner is \path{ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/SpectralDecomposition.lean}; the construction-level bridge is \path{WellParameters.lean} in that same subject. The established construction, spectrum, units, normalized-basis and retained declaration names/IDs/propositions are preserved. AUD-SRC-071 records exactly two read-only dirty candidate source files and the bounded path consolidation; it does not pretend those files were committed in the observed owner HEAD. AUD-VAL-198 retains the earlier exact integrated whole-build identity. The subsequent first-pass structural refactor preserves all existing propositions: canonical modes/energies/eigen-equations now belong to this analysis owner, while unchanged Hermiticity belongs to construction, which imports no local spectral layer. The shared native bridge is owned by \path{ProjectKoios/Mathematics/Analysis/InnerProductSpace/Spectrum.lean}. AUD-SRC-072 and AUD-VAL-199 record the separate local/library identity and targeted descendant checks; no new whole-build or frozen-release claim is made. Source, kernel compilation, visual review, independent/human acceptance and scientific/publication authority remain distinct. Runtime scientific-certificate count remains zero.
+\printbibliography
+\end{document}

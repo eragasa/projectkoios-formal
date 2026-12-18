@@ -4,7 +4,7 @@
 
 ## Actual source and statement
 
-Consumer: `calculations/research-monograph/particle-in-box/`, including its fixed-mode convergence, high-eigenpair, norm and identifiability studies. Its retained convention is $L=m=\hbar=1$, $h=1/(N+1)$, with $N=8,16,32,64,128,256$. This slice addresses analytical dispersion error, not all five studies or the floating-point execution.
+Current consumer: `ksdft2effmass/calculations/piab1d/`, including its convergence, high-eigenpair, norm and identifiability studies. The former `calculations/research-monograph/particle-in-box/` path is retired; the maintained owner identifies one canonical top-level PIAB1D calculation. The core source case has eight interior coordinates and three retained states, with $L=m=\hbar=1$ and $h=1/(N+1)$. The TeX/protocol names the selected $N=8,16,32,64,128,256$ refinements, while the current producer also declares the full interior-count range from 8 through 256. See the [source-qualified first-box specification](../../operator-reduction/box-1d.md) and [`AUD-SRC-066`](../../../audit/source-owner-repositories.md#aud-src-066). This slice addresses exact analytical dispersion, not acceptance of any retained numerical study.
 
 The source protocol gives
 
@@ -13,7 +13,7 @@ E_n=\frac{\pi^2n^2}{2},\qquad
 E_{n,N}=2(N+1)^2\sin^2\!\left(\frac{n\pi}{2(N+1)}\right).
 $$
 
-The inspected maintained implementation is `python/src/ksdft2effmass/analysis/model_systems/particle_in_box/model.py`, `ParticleInBoxAnalytical.energy_levels` and `ParticleInBoxFiniteDifference.discrete_energy_levels`. `campaigns/piab1d/convergence.py` uses the actual tridiagonal eigensolve; `campaigns/piab1d/verification.py`, `ParticleInBoxConvergenceVerifier`, independently compares the observed relative error with $1-(\sin z/z)^2$. These are distinct computed and exact-reference channels.
+The earlier inspection used `analysis/model_systems/particle_in_box/model.py`, `ParticleInBoxAnalytical.energy_levels`, `ParticleInBoxFiniteDifference.discrete_energy_levels`, and the then-current convergence/verifier modules. Those are historical reading locators, not the maintained API. The current `calculations/piab1d/run_01_calculation.py` imports `Piab1D`, `Piab1DAnalyticalSolution` and `Piab1dTiseFdSolver` from PhysKit and uses the returned eigensystem. The selected inspection reads this source without importing or executing it; computed eigensystems and exact analytical reference expressions remain distinct channels.
 
 ## Mathlib-derived analytical bounds
 

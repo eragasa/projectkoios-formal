@@ -91,6 +91,8 @@ Keep formal, computational, scientific, and publication authority separate.
 
 Place reusable work by semantic subject. Follow `docs/conventions.md` and `docs/policy/lean/index.md`: mirror relevant subject paths beneath `ProjectKoios` and keep namespaces semantic. New generic mathematics belongs under `Mathematics/` in the corresponding Mathlib subject layout, with a real consumer outside that space and no local physics or paper dependency. `Mathematics/ForMathlib/` is legacy; preserve existing paths and do not add new modules there. Record intended transfers in separate ownership or migration documentation. Keep paper bindings and Koios audit metadata local. Apply this prospectively; do not mass-rename established APIs or add forwarding facades. Promotion intent does not authorize changes to `.lake/packages`, external ports, commits, pushes, maintainer contact or contribution submission.
 
+Finite discretization construction and spectral/reduction layers for the adopted infinite square well share `ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/`. A matrix representation is not a second physical model: prove the parameter/operator correspondence to the adopted well before transporting spectral or retained results. Preserve established semantic namespaces and IDs during the authorized consolidation; do not infer authorization for a wholesale dirty-worktree or legacy-Mathematics migration.
+
 ## Dependencies
 
 Dependency identity must be immutable and tested.

@@ -1,0 +1,187 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\DeclareFieldFormat{version}{\newline Version\addspace\nolinkurl{#1}}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\addbibresource{proofs/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/piab1d-units-sources.bib}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\input{proofs/fragments/theorem-style.tex}
+\title{Units at the Finite Dirichlet-Box Boundary}
+\author{Eugene Joseph M. Ragasa}
+\date{2026-12-12}
+\begin{document}\maketitle
+
+\section{Physical question and model}
+A change from metres to centimetres must not silently change a box-model calculation. The numerical length changes, but so do the numerical action parameter and energy unit. We ask whether the finite Hamiltonian can be constructed from dimension-typed inputs, consistently converted between units, and identified exactly with the established scalar matrix API.
+
+The physical interpretation supplies positive length $L$, mass $m$, and action $a$, with dimensions
+\[
+ [L]=\mathsf L,\qquad [m]=\mathsf M,\qquad
+ [a]=\mathsf M\mathsf L^2\mathsf T^{-1}.
+\]
+In the quantum box model $a$ represents $\hbar$. It remains a supplied model parameter: the development does not authenticate a measured constant, a legacy SI number or a binary64 word. The ideal box Hamiltonian motivates the factor $a^2/(2m)$, but the results here concern only the declared finite matrix. They do not construct a continuum differential operator or prove that an experiment obeys the model.\footnote{The motivating finite box and its separate continuum obligations are recorded in Formal's box contract and source observation AUD-SRC-066. The unit-aware factorization below is derived here; it is not attributed as a printed theorem of the working monograph.}
+
+Let $N\geq0$ be an integer and $n=N+1$. Finite coefficient labels are dimensionless. Define the numerical second-derivative matrix
+\[
+ D_N(h)_{ij}=\begin{cases}
+ -2/h^2,&i=j,\\
+ 1/h^2,&|i-j|=1,\\
+ 0,&\text{otherwise},
+ \end{cases}
+ \qquad i,j\in\{1,\ldots,N\}.
+\]
+The existing scalar API is $A_N(h,k)=kD_N(h)$. Thus the physical kinetic coefficient is negative, $k=-a^2/(2m)$: $D_N$ itself has negative diagonal. The index set is empty when $N=0$.
+
+\section{Quantity conventions and the mathematical boundary}
+Physlib separates dimension tags from unit contexts. A value of type \path{WithDim d M} has dimension $d$ and numerical value in $M$. It does not itself record whether that value was read in metres or centimetres. Multiplication and division combine tags; \path{WithDim.cast} transports between proved-equal dimension expressions without changing the numerical value.\footcite[\nolinkurl{WithDim/Basic.lean}: multiplication, division and \nolinkurl{cast}]{PhyslibUnitsPinned}
+
+For unit choices $u,v$, write $s_d(u,v)>0$ for the numerical conversion factor of dimension $d$. A coherent quantity $q$ satisfies
+\[
+ q_v=s_d(u,v)q_u.
+\]
+Physlib's \path{Dimensionful} carries exactly this consistency proof, expressed by \path{HasDimension}.\footcite[\nolinkurl{Basic.lean}: \nolinkurl{HasDimension}, \nolinkurl{Dimensionful}, \nolinkurl{dimScaleUnits}; \nolinkurl{UnitDependent.lean}: \nolinkurl{HasDim.scaleUnit_apply_units}]{PhyslibUnitsPinned} For real or matrix numerical values, the positive-unit action is ordinary scalar multiplication. The present binding uses the default LTMCT basis; it does not claim a new implementation of the seven-base ISQ system.
+
+Denote the length, mass and time conversion factors by $\ell,\mu,\tau>0$. Multiplicativity and inversion of dimensions give
+\[
+ s_a=\mu\ell^2/\tau,\qquad
+ s_E=\mu\ell^2/\tau^2.
+\]
+These are the native Physlib conversion laws, not independently supplied assumptions about the output. No inner product, norm or continuum wavefunction is being transported in this statement.
+
+\section{Energy scale and its complete proofs}
+\begin{definition}[Dimension-checked energy scale]
+Set
+\[
+ E_0(L,m,a)=\frac{a^2}{mL^2},\qquad
+ [E_0]=\mathsf M\mathsf L^2\mathsf T^{-2}.
+\]
+This is \path{PIAB1D-UNITS-DEF-001}. The typed expression first forms $a a$ and $m(LL)$, divides them and casts the resulting equal dimension expression to the energy tag.
+\end{definition}
+
+All algebraic constructors use totalized real division: division by zero gives zero. That convention is included in the identities below, but it is not a physically admissible zero-length or zero-mass box.
+
+\begin{lemma}[Numerical extraction: LEM-001]
+In a fixed unit context, the tagged scale's numerical value is $a^2/(mL^2)$ for all real input values.
+\end{lemma}
+\begin{proof}
+By construction, tagged multiplication multiplies the two underlying values, tagged division divides them and the dimension cast leaves the value unchanged. The resulting value is $aa/(m(LL))$. Replacing $aa$ by $a^2$ and $LL$ by $L^2$ gives the assertion, including zero denominators under the stated convention.
+\end{proof}
+
+\begin{lemma}[Positive energy scale: LEM-002]
+If $L,m,a>0$, then $E_0(L,m,a)>0$.
+\end{lemma}
+\begin{proof}
+The strict inequalities imply $a^2>0$ and $L^2>0$. Hence $mL^2>0$, so the quotient of the positive numerator $a^2$ by this positive denominator is strictly positive. Numerical extraction identifies this quotient with the tagged scale's value.
+\end{proof}
+
+\begin{lemma}[Energy-unit covariance: LEM-003]
+Consistently changing the input units changes the output as an energy:
+\[
+ E_0(\ell L,\mu m,s_a a)=s_E E_0(L,m,a).
+\]
+No positivity of $L,m,a$ is needed for this algebraic identity.
+\end{lemma}
+\begin{proof}
+First suppose $mL^2=0$. Since $\ell,\mu$ are nonzero, $(\mu m)(\ell L)^2=0$ as well. Both scales are zero under totalized division, proving the identity in this case.
+
+Otherwise $m\neq0$ and $L\neq0$, and cancellation is legitimate. Substitution gives
+\[
+ \frac{(\mu\ell^2a/\tau)^2}{(\mu m)(\ell L)^2}
+ =\frac{\mu^2\ell^4 a^2}{\tau^2\mu\ell^2 mL^2}
+ =\frac{\mu\ell^2}{\tau^2}\frac{a^2}{mL^2}
+ =s_E E_0(L,m,a).
+\]
+The calculation also allows $a=0$. In the typed formulation Physlib's product, quotient and cast conversion laws establish exactly these equalities.\footcite[\nolinkurl{UnitDependent.lean}: \nolinkurl{DMul.hMul_scaleUnit}; \nolinkurl{WithDim/Basic.lean}: \nolinkurl{div_scaleUnit}, \nolinkurl{cast_scaleUnit}]{PhyslibUnitsPinned}
+\end{proof}
+
+\begin{definition}[Coherent energy quantity: DEF-002]
+Given coherent input quantities $L,m,a$, set $e_u=E_0(L_u,m_u,a_u)$, always evaluating all three inputs in the same context $u$. The output is a coherent energy quantity, of the existing \path{DimEnergy} type.
+\end{definition}
+\begin{proof}[Verification of consistency]
+The input consistency fields say $L_v=\ell L_u$, $m_v=\mu m_u$ and $a_v=s_a a_u$. Energy covariance therefore gives $e_v=s_E e_u$ for every pair $u,v$. This is exactly the required \path{HasDimension} field. No positivity or specific SI value is inserted into the construction.
+\end{proof}
+
+\section{Finite Hamiltonian and its complete proofs}
+\begin{definition}[Energy-valued finite matrix]
+Let
+\[
+ \bar H_N=A_N(1/n,-1/2)=\frac{n^2}{2}
+ \operatorname{tridiag}(-1,2,-1),\qquad H_N=E_0\bar H_N.
+\]
+The full homogeneous matrix is energy-tagged while its numerical coefficient field stays $\mathbb R$. This is \path{PIAB1D-UNITS-DEF-003}.
+\end{definition}
+
+\begin{lemma}[Physical signed-stencil correspondence: LEM-004]
+For $L,m>0$ and arbitrary real $a$,
+\[
+ H_N=A_N\!\left(\frac{L}{n},-\frac{a^2}{2m}\right).
+\]
+The assertion includes $N=0$ and $a=0$.
+\end{lemma}
+\begin{proof}
+Since $n=N+1>0$ and $L,m>0$, the denominators $n$, $L$, $m$ and $h=L/n$ are nonzero. If $N=0$, both matrices have empty index sets, so equality is immediate. Otherwise compare corresponding entries.
+
+On a diagonal, the right-hand side equals
+\[
+ \left(-\frac{a^2}{2m}\right)\left(-\frac2{(L/n)^2}\right)
+ =\frac{a^2 n^2}{mL^2}
+ =E_0 n^2,
+\]
+which is the diagonal of $E_0\bar H_N$. On a nearest-neighbour entry it equals
+\[
+ \left(-\frac{a^2}{2m}\right)\frac1{(L/n)^2}
+ =-\frac{a^2n^2}{2mL^2}
+ =-\frac{E_0 n^2}{2},
+\]
+which is the corresponding off-diagonal entry. All other entries of both matrices vanish. Equality follows entrywise. These calculations do not divide by $a$, so they include $a=0$.
+\end{proof}
+
+\begin{lemma}[Hamiltonian-unit covariance: LEM-005]
+For arbitrary real input coordinates, consistent unit conversion gives
+\[
+ H_N(\ell L,\mu m,s_a a)=s_E H_N(L,m,a)
+\]
+in the fixed dimensionless coefficient basis.
+\end{lemma}
+\begin{proof}
+The matrix $\bar H_N$ depends only on $N$, not on the chosen physical units. Applying energy covariance and associativity of scalar multiplication,
+\[
+ E_0(\ell L,\mu m,s_a a)\bar H_N
+ =(s_E E_0(L,m,a))\bar H_N
+ =s_E(E_0(L,m,a)\bar H_N).
+\]
+This proves the claim, including the algebraic zero cases and empty matrices. It is an energy scaling law, not a unitary conjugation or a continuum change of variables.
+\end{proof}
+
+\begin{definition}[Coherent Hamiltonian quantity: DEF-004]
+For coherent input quantities define $Q_u=H_N(L_u,m_u,a_u)$. The output is a coherent energy-valued finite matrix quantity.
+\end{definition}
+\begin{proof}[Verification of consistency]
+Input consistency gives $L_v=\ell L_u$, $m_v=\mu m_u$ and $a_v=s_a a_u$. Substituting these three equalities into Hamiltonian covariance gives $Q_v=s_E Q_u$ for every $u,v$. This supplies the output's actual \path{HasDimension} field. Thus all matrix values are coordinates of one coherent energy-valued quantity, rather than unrelated matrices with labels attached.
+\end{proof}
+
+\section{Interpretation and remaining obligations}
+The factory statements above are unchanged. Separate downstream modules now prove the normalized complete finite sine basis, proper selected-state frame and full same-parent reconstruction. The adopted-well specialization explicitly identifies the existing SI scalar action while leaving runtime word authentication open. These later results are not retroactively attributed to this factory theorem; the consolidation and fresh integrated evidence are AUD-SRC-071 and AUD-VAL-198.
+The correspondence allows a mathematical statement about the existing finite scalar matrix to be used at a specified physical unit context, with explicit parameters and the correct kinetic sign. It does not by itself prove a new spectral statement: admissible nonzero sine modes, unit normalization, orthogonality, completeness and energy ordering still need their own proofs. The retained-frame and observable constructions still require their actual state/subspace correspondence.
+
+A continuum lift must separately construct the Hilbert-space transport, account for the rescaled measure and amplitude normalization, transport the partial operator domain and establish the relevant intertwining statement. Matrix energy covariance does not supply those facts. Temperature and observable units, tolerance conversion, runtime word decoding, eigensolver residuals and data provenance also remain separate. No numerical execution or scientific acceptance is asserted.
+
+\appendix
+\section{Lean crosswalk and audit boundary}
+Owning module: \path{ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/Units.lean}. The namespace is \path{ProjectKoios.QuantumMechanics.Piab1d}. All abbreviated stable IDs above have prefix \path{PIAB1D-UNITS-}. The definitions are \path{boxEnergyScale}, \path{boxEnergyQuantity}, \path{dirichletHamiltonianWithUnits} and \path{dirichletHamiltonianQuantity}. The five lemmas are respectively \path{boxEnergyScale_val}, \path{boxEnergyScale_pos}, \path{boxEnergyScale_scaleUnit}, \path{dirichletHamiltonianWithUnits_val} and \path{dirichletHamiltonianWithUnits_scaleUnit}.
+
+The pinned library source and exact adaptation boundary are AUD-SRC-067. Affected validation is AUD-VAL-194; theorem status remains in the declaration manifest. Lean is 4.36.0 and Physlib is pinned to the revision in the bibliography. The new named reports use only \path{propext}, \path{Classical.choice} and \path{Quot.sound}. This companion and Lean code are AI-assisted author work, not independent expert review or publication approval. No source publication or dependency checkout was modified.
+
+\printbibliography
+\end{document}

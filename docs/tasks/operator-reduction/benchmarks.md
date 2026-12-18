@@ -2,7 +2,7 @@
 
 [Programme](index.md) · [Execution priorities](../index.md#current-priority) · [Common protocol](protocol.md) · [Representation tracks](representations.md) · [HF endpoint](hartree-fock.md)
 
-**Scheduling:** this is the case inventory, not a list of simultaneous active projects. Freeze the first 1D Dirichlet-box protocol before expanding the case count. Existing proofs, proposed physics, runtime evidence and publication scope remain separate.
+**Scheduling:** this is the case inventory, not a list of simultaneous active projects. Use the [first-box mathematical specification and proof list](box-1d.md) to freeze the 1D Dirichlet-box protocol before expanding the case count. Existing proofs, proposed physics, runtime evidence and publication scope remain separate.
 
 ## Benchmark families
 
@@ -34,7 +34,7 @@ Use the 2D/3D cases to test dimensional extension, tensor structure, degeneracy 
 | Existing support | Reuse boundary |
 |---|---|
 | [Retained frames and operator representation](../../api-maps/operator-reduction.md) | native state/subspace/basis binding, intrinsic entries and finite coordinate compression; no automatic physical subspace selection or partial unbounded-operator domain bridge |
-| [PIAB1D spectrum](../../../ProjectKoios/QuantumMechanics/Piab1d/Spectrum.lean) | exact local centered finite-difference modes, endpoints and finite-matrix bridge; not by itself a complete continuum-box/discretization/eigensolver correspondence |
+| [PIAB1D spectrum](../../../ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/Spectrum.lean) | exact centered modes, actual normalized complete finite basis, adopted-parent full reconstruction and proper retained-column binding; continuum physical-domain correspondence, residual adapters and runtime refinement remain explicit [first-case obligations](box-1d.md#7-things-to-prove-directly-from-the-tex) |
 | [Oscillator inventory](../../../ProjectKoios/QuantumMechanics/HarmonicOscillator/README.md) | substantial 1D continuum closure/basis/evolution and finite truncation work; higher-dimensional completeness and application/runtime bindings retain their recorded limits |
 | [Scalar Bloch/chain map](../../api-maps/tight-binding-curvature.md) | actual adopted finite chain and finite scalar hopping-symbol/curvature results; not a full continuum plane-wave representation or general multiband spectral theorem |
 | [Hydrogen bridge](../../../ProjectKoios/QuantumMechanics/Operator/Hydrogen.lean) | symmetry, dense-definedness and closability; not exact self-adjoint domain, ESA or the hydrogen spectrum |

@@ -1,0 +1,229 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\par\noindent\ProofAlias{#1}\quad\nolinkurl{#2}\par\nopagebreak\noindent\path{#3}\par\smallskip}
+\tikzset{proofbox/.style={draw,rounded corners=2pt,align=center,text width=5.3cm,minimum height=1.1cm,font=\small},proofedge/.style={-{Stealth[length=2mm]},semithick}}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\DeclareFieldFormat{version}{\newline Version\addspace\nolinkurl{#1}}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\addbibresource{proofs/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/finite-well-sources.bib}
+\addbibresource{proofs/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/piab1d-units-sources.bib}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\input{proofs/fragments/theorem-style.tex}
+\title{Full Product Reconstruction of the Same Rectangular Finite Well}
+\author{Eugene Joseph M. Ragasa}
+\date{2026-12-14}
+\begin{document}\maketitle
+
+\section{Physical question and adopted model}
+In a rectangular box, motion along different Cartesian axes separates. A standing wave in several dimensions should therefore be a product of one-dimensional standing waves, and its energy should be the sum of the axis energies. But these observations alone do not establish a complete spectral decomposition: the products must form a basis, and they must diagonalize the Hamiltonian that was constructed from the axis stencils before the waves were chosen.
+
+We prove both facts for the finite Dirichlet model. The central point is that the same independently constructed operator survives every step, from its coordinate-update action to its final matrix reconstruction. The geometry is Cartesian and the boundary condition is Dirichlet; an oblique metric or a periodic quotient would require a different operator.
+
+Fix a $d$-dimensional rectangular well with a common mass $m>0$ and Cartesian bounds $a_r<b_r$, $r\in\{0,\ldots,d-1\}$. The representation adds positive interior counts $N_r$ only: it does not carry independent mass or endpoint data. Put $L_r=b_r-a_r$, $n_r=N_r+1$ and $h_r=L_r/n_r$. The numerical SI interpretation of bounds, mass and the existing scalar $\hbar_{\rm SI}$ is explicit, not inferred from dimension tags.\footcite[\nolinkurl{InfiniteSquareWell/Basic.lean}; \nolinkurl{PlanckConstant.lean}]{PhyslibInfiniteWellPinned}
+
+The native interior index set is $\Gamma=\prod_r\{0,\ldots,N_r-1\}$ and the coefficient space is $E=\mathbb C^\Gamma$ with counting inner product. No flattening order is chosen. Each axis uses the existing one-dimensional adopted well with that same $m,a_r,b_r$ and its one-dimensional interior grid; write $B_r$ for that axis's finite Hamiltonian matrix.
+
+\clearpage
+\section{Proof map and reading aliases}
+These are short reading aliases, not new Lean declarations. They label the mathematical steps in the diagram and the proof; Appendix~\ref{app:aliases} gives the exact Lean-name/identifier crosswalk. Solid arrows show which mathematical ingredients are used, not a sequence of tactics.
+
+% Canonical dependency source. The self-contained TikZ rendering below mirrors these alias edges.
+\iffalse
+```mermaid
+flowchart TD
+    BIND["BIND: same box and actual axis Hamiltonians"]
+    BASIS["BASIS: normalized complete product family"]
+    ACTION["ACTION: axis energies add on each product"]
+    UNITARY["UNITARY: full product basis has an inverse"]
+    COORD["COORD: action becomes a diagonal matrix"]
+    FULL["FULL: reconstruct the original parent matrix"]
+    BIND --> ACTION
+    BASIS --> ACTION
+    BASIS --> UNITARY
+    BASIS --> COORD
+    ACTION --> COORD
+    COORD --> FULL
+    UNITARY --> FULL
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[proofbox] (BIND) at (0,0) {\ProofAlias{BIND}\\Same box and\\actual axis Hamiltonians};
+\node[proofbox] (BASIS) at (6.8,0) {\ProofAlias{BASIS}\\Normalized complete\\product family};
+\node[proofbox] (ACTION) at (0,-2) {\ProofAlias{ACTION}\\Axis energies add\\on each product};
+\node[proofbox] (UNITARY) at (6.8,-2) {\ProofAlias{UNITARY}\\Full product basis\\has an inverse};
+\node[proofbox] (COORD) at (0,-4) {\ProofAlias{COORD}\\Action becomes\\a diagonal matrix};
+\node[proofbox] (FULL) at (3.4,-6) {\ProofAlias{FULL}\\Reconstruct the\\original parent matrix};
+\draw[proofedge] (BIND) -- (ACTION);
+\draw[proofedge] (BASIS.west) -- (ACTION.north east);
+\draw[proofedge] (BASIS) -- (UNITARY);
+\draw[proofedge] (BASIS.west) -- (3.4,0) -- (3.4,-4) -- (COORD.east);
+\draw[proofedge] (ACTION) -- (COORD);
+\draw[proofedge] (COORD) -- (FULL);
+\draw[proofedge] (UNITARY) -- (FULL);
+\end{tikzpicture}
+\end{center}
+
+The left branch explains the physics of separation: the actual sum of axis operators acts on each product state by the sum of its axis energies. The right branch explains why this describes every finite state: products of the complete orthonormal axis families form a complete product basis. Only after both facts are proved do we change coordinates and reconstruct the original matrix.
+
+Equal total energies do not break either branch. Orthogonality comes from the product states, not from requiring all energy sums to be different. Choosing only some of those states is a separate reduction problem.
+
+\section{The actual axis construction: BIND}
+\begin{definition}[Adopted rectangular representation]
+The grid adds only the positive per-axis interior counts to the specified physical box. The physical position of a grid tuple $j$ is
+\[
+ x(j)_r=a_r+L_r\frac{j_r+1}{N_r+1}.
+\]
+The parent Hamiltonian is the sum of the axis stencil actions, using those widths, the common mass and the same $\hbar_{\rm SI}$. Its construction does not involve the product eigenvectors or their desired energy values.
+\end{definition}
+
+\begin{lemma}[\ProofAlias{BIND}: positions and actual axis Hamiltonians]
+Every $x(j)_r$ lies strictly between its adopted walls and equals the existing axis-grid point. The adopted parent acts by the actual already constructed axis matrices:
+\[
+ (Hf)(j)=\sum_r\sum_{q=0}^{N_r-1}(B_r)_{j_rq}f(j[r\leftarrow q]).
+\]
+Here $j[r\leftarrow q]$ means replacing only the $r$-th coordinate of the tuple $j$ by $q$.
+\end{lemma}
+\begin{proof}
+Since $0<j_r+1<N_r+1$ and $L_r>0$, the relative coordinate lies strictly between zero and $L_r$; adding $a_r$ gives the adopted walls. The existing axis point is $a_r+(j_r+1)(L_r/n_r)$, equal to the displayed coordinate by real multiplication/division identities. For the operator, the prior parameterized constructor is the finite sum of its actual axis row actions. The proved one-dimensional actual-operator correspondence identifies each tagged matrix readout with $B_r$, because width, mass, scalar action and count all match. Substitution into each row sum yields the formula for this constructed $H$, without any eigenbasis premise.
+\end{proof}
+
+No infinite wall value is inserted into an interior matrix entry. Each existing axis construction already has zero interior potential and Dirichlet endpoint semantics. No modulo coordinate update, mixed inverse-metric derivative or continuum partial-domain equality is inferred.
+
+\section{Actual product columns and finite energies}
+For each axis let $u^{(r)}_{k_r}$ be the previously proved actual normalized finite sine vector and $e^{(r)}_{k_r}$ its actual finite energy at the adopted parameters. Explicitly,
+\[
+ u^{(r)}_{k_r}(j_r)=\sqrt{\frac{2}{n_r}}
+ \sin\frac{(j_r+1)(k_r+1)\pi}{n_r},\quad
+ e^{(r)}_{k_r}=\frac{\hbar_{\rm SI}^{\,2}}{2mh_r^2}
+ \left(2-2\cos\frac{(k_r+1)\pi}{n_r}\right).
+\]
+The one-dimensional operator/energy correspondences give $B_ru^{(r)}_{k_r}=e^{(r)}_{k_r}u^{(r)}_{k_r}$. These are exact finite-dispersion energies, not continuum squared-quantum-number levels. The preserved product theorem constructs
+\[
+ V_k(j)=\prod_r u^{(r)}_{k_r}(j_r),\qquad E_k=\sum_r e^{(r)}_{k_r},\quad k\in\Gamma.
+\]
+Its tagged energy extraction at the adopted inputs is precisely the same sum. Native quantity addition and the preserved consistent-conversion theorem remain separate from this fixed-SI specialization.\footcite[Native quantities and the unchanged axis energy conversion API]{PhyslibUnitsPinned}
+
+\begin{lemma}[\ProofAlias{BASIS}: completeness of the product states]
+The prescribed family $(V_k)_{k\in\Gamma}$ is orthonormal and spans all of $E$.
+\end{lemma}
+\begin{proof}
+Finite distributivity and conjugation factor the actual counting inner product:
+\[
+ \langle V_k,V_\ell\rangle
+ =\prod_r\left(\sum_{j_r}\overline{u^{(r)}_{k_r}(j_r)}u^{(r)}_{\ell_r}(j_r)\right)
+ =\prod_r\delta_{k_r\ell_r}=\delta_{k\ell}.
+\]
+The middle identity is the proved one-dimensional normalization/orthogonality. Pairing a zero linear combination with each $V_k$ proves independence. The label count $|\Gamma|$ equals the complex dimension of $E$, so independence gives full span. Native orthonormal-basis construction retains the exact supplied columns.\footcite[\nolinkurl{Analysis/InnerProductSpace/PiL2.lean}: basis construction and matrix coordinates; local product basis theorem PIABND-RECT-THM-001]{MathlibFiniteSinePinned} Distinct total energies were never used. The empty-axis inventory has one product coordinate and empty product one; this is an algebraic type-level case, not a physical zero-dimensional endorsement.
+\end{proof}
+
+\begin{lemma}[\ProofAlias{ACTION}: energy of a product state]
+The independently constructed adopted parent satisfies $HV_k=E_kV_k$ for every tuple $k$.
+\end{lemma}
+\begin{proof}
+For the $r$-axis part of its actual action, separate the updated factor without division:
+\begin{align*}
+ (A_rV_k)(j)
+ &=\sum_q(B_r)_{j_rq}u^{(r)}_{k_r}(q)
+           \prod_{s\ne r}u^{(s)}_{k_s}(j_s)\\
+ &= e^{(r)}_{k_r}u^{(r)}_{k_r}(j_r)
+           \prod_{s\ne r}u^{(s)}_{k_s}(j_s)
+ =e^{(r)}_{k_r}V_k(j).
+\end{align*}
+The middle equality is the actual existing axis eigen-equation; vanishing sine samples cause no gap. Summing these actual axis actions gives $HV_k=(\sum_r e^{(r)}_{k_r})V_k=E_kV_k$. The preserved parameterized theorem transports to the adopted parent because its construction inputs are exactly the bound adopted data.
+\end{proof}
+
+\section{From states to diagonal matrix coordinates: COORD}
+Let $\mathcal B=(b_k)$ and $\mathcal C=(c_j)$ be complete finite orthonormal bases of one real or complex inner-product space. A coordinate vector $\operatorname{coord}_{\mathcal B}(v)$ lists the coefficients in $v=\sum_k s_kb_k$. Suppose a linear map $T$, defined on the whole space, satisfies $Tb_k=e_kb_k$. Define $A$ and $U$ by
+\[
+ A\operatorname{coord}_{\mathcal C}(v)=\operatorname{coord}_{\mathcal C}(Tv),\qquad
+ U\operatorname{coord}_{\mathcal B}(v)=\operatorname{coord}_{\mathcal C}(v),\qquad
+ D=\operatorname{diag}(e_k).
+\]
+The matrix $A$ describes an operator; $U$ describes the same state in another basis. Confusing these two roles would obscure why the final matrix still represents the original physical Hamiltonian. The diagonal and intertwining steps need only algebraic bases and linearity. Orthonormality is used later for the conjugate-transpose inverse, not for those two algebraic steps.
+
+\begin{lemma}[\ProofAlias{COORD}: eigen-action determines diagonal coordinates]
+The matrix in $\mathcal B$ is $D$, $AU=UD$, and $A=UDU^\dagger$.
+\end{lemma}
+\begin{proof}
+Given any coefficient vector $s$, expand $v=\sum_k s_kb_k$. Then
+\[
+ Tv=\sum_k s_ke_kb_k,\qquad
+ \operatorname{coord}_{\mathcal B}(Tv)=Ds,\qquad
+ AU s=\operatorname{coord}_{\mathcal C}(Tv)=UDs.
+\]
+This proves the diagonal matrix in $\mathcal B$ and, since $s$ was arbitrary, $AU=UD$. Orthonormality gives $U^\dagger U=I$. Completeness makes $U$ onto: every state has an expansion in each basis. Thus every coordinate vector has the form $y=Us$, and $UU^\dagger y=U(U^\dagger U)s=y$. Therefore $UU^\dagger=I$ and
+\[
+ A=A(UU^\dagger)=(AU)U^\dagger=UDU^\dagger.
+\]
+Repeated or complex levels do not affect these steps; distinct energies were not used. Different finite labels and empty bases also cause no change. A proper selected-column isometry would not have the ambient inverse $UU^\dagger=I$.
+\end{proof}
+
+\section{Changing coordinates without changing the operator}
+\begin{definition}[Actual parent and mode matrices]
+Let $[H]$ be the native canonical-basis matrix of the constructed linear map $H$ and let $U$ be the matrix of the full prescribed product basis in those same canonical grid coordinates. Set $D=\operatorname{diag}(E_k)$. The brackets distinguish the operator from its matrix; they do not introduce another Hamiltonian.
+\end{definition}
+\begin{lemma}[\ProofAlias{COORD} and \ProofAlias{UNITARY}: action and inverse in grid coordinates]
+For every finite state $f$, $[H]f$ is exactly the coordinate vector of $Hf$. The actual mode entries are $U_{jk}=V_k(j)$, the square matrix $U$ is unitary and $[H]U=UD$.
+\end{lemma}
+\begin{proof}
+By definition of an operator matrix, $[H]\operatorname{coord}(f)=\operatorname{coord}(Hf)$ for every state $f$. In the canonical grid basis these coordinates are just the grid coefficients, so the columns of $U$ are exactly the coefficients of $V_k$. Use \ProofAlias{COORD} with $\mathcal B=(V_k)$ and $\mathcal C$ the canonical product-grid basis. The required eigen-action is \ProofAlias{ACTION}, and the complete orthonormal basis is \ProofAlias{BASIS}. The lemma therefore gives $[H]U=UD$ for this original $H$. It also gives $U^\dagger U=UU^\dagger=I$: orthonormality supplies the Gram identity, and completeness supplies surjectivity and the second inverse. These are the \ProofAlias{UNITARY} ingredients needed in the final step.
+\end{proof}
+
+\begin{theorem}[\ProofAlias{FULL}: reconstruction of the original parent matrix]
+The same adopted rectangular finite parent has the full prescribed unitary reconstruction
+\[
+ \boxed{[H]=U\operatorname{diag}(E_k)U^\dagger.}
+\]
+\end{theorem}
+\begin{proof}
+Square unitarity and the actual diagonal action imply
+\[
+ [H]=[H](UU^\dagger)=([H]U)U^\dagger=(UD)U^\dagger.
+\]
+Thus the equality is for the independently constructed parent itself, not an unrelated operator with matching spectral labels.
+\end{proof}
+
+For a state with product-basis amplitudes $s_k$, the equality says $Hf=\sum_k E_ks_kV_k$. The coordinates describe every finite state because \ProofAlias{BASIS} is complete. Degeneracy does not obstruct this action: different orthogonal product states may have the same energy without becoming the same state.
+
+Tuple labels need not be energy ordered. Selecting a retained cutoff and deciding what to do at a degenerate energy are separate choices, and no higher-dimensional retained sector is chosen here. The one-dimensional eight-node control uses a proper selected-column matrix $J$, not the full $U$. Its compression is consequently distinct from the ambient reconstruction proved here.
+
+\appendix
+\section{Alias-to-Lean crosswalk}\label{app:aliases}
+The reading aliases group existing declarations; they introduce no Lean aliases or new formal claims. \ProofAlias{COORD} combines the common coordinate argument with its application to the original rectangular parent. The full names and identifiers below make the schematic traceable without putting code identifiers in its boxes or in the mathematical proof headings.
+
+\AliasEntry{BIND}{FM-ISW-RECT-LEM-001}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.RectangularDirichletGrid.interiorPositionSI_between}
+\AliasEntry{BIND}{FM-ISW-RECT-LEM-002}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.RectangularDirichletGrid.hamiltonian_apply}
+\AliasEntry{BIND}{FM-ISW-RECT-LEM-007}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.RectangularDirichletGrid.interiorPositionSI_eq_axisPoint}
+\AliasEntry{BASIS}{PIABND-RECT-THM-001}{ProjectKoios.QuantumMechanics.PiabNd.rectangularSine_spectralData}
+\AliasEntry{ACTION}{FM-ISW-RECT-LEM-008}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.RectangularDirichletGrid.hamiltonian_apply_sineMode}
+\AliasEntry{COORD}{FM-ISW-RECT-DEF-006}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.RectangularDirichletGrid.hamiltonianMatrix}
+\AliasEntry{COORD}{FM-ISW-RECT-DEF-008}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.RectangularDirichletGrid.modeMatrix}
+\AliasEntry{COORD}{MATH-EIGENBASIS-LEM-004}{ProjectKoios.Module.Basis.matrix_diagonal}
+\AliasEntry{COORD}{MATH-EIGENBASIS-LEM-005}{ProjectKoios.Module.Basis.matrix_intertwining}
+\AliasEntry{COORD}{MATH-EIGENBASIS-LEM-001}{ProjectKoios.OrthonormalBasis.toMatrix_eq_diagonal_of_apply_eq_smul}
+\AliasEntry{COORD}{MATH-EIGENBASIS-LEM-002}{ProjectKoios.OrthonormalBasis.toMatrix_mul_basisToMatrix_of_apply_eq_smul}
+\AliasEntry{COORD}{FM-ISW-RECT-LEM-006}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.RectangularDirichletGrid.hamiltonianMatrix_mul_modeMatrix}
+\AliasEntry{UNITARY}{FM-ISW-RECT-LEM-005}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.RectangularDirichletGrid.modeMatrix_mem_unitaryGroup}
+\AliasEntry{FULL}{MATH-EIGENBASIS-LEM-003}{ProjectKoios.OrthonormalBasis.toMatrix_eq_basisToMatrix_diagonal_conjTranspose_of_apply_eq_smul}
+\AliasEntry{FULL}{FM-ISW-RECT-THM-001}{ProjectKoios.QuantumMechanics.InfiniteSquareWell.RectangularDirichletGrid.hamiltonianMatrix_spectralDecomposition}
+
+\section{Ownership, provenance and evidence limits}
+The reader-facing revision changed explanation, reading aliases and schematic navigation only. The subsequent bounded Lean improvement pass factors the algebraic coordinate steps below orthonormal inversion, preserving all established propositions and IDs; AUD-SRC-073 and AUD-VAL-200 record its separate implementation checks. No numerical or scientific status changes.
+Construction is owned by \path{ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/RectangularProblem.lean}; spectral analysis and this principal reconstruction are owned by \path{RectangularSpectrum.lean} in that same subject. The original PIABND-RECT IDs, statements and proofs are retained. Generic product-vector mathematics remains in Mathematics and imports no local physics. AUD-SRC-071 records the bounded read-only construction adoption and parameter/path correspondence; AUD-VAL-198 retains the earlier exact integrated whole-build identity rather than relabeling old isolated receipts. The subsequent source/API and targeted descendant proof-structure records are AUD-SRC-072 and AUD-VAL-199. The shared bridge is owned by \path{ProjectKoios/Mathematics/Analysis/InnerProductSpace/Spectrum.lean}; construction now has no transitive local spectral import. Existing statements/IDs remain unchanged, while the two existing matrix intertwining/reconstruction proofs intentionally share the intrinsic-to-coordinate argument. No new whole-build or frozen-release claim is made. No oblique/periodic model, continuum state/measure/domain transport, runtime order/unit-word/FPU refinement, scientific acceptance or publication claim is made. Runtime scientific-certificate count remains zero.
+\printbibliography
+\end{document}

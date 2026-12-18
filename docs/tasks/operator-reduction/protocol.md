@@ -6,6 +6,8 @@
 
 ## First contract to freeze
 
+The [source-qualified first-box specification and TeX-derived proof list](box-1d.md) now fixes the mathematical $D=8$, $M=3$ case, distinguishes the source control from proposed comparison/observable extensions, and names the exact remaining bridges. It does not freeze numerical acceptance tolerances, authorize a run or mark these gates discharged merely because the formulas are written down.
+
 - [ ] Identify the exact source and physical box model, interval/length, mass and energy/length units, normalization, boundaries and operator or form domain.
 - [ ] Decide which continuum object is the reference and which actual finite parent is compared; do not identify the existing exact finite-difference spectrum with the continuum Hamiltonian without its bridge.
 - [ ] Identify the basis/grid inventory $D$, retained inventory $M$ and the actual state-synthesis maps between them.

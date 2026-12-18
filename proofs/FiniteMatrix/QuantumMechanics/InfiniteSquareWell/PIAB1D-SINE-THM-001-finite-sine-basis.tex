@@ -1,0 +1,278 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\DeclareFieldFormat{version}{\newline Version\addspace\nolinkurl{#1}}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\addbibresource{proofs/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/piab1d-units-sources.bib}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\input{proofs/fragments/theorem-style.tex}
+\title{An Explicit Finite Dirichlet Sine Basis\\and Its Unit-Aware Energy Levels}
+\author{Eugene Joseph M. Ragasa}
+\date{2026-12-13}
+\begin{document}\maketitle
+
+\section{Physical question and exact finite model}
+An eigen-equation alone does not establish a usable spectral reference. A zero vector satisfies every homogeneous eigen-equation; an arbitrary list of eigenvectors need not be normalized, orthogonal or complete. For the finite box control we need the actual source sine columns, not an assumed isometry field or a basis whose relation to those columns is unspecified.
+
+Let $N\geq0$, $d=N+1$, and $E_N=\mathbb C^N$ with the standard inner product
+\[
+ \langle x,y\rangle=\sum_{j=1}^N\overline{x_j}y_j.
+\]
+These are dimensionless coefficient coordinates with counting weights. Define the negative Dirichlet difference matrix $T_N$ by diagonal $2$, nearest-neighbour entries $-1$ and all other entries zero. Ghost values at $0$ and $N+1$ vanish. The existing exact identity \path{QM-DIRICHLET-MATRIX-THM-004} identifies this matrix with minus the complexified unit-spacing real centered stencil; it is not a runtime array identification.
+
+For each $n=1,\ldots,N$, the working monograph prescribes
+\[
+ \theta_n=\frac{n\pi}{d},\qquad
+ c_N=\sqrt{\frac2d},\qquad
+ v_n(j)=c_N\sin(j\theta_n),\quad j=1,\ldots,N.
+\]
+It states that the real-valued columns form a real orthonormal basis.\footcite[Source lines 738--797: finite sine formula, eigen-equation and finite-basis assertion]{KoiosFiniteSineChapterWorking} Here those columns are embedded explicitly in $E_N$ and their complex orthonormality and spanning are proved. This is an identified scalar adaptation, not an inference that real representability alone proves a complex-basis statement. Lean's labels $i,k\in\operatorname{Fin}N$ represent $j=i+1$, $n=k+1$.
+
+The continuum wavefunction, Sobolev trace conditions, unbounded operator and physical sampling map are not constructed here. In particular, this finite counting norm is not the norm of a physical nodal-amplitude vector without its quadrature factor.
+
+\section{The scalar normalization sum}
+The following two results belong to the generic mathematical leaf, which imports Mathlib only. Their hypotheses exclude $n=0$ and $n=N+1$. If $N=0$, there is no admissible $n$, so neither scalar identity is asserted for a nonexistent mode.
+
+\begin{lemma}[Finite cosine sum: MATH-TRIG-FINITE-LEM-001]
+For natural $1\leq n\leq N$ and $\theta=n\pi/(N+1)$,
+\[
+ \sum_{j=1}^N\cos(2j\theta)=-1.
+\]
+\end{lemma}
+\begin{proof}
+The bounds give $0<\theta<\pi$, hence $\sin\theta>0$. Mathlib's finite cosine-sum identity, stated without any denominator cancellation, is
+\[
+ \sin(a/2)\sum_{i=0}^{N-1}\cos(ai+b)
+ =\sin(Na/2)\cos((N-1)a/2+b).
+\]
+This is the native \path{Real.sin_mul_sum_cos}.\footcite[\nolinkurl{SpecialFunctions/Trigonometric/Complex.lean}: \nolinkurl{Real.sin_mul_sum_cos}]{MathlibFiniteSinePinned} Set $a=b=2\theta$ and substitute $j=i+1$. Then
+\[
+ \sin\theta\sum_{j=1}^N\cos(2j\theta)
+ =\sin(N\theta)\cos((N+1)\theta).
+\]
+Since $(N+1)\theta=n\pi$, the standard addition formulas give
+\[
+ \cos((N+1)\theta)=(-1)^n,\qquad
+ \sin(N\theta)=\sin(n\pi-\theta)=-(-1)^n\sin\theta.
+\]
+Thus the right-hand side is $-(-1)^{2n}\sin\theta=-\sin\theta$. Division by the nonzero $\sin\theta$ proves the result. No cancellation at an excluded alias is used.
+\end{proof}
+
+\begin{lemma}[Finite squared-sine sum: MATH-TRIG-FINITE-LEM-002]
+Under the same assumptions,
+\[
+ \sum_{j=1}^N\sin^2(j\theta)=\frac{N+1}{2}.
+\]
+\end{lemma}
+\begin{proof}
+The double-angle and Pythagorean identities imply $\sin^2x=(1-\cos(2x))/2$. Summing this identity gives
+\[
+ \sum_{j=1}^N\sin^2(j\theta)
+ =\frac12\left(N-\sum_{j=1}^N\cos(2j\theta)\right)
+ =\frac12(N+1),
+\]
+where the preceding finite cosine sum supplies the last equality. These are ordinary finite counting sums, not quadrature assertions.
+\end{proof}
+
+\section{Phase, indexing and explicit eigenvalues}
+\begin{lemma}[Existing phase convention: PIAB1D-SINE-LEM-001]
+For any natural index $n$, including aliases, set $z_n=e^{i\theta_n}$. The old sine-convention vector $w_n$ satisfies
+\[
+ w_n(j)=\frac{z_n^j-z_n^{-j}}{2i}=\sin(j\theta_n).
+\]
+This identity does not assert that $w_n$ is nonzero or has unit norm.
+\end{lemma}
+\begin{proof}
+Because $z_n$ is an exponential, its natural powers satisfy $z_n^j=e^{ij\theta_n}$ and its inverse powers satisfy $z_n^{-j}=e^{-ij\theta_n}$. Euler's formula gives
+\[
+ e^{ix}-e^{-ix}
+ =(\cos x+i\sin x)-(\cos x-i\sin x)=2i\sin x.
+\]
+Substitute $x=j\theta_n$ and divide by the nonzero $2i$. The real sine is then embedded in $\mathbb C$. The Lean proof explicitly reconciles real and complex casts before using the native exponential-power identity; it does not assume that real division and complex division are definitionally identical.\footcite[\nolinkurl{Complex/Exponential.lean}: \nolinkurl{Complex.exp_nat_mul}; \nolinkurl{Complex/Trigonometric.lean}: \nolinkurl{Complex.exp_mul_I}, \nolinkurl{Complex.ofReal_sin}]{MathlibFiniteSinePinned}
+\end{proof}
+
+\begin{definition}[Admissible mode data]
+For $n=1,\ldots,N$, define
+\[
+ \lambda_n=2-2\cos\theta_n,
+ \qquad v_n(j)=c_N\sin(j\theta_n).
+\]
+These are \path{PIAB1D-SINE-DEF-001/002}. The eigenvalue $\lambda_n$ belongs to the unscaled negative-difference matrix; grid and physical kinetic factors have not yet been included.
+\end{definition}
+
+\begin{lemma}[Admissibility and order]
+For $1\leq n\leq N$, one has $0<\theta_n<\pi$ (\path{LEM-002/003}) and $\lambda_n>0$ (\path{LEM-011}). For $n<r$, $\lambda_n<\lambda_r$ (\path{LEM-004}). Moreover,
+\[
+ \lambda_n=4\sin^2(\theta_n/2)
+ \qquad\text{(\path{LEM-012}).}
+\]
+\end{lemma}
+\begin{proof}
+The positive denominator $d=N+1$ and $1\leq n<d$ give $0<n\pi/d<\pi$. Since cosine is strictly decreasing on $[0,\pi]$, $\cos\theta_n<\cos0=1$, proving $\lambda_n>0$. If $n<r$, multiplication by the positive $\pi/d$ gives $\theta_n<\theta_r$; strict cosine decrease then gives $2-2\cos\theta_n<2-2\cos\theta_r$. Finally the double-angle identity and $\sin^2x+\cos^2x=1$ imply $\cos\theta=1-2\sin^2(\theta/2)$, which yields the displayed formula. The corresponding native strict-monotonicity result is \path{Real.strictAntiOn_cos}.\footcite[\nolinkurl{SpecialFunctions/Trigonometric/Basic.lean}: strict cosine monotonicity, double-angle and Pythagorean identities]{MathlibFiniteSinePinned}
+\end{proof}
+
+\section{Actual eigen-equations and normalization}
+\begin{lemma}[Scaling and eigenspace binding]
+The explicit mode is $v_n=c_Nw_n$ (\path{LEM-005}) and satisfies
+\[
+ T_Nv_n=\lambda_nv_n
+ \qquad\text{(\path{LEM-006}).}
+\]
+Viewed in native Euclidean coefficient space, it belongs to the actual eigenspace of the matrix's linear map at $\lambda_n$ (\path{LEM-008}).
+\end{lemma}
+\begin{proof}
+The phase identity gives $w_n(j)=\sin(j\theta_n)$, so scalar multiplication by $c_N$ is precisely the definition of $v_n$. To verify the eigen-equation, expand the sine addition and subtraction formulas:
+\[
+ \sin((j-1)\theta)+\sin((j+1)\theta)
+ =2\sin(j\theta)\cos\theta.
+\]
+Consequently the $j$th negative difference of the sine sequence is
+\[
+ 2\sin(j\theta)-\sin((j-1)\theta)-\sin((j+1)\theta)
+ =(2-2\cos\theta)\sin(j\theta).
+\]
+At the two boundary positions the omitted values are $\sin0=0$ and $\sin((N+1)\theta_n)=\sin(n\pi)=0$, so the same formula is the finite Dirichlet matrix action even at the first and last entries. Multiplication by $c_N$ proves the eigen-equation.
+
+In Lean the existing \path{PIAB1D-SPECTRUM-THM-015} supplies exactly $T_Nw_n=\lambda_nw_n$ in the established phase convention; matrix linearity and the proved scaling identity transport it to $v_n$. This is reuse of the stated exact finite identity, not an assumed spectral endpoint. The native Euclidean linear map has the same coefficient action, so $T_Nv_n=\lambda_nv_n$ is, by definition, membership in $\ker(T_N-\lambda_nI)$.
+\end{proof}
+
+\begin{lemma}[Actual unit normalization and nonzero modes]
+For every admissible $n$,
+\[
+ \langle v_n,v_n\rangle=1,\qquad \|v_n\|=1,\qquad v_n\neq0.
+\]
+These are \path{LEM-007}, \path{LEM-013} and \path{LEM-014}, respectively.
+\end{lemma}
+\begin{proof}
+All coefficients of $v_n$ are real. Since $d>0$, the square root is nonnegative and $c_N^2=2/d$. Applying the actual finite squared-sine sum,
+\[
+ \langle v_n,v_n\rangle
+ =\sum_{j=1}^N c_N^2\sin^2(j\theta_n)
+ =\frac2d\frac d2=1.
+\]
+The norm is nonnegative and its square is this inner product, hence it equals one. If $v_n=0$, its norm would be zero, a contradiction. No normalization, nonzero-vector or isometry field has been supplied as an assumption.
+\end{proof}
+
+\begin{lemma}[Orthonormal family: LEM-009]
+The family $(v_n)_{n=1}^N$ is orthonormal over $\mathbb C$.
+\end{lemma}
+\begin{proof}
+The matrix $T_N$ is real and symmetric, hence Hermitian after complexification. Therefore
+\[
+ \langle T_Nx,y\rangle=\langle x,T_Ny\rangle
+ \quad\text{for all }x,y\in E_N.
+\]
+For distinct $n,r$, apply the exact eigen-equations and use that $\lambda_n,\lambda_r$ are real:
+\[
+ \lambda_n\langle v_n,v_r\rangle
+ =\langle T_Nv_n,v_r\rangle
+ =\langle v_n,T_Nv_r\rangle
+ =\lambda_r\langle v_n,v_r\rangle.
+\]
+Their strict ordering implies $\lambda_n\neq\lambda_r$, so subtraction and field cancellation give $\langle v_n,v_r\rangle=0$. The diagonal inner products equal one by normalization. This proves complex orthonormality, not just pairwise real representability. Native \path{Matrix.isSymmetric_toEuclideanLin_iff} and \path{LinearMap.IsSymmetric.orthogonalFamily_eigenspaces} implement this argument.\footcite[\nolinkurl{Matrix/Hermitian.lean}; \nolinkurl{InnerProductSpace/Spectrum.lean}, the named symmetry/eigenspace declarations]{MathlibFiniteSinePinned}
+\end{proof}
+
+\section{Complete native finite basis}
+\begin{theorem}[Explicit finite sine basis: PIAB1D-SINE-THM-001]
+For every $N\geq0$, the prescribed family is orthonormal in $E_N$ and
+\[
+ \operatorname{span}_{\mathbb C}\{v_1,\ldots,v_N\}=E_N.
+\]
+For $N=0$ this means the empty orthonormal basis of the zero-dimensional coefficient space.
+\end{theorem}
+\begin{proof}
+Orthonormality was proved above. To see linear independence explicitly, suppose $\sum_n\alpha_nv_n=0$. Taking the inner product with $v_r$ in the first slot and using linearity in the second gives
+\[
+ 0=\left\langle v_r,\sum_n\alpha_nv_n\right\rangle
+ =\sum_n\alpha_n\langle v_r,v_n\rangle=\alpha_r.
+\]
+Thus every coefficient vanishes. There are exactly $N$ vectors and the complex dimension of $E_N$ is $N$, so their span is all of $E_N$. This last step is the native finite-dimensional result that a linearly independent family whose cardinality equals finrank spans the space.\footcite[\nolinkurl{LinearAlgebra/FiniteDimensional/Lemmas.lean}: \nolinkurl{LinearIndependent.span_eq_top_of_card_eq_finrank'}]{MathlibFiniteSinePinned}
+
+When $N=0$, there is no admissible vector or angle. Orthonormality is vacuous, and the empty span is the zero subspace, which is the whole zero-dimensional $E_0$. Hence the same statement and native finite-dimensional argument apply without asserting the nonempty scalar normalization sum at an invalid index.
+\end{proof}
+
+\begin{definition}[Native sine basis: DEF-003]
+Construct $\mathcal B_N$ with the existing \path{OrthonormalBasis.mk}, using the proved orthonormality and full-span fields. Its native coordinate map is a complex linear isometry; the basis columns are prescribed by the source family rather than chosen by an unspecified spectral algorithm.
+\end{definition}
+\begin{lemma}[Column preservation: LEM-010]
+For each admissible label, $\mathcal B_N(n)=v_n$ exactly, with no extra phase or permutation.
+\end{lemma}
+\begin{proof}
+The native constructor takes the family itself and proofs about that family. It does not alter its vectors. The native identity \path{OrthonormalBasis.coe_mk} therefore gives the displayed equality at every label.\footcite[\nolinkurl{InnerProductSpace/PiL2.lean}: \nolinkurl{OrthonormalBasis.mk}, \nolinkurl{coe_mk}]{MathlibFiniteSinePinned}
+\end{proof}
+
+\section{Unit-aware finite energy levels}
+Fix one unit context and supplied length $L$, mass $m$ and action $a$. Their dimension-typed energy scale is $E_0=a^2/(mL^2)$, as proved in the finite units companion. The real unit-aware Hamiltonian's extracted matrix is $E_0\bar H_N$, where $\bar H_N=d^2T_N/2$ after complexification. The action represents the model's $\hbar$ but remains unbound to an authenticated SI constant or runtime word.\footcite[\nolinkurl{Units/WithDim/Basic.lean}, dimensionless real scalar action; native finite binding and exact scope in AUD-SRC-067]{PhyslibUnitsPinned}
+
+\begin{definition}[Energy-tagged level: DEF-004]
+The level has energy dimension and numerical value
+\[
+ \varepsilon_n=E_0\frac{d^2}{2}\lambda_n
+ =2E_0d^2\sin^2(\theta_n/2).
+\]
+The construction multiplies the existing tagged $E_0$ by a dimensionless real coefficient, retaining the energy tag. Algebraic zero cases use the same totalized scale as the existing units module.
+\end{definition}
+
+\begin{lemma}[Extraction and consistent unit conversion]
+Numerical extraction gives $d^2\lambda_nE_0/2$ (\path{LEM-015}). If all physical inputs convert together from $u$ to $v$, then
+\[
+ \varepsilon_n^{(v)}=s_E(u,v)\varepsilon_n^{(u)}
+ \qquad\text{(\path{LEM-016}),}
+\]
+with fixed $N,n$ and dimensionless coefficient coordinates.
+\end{lemma}
+\begin{proof}
+Dimensionless real scalar multiplication acts on the underlying numerical coordinate, proving extraction directly. The factor $d^2\lambda_n/2$ depends only on $N,n$. The existing \path{PIAB1D-UNITS-LEM-003} proves $E_0^{(v)}=s_E(u,v)E_0^{(u)}$ when length, mass and action convert together. Multiplying this identity by the fixed factor gives the stated energy law. No physical action value is held numerically fixed while only length is converted.
+\end{proof}
+
+\begin{lemma}[Strict physical ordering: LEM-017]
+If $L,m,a>0$, then $n<r$ implies $\varepsilon_n<\varepsilon_r$ in a fixed common unit context.
+\end{lemma}
+\begin{proof}
+The existing scale-positivity result \path{PIAB1D-UNITS-LEM-002} gives $E_0>0$. Also $d^2/2>0$, and $\lambda_n<\lambda_r$. Multiplication by these two positive factors preserves the strict inequality. This hypothesis matters: at $a=0$ all extracted energy levels collapse to zero.
+\end{proof}
+
+\begin{lemma}[Actual unit-aware eigen-equation: LEM-018]
+After numerical extraction and complexification in that same context,
+\[
+ H_Nv_n=\varepsilon_nv_n.
+\]
+The algebraic identity also holds at zero scale.
+\end{lemma}
+\begin{proof}
+The established finite units definition and signed-stencil identity give $H_N=E_0d^2T_N/2$. Therefore
+\[
+ H_Nv_n=E_0\frac{d^2}{2}T_Nv_n
+ =E_0\frac{d^2}{2}\lambda_nv_n
+ =\varepsilon_nv_n.
+\]
+These operations are finite matrix scalar multiplication and complexification of real numerical coordinates. They do not divide by $E_0$, so the identity includes its algebraic zero cases. They do not assert continuum operator intertwining or validate a numerical eigensolver.
+\end{proof}
+
+\section{Interpretation and remaining boundaries}
+This basis theorem retains its exact proposition. Separate downstream retained and full reconstruction modules now identify selected columns and the actual adopted Hamiltonian; the scope exclusions below concern this basis theorem itself, not an assertion that the separate finite results are absent. The bounded consolidation and fresh integrated evidence are AUD-SRC-071 and AUD-VAL-198.
+The result supplies the explicit normalized finite reference family needed before selecting a proper retained sector. In particular it rules out treating a natural-index zero vector as a state and rules out silently replacing the source's missing Euclidean normalization by an assumed field. The native basis retains the specified columns; it does not yet construct the first-three-state subspace, its exact-range semantic frame, projector or Hamiltonian commutation proof.
+
+Increasing explicit eigenvalues are proved, but a separate adapter to Mathlib's decreasing eigenvalue list has not been supplied. Runtime ordering and physical state/data identity are not established. The finite complex-basis result is not continuum completeness. Sampling of arbitrary $L^2$ classes, physical quadrature/amplitude normalization, Hilbert-space dilation, Sobolev boundary traces, partial-domain transport and continuum convergence remain separate. No scientific certificate or numerical execution is asserted.
+
+\appendix
+\section{Declaration and provenance crosswalk}
+The generic mathematical owner is \path{ProjectKoios/Mathematics/Analysis/SpecialFunctions/Trigonometric/Complex.lean}, namespace \path{ProjectKoios.Real}, with \path{MATH-TRIG-FINITE-LEM-001/002}. Its only import is Mathlib and the sine-basis model is its actual outside-space consumer. The physical binding is \path{ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/SineBasis.lean}, namespace \path{ProjectKoios.QuantumMechanics.Piab1d}. All abbreviated \path{DEF}, \path{LEM} and \path{THM} IDs outside the scalar-sum section have prefix \path{PIAB1D-SINE-}.
+
+The four constructions are \path{dirichletSineEigenvalue}, \path{dirichletSineMode}, \path{dirichletSineBasis} and \path{dirichletEnergyLevelWithUnits}. The principal proposition is \path{dirichletSineMode_basis_properties}, asserting orthonormality and full span, not merely the existence of an assumed package. The eighteen supporting lemmas are individually crosswalked in the authoritative declaration manifest; the grouped statements above prove each stated component, including angle bounds, norm, nonzero modes, eigenspace membership, unit conversion and strict ordering.
+
+Source/API identity and the explicit complexification delta are AUD-SRC-068. The inspected chapter bytes match owner commit 678aa63193ca3292eeba5a39c10257f1cfa29fbc and the earlier AUD-SRC-066 observation despite later unrelated owner changes. This is bounded source inspection, not whole-chapter or external-reference reading acceptance. Affected validation is AUD-VAL-195; code remains on Lean 4.36.0 and the unchanged immutable Mathlib/Physlib pins. The new named reports use only \path{propext}, \path{Classical.choice} and \path{Quot.sound}. This is AI-assisted author work, not independent expert, scientific or publication acceptance. No owner source was modified.
+
+\printbibliography
+\end{document}

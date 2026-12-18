@@ -20,6 +20,30 @@ lake env lean -j 1 tests/lean/SMVInitialization.lean
 lake env lean -j 1 tests/lean/SMVOuterWindow.lean
 lake --no-cache --wfail build ProjectKoios.OperatorReduction.FrameRepresentation Physlib.QuantumMechanics.HilbertSpaces.FiniteTarget.Basic
 lake env lean -j 1 tests/lean/OperatorReduction.lean
+# This target inherits the recorded warning in unchanged CenteredDirichlet1D.
+lake --no-cache build ProjectKoios.FiniteMatrix.QuantumMechanics.InfiniteSquareWell.Units
+lake env lean -j 1 -DwarningAsError=true ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/Units.lean
+lake env lean -j 1 -DwarningAsError=true tests/lean/Piab1dUnits.lean
+lake --no-cache --wfail build ProjectKoios.Mathematics.Analysis.SpecialFunctions.Trigonometric.Complex
+lake --no-cache build ProjectKoios.FiniteMatrix.QuantumMechanics.InfiniteSquareWell.SineBasis
+lake env lean -j 1 -DwarningAsError=true ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/SineBasis.lean
+lake env lean -j 1 -DwarningAsError=true tests/lean/Piab1dSineBasis.lean
+lake --no-cache build ProjectKoios.FiniteMatrix.QuantumMechanics.InfiniteSquareWell.RetainedControl
+lake env lean -j 1 -DwarningAsError=true ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/RetainedControl.lean
+lake env lean -j 1 -DwarningAsError=true tests/lean/Piab1dRetainedControl.lean
+lake --no-cache --wfail build ProjectKoios.Mathematics.Analysis.InnerProductSpace.PiL2
+lake --no-cache build ProjectKoios.FiniteMatrix.QuantumMechanics.InfiniteSquareWell.RectangularSpectrum
+lake env lean -j 1 -DwarningAsError=true ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/RectangularSpectrum.lean
+lake env lean -j 1 -DwarningAsError=true tests/lean/PiabNdRectangular.lean
+lake --no-cache build ProjectKoios.FiniteMatrix.QuantumMechanics.InfiniteSquareWell.TimeEvolution
+for module in FiniteDifference Spectrum DirichletProblem TimeEvolution WellParameters SpectralDecomposition RectangularProblem; do
+  lake env lean -j 1 -DwarningAsError=true "ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/$module.lean"
+done
+lake --no-cache --wfail build ProjectKoios.Mathematics.LinearAlgebra.Matrix.Basis ProjectKoios.Mathematics.Analysis.InnerProductSpace.Spectrum
+lake env lean -j 1 -DwarningAsError=true tests/lean/AlgebraicEigenbasis.lean
+lake env lean -j 1 -DwarningAsError=true tests/lean/PrescribedEigenbasis.lean
+lake env lean -j 1 -DwarningAsError=true tests/lean/InfiniteSquareWellConstruction.lean
+lake env lean -j 1 -DwarningAsError=true tests/lean/InfiniteSquareWellSpectral.lean
 python3 -B scripts/check-vendor.py
 lake --no-cache --wfail build SciLean LeanBLAS
 lake env lean -j 1 tests/lean/VendorFFI.lean

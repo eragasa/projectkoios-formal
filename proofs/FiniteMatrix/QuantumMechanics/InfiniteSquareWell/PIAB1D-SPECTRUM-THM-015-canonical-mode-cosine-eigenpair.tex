@@ -22,7 +22,7 @@
 Statement ID & \texttt{PIAB1D-SPECTRUM-THM-015} \\
 Status & proved; no admissions \\
 Lean declaration & \path{ProjectKoios.QuantumMechanics.Piab1d.negativeDirichletDifferenceMatrix_mulVec_canonicalMode_cosine} \\
-Owning module & \path{ProjectKoios/QuantumMechanics/Piab1d/Spectrum.lean} \\
+Owning module & \path{ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/Spectrum.lean} \\
 Author and license & Eugene Joseph M. Ragasa; Apache-2.0 \\
 Formal proof completed & 2026-10-21 \\
 \bottomrule\end{tabularx}
@@ -126,13 +126,16 @@ theorem negativeDirichletDifferenceMatrix_mulVec_canonicalMode_cosine
 The repository source is authoritative; this is a shortened rendering.
 
 \section{Toolchain and trusted-base report}
-\begin{tabularx}{\textwidth}{@{}lY@{}}\toprule
+The following table is retained historical proof evidence for the original source tree, not the toolchain identity of the relocated candidate. The bounded finite-well consolidation and its fresh Lean 4.36.0 integrated checks are separately AUD-SRC-071 and AUD-VAL-198; the mathematical statement and proof are unchanged.
+
+\noindent\begin{tabularx}{\textwidth}{@{}lY@{}}\toprule
 Lean toolchain & Lean 4.35.0 \\
 Mathlib revision & \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679} \\
 Build & \texttt{lake build}: passed, 3,124 jobs \\
 Admission scan & \texttt{./scripts/audit.sh}: passed \\
 Axioms & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
 \bottomrule\end{tabularx}
+
 No \texttt{sorry}, \texttt{admit}, or repository-owned scientific axiom occurs.
 
 \section{AI, automation, and review}

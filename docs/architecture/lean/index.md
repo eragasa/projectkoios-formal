@@ -24,9 +24,23 @@ A module page documents its source's mathematical/physical role, actual declarat
 | `ProjectKoios/OperatorReduction/FiniteFrame.lean` | [FiniteFrame — semantic retained states, selected subspace and right gauge](ProjectKoios/OperatorReduction/FiniteFrame.md) |
 | `ProjectKoios/OperatorReduction/FrameRepresentation.lean` | [FrameRepresentation — coordinate binding and matrix right action](ProjectKoios/OperatorReduction/FrameRepresentation.md) |
 | `ProjectKoios/BandGauge/Alignment/FiniteFrame.lean` | [Legacy frame-coordinate algebra — unchanged public API](ProjectKoios/BandGauge/Alignment/FiniteFrame.md) |
+| `ProjectKoios/Mathematics/Analysis/SpecialFunctions/Trigonometric/Complex.lean` | [Finite trigonometric normalization — actual counting sums](ProjectKoios/Mathematics/Analysis/SpecialFunctions/Trigonometric/Complex.md) |
+| `ProjectKoios/Mathematics/Analysis/InnerProductSpace/PiL2.lean` | [Finite product-vector inner products and geometry](ProjectKoios/Mathematics/Analysis/InnerProductSpace/PiL2.md) |
+| `ProjectKoios/Mathematics/Analysis/InnerProductSpace/Spectrum.lean` | [Prescribed finite eigenbasis representation](ProjectKoios/Mathematics/Analysis/InnerProductSpace/Spectrum.md) |
+| `ProjectKoios/Mathematics/LinearAlgebra/Matrix/Basis.lean` | [Algebraic diagonal coordinates and intertwining](ProjectKoios/Mathematics/LinearAlgebra/Matrix/Basis.md) |
+| `ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/FiniteDifference.lean` | [Spectrum-independent stencil/corner construction](ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/FiniteDifference.md) |
+| `ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/Spectrum.lean` | [Exact scalar mode analysis and comparison bridges](ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/Spectrum.md) |
+| `ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/RectangularSpectrum.lean` | [Finite rectangular product-grid box and actual eigenbasis](ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/RectangularSpectrum.md) |
+| `ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/RetainedControl.lean` | [Concrete retained-state control — actual span/frame and invariant projection](ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/RetainedControl.md) |
+| `ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/SineBasis.lean` | [Explicit finite sine basis — normalization, span and energy levels](ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/SineBasis.md) |
+| `ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/Units.lean` | [Unit-aware finite box — quantities, covariance and scalar bridge](ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/Units.md) |
 | `ProjectKoios/DensityFunctionalTheory/KohnSham/LocalDensity.lean` | [LocalDensity — deferred DFT track](ProjectKoios/DensityFunctionalTheory/KohnSham/LocalDensity.md) |
 
 Only the listed modules have mirrored pages from these bounded inspections; this is not complete coverage of the Lean tree. No `Math/`, `Physics/` or per-work Papers source move is performed by documenting a module. When an authorized source path changes, update its mirror with the same exact path mapping and review all inbound links rather than retaining a misleading old-path facade.
+
+## Same finite-well construction, spectrum and retention
+
+The existing finite-matrix owner now separates [adopted construction](ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/DirichletProblem.md), [rectangular construction](ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/RectangularProblem.md), [actual parameter/position/operator correspondence](ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/WellParameters.md), [full 1D decomposition](ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/SpectralDecomposition.md), and [same-parent time evolution](ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/TimeEvolution.md). The previously mirrored sine, units, product-spectrum and proper retained layers relocate under that same owner without changing their established namespaces or propositions. The [bounded consolidation crosswalk](../../audit/finite-well-consolidation.md) records source identity, exact scope and excluded unrelated work; it is intentionally outside this actual-module mirror.
 
 ## Separate architectural and planning documents
 

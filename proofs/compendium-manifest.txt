@@ -591,8 +591,24 @@ proofs/QuantumMechanics/Operator/QM-OPERATOR-THM-001-dense-test-domain.tex
 proofs/QuantumMechanics/Operator/QM-OPERATOR-THM-002-formal-adjoint-lift.tex
 proofs/QuantumMechanics/Operator/QM-OPERATOR-THM-003-adjoint-containment.tex
 
-# Module: ProjectKoios/QuantumMechanics/Piab1d/Spectrum.lean
-proofs/QuantumMechanics/Piab1d/PIAB1D-SPECTRUM-THM-015-canonical-mode-cosine-eigenpair.tex
+# Module: ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/RectangularSpectrum.lean
+proofs/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/PIABND-RECT-THM-001-finite-product-eigenbasis.tex
+proofs/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/FM-ISW-RECT-THM-001-full-product-reconstruction.tex
+
+# Module: ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/SpectralDecomposition.lean
+proofs/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/FM-ISW-SPECTRAL-THM-001-full-hamiltonian-reconstruction.tex
+
+# Module: ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/RetainedControl.lean
+proofs/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/PIAB1D-RETAINED-THM-001-concrete-mode-retention.tex
+
+# Module: ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/SineBasis.lean
+proofs/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/PIAB1D-SINE-THM-001-finite-sine-basis.tex
+
+# Module: ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/Units.lean
+proofs/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/PIAB1D-UNITS-LEM-004-unit-aware-hamiltonian.tex
+
+# Module: ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/Spectrum.lean
+proofs/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/PIAB1D-SPECTRUM-THM-015-canonical-mode-cosine-eigenpair.tex
 
 # Module: ProjectKoios/QuantumMechanics/RiggedHilbertSpace.lean
 proofs/QuantumMechanics/RiggedHilbertSpace/QM-RIGGED-THM-001-generalized-bra-injective.tex

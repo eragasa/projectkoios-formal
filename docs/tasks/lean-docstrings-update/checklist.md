@@ -198,7 +198,7 @@ applicable criteria in [README.md](README.md) and recording validation for the w
 - [ ] `ProjectKoios/QuantumMechanics/FiniteDimensional.lean`
 - [ ] `ProjectKoios/QuantumMechanics/Fourier.lean`
 - [ ] `ProjectKoios/QuantumMechanics/HarmonicOscillator.lean`
-- [ ] `ProjectKoios/QuantumMechanics/Piab1d.lean`
+- [ ] `ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell.lean`
 - [ ] `ProjectKoios/QuantumMechanics/QuantumInformation.lean`
 - [ ] `ProjectKoios/QuantumMechanics/RiggedHilbertSpace.lean`
 - [ ] `ProjectKoios/QuantumMechanics/SpinDensity.lean`
@@ -212,7 +212,7 @@ applicable criteria in [README.md](README.md) and recording validation for the w
 ## `ProjectKoios/QuantumMechanics/FiniteDifference/` (8)
 
 - [ ] `ProjectKoios/QuantumMechanics/FiniteDifference/BarrierMatching1D.lean`
-- [ ] `ProjectKoios/QuantumMechanics/FiniteDifference/CenteredDirichlet1D.lean`
+- [ ] `ProjectKoios/FiniteMatrix/FiniteDifference/CenteredDirichlet1D.lean`
 - [ ] `ProjectKoios/QuantumMechanics/FiniteDifference/ConstantPotential1D.lean`
 - [ ] `ProjectKoios/QuantumMechanics/FiniteDifference/DirichletMatrixMode1D.lean`
 - [ ] `ProjectKoios/QuantumMechanics/FiniteDifference/ExponentialMode1D.lean`
@@ -283,10 +283,10 @@ applicable criteria in [README.md](README.md) and recording validation for the w
 - [ ] `ProjectKoios/QuantumMechanics/Operator/SelfAdjoint.lean`
 - [ ] `ProjectKoios/QuantumMechanics/Operator/TestDomain.lean`
 
-## `ProjectKoios/QuantumMechanics/Piab1d/` (2)
+## `ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/` (2 historical checklist entries)
 
-- [ ] `ProjectKoios/QuantumMechanics/Piab1d/FiniteDifference.lean`
-- [ ] `ProjectKoios/QuantumMechanics/Piab1d/Spectrum.lean`
+- [ ] `ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/FiniteDifference.lean`
+- [ ] `ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/Spectrum.lean`
 
 ## `ProjectKoios/SolidState/FiniteLattice/` (5)
 

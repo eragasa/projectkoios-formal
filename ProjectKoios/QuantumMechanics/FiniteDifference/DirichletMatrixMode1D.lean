@@ -6,7 +6,7 @@ Author: Eugene Joseph M. Ragasa
 module
 
 public import Mathlib.LinearAlgebra.Matrix.ToLin
-public import ProjectKoios.QuantumMechanics.FiniteDifference.CenteredDirichlet1D
+public import ProjectKoios.FiniteMatrix.FiniteDifference.CenteredDirichlet1D
 public import ProjectKoios.QuantumMechanics.FiniteDifference.ExponentialMode1D
 
 /-!

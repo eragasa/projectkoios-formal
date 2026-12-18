@@ -859,3 +859,38 @@ With a finite ambient orthonormal basis, native matrix representation of composi
 No Bloch periodicity, sewing, Procrustes optimization, electromagnetic gauge theory, unequal-range alignment, frame smoothness, localization, runtime matrix authentication, numerical unitarity, eigensolver output or physical adequacy is claimed. The owner repository and dirty source bytes were not modified, copied into Formal, committed, transmitted or published. Isolated author validation is [`AUD-VAL-192`](trusted-base-audit.md#aud-val-192); integrated-main validation is separately recorded by [`AUD-VAL-193`](trusted-base-audit.md#aud-val-193).
 
 A read-only integration observation on 2026-12-07 found the same owner branch and HEAD, but the cited path remained modified and its current SHA-256 was `4eb49698e9adb347d2e8c5a37e904fb3d12e9a8ae32c46bf08d721a2bf03c3a6`, after the separate manuscript handoff. The retained-frame-gauge definition remains identifiable by `def:training-retained-frame-gauge`, with its common-subspace interpretation present in the current chapter. This later observation neither replaces the earlier working-byte identity and line locators above nor makes them reconstructible from HEAD; no repository-wide cleanliness or manuscript acceptance is inferred.
+
+<a id="aud-src-066"></a>
+
+## `AUD-SRC-066` — First 1D Dirichlet-box TeX and mathematical contract
+
+| Field | Value |
+|---|---|
+| Status / source class | `current` / bounded owner-model TeX, protocol and script inspection; formalization readiness only |
+| Owner identity | `ksdft2effmass`, branch `docs/composite-band-exposition`, HEAD `31b2f6fefff0bdff3fb16fecc181aafdf0918411`; inspected read-only |
+| Dirty-state limit | 26 visible short-status entries, including grouped untracked directories; ignored state excluded. The repository is not clean, but all five selected files below match their HEAD blobs exactly and are reconstructible from the identified commit |
+| Primary statement locations | Appendix D, `app:particle-box`, lines 35–370; quantum-state chapter lines 305–453 and 619–800; current PIAB1D protocol, configuration and `decomposition_shift` |
+| Formal task consumer | [First-box mathematical contract and proof list](../tasks/operator-reduction/box-1d.md); no new Lean declaration or source-code migration |
+
+| Selected owner-relative path | SHA-256 |
+|---|---|
+| `docs/publications/research-monograph/appendices/D-particle-in-a-box-residuals.tex` | `9b211ecba8575a4894ff36070c737720ead5d2e4e77ef67d8a6a5ceffe2654f7` |
+| `docs/publications/research-monograph/chapters/quantum-states-and-operators.tex` | `77c290fafaf9cf4b169197dceb1141cf963542a5d2eaebfe49815ba5da00f3eb` |
+| `calculations/piab1d/README.md` | `c7ad6bd4497126c11263ca4113f550c8243263db322b6be9a999b2025c2b9d8d` |
+| `calculations/piab1d/protocol.md` | `384f853c03fa6d25e3e14c61295f1e508755bd0d8258798b50ba854355db9c1e` |
+| `calculations/piab1d/run_01_calculation.py` | `0e9767baf81118c198c07488f921327b0b39af54a7998d69b73979aa5fddcada` |
+
+The source fixes a Dirichlet interval, positive physical parameters, eight interior coordinates and three retained spectral states in nondimensional units. It distinguishes the continuum domain, finite matrix, consistent compression, discarded kinetic sector, boundary-realization difference and decomposition ambiguity. The maintained canonical calculation is `calculations/piab1d/`; its current script imports the physical model/solver from PhysKit, and its README calls the successor execution unsealed development evidence. Earlier source locators under the retired monograph calculation/local model paths are historical, not maintained runtime API claims.
+
+The task makes an explicitly proposed exact-rational adaptation of the source's illustrative decimal shift and thermal parameter. In particular, binary64 `0.4` and `0.1` are not identical to the rationals $2/5$ and $1/10$. The common-candidate spectral/matrix/position-squared comparison is a new benchmark specification, not a test attributed to the retained calculation. Numeric acceptance tolerances and runtime execution remain separately gated. The exact eigenbasis is a source control, not evidence of a novel selection method or physical identification of the alternative decomposition.
+
+Actual existing Lean types and ten focused axiom reports were inspected using a private scratch import, not a new module build. The finite source equations require a negative native kinetic prefactor; the existing “normalized” mode divides by $2i$ but does not assert a unit orthonormal sine basis; the scalar-fit theorem concludes diagonal loss only. The pinned core square-well Hamiltonian/ESA/system entries are informal. These limits are retained as explicit obligations rather than filled with assumed endpoint data. No theorem status, declaration kind/ID, manifest row or proof is changed by this source observation.
+
+The five selected source byte identities were checked against their Git blobs. No owner file, index, branch, configuration or output was modified; producer scripts were not imported or executed, and source publication bytes were not copied into Formal. This is not accepted external-literature reading, full-monograph coverage, a fresh evidence-package audit, continuum realization, numerical/scientific validation, publication acceptance or authorization. The earlier `AUD-SRC-013` observation remains intact at its original bytes and limitations; Formal runtime scientific-certificate count remains zero.
+
+<a id="aud-src-071"></a>
+## AUD-SRC-071 — Read-only same-owner finite-well construction candidates
+
+The [bounded consolidation record](finite-well-consolidation.md#source-identities-and-limits) records owner `/Users/eugene/worktrees/projectkoios-formal-mathematics-layout`, branch `work/finite-matrix-layout`, observed HEAD `546c454c9597b329dc960af8d14e973ca0853d4c`, observation 2026-12-13T13:59:35Z and 45 visible status entries, with ignored state excluded. The adopted untracked `DirichletProblem.lean` hash is `bd66d671725aba95ae34b17a64cba036f210907414b085b95a6725384b441a08`; the adopted untracked `TimeEvolution.lean` hash is `0e413eb265a5810c0ea533262b82face46c19db0653a5f4b646ef6c77cc0a140`. Both are beneath `ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/`. These are working-byte identities, not claims that the files occur in HEAD.
+
+No source worktree, branch, index or dependency is mutated; only those two same-repository Lean candidates are adopted into the authorized receiving candidate. The other tree's unrelated continuum and broad Mathematics/path changes are not imported. The scientific adaptation and native-library evidence are [AUD-SRC-071](source-library-provenance.md#aud-src-071); fresh integrated validation remains separately `AUD-VAL-198`. This is not a Git merge, clean-tree release, source-publication copy or external-literature reading acceptance.

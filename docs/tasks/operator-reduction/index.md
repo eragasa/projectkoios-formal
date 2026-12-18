@@ -25,6 +25,7 @@ Compression, orthonormal bases and $J^*HJ$ are established mathematics, not a no
 | Detail page | Role and scheduling boundary |
 |---|---|
 | [Common protocol](protocol.md) | Immediate first-box specification and the reusable case contract; not execution approval |
+| [First 1D box specification and proof list](box-1d.md) | Source-qualified $D=8$, $M=3$ mathematical case, exact existing-proof reuse and thirteen concrete obligations; no numerical run or new theorem claim |
 | [Benchmark ladder and current support](benchmarks.md) | Box, Bloch cell and oscillator in 1D/2D/3D, then hydrogen; cases are not all active or fully formalized |
 | [Representation tracks](representations.md) | Physical space → computational basis → retained model; distinct localized-orbital metric and plane-wave/Bloch obligations |
 | [HF endpoint](hartree-fock.md) | Frozen-reference Fock reduction before self-consistent reduced HF; conditional helium capstone, H₂ later |

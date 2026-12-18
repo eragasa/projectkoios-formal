@@ -132,6 +132,10 @@ The shared preamble and template provide the environments, but loading them alon
 Lean-native source docstrings retain their Markdown structure and should point to the expanded
 LaTeX argument; putting raw `amsthm` commands in Markdown does not render a textbook proof.
 
+## Reader-facing aliases and proof maps
+
+New or substantively revised dossiers must read as explanations for humans, not as declaration inventories. Use short, explicitly defined reading aliases consistently in the argument and in a rendered proof-dependency schematic inside the standalone dossier. Explain how to read its branches and which mathematical assumption each implication uses. Keep the full Lean names and stable-ID crosswalk in an appendix; reading aliases do not create Lean declarations or change formal status. Maintain the conceptual diagram as fenced Mermaid source, and keep any self-contained LaTeX rendering faithful to the same alias nodes and edges. A diagram does not replace the complete textbook proof. This applies prospectively and to the bounded dossiers being revised, not as a claim that the entire existing corpus has been migrated.
+
 ## Statement formatting
 
 Use `fragments/theorem-style.tex` after declaring the actual `amsthm` environments. The shared presentation
@@ -148,6 +152,22 @@ Formatting must not replace the literal environments, reset their counters, modi
 statements, turn an exposition-only lemma into a new Lean declaration, or imply that a colored block
 is a checked theorem. Template statements and gaps remain explicitly marked. Existing dossiers that
 have not adopted structured statements are not declared migrated merely by loading the shared style.
+
+## Finite rectangular PiabNd product eigenbasis
+
+[`PIABND-RECT-THM-001-finite-product-eigenbasis.tex`](FiniteMatrix/QuantumMechanics/InfiniteSquareWell/PIABND-RECT-THM-001-finite-product-eigenbasis.tex) proves finite product inner-product/normalization geometry, actual interior coordinate placement, completeness of the prescribed product modes, the eigen-equation for the independently defined axis-stencil sum, and additive tagged finite energy/conversion. It does not define the Hamiltonian from desired eigenvalues, replace finite dispersion by continuum energies, impose periodic wrapping, or assume distinct total energies. Empty/zero-scale cases, degeneracy, tuple ordering, and the missing oblique/continuum/runtime bridges are explicit.
+
+## Concrete first-three-state Dirichlet retention
+
+[`PIAB1D-RETAINED-THM-001-concrete-mode-retention.tex`](FiniteMatrix/QuantumMechanics/InfiniteSquareWell/PIAB1D-RETAINED-THM-001-concrete-mode-retention.tex) constructs the actual three-state span and semantic frame inside the eight-coordinate source box, proves the prescribed columns/Gram/synthesis and exact projector range, and derives parent commutation, diagonal retained compression, ambient reconstruction and intrinsic state/operator pairings. It distinguishes projector rank from Hamiltonian rank at zero scale, positive-scale source ordering from an unauthenticated runtime ordering, and finite projection from continuum domains.
+
+## Explicit finite Dirichlet sine basis
+
+[`PIAB1D-SINE-THM-001-finite-sine-basis.tex`](FiniteMatrix/QuantumMechanics/InfiniteSquareWell/PIAB1D-SINE-THM-001-finite-sine-basis.tex) derives the actual finite squared-sine normalization, proves the exponential/sine correspondence, distinct eigenvalues and Hermitian orthogonality, and constructs the complete normalized complex coefficient basis without assumed endpoint fields. It includes all supporting proofs, native indexing/phase conventions, empty and aliased-mode cases, and the unit-aware energy/eigen-equation bridge. The complexification of the inspected real source assertion is explicit. Native decreasing-list identity, proper retained-frame construction, continuum and runtime correspondence remain outside this companion's conclusions.
+
+## Unit-aware finite Dirichlet box
+
+[`PIAB1D-UNITS-LEM-004-unit-aware-hamiltonian.tex`](FiniteMatrix/QuantumMechanics/InfiniteSquareWell/PIAB1D-UNITS-LEM-004-unit-aware-hamiltonian.tex) derives the finite box's energy scale from typed length, mass and action, proves its unit covariance and positivity, and proves the exact signed-stencil identity and the Hamiltonian's unit-change law. The two `Dimensionful` constructions include their complete consistency arguments. The fixed finite coefficient basis, totalized zero cases, positive physical hypotheses, unbound action constant, and missing continuum state/domain and runtime bridges are explicit. Status remains in the declaration manifest.
 
 ## Retained-state frame and coordinate companion
 
@@ -822,3 +842,9 @@ rm -rf "$out"
 ```
 
 Do not commit generated PDFs, logs, auxiliary files, or bibliography output.
+
+## Same constructed finite well and full unitary reconstruction
+
+The finite-well construction, full spectrum and retained reduction now share the `FiniteMatrix/QuantumMechanics/InfiniteSquareWell/` owner; established declaration IDs and proofs are preserved. [FM-ISW-SPECTRAL-THM-001](FiniteMatrix/QuantumMechanics/InfiniteSquareWell/FM-ISW-SPECTRAL-THM-001-full-hamiltonian-reconstruction.tex) gives the complete actual parameter/position/operator and energy/normalization correspondences, native full square unitarity, diagonal action and reconstruction of the existing 1D parent. [FM-ISW-RECT-THM-001](FiniteMatrix/QuantumMechanics/InfiniteSquareWell/FM-ISW-RECT-THM-001-full-product-reconstruction.tex) gives the actual adopted-axis construction correspondence, complete product basis and full reconstruction of the same rectangular parent, without sorting tuples or excluding degeneracy.
+
+The existing retained companion adds complete proofs that its J consists of the first three columns of that same full U and that compression uses the adopted actual parent. These are complementary layers, not competing models. [AUD-SRC-071](../docs/audit/source-library-provenance.md#aud-src-071) identifies the read-only dirty candidate limits and [AUD-VAL-198](../docs/audit/trusted-base-audit.md#aud-val-198) identifies fresh integrated validation and visual inspection. No continuum, runtime, independent/human, scientific or publication acceptance is inferred.

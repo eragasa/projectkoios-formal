@@ -1,0 +1,208 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\DeclareFieldFormat{version}{\newline Version\addspace\nolinkurl{#1}}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\addbibresource{proofs/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/piab1d-units-sources.bib}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\input{proofs/fragments/theorem-style.tex}
+\title{A Complete Finite Rectangular-Box Eigenbasis\\from Actual Dirichlet Axis Stencils}
+\author{Eugene Joseph M. Ragasa}\date{2026-12-13}
+\begin{document}\maketitle
+
+\section{Physical model and source boundary}
+A rectangular finite box permits independent Cartesian kinetic directions. That geometric restriction, rather than periodic wrapping or an assumed diagonalization endpoint, motivates a finite parent built from the actual one-dimensional Dirichlet matrices. The result below derives its complete normalized product eigenbasis. It does not define the parent from desired eigenvalues.
+
+The read-only PhysKit design sources distinguish a rectangular analytical continuum model from an oblique finite-difference model. The latter contains inverse-metric mixed derivatives, which vanish only for the diagonal rectangular metric. The analytical 2D/3D squared-quantum-number energies are continuum values, not the finite sine-dispersion levels proved here.\footcite[\nolinkurl{qm/piab2d/tise/finite_difference/model.py}, lines 241--260; 2D analytical \nolinkurl{solution.py}, lines 106--135; 3D lines 85--112]{PhyskitRectangularDesignPinned} The arbitrary finite-axis construction is an explicitly authorized derived extension of the earlier exact 1D formalization, not a claim that a source printed or validated this whole theorem.
+
+Let $\mathcal A$ be a finite axis inventory. Axis $r$ has $N_r$ interior labels, side length $L_r$, common particle mass $m$ and action $\alpha$. All physical input values use one common unit context. Define
+\[
+ G=\prod_{r\in\mathcal A}\{0,\ldots,N_r-1\},\qquad
+ E=\mathbb C^G,\qquad
+ \langle f,g\rangle=\sum_{j\in G}\overline{f(j)}g(j).
+\]
+The grid and mode labels are the same native dependent-function type. They have no periodic quotient or flattening convention. A physical box additionally needs nonempty axes and positive counts, lengths, mass and action. Algebraic definitions cover empty inventories and totalized zero scales without calling those physical boxes.
+
+\section{Actual Cartesian interior geometry}
+\begin{definition}[Grid and tagged position: DEF-001/002]
+For $j\in G$, set
+\[
+ x_r(j)=L_r\frac{j_r+1}{N_r+1}.
+\]
+The formal position is the native real Euclidean coordinate vector with a common length dimension tag. All unqualified DEF/LEM/THM IDs below have prefix \path{PIABND-RECT-}; generic product statements explicitly use \path{MATH-PI-PRODUCT-}.
+\end{definition}
+\begin{lemma}[Actual interior components: LEM-001/002/003]
+Numerical extraction gives the displayed coordinate exactly. If all side lengths are positive, every available coordinate satisfies $0<x_r(j)<L_r$.
+\end{lemma}
+\begin{proof}
+The component identity is the construction's definition. The denominator $N_r+1$ is positive. A finite label satisfies $0\leq j_r<N_r$, so $0<j_r+1<N_r+1$. Multiplying by $L_r>0$ and dividing by the positive denominator gives both strict inequalities. Endpoints are not independent stored coordinates. This fixed-unit geometry is not a continuum sampling, trace or measure-transport result.
+\end{proof}
+
+\section{Finite product geometry, proved before the operator}
+The next construction and three lemmas belong to the Mathlib-only mathematical leaf. They use a common real-or-complex scalar and finite counting coordinates, not an analytic Hilbert tensor-product identification.
+\begin{definition}[Product coefficient vector: MATH-PI-PRODUCT-DEF-001]
+Given actual axis coefficient vectors $f_r$ on finite sets $I_r$, define the native product-coordinate vector
+\[
+ (\Pi f)(j)=\prod_r f_r(j_r),\qquad j\in\prod_r I_r.
+\]
+The empty-axis coefficient product is one. The notation $\Pi f$ denotes this vector, not a new state carrier.
+\end{definition}
+\begin{lemma}[Actual inner-product factorization: MATH-PI-PRODUCT-LEM-001]
+For actual axis vectors $f_r,g_r$,
+\[
+ \langle\Pi f,\Pi g\rangle=\prod_r\langle f_r,g_r\rangle.
+\]
+\end{lemma}
+\begin{proof}
+Conjugation preserves finite products in the commutative scalar field. Finite distributivity then gives
+\begin{align*}
+ \langle\Pi f,\Pi g\rangle
+ &=\sum_j\prod_r\overline{f_r(j_r)}g_r(j_r)\\
+ &=\prod_r\left(\sum_{q\in I_r}\overline{f_r(q)}g_r(q)\right)
+ =\prod_r\langle f_r,g_r\rangle.
+\end{align*}
+The middle equality is native \path{Fintype.prod_sum}, reversed.\footcite[\nolinkurl{Algebra/BigOperators/Ring/Finset.lean}: \nolinkurl{Fintype.prod_sum}; \nolinkurl{Algebra/Star/BigOperators.lean}: \nolinkurl{star_prod}]{MathlibFiniteSinePinned} No integral, infinite interchange or analytic Fubini hypothesis is used. Native finite identities include the empty-axis singleton product and an empty coordinate inventory.
+\end{proof}
+
+\begin{lemma}[Derived orthonormal product family: MATH-PI-PRODUCT-LEM-002]
+Actual orthonormal axis families $f_{r,k_r}$ yield an orthonormal family $k\mapsto\Pi_r f_{r,k_r}$.
+\end{lemma}
+\begin{proof}
+Factorization makes the product-column inner product $\prod_r\delta_{k_r\ell_r}$. If $k=\ell$, each factor is one. If $k\neq\ell$, extensional equality of functions fails at some axis, whose inner-product factor is zero; hence the whole finite product is zero. This proves orthonormality without any condition on eventual operator energies or their degeneracy.
+\end{proof}
+
+\begin{lemma}[Updated factor: MATH-PI-PRODUCT-LEM-003]
+Let $j[r\leftarrow q]$ replace only axis $r$. Then
+\[
+ (\Pi f)(j[r\leftarrow q])=f_r(q)\prod_{s\neq r}f_s(j_s).
+\]
+\end{lemma}
+\begin{proof}
+Split the product into its $r$th factor and the product over the axis inventory with $r$ erased. At $r$, the updated coordinate is $q$; at every other axis it equals the original coordinate. The native finite product decomposition and function-update identities give the formula.\footcite[\nolinkurl{Logic/Function/Basic.lean}: \nolinkurl{Function.update_self}, \nolinkurl{update_of_ne}; finite product erasure]{MathlibFiniteSinePinned} Nothing is divided by a vector component, which may vanish.
+\end{proof}
+
+\section{Actual normalized product columns and full span}
+For each axis the preceding 1D formalization proves the actual normalized sine vectors
+\[
+ v^{(r)}_{k_r}(j_r)=\sqrt{\frac{2}{N_r+1}}
+  \sin\frac{(j_r+1)(k_r+1)\pi}{N_r+1}.
+\]
+\begin{definition}[Product sine modes: DEF-003]
+Define $V_k(j)=\prod_r v^{(r)}_{k_r}(j_r)$ for $j,k\in G$.
+\end{definition}
+\begin{lemma}[Actual coefficients and orthonormality: LEM-004/005]
+Each coefficient is the displayed product, and $(V_k)_{k\in G}$ is orthonormal in $E$.
+\end{lemma}
+\begin{proof}
+The coefficient identity is the construction's definition. Each axis family is actually orthonormal by the prior finite sine-basis result. Applying the generic product-family lemma gives the Gram identity for these prescribed columns. The proof does not import an unspecified product basis or require distinct total energies.
+\end{proof}
+
+\begin{lemma}[Complete finite span: LEM-006]
+The actual family spans all of $E$.
+\end{lemma}
+\begin{proof}
+Orthonormality gives complex linear independence: pairing a zero linear combination with $V_k$ extracts its coefficient. The label inventory has cardinality $|G|$, which is exactly the complex finrank of native $\mathbb C^G$. Thus the independent family has full span by the native finite-dimensional cardinality theorem. Empty coordinate inventories have no columns and zero-dimensional coefficient space; an empty axis inventory has one coordinate, one coefficient equal to one and one normalized column. Both are included algebraically, not as physical boxes.
+\end{proof}
+\begin{definition}[Native product basis: DEF-004]
+Apply native \path{OrthonormalBasis.mk} to those actual orthonormality/full-span proofs.
+\end{definition}
+\begin{lemma}[Prescribed native columns: LEM-007]
+The native basis column at tuple $k$ is exactly $V_k$.
+\end{lemma}
+\begin{proof}
+The native constructor preserves the supplied family by \path{OrthonormalBasis.coe_mk}. It does not sort tuples by energy or change their phases.\footcite[\nolinkurl{Analysis/InnerProductSpace/PiL2.lean}: native basis construction and coefficient identities]{MathlibFiniteSinePinned}
+\end{proof}
+
+\section{Parent defined from actual coordinate-update stencils}
+Write $B_r$ for the numerical complexification of the existing unit-aware 1D Dirichlet matrix at count $N_r$, length $L_r$, common $m,\alpha$. The prior finite theorem supplies
+\[
+ B_rv^{(r)}_{k_r}=e_{r,k_r}v^{(r)}_{k_r},\qquad
+ e_{r,k_r}=\frac{\alpha^2}{mL_r^2}\frac{(N_r+1)^2}{2}
+       \left(2-2\cos\frac{(k_r+1)\pi}{N_r+1}\right).
+\]
+These exact finite-dispersion coordinates are the extracted values of existing energy-tagged levels. Under positive length and mass, the earlier binding identifies $B_r$ with the signed physical-spacing stencil at $L_r/(N_r+1)$ and coefficient $-\alpha^2/(2m)$.\footcite[Native quantity dimension/additive and linear-conversion APIs; prior exact 1D binding is AUD-SRC-067]{PhyslibUnitsPinned}
+
+\begin{definition}[Actual axis maps and parent: DEF-005/006]
+Define independent axis actions and their finite parent sum by
+\[
+ (A_rf)(j)=\sum_{q=0}^{N_r-1}(B_r)_{j_rq}f(j[r\leftarrow q]),
+ \qquad H=\sum_r A_r.
+\]
+This is the coordinate-update form of the Kronecker sum, without choosing a runtime flattening order. The axis matrix is the actual earlier Dirichlet matrix. There is no modulo operation, mixed derivative or diagonalization-by-definition.
+\end{definition}
+\begin{lemma}[Actual action formulas: LEM-008/009]
+Each axis action has the displayed finite row formula, and $Hf$ is the sum of those row actions at every coordinate.
+\end{lemma}
+\begin{proof}
+Both formulas follow from the definitions and native evaluation of finite sums of linear maps. Each row action is genuinely complex linear: distribute multiplication and finite sums over vector addition; for a scalar, commute and associate its multiplication through the row sum. Hence the declared $A_r$ and their sum are actual native linear maps, not operators whose requested eigenvectors are supplied as axioms.
+\end{proof}
+
+\begin{definition}[Tagged finite product level: DEF-007]
+Define $\mathcal E_k=\sum_r\mathcal E^{(r)}_{k_r}$ by the native addition of the existing energy-tagged axis levels.
+\end{definition}
+\begin{lemma}[Extraction and consistent conversion: LEM-010/011]
+The extracted coordinate is $E_k=\sum_r e_{r,k_r}$. If every side length, the common mass and action convert together from unit context $u$ to $v$, then
+\[
+ \mathcal E_k^{(v)}=\operatorname{scaleUnit}_{u,v}(\mathcal E_k^{(u)}).
+\]
+\end{lemma}
+\begin{proof}
+The actual tagged additive structure gives numerical zero and addition; induction over the finite axis inventory gives extraction of the sum as the sum of extracted values. Each axis level already satisfies the proved 1D consistent-conversion law. Native \path{LinearUnitDependent.scaleUnitLinear} preserves finite sums, so their tagged sum has the same conversion law. No unrelated scalar is promoted to energy and no physical action coordinate is held fixed while only side lengths change. This is unit covariance, not continuum state/measure transport.
+\end{proof}
+
+\section{Derived eigen-equations and principal result}
+\begin{lemma}[Actual axis equation: LEM-012]
+For every product-mode tuple, $A_rV_k=e_{r,k_r}V_k$.
+\end{lemma}
+\begin{proof}
+Use the updated-factor identity and pull the unchanged finite product through the row sum:
+\begin{align*}
+ (A_rV_k)(j)
+ &=\left(\sum_q(B_r)_{j_rq}v^{(r)}_{k_r}(q)\right)
+       \prod_{s\neq r}v^{(s)}_{k_s}(j_s)\\
+ &=e_{r,k_r}v^{(r)}_{k_r}(j_r)\prod_{s\neq r}v^{(s)}_{k_s}(j_s)
+ =e_{r,k_r}V_k(j).
+\end{align*}
+The middle equality is the actually proved 1D unit-aware eigen-equation. The argument divides by no coefficient, so vanishing sine samples cause no gap.
+\end{proof}
+\begin{lemma}[Actual parent equation: LEM-013]
+For every tuple, $HV_k=E_kV_k$ with the extracted tagged product level $E_k$.
+\end{lemma}
+\begin{proof}
+Sum the actual axis equations and use finite scalar distributivity:
+\[
+ HV_k=\sum_rA_rV_k=\sum_re_{r,k_r}V_k
+ =\left(\sum_re_{r,k_r}\right)V_k=E_kV_k.
+\]
+The last equality is the proved tagged-energy extraction identity.
+\end{proof}
+\begin{theorem}[Complete actual finite eigenbasis: THM-001]
+The prescribed family $k\mapsto V_k$ is orthonormal, spans the full finite coefficient space and satisfies $HV_k=E_kV_k$ for every label.
+\end{theorem}
+\begin{proof}
+Actual product orthonormality is LEM-005, full span is LEM-006 and the independently defined parent's eigen-equations are LEM-013. Together they establish the stated complete normalized finite eigenbasis, including algebraic empty/zero-scale cases. No final eigenbasis package has been assumed as a model input.
+\end{proof}
+
+\section{Degeneracy, source adaptation and unproved bridges}
+Equal axis data give exact degeneracies: swapping two mode numbers preserves the sum of their axis energies but yields different orthogonal product columns. Lexicographic tuple order is not energy order: on identical three-point axes, $(0,2)$ precedes $(1,0)$ lexicographically, yet its energy is larger because the third 1D level exceeds the second. The controls check both situations. Thus this basis does not select a lowest-$M$ sector or resolve a cutoff through a degenerate energy. Native sorted spectra and runtime tie-breaking are separate work.
+
+The parent contains only independent rectangular directions. Oblique geometry needs mixed inverse-metric terms and is not justified by this proof. The finite energies are not continuum $n_r^2$ energies. Native coefficient normalization is not physical sampling of arbitrary $L^2$ classes; continuum Hilbert tensor/measure identification, physical amplitude normalization, partial domains and convergence remain unproved. Runtime flattening, solver arithmetic/outputs, constant-word authentication and scientific acceptance are not supplied. The separate adopted-well specialization and full matrix reconstruction are FM-ISW-RECT-THM-001; that later theorem is not retroactively attributed to the unchanged principal proposition above. Runtime scientific-certificate count remains zero.
+
+\appendix
+\section{Ownership and evidence}
+Generic product geometry is owned by \path{ProjectKoios/Mathematics/Analysis/InnerProductSpace/PiL2.lean}, namespace \path{ProjectKoios.EuclideanSpace}, with one construction and three supporting lemmas importing Mathlib only. Its real outside-space consumer is \path{ProjectKoios/FiniteMatrix/QuantumMechanics/InfiniteSquareWell/RectangularSpectrum.lean}, namespace \path{ProjectKoios.QuantumMechanics.PiabNd}, with the preserved seven constructions (including the grid abbreviation), thirteen supporting lemmas and principal theorem now split between its construction dependency \path{RectangularProblem.lean} and this spectral owner. The complete construction blocks and proof bodies retain their namespaces and IDs. Exact names/kinds/status remain solely in the declaration manifest.
+
+The original source/adaptation and isolated affected checks remain AUD-SRC-070 and AUD-VAL-197. The later explicit adopted-model correspondence, ownership split and fresh integrated evidence are separately AUD-SRC-071 and AUD-VAL-198 under unchanged Lean 4.36.0 and immutable pins. PhysKit source metadata is a bounded clean committed design observation, not accepted whole-source reading or runtime refinement. The arbitrary finite-axis generalization is explicitly derived and user-authorized; no publication statement is strengthened by metadata. This is AI-assisted author work, not independent expert or scientific acceptance. No external owner or dependency source is edited.
+\printbibliography
+\end{document}
