@@ -42,6 +42,8 @@ or publication status.
 
 - [`worktree-consolidation-2026-12.md`](worktree-consolidation-2026-12.md): the 2026-12-18 local finite-well integration, exact preservation of other dirty checkouts, source-qualified audit-ID collisions and pruning of nonexistent-worktree administration; a point-in-time receipt, not a competing status ledger or a claim that every feature tree is merged.
 
+The bounded Higham successor is recorded in [AUD-VAL-228](trusted-base-audit.md#aud-val-228), with preserved isolated evidence under [AUD-HIST-007](validation-history.md#aud-hist-007). Original candidate IDs are source-qualified in [the historical projection](higham-isolated-history.md), not aliases for the canonical finite-well records.
+
 ## Related authoritative records
 
 - [`../theorem-manifest.md`](../theorem-manifest.md): declaration identity, presentation kind, and

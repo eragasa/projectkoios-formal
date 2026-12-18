@@ -10,6 +10,9 @@
 !/vendor/leanblas/c/util.c
 !/vendor/scilean/C/floatarray.c
 
+# Authored, opt-in synthetic clipping probe; not generated Lean C.
+!/tests/native/positive-part/clip_probe.c
+
 *.o
 .DS_Store
 

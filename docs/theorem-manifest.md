@@ -15,6 +15,12 @@ This is the authoritative declaration and proof-status ledger.
 | `ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/PiL2.lean` | [PiL2](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/PiL2.md) |
 | `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/SingularValues.lean` | [SingularValues](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/SingularValues.md) |
 | `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.lean` | [PolarDecomposition](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/PolarDecomposition.md) |
+| `ProjectKoios/Mathematics/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Order.lean` | [C⋆-algebra order and distance](theorem-manifest/ProjectKoios/Mathematics/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Order.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/Order.lean` | [Nearest positive semidefinite matrix](theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/Order.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/PositivePartError.lean` | [Spectral-clipping error bound](theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/PositivePartError.md) |
+| `ProjectKoios/Numerics/Certificates/PositivePart.lean` | [Word-level spectral-clipping checker](theorem-manifest/ProjectKoios/Numerics/Certificates/PositivePart.md) |
+| `ProjectKoios/Numerics/Certificates/PositivePartSnapshot.lean` | [Packed spectral-clipping boundary](theorem-manifest/ProjectKoios/Numerics/Certificates/PositivePartSnapshot.md) |
+| `ProjectKoios/Papers/Higham1986/HermitianPolarFactor.lean` | [Higham's Hermitian polar factor](theorem-manifest/ProjectKoios/Papers/Higham1986/HermitianPolarFactor.md) |
 | `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.lean` | [UnitaryProcrustes](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.md) |
 | `ProjectKoios/BandGauge/Alignment/UnitaryProcrustes.lean` | [UnitaryProcrustes](theorem-manifest/ProjectKoios/BandGauge/Alignment/UnitaryProcrustes.md) |
 | `ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.lean` | [Inner-product-space Ky Fan](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.md) |

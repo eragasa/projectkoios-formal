@@ -11,6 +11,11 @@ fi
 python3 scripts/check-audit-coverage.py
 lake --no-cache --wfail build ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.PolarDecomposition ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.UnitaryProcrustes
 lake env lean -j 1 tests/lean/HighamPolar.lean
+lake --no-cache --wfail build ProjectKoios.Papers.Higham1986.HermitianPolarFactor \
+  ProjectKoios.Numerics.Certificates.PositivePartSnapshot
+lake env lean -j 1 -DwarningAsError=true tests/lean/HighamHermitianPolarFactor.lean
+lake env lean -j 1 -DwarningAsError=true tests/lean/PositivePartCertificate.lean
+lake env lean -j 1 -DwarningAsError=true tests/lean/PositivePartSnapshot.lean
 lake --no-cache --wfail build ProjectKoios.Papers.SouzaMarzariVanderbilt2001.Spillage ProjectKoios.Papers.SouzaMarzariVanderbilt2001.Disentanglement ProjectKoios.Papers.SouzaMarzariVanderbilt2001.Initialization ProjectKoios.Papers.SouzaMarzariVanderbilt2001.OuterWindow
 lake env lean -j 1 tests/lean/SMVDefinitions.lean
 lake env lean -j 1 tests/lean/SMVSpillage.lean

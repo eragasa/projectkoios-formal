@@ -14,6 +14,13 @@ current-tree validation and do not establish scientific validity or publication 
 | [`AUD-HIST-004`](#aud-hist-004) | Finite product gauge--locality separation, 2026-11-01 |
 | [`AUD-HIST-005`](#aud-hist-005) | Hermitian Hoffman--Wielandt and RMS compression, 2026-11-04 |
 | [`AUD-HIST-006`](#aud-hist-006) | Isolated SMV 2001 / Löwdin 1950 development, 2026-12-07 |
+| [`AUD-HIST-007`](#aud-hist-007) | Isolated Higham Hermitian-polar and clipping development; original candidate `AUD-VAL-194`–`199` source-qualified at 2026-12 integration |
+
+<a id="aud-hist-007"></a>
+
+## `AUD-HIST-007` — Isolated Higham Hermitian-polar and clipping development
+
+The [qualified Higham history](higham-isolated-history.md) preserves the original candidate's six validation records without aliasing the finite-well records that already own canonical `AUD-VAL-194`–`199` on main. Its original dirty file, binary patch, hashes and committed base `e64189e15e2c2387b11350015b404b06cf20a669` are preserved in the 2026-12-18 consolidation archive. The projected headings/anchors and local links carry explicit source qualification; this is not a replay, renaming of canonical records, or conversion of historical host observations into current-tree evidence. [AUD-VAL-228](trusted-base-audit.md#aud-val-228) owns the fresh integrated checks, while [AUD-SRC-074](source-literature.md#aud-src-074) retains the corresponding bounded Higham source observation. The original candidate's production Lean digest `4744d97b3091fa7e107eaa185d92b60ff114524d0ecf7c882c064ca7bc6a4341` and configuration hashes remain historical evidence for that isolated tree only.
 
 <a id="aud-hist-001"></a>
 

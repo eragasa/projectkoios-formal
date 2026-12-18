@@ -1,0 +1,132 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Project Koios declaration ID: HIGHAM1986-HERMITIAN-LEM-001
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\par\noindent\ProofAlias{#1}\quad\texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\addbibresource{proofs/Mathematics/ForMathlib/Analysis/Matrix/polar-decomposition-sources.bib}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{plain}
+\input{proofs/fragments/theorem-style.tex}
+\title{A Nearest Positive Semidefinite Matrix\\in the Operator Norm}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}\maketitle
+
+\section{Question and model}
+A Hermitian matrix used to represent a nonnegative response or quadratic form may have negative eigenvalues. How far is it from a positive semidefinite matrix when error is measured by the maximum change in action on a unit vector? This is an exact finite-matrix question: it does not identify the origin of negative eigenvalues or authorize removing them in a physical model.
+
+\begin{definition}[The approximation error]
+Let $A\in\mathbb C^{n\times n}$ be Hermitian. Write $X\succeq 0$ if $X$ is Hermitian and $v^\dagger Xv\ge 0$ for all $v$. We use the Euclidean operator norm $\|D\|_2=\sup_{\|v\|=1}\|Dv\|$, with zero norm in dimension zero. Higham asks for the minimum perturbation norm among $E$ with $A+E\succeq0$.
+\footcite[Eqn.~(2.6), printed p.~1162 (PDF p.~4)]{Higham1986} Equivalently, minimize $\|A-X\|_2$ over $X\succeq0$, since $E=X-A$ and the norm is unchanged by negation. Denote the attained value, when proved to exist, by $\delta(A)$.
+\end{definition}
+
+Let $Q$ be a unitary matrix with $A=Q\operatorname{diag}(\lambda_i)Q^\dagger$, where the real $\lambda_i$ are in decreasing order. In this basis define $A_+$ and $A_-$ to have diagonal entries $\max(\lambda_i,0)$ and $\max(-\lambda_i,0)$, respectively. These are Mathlib's native positive and negative parts. Both are positive semidefinite and $A=A_+-A_-$. This is the spectral decomposition used in Higham's clipping construction.\footcite[Eqns.~(2.8)–(2.9), printed p.~1162 (PDF p.~4)]{Higham1986}
+
+\section{Proof map and reading aliases}
+The short aliases below name mathematical steps, not additional Lean declarations. \ProofAlias{ORDER} bounds the distance from below, \ProofAlias{CLIP} attains it, and \ProofAlias{ABS} identifies the positive polar factor. The remaining three steps identify the midpoint, compare its polar factor with competitors, and retain the common eigenbasis. Exact declaration names and IDs are in Appendix~\ref{app:aliases}.
+
+\iffalse
+```mermaid
+flowchart TD
+    ORDER["ORDER: lower bound from self-adjoint order"]
+    CLIP["CLIP: positive part attains the minimum"]
+    ABS["ABS: positive polar factor is spectral absolute value"]
+    MID["MID: polar midpoint is the minimizer"]
+    COMPARE["COMPARE: factor-two bound for the polar factor"]
+    BASIS["BASIS: shared eigenbasis and absolute eigenvalues"]
+    ORDER --> CLIP
+    ABS --> MID
+    CLIP --> MID
+    ABS --> COMPARE
+    ORDER --> COMPARE
+    ABS --> BASIS
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[node distance=10mm and 12mm, every node/.style={draw,rounded corners,align=center,text width=48mm,font=\small,inner sep=5pt}, >={Stealth}]
+\node (ORDER) {\ProofAlias{ORDER}\\Lower bound from\\self-adjoint order};
+\node[right=of ORDER] (ABS) {\ProofAlias{ABS}\\Positive polar factor is\\spectral absolute value};
+\node[below=of ORDER] (CLIP) {\ProofAlias{CLIP}\\Positive part attains\\the minimum};
+\node[below=of ABS] (BASIS) {\ProofAlias{BASIS}\\Shared eigenbasis and\\absolute eigenvalues};
+\node[below=of CLIP] (MID) {\ProofAlias{MID}\\Polar midpoint is\\the minimizer};
+\node[below=of BASIS] (COMPARE) {\ProofAlias{COMPARE}\\Factor-two bound for\\the polar factor};
+\draw[->] (ORDER) -- (CLIP);
+\draw[->] (ABS.south west) -- ++(-6mm,-6mm) |- (MID.east);
+\draw[->] (CLIP) -- (MID);
+\draw[->] (ABS.east) -- ++(8mm,0) |- (COMPARE.east);
+\draw[->] (ORDER.west) -- ++(-8mm,0) |- ([yshift=-8mm]COMPARE.south) -- (COMPARE.south);
+\draw[->] (ABS) -- (BASIS);
+\end{tikzpicture}
+\end{center}
+The diagram separates the approximation question from polar-factor identification. It is a guide to the complete proofs below, not a replacement for them.
+
+\section{The operator-norm minimum: ORDER and CLIP}
+\begin{theorem}[Clipping attains the minimum]\label{thm:clipping}
+For all $X\succeq0$,
+\[
+ \|A-X\|_2\ge\|A_-\|_2,\qquad \|A-A_+\|_2=\|A_-\|_2.
+\]
+If $n>0$, then $\|A_-\|_2=\max(0,-\lambda_n)$. No uniqueness of the minimizing matrix is asserted.
+\end{theorem}
+\begin{proof}
+Set $r=\|A-X\|_2$. For every unit vector $v$,
+\[
+ v^\dagger(A-X)v\ge -|v^\dagger(A-X)v|\ge-r
+\]
+by the Hermiticity of $A-X$ and Cauchy--Schwarz. Thus $A-X\succeq-rI$, and $X\succeq0$ implies $A\succeq-rI$. Testing this last inequality on each unit eigenvector of $A$ gives $\lambda_i\ge-r$. Consequently every eigenvalue $\max(0,-\lambda_i)$ of $A_-$ is at most $r$. The operator norm of a Hermitian matrix is the maximum absolute eigenvalue: in a unitary eigenbasis, the squared norm of the output is the sum of $|\lambda_i|^2$ times the squared input amplitudes, and a coordinate vector for the largest absolute value attains the bound. Hence $\|A_-\|_2\le r$. When $n>0$, the last eigenvalue yields the maximum because $t\mapsto\max(0,-t)$ is decreasing. In dimension zero all the matrices have norm zero, and no eigenvalue is needed.
+
+The choice $X=A_+$ is admissible and $A-A_+=-A_-$. Thus it attains the lower bound.
+\end{proof}
+
+\paragraph{Discussion.} Lean's \ProofAlias{ORDER} step uses the C$^*$-order bound for the self-adjoint difference in place of the Rayleigh-quotient estimate above. \ProofAlias{CLIP} then gives the last-eigenvalue identity and attainment; Appendix~\ref{app:aliases} lists the corresponding general-order and matrix results. This is the same norm as Higham's, not the Frobenius norm of the previous section of the paper.\footcite[Eqn.~(2.7), printed p.~1162 (PDF p.~4)]{Higham1986}
+
+\section{The Hermitian polar factor: ABS, MID, COMPARE and BASIS}
+\begin{lemma}[Higham's midpoint and comparison bound]
+Let $A=UH$ be an exact polar decomposition, with $U$ unitary and $H\succeq0$. The matrix $X_*=(A+H)/2$ is a nearest positive semidefinite approximation, with $\delta(A)=\|A-H\|_2/2$. For any $X\succeq0$, $\|A-H\|_2\le 2\|A-X\|_2$. In the eigenbasis $Q$ of $A$, the matrix $H$ is diagonal with eigenvalues $|\lambda_i|$.
+\footcite[Lemma~2.4 and Eqn.~(2.10), printed pp.~1162–1163 (PDF pp.~4–5)]{Higham1986}
+\end{lemma}
+\begin{proof}
+Because $U^\dagger U=I$, we have $H^2=A^\dagger A=A^2$. The positive semidefinite square root of $A^2$ is unique. In the eigenbasis $Q$, the matrix with diagonal $|\lambda_i|$ is positive semidefinite and squares to $A^2$, so it must be $H$. In particular the same basis diagonalizes $A$ and $H$. The scalar identities
+\[
+ \frac{\lambda_i+|\lambda_i|}{2}=\max(\lambda_i,0),
+ \qquad
+ \frac{|\lambda_i|-\lambda_i}{2}=\max(0,-\lambda_i)
+\]
+give $X_*=A_+$ and $H-A=2A_-$. By Theorem~\ref{thm:clipping}, $X_*$ attains $\delta(A)=\|A_-\|_2=\|A-H\|_2/2$. For any $X\succeq0$, doubling the theorem's lower bound gives $\|A-H\|_2\le 2\|A-X\|_2$.
+\end{proof}
+
+\paragraph{Discussion.} The positive polar factor reflects negative eigenvalues while the midpoint clips them. \ProofAlias{ABS} identifies the factor, \ProofAlias{MID} records the minimum and distance formula, \ProofAlias{COMPARE} gives the factor-two comparison, and \ProofAlias{BASIS} records the common eigenbasis. The minimum construction needs no full-rank assumption. The adapter does not formalize the separate uniform shift or pick a sign for a zero eigenvalue of the unitary polar factor.
+
+\appendix
+\section{Source and checking boundary}
+The exact operator-norm problem and positive-factor formulas were checked on the Manchester PDF, printed pp.~1162–1163, physical PDF pp.~4–5. The reusable Lean proof uses native matrix order and functional calculus; the paper binding reuses the established Gram-square-root identity. The nine order, matrix and paper-facing declarations are audited in \path{ProjectKoios/Audit.lean}. The generic order additions are placed under \path{Mathematics/Analysis/} at integration; their established names, identifiers and mathematical proofs are retained. This AI-assisted dossier explains exact mathematics, not the error of a floating-point repair algorithm, a condition estimate for the input, or a scientific nonnegativity claim.
+
+\section{Reading-alias crosswalk}\label{app:aliases}
+These aliases group existing mathematical ingredients and do not create new formal declarations or status claims. The complete unbounded-dimension C$^*$-algebra results and finite-matrix specializations are distinguished explicitly.
+\begingroup\small\raggedright
+\AliasEntry{ORDER}{MATH-CSTAR-ORDER-LEM-001}{ProjectKoios.CStarAlgebra.norm_negPart_le_norm_sub_of_nonneg}
+\AliasEntry{ORDER}{MATH-MATRIX-PSD-LEM-001}{ProjectKoios.Matrix.norm_negPart_le_norm_sub_of_posSemidef}
+\AliasEntry{CLIP}{MATH-CSTAR-ORDER-LEM-002}{ProjectKoios.CStarAlgebra.norm_sub_posPart}
+\AliasEntry{CLIP}{MATH-CSTAR-ORDER-THM-001}{ProjectKoios.CStarAlgebra.posPart_isMinOn_norm_sub_nonneg}
+\AliasEntry{CLIP}{MATH-MATRIX-PSD-LEM-002}{ProjectKoios.Matrix.norm_negPart_eq_max_neg_eigenvalue}
+\AliasEntry{CLIP}{MATH-MATRIX-PSD-THM-001}{ProjectKoios.Matrix.posPart_isMinOn_norm_sub_posSemidef}
+\AliasEntry{ABS}{MATH-MATRIX-POLAR-LEM-005}{ProjectKoios.Matrix.RectangularPolarDecomposition.positiveFactor_eq_sqrt_gram}
+\AliasEntry{MID}{HIGHAM1986-HERMITIAN-LEM-001}{ProjectKoios.Papers.Higham1986.polarMidpoint_minimizes}
+\AliasEntry{COMPARE}{HIGHAM1986-HERMITIAN-LEM-002}{ProjectKoios.Papers.Higham1986.norm_sub_positiveFactor_le_two_mul_norm_sub}
+\AliasEntry{BASIS}{HIGHAM1986-HERMITIAN-LEM-003}{ProjectKoios.Papers.Higham1986.positiveFactor_eq_eigenvectorUnitary_diagonal_abs}
+\endgroup
+
+\printbibliography
+\end{document}

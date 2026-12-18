@@ -1,4 +1,10 @@
 import ProjectKoios.Formal.Authority
+import ProjectKoios.Mathematics.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+import ProjectKoios.Mathematics.Analysis.Matrix.Order
+import ProjectKoios.Mathematics.Analysis.Matrix.PositivePartError
+import ProjectKoios.Papers.Higham1986.HermitianPolarFactor
+import ProjectKoios.Numerics.Certificates.PositivePart
+import ProjectKoios.Numerics.Certificates.PositivePartSnapshot
 import ProjectKoios.Mathematics.ForMathlib.Analysis.InnerProductSpace.KyFan
 import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.KyFan
 import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.Orthonormalization
@@ -2223,6 +2229,21 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.QuantumMechanics.InfiniteSquareWell.DirichletGrid.normalizedSineMode_eq_smul_mode
 #print axioms ProjectKoios.QuantumMechanics.InfiniteSquareWell.DirichletGrid.modeMatrix
 #print axioms ProjectKoios.QuantumMechanics.InfiniteSquareWell.DirichletGrid.modeMatrix_apply
+#print axioms ProjectKoios.CStarAlgebra.norm_sub_posPart
+#print axioms ProjectKoios.CStarAlgebra.norm_negPart_le_norm_sub_of_nonneg
+#print axioms ProjectKoios.CStarAlgebra.posPart_isMinOn_norm_sub_nonneg
+#print axioms ProjectKoios.Matrix.norm_negPart_le_norm_sub_of_posSemidef
+#print axioms ProjectKoios.Matrix.norm_negPart_eq_max_neg_eigenvalue
+#print axioms ProjectKoios.Matrix.posPart_isMinOn_norm_sub_posSemidef
+#print axioms ProjectKoios.Matrix.frobeniusPower_sub_posPart_le
+#print axioms ProjectKoios.Papers.Higham1986.polarMidpoint_minimizes
+#print axioms ProjectKoios.Papers.Higham1986.norm_sub_positiveFactor_le_two_mul_norm_sub
+#print axioms ProjectKoios.Papers.Higham1986.positiveFactor_eq_eigenvectorUnitary_diagonal_abs
+#print axioms ProjectKoios.Numerics.Certificates.PositivePart.Certificate.check_sound
+#print axioms ProjectKoios.Numerics.Certificates.PositivePart.checkWeighted_sound
+#print axioms ProjectKoios.Numerics.Certificates.PositivePartSnapshot.Snapshot.parse_preserves_bytes
+#print axioms ProjectKoios.Numerics.Certificates.PositivePartSnapshot.deliver_sound
+
 #print axioms ProjectKoios.Module.Basis.matrix_diagonal
 #print axioms ProjectKoios.Module.Basis.matrix_intertwining
 #print axioms ProjectKoios.OrthonormalBasis.toMatrix_eq_diagonal_of_apply_eq_smul

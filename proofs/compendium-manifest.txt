@@ -655,6 +655,9 @@ proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-SPECTRAL-THM-001-ky-fa
 proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-SPECTRAL-THM-002-outer-range-ky-fan.tex
 
 # Domain: Papers
+# Module: ProjectKoios/Papers/Higham1986/HermitianPolarFactor.lean
+proofs/Papers/Higham1986/HIGHAM1986-HERMITIAN-LEM-001-nearest-positive-semidefinite.tex
+
 # Module: ProjectKoios/Papers/Lowdin1950/SymmetricOrthonormalization.lean
 proofs/Papers/Lowdin1950/LOWDIN1950-ORTHONORMALIZATION-LEM-003-symmetric-orthonormalization.tex
 

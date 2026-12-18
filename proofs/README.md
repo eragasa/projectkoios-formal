@@ -608,6 +608,10 @@ structural obligations. No theorem authenticates runtime inventory construction,
 alignment selection, numerical values, enclosures, certificates, scientific adequacy, or
 publication status.
 
+## Higham's Hermitian positive semidefinite approximation
+
+[`HIGHAM1986-HERMITIAN-LEM-001-nearest-positive-semidefinite.tex`](Papers/Higham1986/HIGHAM1986-HERMITIAN-LEM-001-nearest-positive-semidefinite.tex) retains the complete operator-norm proof by clipping the negative spectrum, identifies the polar midpoint with the positive part, establishes the factor-two comparison and the common eigenbasis. It cites Higham's Eqns. (2.6)–(2.11) and Lemma 2.4 with exact locators, without uniqueness or numerical-stability claims. The integration preserves the existing mathematical exposition; it does not claim a retrospective whole-corpus dossier migration.
+
 ## Rectangular polar decomposition
 
 [`MATH-MATRIX-POLAR-THM-001-rectangular-polar-decomposition.tex`](Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-POLAR-THM-001-rectangular-polar-decomposition.tex) gives the complete spectral/orthonormal-extension proof of thin complex rectangular polar decomposition, the canonical Gram-matrix square-root identity, Higham's square-matrix spectral-set equality using native finite-prefix singular values, the finite nonsingular condition-number identity with positive denominator guards, the square normality/commutation equivalence including singular and empty matrices, unconditional positive-factor uniqueness, and the full-column-rank positive-definiteness and isometric-factor uniqueness clauses. It separates Higham's printed statement, the independent Lean proof, and the later real thin-SVD comparison in Golub--Van Loan's fourth edition. The extracted native Gram/singular-value bridge is now reused from the same-staging singular-value module without changing the public polar statements or proof bodies. It proves exact finite-dimensional algebra only, not a numerical SVD algorithm, floating rank policy, computed-factor certificate, scientific validation, novelty, or upstream Mathlib acceptance.

@@ -14,6 +14,12 @@ A module page documents its source's mathematical/physical role, actual declarat
 | `ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.lean` | [Ky Fan — finite orthonormal-family maximum](ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.md) |
 | `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/KyFan.lean` | [Ky Fan — matrix leading eigenframe](ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/KyFan.md) |
 | `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/Orthonormalization.lean` | [Gram inverse-square-root orthonormalization](ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/Orthonormalization.md) |
+| `ProjectKoios/Mathematics/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Order.lean` | [C⋆-algebra order and distance](ProjectKoios/Mathematics/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Order.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/Order.lean` | [Nearest positive semidefinite matrix](ProjectKoios/Mathematics/Analysis/Matrix/Order.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/PositivePartError.lean` | [Spectral-clipping error bound](ProjectKoios/Mathematics/Analysis/Matrix/PositivePartError.md) |
+| `ProjectKoios/Numerics/Certificates/PositivePart.lean` | [Word-level spectral-clipping checker](ProjectKoios/Numerics/Certificates/PositivePart.md) |
+| `ProjectKoios/Numerics/Certificates/PositivePartSnapshot.lean` | [Packed spectral-clipping boundary](ProjectKoios/Numerics/Certificates/PositivePartSnapshot.md) |
+| `ProjectKoios/Papers/Higham1986/HermitianPolarFactor.lean` | [Higham's Hermitian polar factor](ProjectKoios/Papers/Higham1986/HermitianPolarFactor.md) |
 | `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.lean` | [Frame spillage and projector geometry](ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/ProjectorDistance.md) |
 | `ProjectKoios/Papers/Lowdin1950/SymmetricOrthonormalization.lean` | [Löwdin source adapter](ProjectKoios/Papers/Lowdin1950/SymmetricOrthonormalization.md) |
 | `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Definitions.lean` | [SMV definitions](ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Definitions.md) |

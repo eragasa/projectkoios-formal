@@ -14,6 +14,8 @@ These priorities compare the listed proposals with each other. None is automatic
 | **Later, for an explicit rank-restricted consumer** | [Positive-spectrum conditioning](higham-polar-conditioning.md#positive-spectrum) | Useful for selected supports or pseudoinverses; require exact rank, a reported null space and a clear distinction from ordinary condition numbers |
 | **Lowest, convention/interface work** | [Extended condition numbers for singular square matrices](higham-polar-conditioning.md#singular-extended) | Mainly consistent noninvertibility signaling; select only when a shared API actually needs an extended-infinite result |
 
+The preserved [Higham numerical-certification follow-ups](higham-numerical-certification.md) distinguish the production clipping binding, separate diagonal-shift certificate, exact Newton convergence and conditional finite-precision proofs. Their adoption as documentation does not activate those proofs or replace the exact Lemma 2.4 result.
+
 The [detailed Higham conditioning proposals](higham-polar-conditioning.md) include candidate statements, current dependencies, metric and zero-padding caveats, negative controls and bounded completion criteria. Their extensions are not claimed to be Higham's printed statements or new mathematical contributions.
 
 ## Promotion rules
