@@ -20,6 +20,7 @@ import ProjectKoios.Papers.SouzaMarzariVanderbilt2001.MixedOuterWindow
 import ProjectKoios.Numerics.Certificates.SMVInitialization
 import ProjectKoios.OperatorReduction.FrameRepresentation
 import ProjectKoios.CondensedMatter.TightBindingChain.Dispersion
+import ProjectKoios.CondensedMatter.Bloch.BandSpectrum
 import ProjectKoios.BandGauge.Bloch.ScalarHopping
 import ProjectKoios.Numerics.Blas.DotProduct
 import ProjectKoios.Analysis.UniqueContinuation.Garrigue
@@ -2144,6 +2145,10 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.Numerics.Blas.DotProduct.Request.check_bounds
 #print axioms ProjectKoios.Numerics.Blas.DotProduct.Request.selectedWords_eq
 #print axioms ProjectKoios.Numerics.Blas.DotProduct.Request.check_sound
+
+-- Complete descending sampled spectra and within-field plotting-reference cancellation.
+#print axioms ProjectKoios.CondensedMatter.Bloch.orderedBandEnergies_rightConjugation
+#print axioms ProjectKoios.CondensedMatter.Bloch.orderedBandEnergyDifference_rightConjugation_sub_reference
 
 #print axioms ProjectKoios.CondensedMatter.Bloch.scalarDispersion_eq_sum
 #print axioms ProjectKoios.CondensedMatter.Bloch.hasDerivAt_scalarPhase

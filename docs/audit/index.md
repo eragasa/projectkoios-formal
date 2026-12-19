@@ -73,6 +73,10 @@ The first bounded Fourier successor integrates variable character mixing and the
 
 [Current readiness and bounded checking](trusted-base-audit.md#aud-val-233) and [preserved source identity](source-library-provenance.md#aud-src-081) cover the existing weighted-lift owner, new exact controls and missing audit metadata. No historical validation record is invented. Per-term normalization and explicit adjoint reindexing remain separate premises; no weights, representatives or numerical reconstruction are selected.
 
+## Ordered-band gauge-invariance consolidation
+
+[Current formal checks](trusted-base-audit.md#aud-val-234), [internal provenance](source-library-provenance.md#aud-src-082) and [qualified original 213](validation-history.md#aud-hist-012) cover only the preserved BandSpectrum owner and three exact controls. Complete descending spectra retain multiplicities; plotting-reference cancellation concerns labeled differences, not absolute energy-zero alignment. The historical saved-data check is not rerun or reauthenticated.
+
 ## Maintenance rules
 
 - Keep current dependency identity and adoption decisions in `dependency-audit.md`.

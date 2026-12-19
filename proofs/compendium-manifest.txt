@@ -699,3 +699,6 @@ proofs/BandGauge/Fourier/BG-FOURIER-ALIAS-THM-002-uniform-mesh-aliasing.tex
 
 # Module: ProjectKoios/BandGauge/Fourier/Support/WeightedMeshLift.lean
 proofs/BandGauge/Fourier/BG-FOURIER-LIFT-THM-002-weighted-mesh-lifts.tex
+
+# Module: ProjectKoios/CondensedMatter/Bloch/BandSpectrum.lean
+proofs/CondensedMatter/CM-BLOCH-BANDS-THM-001-ordered-gauge-spectrum.tex

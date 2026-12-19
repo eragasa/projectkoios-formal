@@ -44,6 +44,7 @@ This is the authoritative declaration and proof-status ledger.
 | `ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.lean` | [Invariant compression and spectral functions](theorem-manifest/ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.md) |
 | `ProjectKoios/BandGauge/Fourier/Support/IntegerMeshAliasing.lean` | [Uniform-mesh integer-displacement aliasing](theorem-manifest/ProjectKoios/BandGauge/Fourier/Support/IntegerMeshAliasing.md) |
 | `ProjectKoios/BandGauge/Fourier/Support/WeightedMeshLift.lean` | [Supplied weighted lifts and adjoint pairing](theorem-manifest/ProjectKoios/BandGauge/Fourier/Support/WeightedMeshLift.md) |
+| `ProjectKoios/CondensedMatter/Bloch/BandSpectrum.lean` | [Complete ordered bands under an exact right gauge](theorem-manifest/ProjectKoios/CondensedMatter/Bloch/BandSpectrum.md) |
 
 ## Legacy flat manifest
 

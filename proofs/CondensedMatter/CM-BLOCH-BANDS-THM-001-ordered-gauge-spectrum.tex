@@ -1,0 +1,111 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Project Koios declaration ID: CM-BLOCH-BANDS-THM-001
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/CondensedMatter/ordered-band-sources.bib}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad\texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\NativeAliasEntry}[2]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad pinned Mathlib API; no Project Koios ID\par\noindent\path{#2}\par\smallskip}
+\newcommand{\StatementID}{\texttt{CM-BLOCH-BANDS-THM-001}}
+\title{What Does an Exact Gauge Change Preserve in an Ordered Band Plot?}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}\maketitle
+
+\section{Question, fixed operator and order convention}
+A matrix representation can change under an exact coordinate gauge even when every ordered energy remains unchanged. A set of spectral values alone would forget multiplicities, so we retain the full descending array. The preserved formal candidate proves this stronger array equality and a separate plotting-reference cancellation identity. Its paired historical saved-data check is not reread, reauthenticated or replayed here.\footcite[formal part of original isolated record 213]{KoiosOrderedBandCandidate}
+
+Supply a Hermitian field $H(k)\in\mathbb C^{m\times m}$ and an exact square unitary $U(k)$ at each index $k$ in an arbitrary type $K$. No finiteness, topology or smoothness is required of $K$. The fixed right-coordinate convention is
+\[
+ H^U(k)=U(k)^\dagger H(k)U(k).
+\]
+This changes coordinates of the given represented operator; it does not select a different retained subspace or certify a physical Bloch binding. The matrix carrier is finite, and $m$ is its cardinality.
+
+\begin{definition}[\ProofAlias{FIELD}: complete ordered energies]
+Let $E_H(k,r)=\lambda_r^\downarrow(H(k))$ for $r=0,\ldots,m-1$, retaining every eigenvalue with multiplicity. The native Mathlib order is descending, with index zero at the largest level.\footcite[APIs: eigenvalues\textsubscript{0} and eigenvalues\textsubscript{0}\_antitone]{MathlibHermitianSpectrum}
+\end{definition}
+The index $r$ is an order position at that sample, not an eigenvector transported through a crossing. This convention is not the ascending prescribed-mode convention of the finite-well API. Empty matrix carriers are algebraic boundary cases, not positive-rank physical models.
+
+\section{Proof map and reading aliases}
+\ProofAlias{SPECTRUM} is the pinned native equivalence between equality of Hermitian eigenvalue arrays and equality of characteristic polynomials. With the \ProofAlias{FIELD} convention, exact unitary conjugation gives \ProofAlias{GAUGE}. That field equality and elementary cancellation give \ProofAlias{DIFFERENCE}. Exact local names/IDs and the native API are separated in Appendix~\ref{app:aliases}.
+\iffalse
+```mermaid
+flowchart TD
+    FIELD["FIELD: full descending arrays with multiplicities"]
+    SPECTRUM["SPECTRUM: characteristic polynomial determines the ordered Hermitian array"]
+    GAUGE["GAUGE: exact right conjugation preserves the entire field"]
+    DIFFERENCE["DIFFERENCE: constant within-field references cancel"]
+    FIELD --> GAUGE
+    SPECTRUM --> GAUGE
+    GAUGE --> DIFFERENCE
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 10mm,every node/.style={draw,rounded corners,align=center,text width=48mm,font=\small,inner sep=5pt},>={Stealth}]
+\node (FIELD) {\ProofAlias{FIELD}\\Full descending arrays\\with multiplicities};
+\node[right=of FIELD] (SPECTRUM) {\ProofAlias{SPECTRUM}\\Characteristic polynomial\\determines the ordered array};
+\node[below=of FIELD] (GAUGE) {\ProofAlias{GAUGE}\\Exact right conjugation\\preserves the entire field};
+\node[below=of GAUGE] (DIFFERENCE) {\ProofAlias{DIFFERENCE}\\Constant within-field\\references cancel};
+\draw[->] (FIELD) -- (GAUGE);
+\draw[->] (SPECTRUM) -- (GAUGE);
+\draw[->] (GAUGE) -- (DIFFERENCE);
+\end{tikzpicture}
+\end{center}
+The unitary and Hermitian premises are supplied, not inferred from agreement of computed eigenvalues.
+
+\section{Exact ordered-field invariance}
+\begin{theorem}[\ProofAlias{GAUGE}: complete ordered energies are unchanged]
+For the supplied Hermitian field and exact pointwise unitary,
+\[
+ E_{H^U}=E_H
+\]
+as functions on the same $K$ and the same full index type $\{0,\ldots,m-1\}$.
+\end{theorem}
+\begin{proof}
+Fix $k$ and write $V=U(k)$. The conjugate is Hermitian because
+\[
+ (V^\dagger H(k)V)^\dagger=V^\dagger H(k)^\dagger V=V^\dagger H(k)V.
+\]
+Cyclic interchange of two square matrix factors preserves the characteristic polynomial.\footcite[API: Matrix.charpoly\_mul\_comm]{MathlibMatrixCharpoly} With factors $V^\dagger H(k)$ and $V$, and using $VV^\dagger=I$, it gives
+\[
+ \operatorname{charpoly}(V^\dagger H(k)V)
+ =\operatorname{charpoly}(VV^\dagger H(k))
+ =\operatorname{charpoly}(H(k)).
+\]
+For a finite Hermitian matrix, the real roots of the characteristic polynomial, counted with multiplicities and sorted in descending order, are exactly its native ordered eigenvalues. Thus \ProofAlias{SPECTRUM} gives equality of the arrays.\footcite[APIs: sort\_roots\_charpoly\_eq\_eigenvalues\textsubscript{0} and eigenvalues\_eq\_eigenvalues\_iff]{MathlibHermitianSpectrum}
+
+The native equivalence is initially stated using the matrix-entry index type. The same fixed cardinality bijection on both sides transfers that equality back to the ordered finite index type; no physical sample or band relabeling is performed. Since $k$ and the ordered position were arbitrary, extensional equality of the complete fields follows. No distinct-level or spectral-gap hypothesis was used, so repeated levels retain their multiplicities.
+\end{proof}
+
+\section{Plot references and labeled differences}
+\begin{lemma}[\ProofAlias{DIFFERENCE}: one reference per plotted field cancels]
+For any $a,b\in K$, ordered indices $i,j$, and constants $\mu,\nu\in\mathbb R$,
+\[
+ \bigl(E_{H^U}(a,i)-\mu\bigr)-\bigl(E_{H^U}(b,j)-\mu\bigr)
+ =\bigl(E_H(a,i)-\nu\bigr)-\bigl(E_H(b,j)-\nu\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Replace $E_{H^U}$ by $E_H$ using \ProofAlias{GAUGE}. The two appearances of $\mu$ on the left cancel, leaving $E_H(a,i)-E_H(b,j)$. The two appearances of $\nu$ on the right cancel to the identical difference. Both sides use the same two samples and labels; each constant is common within its own field.
+\end{proof}
+This is not equality of the separately shifted absolute energy arrays when $\mu\ne\nu$. Nor does it allow a sample-dependent reference, a post-fit gauge, or an energy-zero adjustment to repair an operator or observable error budget. Physical alignment and energy-zero binding remain separate requirements.
+
+\section{Controls and scientific limits}
+The three preserved controls use a two-point Boolean sample type. One sample has a repeated level; the other has two unequal levels and a swapping unitary. A matrix entry changes while the complete ordered field agrees. A final control compares labeled differences with plot references $15$ and $-3$. None reconstructs a material Hamiltonian or rereads the historical saved arrays.
+
+Ordered-spectrum equality does not certify aligned operator closeness, unchanged independently constructed interpolants, parent fidelity, eigenvector tracking, occupation, crossing differentiability, continuum localization or runtime identity. The represented matrix dimension and given unitary are fixed; no gauge or retained projector is constructed or optimized. Current kernel and bounded software evidence belong to \texttt{AUD-VAL-234}, not a scientific or publication certificate.
+
+\clearpage
+\appendix
+\section{Exact declaration crosswalk}\label{app:aliases}
+\AliasEntry{FIELD}{CM-BLOCH-BANDS-DEF-001}{ProjectKoios.CondensedMatter.Bloch.orderedBandEnergies}
+\NativeAliasEntry{SPECTRUM}{Matrix.IsHermitian.eigenvalues_eq_eigenvalues_iff}
+\AliasEntry{GAUGE}{CM-BLOCH-BANDS-THM-001}{ProjectKoios.CondensedMatter.Bloch.orderedBandEnergies_rightConjugation}
+\AliasEntry{DIFFERENCE}{CM-BLOCH-BANDS-LEM-001}{ProjectKoios.CondensedMatter.Bloch.orderedBandEnergyDifference_rightConjugation_sub_reference}
+Intended semantic ownership is a proposed PhyslibAlpha Bloch BandSpectrum file; local placement is not an existing upstream declaration, port or acceptance claim. Root-linked manifests alone assign Project Koios declaration status.
+\printbibliography
+\end{document}

@@ -76,6 +76,8 @@ lake --no-cache --wfail build ProjectKoios.BandGauge.Fourier.Support.IntegerMesh
 lake env lean -j 1 -DwarningAsError=true tests/lean/IntegerMeshAliasing.lean
 lake --no-cache --wfail build ProjectKoios.BandGauge.Fourier.Support.WeightedMeshLift
 lake env lean -j 1 -DwarningAsError=true tests/lean/WeightedMeshLift.lean
+lake --no-cache --wfail build ProjectKoios.CondensedMatter.Bloch.BandSpectrum
+lake env lean -j 1 -DwarningAsError=true tests/lean/BandSpectrum.lean
 lake env lean ProjectKoios/Audit.lean
 
 echo "audit passed: no admitted declaration markers in repository-owned Lean sources"
