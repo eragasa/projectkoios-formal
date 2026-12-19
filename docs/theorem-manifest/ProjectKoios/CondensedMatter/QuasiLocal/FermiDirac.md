@@ -1,0 +1,16 @@
+# `ProjectKoios/CondensedMatter/QuasiLocal/FermiDirac.lean`
+
+This page records the local independent-mode model over the native Physlib temperature and PhyslibAlpha Gibbs state. Proof status refers to Lean checking, not a calculation, an interacting-fermion model, or scientific validation.
+
+| Statement ID | Lean declaration | Kind | Proof status | Mathematical content | Assumptions / authorities |
+|---|---|---|---|---|---|
+| `CM-FERMI-DEF-001` | `ProjectKoios.CondensedMatter.QuasiLocal.independentModeEnergy` | definition | implemented | additive diagonal energy on binary mode configurations | finite independent modes; supplied real energies |
+| `CM-FERMI-DEF-002` | `ProjectKoios.CondensedMatter.QuasiLocal.totalNumber` | definition | implemented | total-number diagonal observable | unit contribution per occupied mode |
+| `CM-FERMI-DEF-003` | `ProjectKoios.CondensedMatter.QuasiLocal.modeNumber` | definition | implemented | zero-or-one number observable of a specified mode | acts on the configuration space |
+| `CM-FERMI-DEF-004` | `ProjectKoios.CondensedMatter.QuasiLocal.fermiOccupation` | definition | implemented | scalar Fermi–Dirac factor at specified inverse temperature, chemical potential and energy | common energy conventions; not a rule at zero absolute temperature |
+| `CM-FERMI-LEM-001` | `ProjectKoios.CondensedMatter.QuasiLocal.independentModeEnergy_isHermitian` | lemma | proved; no admissions | additive real diagonal configuration energy is Hermitian | finite configurations; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `CM-FERMI-THM-001` | `ProjectKoios.CondensedMatter.QuasiLocal.independentMode_partition` | theorem | proved; no admissions | grand-canonical partition factors into binary mode contributions | native Gibbs weight and independent additive Hamiltonian; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `CM-FERMI-THM-002` | `ProjectKoios.CondensedMatter.QuasiLocal.grandCanonicalState_modeNumber_eq` | theorem | proved; no admissions | native grand-canonical expectation equals the specified mode's Fermi–Dirac occupation | independent binary modes at supplied real inverse temperature and chemical potential; no fixed-number sector; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `CM-FERMI-THM-003` | `ProjectKoios.CondensedMatter.QuasiLocal.grandCanonicalState_modeNumber_eq_atTemperature` | theorem | proved; no admissions | occupation at positive temperature uses Physlib's inverse-temperature convention | positive absolute temperature, supplied Boltzmann constant and chemical potential, consistent units; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `CM-FERMI-LEM-002` | `ProjectKoios.CondensedMatter.QuasiLocal.totalNumber_eq_sum_modeNumber` | lemma | proved; no admissions | total number is the finite sum of mode observables | empty set gives zero observable; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `CM-FERMI-THM-004` | `ProjectKoios.CondensedMatter.QuasiLocal.grandCanonicalState_totalNumber_eq` | theorem | proved; no admissions | expected total number is the finite sum of Fermi–Dirac factors | no solution for a prescribed particle count or material-specific mesh normalization; axioms: `propext`, `Classical.choice`, `Quot.sound` |

@@ -45,6 +45,7 @@ This is the authoritative declaration and proof-status ledger.
 | `ProjectKoios/BandGauge/Fourier/Support/IntegerMeshAliasing.lean` | [Uniform-mesh integer-displacement aliasing](theorem-manifest/ProjectKoios/BandGauge/Fourier/Support/IntegerMeshAliasing.md) |
 | `ProjectKoios/BandGauge/Fourier/Support/WeightedMeshLift.lean` | [Supplied weighted lifts and adjoint pairing](theorem-manifest/ProjectKoios/BandGauge/Fourier/Support/WeightedMeshLift.md) |
 | `ProjectKoios/CondensedMatter/Bloch/BandSpectrum.lean` | [Complete ordered bands under an exact right gauge](theorem-manifest/ProjectKoios/CondensedMatter/Bloch/BandSpectrum.md) |
+| `ProjectKoios/CondensedMatter/QuasiLocal/FermiDirac.lean` | [Independent binary-mode grand-canonical occupations](theorem-manifest/ProjectKoios/CondensedMatter/QuasiLocal/FermiDirac.md) |
 
 ## Legacy flat manifest
 

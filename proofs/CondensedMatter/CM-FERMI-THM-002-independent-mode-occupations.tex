@@ -1,0 +1,235 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Project Koios declaration ID: CM-FERMI-THM-002
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/CondensedMatter/independent-mode-sources.bib}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad\texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\PrivateAliasEntry}[2]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad private support; no public ID\par\noindent\path{#2}\par\smallskip}
+\newcommand{\NativeAliasEntry}[2]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad pinned native API; no Project Koios ID\par\noindent\path{#2}\par\smallskip}
+\newcommand{\StatementID}{\texttt{CM-FERMI-THM-002}}
+\title{Why Independent Binary Modes Have Fermi--Dirac Occupations}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}\maketitle
+
+\section{Question and model boundary}
+Why does the occupation of one independent mode not depend on the energies of the other modes? In the full binary configuration ensemble, those modes contribute identical positive factors to the numerator and denominator of its normalized expectation. This companion derives that cancellation in the preserved formal model, rather than assuming the Fermi--Dirac formula as a state definition.\footcite[formal candidate and original isolated record 210]{KoiosFermiCandidate}
+
+Let $I$ be a finite mode inventory, and let $\mathcal C=\{0,1\}^{I}$ be the space of all binary configurations. Write $o_i(c)=c_i\in\{0,1\}$. The energies $\varepsilon_i$, chemical potential $\mu$, and inverse temperature $\beta$ are supplied real numbers. Energies and chemical potential share one energy convention, and $\beta$ has the reciprocal convention, so the exponents below are dimensionless. These are conventions on real inputs, not a dimensional-type or unit-conversion theorem.
+
+The full configuration space is used: particle number is not fixed. Even if $I$ is empty, $\mathcal C$ contains one empty configuration. Thus its matrix algebra is one-dimensional, not the empty matrix algebra. No distinct-energy, spin-degeneracy or momentum-normalization premise is imposed or inferred. Binary independent modes are the model assumption; fermionic creation and annihilation operators and their relations are not constructed here.
+
+\begin{definition}[\ProofAlias{MODEL}, \ProofAlias{NUMBER}, \ProofAlias{MODE}, \ProofAlias{FERMI}]
+On the configuration basis define diagonal matrices
+\[
+ H_{cc}=\sum_{i\in I}\varepsilon_i o_i(c),\qquad
+ N_{cc}=\sum_{i\in I}o_i(c),\qquad
+ (n_p)_{cc}=o_p(c).
+\]
+All off-diagonal entries are zero. The scalar occupation function is
+\[
+ f_{\beta,\mu}(e)=\frac{1}{1+\exp(\beta(e-\mu))}.
+\]
+The latter definition is a scalar expression at every real $\beta$, not a zero-absolute-temperature rule.
+\end{definition}
+
+\section{Proof map and aliases}
+The native Gibbs API supplies $h=\beta(H-\mu N)$, its weight $W=e^{-h}$, partition $Z=\operatorname{Tr}W$, and state
+\[
+ \omega(A)=Z^{-1}\operatorname{Tr}(WA).
+\]
+For a Hermitian $h$ and a nonempty finite configuration space, the native state is normalized, Hermitian and positive. We reuse that state; we do not introduce a second ensemble or a new normalization.\footcite[APIs: grandCanonicalOp, grandCanonicalState, gibbsFunctional\_apply]{PhyslibFiniteGibbs}
+
+In the map, \ProofAlias{MODEL} is node E, \ProofAlias{WEIGHT} is B, \ProofAlias{PARTITION} is P, \ProofAlias{INSERT} is O, \ProofAlias{NUMERATOR} is Q, \ProofAlias{CANCEL} is R, \ProofAlias{OCCUPATION} is F, \ProofAlias{TEMP} is T, and \ProofAlias{COUNT} is N. The last node includes the observable-sum identity proved below. Private helpers receive no public declaration IDs.
+\iffalse
+```mermaid
+flowchart TD
+    E[Additive energy and number] --> B[Product of binary Gibbs weights]
+    B --> P[Product partition function]
+    B --> O[Insert one number observable]
+    O --> Q[One altered factor in the numerator]
+    P --> R[Cancel all other positive factors]
+    Q --> R
+    R --> F[Fermi Dirac occupation]
+    T[Physlib inverse temperature] --> F
+    F --> N[Sum of occupations gives the expected count]
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[node distance=7mm and 9mm,every node/.style={draw,rounded corners,align=center,text width=43mm,font=\small,inner sep=4pt},>={Stealth}]
+\node (E) {\ProofAlias{MODEL}\\Additive energy and number};
+\node[below=of E] (B) {\ProofAlias{WEIGHT}\\Product of binary Gibbs weights};
+\node[below left=of B] (P) {\ProofAlias{PARTITION}\\Product partition function};
+\node[below right=of B] (O) {\ProofAlias{INSERT}\\One number observable};
+\node[below=of O] (Q) {\ProofAlias{NUMERATOR}\\One altered factor};
+\node[below=of P] (R) {\ProofAlias{CANCEL}\\All other positive factors};
+\node[below=of R] (F) {\ProofAlias{OCCUPATION}\\Fermi--Dirac weight};
+\node[right=of F] (T) {\ProofAlias{TEMP}\\Physlib inverse temperature};
+\node[below=of F] (N) {\ProofAlias{COUNT}\\Sum of occupations};
+\draw[->] (E) -- (B);
+\draw[->] (B) -- (P);
+\draw[->] (B) -- (O);
+\draw[->] (O) -- (Q);
+\draw[->] (P) -- (R);
+\draw[->] (Q) -- (R);
+\draw[->] (R) -- (F);
+\draw[->] (T) -- (F);
+\draw[->] (F) -- (N);
+\end{tikzpicture}
+\end{center}
+
+\section{Hermiticity and exact factorization}
+\begin{lemma}[\ProofAlias{HERMITIAN}]
+The independent-mode energy matrix is Hermitian. The same statement at unit energies supplies Hermiticity of $N$.
+\end{lemma}
+\begin{proof}
+Every diagonal entry of $H$ is a real finite sum, embedded in $\mathbb C$, so complex conjugation fixes it. Both $H$ and its conjugate transpose have zero off-diagonal entries. Hence $H^\dagger=H$. Replacing every $\varepsilon_i$ by one gives $N$ and the same conclusion.
+\end{proof}
+
+The grand operator remains diagonal. Distributivity of finite sums gives the private configuration identity
+\[
+ h_{cc}=\beta\left(\sum_i\varepsilon_i o_i(c)-\mu\sum_i o_i(c)\right)
+        =\sum_i\beta(\varepsilon_i-\mu)o_i(c).
+\]
+Put $a_i=\exp(-\beta(\varepsilon_i-\mu))$, and set $w_i(0)=1$, $w_i(1)=a_i$. Every $a_i$ is strictly positive, for every real $\beta$ and $\mu$. Native diagonal matrix exponentiation computes the weight entrywise.\footcite[APIs: gibbsWeight\_diagonal and partition\_diagonal]{PhyslibFiniteGibbs} Thus
+\[
+ W_{cc}=\exp\left(-\sum_i\beta(\varepsilon_i-\mu)o_i(c)\right)
+        =\prod_i\exp(-\beta(\varepsilon_i-\mu)o_i(c))
+        =\prod_i w_i(c_i).
+\]
+The middle equality is exponentiation of a finite sum. The last equality checks the two values $c_i=0$ and $c_i=1$. This proves the private exponential-configuration helper, including the empty sum/product case. In these scalar identities, real quantities are identified with their canonical complex embeddings.
+
+\begin{theorem}[\ProofAlias{PARTITION}]
+For the independent binary-mode model and arbitrary real $\beta,\mu$,
+\[
+ Z=\prod_{i\in I}(1+a_i).
+\]
+\end{theorem}
+\begin{proof}
+The trace of a diagonal matrix sums its diagonal entries. The finite product-of-sums identity gives
+\[
+ Z=\sum_{c\in\mathcal C}\prod_i w_i(c_i)
+   =\prod_i\bigl(w_i(0)+w_i(1)\bigr)
+   =\prod_i(1+a_i).
+\]
+The middle identity is finite distributivity: selecting one summand from each factor is exactly choosing a binary configuration. Its pinned Lean API is \texttt{Fintype.prod\_sum}.\footcite[API: Fintype.prod\_sum]{MathlibFiniteProductSum} The last identity enumerates the two binary weights and proves the private weight-sum helper. Every factor is positive, so $Z$ is a nonzero positive real embedded in $\mathbb C$. For empty $I$, the product is one, consistently with the single empty configuration of zero energy and number.
+\end{proof}
+
+\section{One altered factor and the occupation formula}
+Fix a supplied mode $p\in I$. Multiplication of diagonal matrices and the trace give
+\[
+ \operatorname{Tr}(W n_p)=\sum_{c\in\mathcal C}
+       \left(\prod_i w_i(c_i)\right)o_p(c).
+\]
+For \ProofAlias{INSERT}, replace only the $p$-th binary factor by $g_p(b)=w_p(b)b$; for $i\ne p$, retain $g_i(b)=w_i(b)$. For each configuration, the product of the $g_i(c_i)$ equals the displayed summand, since precisely one factor receives $o_p(c)$. The two elementary binary sums are
+\[
+ \sum_{b\in\{0,1\}}w_i(b)=1+a_i,\qquad
+ \sum_{b\in\{0,1\}}w_p(b)b=0+a_p=a_p.
+\]
+They are the private weight-sum and occupied-weight-sum identities. Applying the same finite distributivity to the $g_i$ yields \ProofAlias{NUMERATOR}:
+\[
+ \operatorname{Tr}(Wn_p)=\prod_i\sum_{b\in\{0,1\}}g_i(b)
+   =a_p\prod_{i\ne p}(1+a_i).
+\]
+Separating the $p$-th factor uses the finite inventory with $p$ erased, without discarding any other contribution. This is the complete private mode-numerator argument; no assumption about the other energies was used.
+
+\begin{theorem}[\ProofAlias{OCCUPATION}]
+The native grand-canonical expectation is
+\[
+ \omega(n_p)=f_{\beta,\mu}(\varepsilon_p).
+\]
+\end{theorem}
+\begin{proof}
+Write $r=\prod_{i\ne p}(1+a_i)$. Positivity of each factor gives $r>0$, including the empty product $r=1$. Substituting \ProofAlias{PARTITION} and \ProofAlias{NUMERATOR} into the native state gives \ProofAlias{CANCEL}:
+\[
+ \omega(n_p)=\bigl((1+a_p)r\bigr)^{-1}a_pr
+            =(1+a_p)^{-1}a_p.
+\]
+This is exact cancellation of a nonzero factor, not a division by an unchecked partition. Set $x=\exp(\beta(\varepsilon_p-\mu))>0$. The real exponential identity gives $a_p=x^{-1}$, and $1+x>0$. Therefore
+\[
+ (1+a_p)^{-1}a_p=(1+x^{-1})^{-1}x^{-1}
+               =(1+x)^{-1}=f_{\beta,\mu}(\varepsilon_p).
+\]
+These real equalities embed into $\mathbb C$ and prove the stated native expectation. No positivity restriction on $\beta$ was required; finiteness keeps every sum and exponential within the stated exact-real model.
+\end{proof}
+
+\section{Positive temperature and the finite expected count}
+\begin{theorem}[\ProofAlias{TEMP}: the supplied temperature convention]
+For a Physlib Boltzmann constant $k_{\mathrm B}$ and a supplied absolute temperature $T>0$, the same native expectation at $\beta=T.\beta(k_{\mathrm B})$ equals
+\[
+ \omega(n_p)=\frac{1}{1+\exp\!\left((\varepsilon_p-\mu)/(k_{\mathrm B}T)\right)}.
+\]
+\end{theorem}
+\begin{proof}
+Apply \ProofAlias{OCCUPATION}. Physlib's exact coercion identity is
+\[
+ \bigl(T.\beta(k_{\mathrm B}):\mathbb R\bigr)=1/(k_{\mathrm B}T).
+\]
+Substitution followed by $(1/d)x=x/d$ gives the displayed formula.\footcite[APIs: Temperature.$\beta$\_toReal and BoltzmannConstant.val\_pos]{PhyslibTemperature}
+\end{proof}
+The retained formal hypothesis is $0<T.\mathrm{val}$; the above algebraic rewriting itself does not use it. It marks the positive-temperature regime. The native type includes zero and uses total real division, so this rewrite is not a proof of the thermal limit as $T\to0^+$. The scalar formula at $\beta=0$ is also not a claim about zero absolute temperature. No unit conversion or physical calibration is inferred.
+
+\begin{lemma}[\ProofAlias{SUM}: the same number observable]
+The diagonal total-number observable satisfies $N=\sum_{p\in I}n_p$.
+\end{lemma}
+\begin{proof}
+At a diagonal configuration entry, both sides are $\sum_p o_p(c)$ by definition. At any off-diagonal entry, all summands and $N$ vanish. Entrywise equality proves the identity, with the empty sum giving zero.
+\end{proof}
+
+\begin{theorem}[\ProofAlias{COUNT}: expected total number]
+For the same native grand-canonical state,
+\[
+ \omega(N)=\sum_{p\in I} f_{\beta,\mu}(\varepsilon_p).
+\]
+\end{theorem}
+\begin{proof}
+The supplied state is complex-linear. Apply it to \ProofAlias{SUM}, distribute over the finite sum, and use \ProofAlias{OCCUPATION} at each mode:
+\[
+ \omega(N)=\omega\!\left(\sum_p n_p\right)
+          =\sum_p\omega(n_p)=\sum_p f_{\beta,\mu}(\varepsilon_p).
+\]
+No new state, normalization, occupation sector or chemical potential has been substituted. For empty $I$, both sides are zero.
+\end{proof}
+
+\section{Controls and what remains separate}
+The five unchanged controls check half occupation when a selected energy equals $\mu$, independently of the other energy; the positive-temperature specialization; the empty-mode partition; expected total number one for two modes at $\mu$; and the scalar sign above $\mu$ at positive $\beta$. The last control uses $\exp(\beta(e-\mu))>1$ to compare its reciprocal denominator with two. It is a scalar control, not an extra public native-state theorem.
+
+This is not a derivation of the independent binary model from an interacting Hamiltonian or a fermion operator algebra, nor a fixed-particle ensemble. The mode inventory supplies all multiplicities: no spin factor, momentum measure or mesh averaging is added. Chemical-potential existence/uniqueness, thermal-density covariance, continuum or material identity, runtime arithmetic and scientific validation are separate. Current software/kernel evidence is recorded in \texttt{AUD-VAL-235}; original 210 is qualified history, not fresh acceptance of any neighboring candidate.
+
+\clearpage\appendix
+\section{Exact public declaration crosswalk}
+\AliasEntry{MODEL}{CM-FERMI-DEF-001}{ProjectKoios.CondensedMatter.QuasiLocal.independentModeEnergy}
+\AliasEntry{NUMBER}{CM-FERMI-DEF-002}{ProjectKoios.CondensedMatter.QuasiLocal.totalNumber}
+\AliasEntry{MODE}{CM-FERMI-DEF-003}{ProjectKoios.CondensedMatter.QuasiLocal.modeNumber}
+\AliasEntry{FERMI}{CM-FERMI-DEF-004}{ProjectKoios.CondensedMatter.QuasiLocal.fermiOccupation}
+\AliasEntry{HERMITIAN}{CM-FERMI-LEM-001}{ProjectKoios.CondensedMatter.QuasiLocal.independentModeEnergy_isHermitian}
+\AliasEntry{PARTITION}{CM-FERMI-THM-001}{ProjectKoios.CondensedMatter.QuasiLocal.independentMode_partition}
+\AliasEntry{OCCUPATION}{CM-FERMI-THM-002}{ProjectKoios.CondensedMatter.QuasiLocal.grandCanonicalState_modeNumber_eq}
+\AliasEntry{TEMP}{CM-FERMI-THM-003}{ProjectKoios.CondensedMatter.QuasiLocal.grandCanonicalState_modeNumber_eq_atTemperature}
+\AliasEntry{SUM}{CM-FERMI-LEM-002}{ProjectKoios.CondensedMatter.QuasiLocal.totalNumber_eq_sum_modeNumber}
+\AliasEntry{COUNT}{CM-FERMI-THM-004}{ProjectKoios.CondensedMatter.QuasiLocal.grandCanonicalState_totalNumber_eq}
+Root-linked declaration manifests alone assign status. Intended semantic placement is a local independent-mode extension of PhyslibAlpha's QuasiLocal Gibbs API, not an upstream contribution, accepted port or publication claim.
+
+\section{Private support and native APIs}
+The following private source-level helpers all belong to \path{ProjectKoios.CondensedMatter.QuasiLocal}. Their source-local names are given without exposing a Lean private API or inventing public stable IDs. Their complete derivations occur in the configuration, factorization and numerator arguments above.
+\PrivateAliasEntry{BINARY}{occ}
+\PrivateAliasEntry{ACTIVITY}{activity}
+\PrivateAliasEntry{WEIGHT}{weight}
+\PrivateAliasEntry{GRAND}{grandOp_eq_diagonal}
+\PrivateAliasEntry{CONFIG}{exp_configuration}
+\PrivateAliasEntry{BINARY-SUM}{weight_sum}
+\PrivateAliasEntry{OCCUPIED-SUM}{weight_occ_sum}
+\PrivateAliasEntry{NUMERATOR}{mode_numerator}
+\NativeAliasEntry{STATE}{CondensedMatter.QuasiLocal.grandCanonicalState}
+\NativeAliasEntry{NATIVE-WEIGHT}{CondensedMatter.QuasiLocal.gibbsWeight_diagonal}
+\NativeAliasEntry{NATIVE-PARTITION}{CondensedMatter.QuasiLocal.partition_diagonal}
+\NativeAliasEntry{FUNCTIONAL}{CondensedMatter.QuasiLocal.gibbsFunctional_apply}
+\NativeAliasEntry{DISTRIBUTE}{Fintype.prod_sum}
+\Needspace{4\baselineskip}\par\noindent\ProofAlias{INVERSE-TEMP}\quad pinned native API; no Project Koios ID\par\noindent\texttt{Temperature.}$\beta$\texttt{\_toReal}\par\smallskip
+\printbibliography
+\end{document}

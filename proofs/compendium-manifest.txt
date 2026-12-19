@@ -702,3 +702,6 @@ proofs/BandGauge/Fourier/BG-FOURIER-LIFT-THM-002-weighted-mesh-lifts.tex
 
 # Module: ProjectKoios/CondensedMatter/Bloch/BandSpectrum.lean
 proofs/CondensedMatter/CM-BLOCH-BANDS-THM-001-ordered-gauge-spectrum.tex
+
+# Module: ProjectKoios/CondensedMatter/QuasiLocal/FermiDirac.lean
+proofs/CondensedMatter/CM-FERMI-THM-002-independent-mode-occupations.tex

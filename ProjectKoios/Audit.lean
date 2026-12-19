@@ -21,6 +21,7 @@ import ProjectKoios.Numerics.Certificates.SMVInitialization
 import ProjectKoios.OperatorReduction.FrameRepresentation
 import ProjectKoios.CondensedMatter.TightBindingChain.Dispersion
 import ProjectKoios.CondensedMatter.Bloch.BandSpectrum
+import ProjectKoios.CondensedMatter.QuasiLocal.FermiDirac
 import ProjectKoios.BandGauge.Bloch.ScalarHopping
 import ProjectKoios.Numerics.Blas.DotProduct
 import ProjectKoios.Analysis.UniqueContinuation.Garrigue
@@ -2145,6 +2146,14 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.Numerics.Blas.DotProduct.Request.check_bounds
 #print axioms ProjectKoios.Numerics.Blas.DotProduct.Request.selectedWords_eq
 #print axioms ProjectKoios.Numerics.Blas.DotProduct.Request.check_sound
+
+-- Independent binary-mode partition, occupation, temperature convention and finite count.
+#print axioms ProjectKoios.CondensedMatter.QuasiLocal.independentModeEnergy_isHermitian
+#print axioms ProjectKoios.CondensedMatter.QuasiLocal.independentMode_partition
+#print axioms ProjectKoios.CondensedMatter.QuasiLocal.grandCanonicalState_modeNumber_eq
+#print axioms ProjectKoios.CondensedMatter.QuasiLocal.grandCanonicalState_modeNumber_eq_atTemperature
+#print axioms ProjectKoios.CondensedMatter.QuasiLocal.totalNumber_eq_sum_modeNumber
+#print axioms ProjectKoios.CondensedMatter.QuasiLocal.grandCanonicalState_totalNumber_eq
 
 -- Complete descending sampled spectra and within-field plotting-reference cancellation.
 #print axioms ProjectKoios.CondensedMatter.Bloch.orderedBandEnergies_rightConjugation

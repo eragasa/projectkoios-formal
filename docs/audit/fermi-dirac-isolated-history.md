@@ -1,0 +1,15 @@
+# Qualified independent-mode candidate history
+
+This is an exact historical projection of original record 210 from work/parameterized-character-mixer, HEAD 21b2599fb65dc175fd586e8275839ca49935e144 plus the preserved dirty inventory. The original text below is unchanged. Its IDs and paths are donor-local historical locators, not reassigned current canonical records or fresh replay results. Current formal evidence belongs to [AUD-VAL-235](trusted-base-audit.md#aud-val-235), provenance to [AUD-SRC-083](source-library-provenance.md#aud-src-083) and the history route to [AUD-HIST-013](validation-history.md#aud-hist-013).
+
+Original 210's reference to 209 means the donor-local compression candidate, qualified separately in [compression history](compression-isolated-history.md#compression-val-209); it does not refer to canonical validation 209. Its original temporary logs and historical source/test hashes are preserved as observations, not recovered or reauthenticated by this integration. No neighboring chemical-potential or thermal-density candidate, external calculation or material evidence is adopted.
+
+<a id="fermi-val-210"></a>
+
+## `AUD-VAL-210` — Independent-mode grand canonical occupations
+
+On the same isolated branch, base commit, and unchanged toolchain and manifest identities as `AUD-VAL-209`, `FermiDirac.lean` uses the `Physlib` and `PhyslibAlpha` libraries from the single pinned Physlib dependency at `101e93cf91f0304f5ab9bfbfdec6cebcc031f7cd`. The inspected dependency was clean; the Gibbs import compiled from its pinned source. The local binary configuration model is diagonal with additive supplied energies and number. `CM-FERMI-THM-001/002` factor the native partition and compute the normalized one-mode expectation; `THM-003` uses Physlib's positive-temperature convention, and `THM-004` gives the expected sum over the explicit finite mode inventory. No theorem derives the independent-mode assumption from a many-body model, supplies a momentum normalization, chooses the chemical potential, or establishes a material result.
+
+The strict target passed (5,218 jobs); five controls passed with warnings as errors (half occupation independent of the other mode, the positive-temperature bridge, the empty partition, the total number, and the sign above the chemical potential). The targeted `ProjectKoios.Audit` build passed (9,754 jobs, 23 baseline warnings); coverage reports 1,862 proved rows and 1,882 named axiom reports. All six new proofs report `propext`, `Classical.choice`, and `Quot.sound` only. Pin, admission, Mermaid, and diff checks passed. No full repository build, dependency change, calculator invocation, or Git promotion was performed.
+
+Logs: `/private/tmp/koios-fermi-gibbs.kEK1lV/`. Owner and control SHA-256s: `fcad73b254051576759b5ade8c45c9b07c6d316b509416eb3cef84c4046bae2f` and `2823dd2d0b4422a9abf18e33f504536311bcf55647a33df950361dd30c29e464`. Strict and affected log SHA-256s: `7706020e92d01c983b2e3aee3a26cb10452c11176de212dfdae751637207cef2` and `393e2ab1f994f1db6e527920bec3f6717e29f2ba52d684605d5b9d98c62fb822`.

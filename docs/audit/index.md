@@ -77,6 +77,10 @@ The first bounded Fourier successor integrates variable character mixing and the
 
 [Current formal checks](trusted-base-audit.md#aud-val-234), [internal provenance](source-library-provenance.md#aud-src-082) and [qualified original 213](validation-history.md#aud-hist-012) cover only the preserved BandSpectrum owner and three exact controls. Complete descending spectra retain multiplicities; plotting-reference cancellation concerns labeled differences, not absolute energy-zero alignment. The historical saved-data check is not rerun or reauthenticated.
 
+## Independent binary-mode occupations
+
+[Current bounded checks](trusted-base-audit.md#aud-val-235), [internal/native provenance](source-library-provenance.md#aud-src-083) and [qualified original 210](validation-history.md#aud-hist-013) cover only the preserved FermiDirac owner and five exact controls. Partition factorization and native expectations use the supplied full binary independent-mode model; the positive-temperature guard does not establish a zero-temperature limit. Chemical-potential existence/uniqueness, thermal-density covariance, material binding and runtime certification remain separate.
+
 ## Maintenance rules
 
 - Keep current dependency identity and adoption decisions in `dependency-audit.md`.
