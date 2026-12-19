@@ -39,6 +39,9 @@ This is the authoritative declaration and proof-status ledger.
 | `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/InitializationWitness.lean` | [Initialization residual bounds](theorem-manifest/ProjectKoios/Papers/SouzaMarzariVanderbilt2001/InitializationWitness.md) |
 | `ProjectKoios/Numerics/Certificates/ComplexBinary64.lean` | [Complex binary64 matrix words](theorem-manifest/ProjectKoios/Numerics/Certificates/ComplexBinary64.md) |
 | `ProjectKoios/Numerics/Certificates/SMVInitialization.lean` | [Exact- and approximate-root initialization checkers](theorem-manifest/ProjectKoios/Numerics/Certificates/SMVInitialization.md) |
+| `ProjectKoios/Mathematics/Analysis/Matrix/HermitianFunctionalCalculus.lean` | [Rectangular Hermitian spectral intertwining](theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/HermitianFunctionalCalculus.md) |
+| `ProjectKoios/BandGauge/Projection/CompressionEigenpairs.lean` | [Lifted eigenvalue equations and square defect](theorem-manifest/ProjectKoios/BandGauge/Projection/CompressionEigenpairs.md) |
+| `ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.lean` | [Invariant compression and spectral functions](theorem-manifest/ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.md) |
 
 ## Legacy flat manifest
 

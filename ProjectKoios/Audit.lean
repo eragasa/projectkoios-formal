@@ -137,6 +137,8 @@ import ProjectKoios.BandGauge.Fourier.Gauge.FixedSubspaceRepresentationBridge
 import ProjectKoios.BandGauge.Projection.LaurentObstruction
 import ProjectKoios.BandGauge.Projection.SpectralProjectionRange
 import ProjectKoios.BandGauge.Projection.ApproximateCompression
+import ProjectKoios.BandGauge.Projection.CompressionEigenpairs
+import ProjectKoios.BandGauge.Projection.CompressionFunctionalCalculus
 import ProjectKoios.BandGauge.Projection.MixedNormCompression
 import ProjectKoios.BandGauge.Projection.OrderedSpectralCompression
 import ProjectKoios.BandGauge.Projection.OrderedSpectralRmsCompression
@@ -809,6 +811,16 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.BandGauge.Projection.frameCompressionLeakage_eq_projector_residual
 #print axioms ProjectKoios.BandGauge.Projection.frameCompressionLeakage_eq_zero_iff
 #print axioms ProjectKoios.BandGauge.Projection.frameCompressionLeakage_eq_zero_iff_exists_retained_action
+
+-- Exact lifted equations, Hermitian square defect and invariant spectral evaluation.
+#print axioms ProjectKoios.BandGauge.Projection.lifted_eigenpair_residual_eq
+#print axioms ProjectKoios.BandGauge.Projection.conjTranspose_mul_frameCompressionLeakage_eq_zero
+#print axioms ProjectKoios.BandGauge.Projection.lifted_eigenvector_eq_iff_compressed_and_leakage_eq_zero
+#print axioms ProjectKoios.BandGauge.Projection.compressOperator_sq_sub_sq_eq_leakage_gram
+#print axioms ProjectKoios.BandGauge.Projection.compressOperator_sq_eq_sq_iff_leakage_eq_zero
+#print axioms ProjectKoios.Matrix.IsHermitian.cfc_mul_eq_mul_cfc_of_intertwine
+#print axioms ProjectKoios.BandGauge.Projection.compressOperator_cfc_of_leakage_eq_zero
+#print axioms ProjectKoios.BandGauge.Projection.forall_compressOperator_cfc_eq_iff_leakage_eq_zero
 #print axioms ProjectKoios.BandGauge.Projection.projector_sandwich_difference_decomposition
 #print axioms ProjectKoios.BandGauge.Projection.frameProjector_l2OperatorNorm_le_one
 #print axioms ProjectKoios.BandGauge.Projection.projector_sandwich_difference_l2OperatorNorm_le

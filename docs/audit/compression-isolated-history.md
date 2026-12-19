@@ -1,0 +1,23 @@
+# Preserved isolated compression/invariance history
+
+These are source-qualified original observations, not canonical current validation IDs or a declaration-status ledger. The preserved donor is `work/parameterized-character-mixer` at `21b2599fb65dc175fd586e8275839ca49935e144` plus its unchanged dirty inventory. Original source/control/log hashes and completed, partial and unavailable evidence retain their historical meaning; only routing headings and references are qualified here. In particular, original 209 did not complete its broad wrapper. Its targeted evidence is not a full-script pass.
+
+[AUD-HIST-010](validation-history.md#aud-hist-010) owns routing, [AUD-SRC-079](source-library-provenance.md#aud-src-079) records internal mathematical provenance, and [AUD-VAL-231](trusted-base-audit.md#aud-val-231) owns new integrated checks. The current broader-wrapper timeout is a separate event; current selected controls and full named Audit pass independently. No historical source bytes, source-owner calculation, numerical output or publication acceptance are repaired or replayed by this adoption.
+
+<a id="compression-val-208"></a>
+
+## Original isolated `AUD-VAL-208` — Exact compression eigenpairs and square defect
+
+On `work/parameterized-character-mixer` at the unchanged base, `lean-toolchain`, and manifest of [isolated 206](fourier-locality-isolated-history.md#locality-val-206), the new `CompressionEigenpairs.lean` composes the established finite compression and leakage vocabulary. `BG-PROJECTION-LEM-019/020` separate the retained and discarded residuals. `BG-PROJECTION-THM-026` characterizes exact parent eigen-equations for individual lifted vectors. `BG-PROJECTION-THM-027/028` identify the Hermitian square defect with the discarded-action Gram matrix and characterize exact square preservation by zero leakage. They do not assert a finite-temperature occupation law or identify a numerical Hamiltonian.
+
+The strict owner target passed (5,073 jobs), and `scripts/audit.sh` passed including the exact invariant and swap controls: 1,853 proved rows, 1,873 named axiom reports, no admission markers. All five new proofs depend on `propext`, `Classical.choice`, and `Quot.sound` only. Source and control SHA-256s are `fb5c660f075a6c668e072ecb209ee0ecb642d17da0459ba388beddc7de00be03` and `fc1389c1d8df40dd07e2eb8983eed5e1fc8d41e9bbee5846da9761d5484f3284`. Logs: `/private/tmp/koios-compression-proof.5W38eY/`; strict and audit SHA-256s `410633fa2196fb06d02bc6427ac66d37affc647fcda863838282f36d541e988a` and `92385b1982711565e1dd4f2238bbe88c7c4e833029d6b2c601ed7d89263fa77f`. These are targeted and audit checks, not a repository-wide build. No dependency changes or Git promotion were made.
+
+<a id="compression-val-209"></a>
+
+## Original isolated `AUD-VAL-209` — Spectral functions of an invariant compression
+
+On the same isolated branch, base commit, and toolchain and manifest identities as [isolated 208](#compression-val-208), `MATH-MATRIX-HERMFC-LEM-001` proves rectangular Hermitian intertwining under finite functional calculus using the native Mathlib spectral theorem, with no global continuity premise on the scalar function. Its local consumer `BG-PROJECTION-LEM-021` commutes spectral evaluation with invariant compression; `BG-PROJECTION-THM-029` characterizes zero leakage by preservation of every real spectral function, using the square for the converse. Equality for one particular filter, a statistical-mechanical derivation, runtime witness checking, and chemical-potential or density conclusions are not asserted.
+
+The strict target passed (5,609 jobs) and both exact controls passed under warnings as errors (an invariant strict energy step with expected value one and a coupled frame ruling out preservation of every function). The broad audit wrapper did not return a final status before the tool time limit; the targeted `ProjectKoios.Audit` build completed (9,740 jobs, 23 baseline warnings), and coverage reported 1,856 proved rows and 1,876 named reports. All three new proofs report `propext`, `Classical.choice`, and `Quot.sound` only. Pin checks, scoped admission checks and both Mermaid schematics passed. No repository-wide build or Git promotion was performed.
+
+Logs: `/private/tmp/koios-compression-cfc.VrqNSi/`. Strict and affected log SHA-256s: `41fb35b7d52e31a5fb32cde196399ce7bbe527baf8dee7f850b519269efcd060` and `cb680e2c47d52ece2df1e983fd647031018acd9bb8c9ddb84a2450c29040c9d7`. Generic module, local consumer, and control SHA-256s: `c2ab076434755864d149a0b05d68cef096258f611356bccd266793365aed6a8e`, `5905f11a830ce0797859b2245b66992c4533f31378884d265a888e9dfbc8c699`, and `87edb85daa92153a77e977c55aa529d5c9e406a3e6724598afaca8cb48bf9e31`.

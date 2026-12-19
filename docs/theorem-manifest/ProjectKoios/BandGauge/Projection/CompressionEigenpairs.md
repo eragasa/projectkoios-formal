@@ -1,0 +1,13 @@
+# `ProjectKoios/BandGauge/Projection/CompressionEigenpairs.lean`
+
+This module-owned page is authoritative only through the root-linked declaration manifest. Kernel acceptance and named axiom reports do not establish upstream, runtime or scientific acceptance.
+
+The lifted-equation equivalence and adjoint-annihilation lemma require exact frame Gram orthonormality $F^\dagger F=I$; the residual split itself does not. The equivalence permits a zero coordinate vector and does not require Hermiticity or invariance on every retained vector. The square-defect results additionally require a Hermitian parent. These contextual premises qualify the abbreviated supplied rows below; their IDs, kinds and propositions are unchanged.
+
+| Statement ID | Lean declaration | Kind | Proof status | Mathematical content | Assumptions / authorities |
+|---|---|---|---|---|---|
+| `BG-PROJECTION-LEM-019` | `ProjectKoios.BandGauge.Projection.lifted_eigenpair_residual_eq` | lemma | proved; no admissions | ambient eigenpair residual is the sum of the lifted compressed residual and the discarded action on the supplied vector | finite complex matrices; no frame Gram premise required for the identity; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `BG-PROJECTION-LEM-020` | `ProjectKoios.BandGauge.Projection.conjTranspose_mul_frameCompressionLeakage_eq_zero` | lemma | proved; no admissions | the frame adjoint annihilates the discarded action | exact orthonormal frame; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `BG-PROJECTION-THM-026` | `ProjectKoios.BandGauge.Projection.lifted_eigenvector_eq_iff_compressed_and_leakage_eq_zero` | theorem | proved; no admissions | lifted parent eigenvalue equation holds iff its retained equation holds and discarded action vanishes on that vector | no assumption of invariance on other vectors or Hermiticity; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `BG-PROJECTION-THM-027` | `ProjectKoios.BandGauge.Projection.compressOperator_sq_sub_sq_eq_leakage_gram` | theorem | proved; no admissions | compressing the Hermitian square minus squaring the compression equals the Gram of discarded action | exact orthonormal frame and Hermitian parent; no occupation, solver or error bound; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `BG-PROJECTION-THM-028` | `ProjectKoios.BandGauge.Projection.compressOperator_sq_eq_sq_iff_leakage_eq_zero` | theorem | proved; no admissions | compression preserves the square iff the discarded action vanishes identically | exact orthonormal frame and Hermitian parent; symbolic equality, not numerical admission; axioms: `propext`, `Classical.choice`, `Quot.sound` |

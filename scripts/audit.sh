@@ -67,6 +67,11 @@ lake --no-cache --wfail build ProjectKoios.BandGauge.Fourier.Gauge.CharacterLoca
   ProjectKoios.BandGauge.Fourier.Gauge.OnsiteLocality
 lake env lean -j 1 -DwarningAsError=true tests/lean/CharacterLocalitySeparation.lean
 lake env lean -j 1 -DwarningAsError=true tests/lean/OnsiteLocality.lean
+lake --no-cache --wfail build ProjectKoios.Mathematics.Analysis.Matrix.HermitianFunctionalCalculus \
+  ProjectKoios.BandGauge.Projection.CompressionEigenpairs \
+  ProjectKoios.BandGauge.Projection.CompressionFunctionalCalculus
+lake env lean -j 1 -DwarningAsError=true tests/lean/CompressionEigenpairs.lean
+lake env lean -j 1 -DwarningAsError=true tests/lean/CompressionFunctionalCalculus.lean
 lake env lean ProjectKoios/Audit.lean
 
 echo "audit passed: no admitted declaration markers in repository-owned Lean sources"

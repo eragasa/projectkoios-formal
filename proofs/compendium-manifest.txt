@@ -688,3 +688,8 @@ proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-MIXING-THM-002-frozen-mixed-win
 # Module: ProjectKoios/Papers/SouzaMarzariVanderbilt2001/InitializationWitness.lean
 proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-INITIALIZATION-THM-001-exact-root-residual.tex
 proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-INITIALIZATION-THM-002-approximate-root-residual.tex
+
+# Module: ProjectKoios/BandGauge/Projection/CompressionEigenpairs.lean
+proofs/BandGauge/Projection/BG-PROJECTION-THM-028-square-defect-invariance.tex
+# Module: ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.lean
+proofs/BandGauge/Projection/BG-PROJECTION-THM-029-functional-calculus-invariance.tex

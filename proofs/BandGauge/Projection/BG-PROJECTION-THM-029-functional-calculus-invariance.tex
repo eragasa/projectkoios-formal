@@ -1,0 +1,147 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Project Koios declaration ID: BG-PROJECTION-THM-029
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/BandGauge/Projection/compression-invariance-sources.bib}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad\texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\StatementID}{\texttt{BG-PROJECTION-THM-029}}
+\title{When Can an Energy Filter Be Applied Before or After Reduction?}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}\maketitle
+
+\section{Question and finite regime}
+An energy-dependent filter applied to the parent and then compressed need not equal the same filter applied to the compression. We identify a sufficient condition for every filter and a converse using the square. The question concerns one fixed finite parent and one supplied retained frame; it does not derive a statistical-mechanical occupation law or choose physical occupied states. The generic intertwining proof and its compression consumer are preserved internal candidate work, not a claim of novelty or an external publication transcription.\footcite[rectangular intertwining and invariant compression]{KoiosCompressionCandidate}
+
+For a finite Hermitian matrix, write $f(H)$ for the native real functional calculus of a function $f:\mathbb R\to\mathbb R$. Its spectral realization is
+\[
+ H=U\operatorname{diag}(\lambda_i)U^\dagger,
+ \qquad f(H)=U\operatorname{diag}(f(\lambda_i))U^\dagger.
+\]
+Every function is continuous on this finite spectrum, even if discontinuous on the whole real line. Thus no global continuity premise is required. We use the pinned native calculus and spectral theorem rather than define a replacement calculus.\footcite[APIs: spectral theorem and cfc\_eq]{MathlibHermitianMatrix} No analogous arbitrary-function statement for unbounded continuum operators is being asserted.
+
+\section{Proof map and reading aliases}
+\ProofAlias{LEAKAGE} rewrites zero discarded action as an intertwining equation. \ProofAlias{FUNCTION} transports this equation through spectral evaluation. With exact \ProofAlias{FRAME} Gram orthonormality, this yields \ProofAlias{COMPRESS}. Conversely, preserving every function includes the \ProofAlias{SQUARE} test, giving \ProofAlias{INVARIANT}. Appendix~\ref{app:aliases} identifies the declarations.
+\iffalse
+```mermaid
+flowchart TD
+    FRAME["FRAME: exact orthonormal-column Gram equation"]
+    LEAKAGE["LEAKAGE: zero residual is an intertwining equation"]
+    FUNCTION["FUNCTION: rectangular spectral intertwining"]
+    COMPRESS["COMPRESS: invariant compression preserves each function"]
+    SQUARE["SQUARE: square preservation detects zero leakage"]
+    INVARIANT["INVARIANT: preserving all functions iff zero leakage"]
+    LEAKAGE --> FUNCTION
+    FUNCTION --> COMPRESS
+    FRAME --> COMPRESS
+    COMPRESS --> INVARIANT
+    SQUARE --> INVARIANT
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 10mm,every node/.style={draw,rounded corners,align=center,text width=48mm,font=\small,inner sep=5pt},>={Stealth}]
+\node (LEAKAGE) {\ProofAlias{LEAKAGE}\\Zero residual gives\\intertwining};
+\node[right=of LEAKAGE] (FRAME) {\ProofAlias{FRAME}\\Exact orthonormal\\Gram equation};
+\node[below=of LEAKAGE] (FUNCTION) {\ProofAlias{FUNCTION}\\Rectangular spectral\\intertwining};
+\node[below=of FUNCTION] (COMPRESS) {\ProofAlias{COMPRESS}\\Invariant compression\\preserves each function};
+\node[right=of COMPRESS] (SQUARE) {\ProofAlias{SQUARE}\\Square preservation\\detects zero leakage};
+\node[below=of COMPRESS] (INVARIANT) {\ProofAlias{INVARIANT}\\Preserving all functions\\iff zero leakage};
+\draw[->] (LEAKAGE) -- (FUNCTION);
+\draw[->] (FUNCTION) -- (COMPRESS);
+\draw[->] (FRAME.west) -- ++(-5mm,0) |- (COMPRESS.north east);
+\draw[->] (COMPRESS) -- (INVARIANT);
+\draw[->] (SQUARE) -- (INVARIANT);
+\end{tikzpicture}
+\end{center}
+Each node is used under the hypotheses of its statement. In particular, the converse at the last node assumes preservation for every function, not an implication from one observed occupation filter.
+
+\section{Rectangular spectral intertwining}
+The following helper is scalar-generic. Let $\mathbb K$ be an \texttt{RCLike} field, with its real embedding and involution, and let $H\in\mathbb K^{m\times m}$ and $A\in\mathbb K^{n\times n}$ be Hermitian. Real eigenvalues and their function values are embedded into $\mathbb K$ in the formulas below.
+
+\begin{lemma}[\ProofAlias{FUNCTION}: functional calculus respects an intertwiner]
+Let $T\in\mathbb K^{m\times n}$ satisfy $HT=TA$. For every $f:\mathbb R\to\mathbb R$,
+\[
+ f(H)T=T f(A).
+\]
+Neither invertibility nor isometry of $T$ is required.
+\end{lemma}
+\begin{proof}
+Choose the native unitary spectral decompositions
+\[
+ H=U D_\lambda U^\dagger,\qquad A=V D_\mu V^\dagger,
+ \qquad B=U^\dagger T V.
+\]
+Here $D_\lambda=\operatorname{diag}(\lambda_i)$ and $D_\mu=\operatorname{diag}(\mu_j)$. Multiplication of $HT=TA$ on the left by $U^\dagger$ and on the right by $V$ gives $D_\lambda B=B D_\mu$. Entrywise,
+\[
+ (\lambda_i-\mu_j)B_{ij}=0.
+\]
+If $\lambda_i\ne\mu_j$, injectivity of the real embedding and the field zero-product law imply $B_{ij}=0$. If the two eigenvalues coincide, their values under the same $f$ coincide. In either case,
+\[
+ f(\lambda_i)B_{ij}=B_{ij}f(\mu_j),\qquad
+ D_{f(\lambda)}B=B D_{f(\mu)}.
+\]
+Unitary cancellation gives $T=UBV^\dagger$. The native spectral realization of the two functional calculi therefore yields
+\begin{align*}
+ f(H)T
+ &= U D_{f(\lambda)}U^\dagger T
+  =U(D_{f(\lambda)}B)V^\dagger\\
+ &=U(BD_{f(\mu)})V^\dagger
+  =T V D_{f(\mu)}V^\dagger
+  =T f(A).
+\end{align*}
+Degenerate eigenspaces may have arbitrary couplings within equal-eigenvalue blocks; only unequal-eigenvalue couplings were forced to vanish. No inverse for the rectangular $T$ was introduced, and no scalar continuity assumption entered.
+\end{proof}
+
+\section{Compression of the same parent}
+Return to complex matrices. Supply a finite Hermitian $H\in\mathbb C^{d\times d}$ and a frame $F\in\mathbb C^{d\times r}$ satisfying $F^\dagger F=I_r$, called \ProofAlias{FRAME}. Set
+\[
+ A=F^\dagger HF,\qquad R=HF-FA.
+\]
+The compression $A$ is Hermitian, since $(F^\dagger HF)^\dagger=F^\dagger H F$. The existing \ProofAlias{LEAKAGE} identity is simply $R=0\Longleftrightarrow HF=FA$.
+
+\begin{lemma}[\ProofAlias{COMPRESS}: invariant compression preserves every filter]
+If $R=0$, then, for each $f:\mathbb R\to\mathbb R$,
+\[
+ F^\dagger f(H)F=f(A).
+\]
+\end{lemma}
+\begin{proof}
+Use \ProofAlias{LEAKAGE} to obtain $HF=FA$. Apply \ProofAlias{FUNCTION} with $T=F$, then multiply on the left by $F^\dagger$:
+\[
+ F^\dagger f(H)F=F^\dagger F f(A)=I_r f(A)=f(A).
+\]
+The same $H$, $F$ and scalar function occur on both sides; no fitted replacement or post-comparison coordinate adjustment is allowed by the statement.
+\end{proof}
+
+\begin{theorem}[\ProofAlias{INVARIANT}: all-filter commutation criterion]
+For this Hermitian parent and exact orthonormal frame,
+\[
+ \left[\ \forall f:\mathbb R\to\mathbb R,\quad F^\dagger f(H)F=f(A)\ \right]
+ \quad\Longleftrightarrow\quad R=0.
+\]
+\end{theorem}
+\begin{proof}
+If every function is preserved, choose $f(t)=t^2$. The native self-adjoint polynomial-calculus identity gives $f(H)=H^2$ and $f(A)=A^2$.\footcite[API: cfc\_pow\_id]{MathlibCFC} Hence $F^\dagger H^2F=A^2$. By \ProofAlias{SQUARE}, proved in the companion square-defect dossier, this is equivalent to $R=0$: its defect is $R^\dagger R$, which vanishes only for zero $R$. Conversely, $R=0$ gives the equality for each $f$ by \ProofAlias{COMPRESS}.
+\end{proof}
+
+\section{Interpretation and limits}
+A strict step $f(e)=1$ for $e<1$ and $f(e)=0$ otherwise is a permitted finite spectral function, with equality at the threshold assigned to the second branch. The separated-level control compresses this step to the expected scalar one. The coupled-level control has nonzero leakage and refutes preservation of every function. Neither control measures a runtime occupation or proves that the given frame was physically selected.
+
+The universal quantifier is essential. A constant function can agree after compression even when leakage is nonzero, so one filter alone does not generally test invariance. No chemical potential is solved for, no density or Gibbs state is constructed, and no continuity or localization claim for an unbounded operator is obtained. Physical units, state and domain transport, floating-point output authenticity, tolerances and scientific adequacy remain separate. Current kernel/software evidence is recorded in \texttt{AUD-VAL-231}, not a scientific or publication certificate.
+
+\appendix
+\section{Exact declaration crosswalk}\label{app:aliases}
+\AliasEntry{FRAME}{BG-ALIGNMENT-DEF-002}{ProjectKoios.BandGauge.Alignment.IsOrthonormalFrame}
+\AliasEntry{LEAKAGE}{BG-PROJECTION-THM-011}{ProjectKoios.BandGauge.Projection.frameCompressionLeakage_eq_zero_iff}
+\AliasEntry{FUNCTION}{MATH-MATRIX-HERMFC-LEM-001}{ProjectKoios.Matrix.IsHermitian.cfc_mul_eq_mul_cfc_of_intertwine}
+\AliasEntry{COMPRESS}{BG-PROJECTION-LEM-021}{ProjectKoios.BandGauge.Projection.compressOperator_cfc_of_leakage_eq_zero}
+\AliasEntry{SQUARE}{BG-PROJECTION-THM-028}{ProjectKoios.BandGauge.Projection.compressOperator_sq_eq_sq_iff_leakage_eq_zero}
+\AliasEntry{INVARIANT}{BG-PROJECTION-THM-029}{ProjectKoios.BandGauge.Projection.forall_compressOperator_cfc_eq_iff_leakage_eq_zero}
+The generic helper targets Mathlib semantic ownership but remains local and pinned; no port, maintainer approval, upstream submission or acceptance is claimed.
+\printbibliography
+\end{document}

@@ -61,6 +61,10 @@ The first bounded Fourier successor integrates variable character mixing and the
 - [`../reference-crosswalk-policy.md`](../reference-crosswalk-policy.md): reference identity and
   evidence policy.
 
+## Compression/invariance consolidation
+
+[Current bounded checking](trusted-base-audit.md#aud-val-231), [internal source provenance](source-library-provenance.md#aud-src-079) and [qualified historical routing](validation-history.md#aud-hist-010) distinguish the existing compression/invariance adoption from its preserved donor and later stacks. The broader wrapper was interrupted, not passed; selected controls and complete named-Audit evidence are recorded separately.
+
 ## Maintenance rules
 
 - Keep current dependency identity and adoption decisions in `dependency-audit.md`.

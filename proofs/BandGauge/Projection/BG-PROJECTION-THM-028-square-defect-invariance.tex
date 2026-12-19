@@ -1,0 +1,155 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Project Koios declaration ID: BG-PROJECTION-THM-028
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/BandGauge/Projection/compression-invariance-sources.bib}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad\texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\StatementID}{\texttt{BG-PROJECTION-THM-028}}
+\title{When Do Reduced Eigenstates Lift to the Given Parent?}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}\maketitle
+
+\section{Question and finite model}
+Diagonalizing a reduced Hamiltonian does not by itself produce eigenstates of the given parent. The retained coordinates can satisfy their eigenvalue equation while the parent sends the lifted vector into discarded directions. We separate these two equations and identify a second exact test: preservation of the square. This is finite algebra after a parent and frame have been supplied, not a construction or authentication of physical states. The preserved candidate proves these results using the existing adjoint-compression vocabulary.\footcite[compression eigenpairs and square defect]{KoiosCompressionCandidate}
+
+Let $F\in\mathbb C^{d\times r}$ be a supplied frame matrix, $H\in\mathbb C^{d\times d}$ the same parent throughout, and define
+\[
+ A=F^\dagger HF,\qquad R=HF-FA.
+\]
+The matrix $A$ is the adjoint compression and $R$ is its action-reproduction residual, called leakage. Where explicitly assumed, $F^\dagger F=I_r$ gives exact orthonormal columns. It does not make a proper rectangular frame an ambient unitary. All finite index sets are allowed; no positive-rank physical interpretation follows from an empty case. No matrix norm, energy tolerance, numerical orthogonality test or occupied-space selection is assumed.
+
+\section{Proof map and reading aliases}
+\ProofAlias{RESIDUAL} splits the lifted equation. Exact Gram orthonormality gives \ProofAlias{ORTHOGONAL}, and these yield \ProofAlias{EIGENPAIR}. For the square test, \ProofAlias{HERMITIAN} identifies the adjoint of the compression, and \ProofAlias{ORTHOGONAL} cancels its discarded term in \ProofAlias{GRAM}. Finally \ProofAlias{INVARIANT} uses positivity of a complex Gram matrix. Exact names and IDs appear in Appendix~\ref{app:aliases}.
+\iffalse
+```mermaid
+flowchart TD
+    RESIDUAL["RESIDUAL: split the parent eigenvalue residual"]
+    ORTHOGONAL["ORTHOGONAL: the frame adjoint kills leakage"]
+    EIGENPAIR["EIGENPAIR: retained equation plus zero vector leakage"]
+    HERMITIAN["HERMITIAN: the compression is Hermitian"]
+    GRAM["GRAM: square defect equals leakage Gram"]
+    INVARIANT["INVARIANT: zero square defect iff zero leakage"]
+    RESIDUAL --> EIGENPAIR
+    ORTHOGONAL --> EIGENPAIR
+    ORTHOGONAL --> GRAM
+    HERMITIAN --> GRAM
+    GRAM --> INVARIANT
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 10mm,every node/.style={draw,rounded corners,align=center,text width=48mm,font=\small,inner sep=5pt},>={Stealth}]
+\node (RESIDUAL) {\ProofAlias{RESIDUAL}\\Split the parent\\eigenvalue residual};
+\node[right=of RESIDUAL] (ORTHOGONAL) {\ProofAlias{ORTHOGONAL}\\The frame adjoint\\kills leakage};
+\node[below=of RESIDUAL] (EIGENPAIR) {\ProofAlias{EIGENPAIR}\\Retained equation and\\zero vector leakage};
+\node[below=of ORTHOGONAL] (HERMITIAN) {\ProofAlias{HERMITIAN}\\The compression\\is Hermitian};
+\node[below=of HERMITIAN] (GRAM) {\ProofAlias{GRAM}\\Square defect equals\\leakage Gram};
+\node[below=of GRAM] (INVARIANT) {\ProofAlias{INVARIANT}\\Zero square defect\\iff zero leakage};
+\draw[->] (RESIDUAL) -- (EIGENPAIR);
+\draw[->] (ORTHOGONAL) -- (EIGENPAIR);
+\draw[->] (ORTHOGONAL.east) -- ++(8mm,0) |- (GRAM.east);
+\draw[->] (HERMITIAN) -- (GRAM);
+\draw[->] (GRAM) -- (INVARIANT);
+\end{tikzpicture}
+\end{center}
+The arrows describe mathematical dependencies under the stated premises, not unconditional implications or tactic steps.
+
+\section{Lifted equations}
+For the next identity, $H$ need not be Hermitian and $F$ need not be orthonormal. Let $x\in\mathbb C^r$ and $e\in\mathbb C$.
+
+\begin{lemma}[\ProofAlias{RESIDUAL}: exact residual split]
+\[
+ H(Fx)-e(Fx)=F(Ax-ex)+Rx.
+\]
+\end{lemma}
+\begin{proof}
+Substitute $R=HF-FA$ into the right side and distribute matrix-vector action:
+\[
+ F(Ax-ex)+(HF-FA)x=FAx-eFx+HFx-FAx=HFx-eFx.
+\]
+Only composition and scalar linearity are used.\footcite[matrix action and composition]{MathlibMatrixAlgebra}
+\end{proof}
+
+\begin{lemma}[\ProofAlias{ORTHOGONAL}: discarded action is annihilated]
+If $F^\dagger F=I_r$, then $F^\dagger R=0$.
+\end{lemma}
+\begin{proof}
+The two retained terms are identical:
+\[
+ F^\dagger R=F^\dagger HF-F^\dagger F A=A-I_rA=0.
+\]
+Thus an ambient residual and its retained compression are different quantities.
+\end{proof}
+
+\begin{theorem}[\ProofAlias{EIGENPAIR}: exact lift criterion]
+Assume $F^\dagger F=I_r$. Then
+\[
+ H(Fx)=e(Fx)\quad\Longleftrightarrow\quad Ax=ex\ \text{ and }\ Rx=0.
+\]
+\end{theorem}
+\begin{proof}
+Suppose the parent equation holds. By \ProofAlias{RESIDUAL}, $F(Ax-ex)+Rx=0$. Apply $F^\dagger$ and use \ProofAlias{ORTHOGONAL} and $F^\dagger F=I_r$ to obtain $Ax-ex=0$. Returning to the split equation now gives $Rx=0$. Conversely, the two equations on the right make both terms of the split residual zero.
+
+This is an equation criterion and permits $x=0$. When $x\ne0$, the lift is nonzero because $Fx=0$ would imply $x=F^\dagger Fx=0$. No claim of invariance on other retained vectors, Hermiticity or completeness of a selected parent eigenspace is required.
+\end{proof}
+
+\section{Square defect and invariance}
+Now assume also $H^\dagger=H$. The adjoint compression is Hermitian:
+\[
+ A^\dagger=(F^\dagger HF)^\dagger=F^\dagger H^\dagger F=A.
+\]
+This is \ProofAlias{HERMITIAN}; it does not itself need Gram orthonormality.
+
+\begin{theorem}[\ProofAlias{GRAM}: square defect]
+For a Hermitian parent and $F^\dagger F=I_r$,
+\[
+ F^\dagger H^2F-A^2=R^\dagger R.
+\]
+\end{theorem}
+\begin{proof}
+Hermiticity gives $R^\dagger=F^\dagger H-AF^\dagger$. Using \ProofAlias{ORTHOGONAL},
+\begin{align*}
+ R^\dagger R
+ &= (F^\dagger H-AF^\dagger)R
+  =F^\dagger H(HF-FA)-A(F^\dagger R)\\
+ &=F^\dagger H^2F-(F^\dagger HF)A
+  =F^\dagger H^2F-A^2.
+\end{align*}
+The second compressed quantity is the square of this same $A$, not a separately fitted retained operator.
+\end{proof}
+
+\begin{theorem}[\ProofAlias{INVARIANT}: square preservation detects zero leakage]
+Under the same premises,
+\[
+ F^\dagger H^2F=A^2\quad\Longleftrightarrow\quad R=0.
+\]
+\end{theorem}
+\begin{proof}
+By \ProofAlias{GRAM}, the equality is equivalent to $R^\dagger R=0$. This implies
+\[
+ 0=\operatorname{Tr}(R^\dagger R)=\sum_{a,j}|R_{aj}|^2.
+\]
+Every summand is nonnegative, so every entry is zero. The imported Gram-trace zero criterion supplies precisely this implication.\footcite[Gram trace zero criterion]{MathlibMatrixGram} Conversely, $R=0$ makes its Gram matrix zero and hence makes the square defect zero. This argument also covers empty finite index sets, with the corresponding empty sums.
+\end{proof}
+
+\section{Interpretation and limits}
+The invariant-coordinate control has no omitted action. The swap-parent control has a zero first-coordinate compression but nonzero leakage: its reduced zero eigenvalue does not lift to a zero eigenvalue equation for that vector, and its square is not preserved. These exact controls distinguish solving the compressed problem from solving the parent problem. They are not sampled error estimates or scientific certificates.
+
+Zero leakage means $HF=FA$, so the range of an orthonormal $F$ is invariant. The result supplies no quantitative small-leakage estimate, occupation law, physical selection, runtime eigensolver acceptance, dimensionful conversion or transport of an unbounded operator domain. Native kernel and software evidence are recorded separately in \texttt{AUD-VAL-231}; no independent or human scientific acceptance is inferred.
+
+\appendix
+\section{Exact declaration crosswalk}\label{app:aliases}
+\AliasEntry{RESIDUAL}{BG-PROJECTION-LEM-019}{ProjectKoios.BandGauge.Projection.lifted_eigenpair_residual_eq}
+\AliasEntry{ORTHOGONAL}{BG-PROJECTION-LEM-020}{ProjectKoios.BandGauge.Projection.conjTranspose_mul_frameCompressionLeakage_eq_zero}
+\AliasEntry{EIGENPAIR}{BG-PROJECTION-THM-026}{ProjectKoios.BandGauge.Projection.lifted_eigenvector_eq_iff_compressed_and_leakage_eq_zero}
+\AliasEntry{HERMITIAN}{BG-ALIGNMENT-THM-006}{ProjectKoios.BandGauge.Alignment.compressOperator_isHermitian}
+\AliasEntry{GRAM}{BG-PROJECTION-THM-027}{ProjectKoios.BandGauge.Projection.compressOperator_sq_sub_sq_eq_leakage_gram}
+\AliasEntry{INVARIANT}{BG-PROJECTION-THM-028}{ProjectKoios.BandGauge.Projection.compressOperator_sq_eq_sq_iff_leakage_eq_zero}
+The companion explains the preserved candidate propositions. Stable IDs and exact Lean names are metadata for navigation, not additional hypotheses or an upstream acceptance claim.
+\printbibliography
+\end{document}
