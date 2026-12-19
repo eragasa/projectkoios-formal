@@ -630,6 +630,10 @@ Source references preserve citekey plus exact `Eqn. (n)` numbering, with bibliog
 
 Four separate companions explain [mixed-input bounds](Papers/SouzaMarzariVanderbilt2001/SMV2001-MIXING-THM-001-mixed-input-bounds.tex), [one frozen current-window maximum](Papers/SouzaMarzariVanderbilt2001/SMV2001-MIXING-THM-002-frozen-mixed-window-score.tex), and the reader-derived [exact-root](Papers/SouzaMarzariVanderbilt2001/SMV2001-INITIALIZATION-THM-001-exact-root-residual.tex) and [approximate-root](Papers/SouzaMarzariVanderbilt2001/SMV2001-INITIALIZATION-THM-002-approximate-root-residual.tex) frame-error bounds. They preserve complete explanatory proofs and distinguish the source recurrence/construction from derived invariants and residual estimates. The approximate-root bound requires positive overlap independently; none proves coupled convergence or runtime authentication. [AUD-VAL-229](../docs/audit/trusted-base-audit.md#aud-val-229) owns the fresh bounded integration evidence.
 
+## Finite Fourier gauge locality
+
+The [variable-character companion](BandGauge/Fourier/BG-FOURIER-GAUGE-THM-029-variable-character-locality.tex) explains the preserved real-amplitude mixer and exact spectrum/support-locality separation. The [onsite relative-gauge companion](BandGauge/Fourier/BG-FOURIER-GAUGE-THM-031-onsite-relative-gauge.tex) proves the mean-square deviation identity, constancy equivalence and two-sided unitary cancellation behind the positive-tail criterion. Both use complete mathematical proofs, explicit phase/normalization and right-action conventions, reading aliases, canonical Mermaid and matching standalone maps. These are expositions of existing candidate propositions, not new Lean results or a physical/runtime acceptance claim. The bounded evidence and inherited lint limitation are in [AUD-VAL-230](../docs/audit/trusted-base-audit.md#aud-val-230).
+
 ## Selected finite-mesh Procrustes tranche
 
 The finite-mesh extension has selected dossiers for `BG-ALIGNMENT-THM-052` and

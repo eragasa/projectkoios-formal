@@ -16,6 +16,13 @@ current-tree validation and do not establish scientific validity or publication 
 | [`AUD-HIST-006`](#aud-hist-006) | Isolated SMV 2001 / Löwdin 1950 development, 2026-12-07 |
 | [`AUD-HIST-007`](#aud-hist-007) | Isolated Higham Hermitian-polar and clipping development; original candidate `AUD-VAL-194`–`199` source-qualified at 2026-12 integration |
 | [`AUD-HIST-008`](#aud-hist-008) | Isolated Wannier mixing/initialization development; candidate `AUD-VAL-200`–`205` remain source-qualified, with the old numerical capture historical only |
+| [`AUD-HIST-009`](#aud-hist-009) | Isolated variable character mixing and onsite criterion; candidate `AUD-VAL-206/207` source-qualified, with later stacks unadopted |
+
+<a id="aud-hist-009"></a>
+
+## `AUD-HIST-009` — Isolated finite Fourier gauge-locality development
+
+The [qualified locality history](fourier-locality-isolated-history.md) preserves only candidate records 206 and 207 from the dirty `work/parameterized-character-mixer` checkout at HEAD `21b2599fb65dc175fd586e8275839ca49935e144`. The original file, patches and visible dirty inventory remain in the consolidation archive and unchanged in the donor. These records are not new canonical validation IDs or fresh numerical evidence. [AUD-VAL-230](trusted-base-audit.md#aud-val-230) owns fresh integrated checks; [AUD-SRC-078](source-library-provenance.md#aud-src-078) records internal mathematical provenance. Candidate records 208–227 and their mesh/compression/thermal/search/resource implementations remain outside this adoption.
 
 <a id="aud-hist-008"></a>
 

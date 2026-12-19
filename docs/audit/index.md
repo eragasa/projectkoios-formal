@@ -46,6 +46,8 @@ The bounded Higham successor is recorded in [AUD-VAL-228](trusted-base-audit.md#
 
 The bounded Wannier-initialization successor is recorded in [AUD-VAL-229](trusted-base-audit.md#aud-val-229), with [AUD-HIST-008](validation-history.md#aud-hist-008) routing its qualified original history. Existing mathematical/checker code is adopted selectively; the Python-policy/source-reader migration and historical numerical-capture wrapper remain preserved outside this batch.
 
+The first bounded Fourier successor integrates variable character mixing and the onsite relative-gauge criterion under [AUD-VAL-230](trusted-base-audit.md#aud-val-230), with [AUD-HIST-009](validation-history.md#aud-hist-009) qualifying candidate records 206/207. It does not adopt the remaining mesh/compression, thermal or search/resource stacks. An inherited unused-argument lint finding is disclosed rather than suppressed.
+
 ## Related authoritative records
 
 - [`../theorem-manifest.md`](../theorem-manifest.md): declaration identity, presentation kind, and

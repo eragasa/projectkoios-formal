@@ -370,6 +370,12 @@ proofs/BandGauge/Fourier/BG-FOURIER-THM-125-equal-phase-power-law.tex
 # Module: ProjectKoios/BandGauge/Fourier/Torus/NormalizedCircleBessel.lean
 proofs/BandGauge/Fourier/BG-FOURIER-THM-129-normalized-circle-bessel-j-zero.tex
 
+# Module: ProjectKoios/BandGauge/Fourier/Gauge/CharacterLocalitySeparation.lean
+proofs/BandGauge/Fourier/BG-FOURIER-GAUGE-THM-029-variable-character-locality.tex
+
+# Module: ProjectKoios/BandGauge/Fourier/Gauge/OnsiteLocality.lean
+proofs/BandGauge/Fourier/BG-FOURIER-GAUGE-THM-031-onsite-relative-gauge.tex
+
 # Module: ProjectKoios/BandGauge/Fourier/Gauge/ProductLocalitySeparation.lean
 proofs/BandGauge/Fourier/BG-FOURIER-THM-156-fin-two-positive-omitted-power.tex
 proofs/BandGauge/Fourier/BG-FOURIER-THM-159-fin-three-positive-omitted-power.tex

@@ -47,6 +47,8 @@ A module page documents its source's mathematical/physical role, actual declarat
 | `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/InitializationWitness.lean` | [Initialization residual bounds](ProjectKoios/Papers/SouzaMarzariVanderbilt2001/InitializationWitness.md) |
 | `ProjectKoios/Numerics/Certificates/ComplexBinary64.lean` | [Complex binary64 matrix words](ProjectKoios/Numerics/Certificates/ComplexBinary64.md) |
 | `ProjectKoios/Numerics/Certificates/SMVInitialization.lean` | [Exact- and approximate-root initialization checkers](ProjectKoios/Numerics/Certificates/SMVInitialization.md) |
+| `ProjectKoios/BandGauge/Fourier/Gauge/CharacterLocalitySeparation.lean` | [Variable character mixing and spectrum/locality separation](ProjectKoios/BandGauge/Fourier/Gauge/CharacterLocalitySeparation.md) |
+| `ProjectKoios/BandGauge/Fourier/Gauge/OnsiteLocality.lean` | [Onsite variance and relative-gauge commutation](ProjectKoios/BandGauge/Fourier/Gauge/OnsiteLocality.md) |
 
 Only the listed modules have mirrored pages from these bounded inspections; this is not complete coverage of the Lean tree. No `Math/`, `Physics/` or per-work Papers source move is performed by documenting a module. When an authorized source path changes, update its mirror with the same exact path mapping and review all inbound links rather than retaining a misleading old-path facade.
 

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Eugene Joseph M. Ragasa.
 SPDX-License-Identifier: Apache-2.0
 Author: Eugene Joseph M. Ragasa
-Formal proof completed: 2026-11-04
+Original rational-witness formal proof completed: 2026-11-04
 -/
 module
 
@@ -12,8 +12,13 @@ public import ProjectKoios.BandGauge.Fourier.Support.MetricShell
 /-!
 # Character-gauge locality separation on arbitrary finite meshes
 
-This module gives an exact character-gauge witness on every nontrivial finite abelian momentum
-carrier.  On two distinguished retained coordinates the gauge is the rational unitary mixer
+Exact finite Fourier witnesses from two-coordinate real mixing.
+
+## i. Overview
+
+This local BandGauge module uses Mathlib's finite additive characters and matrix unitary group.
+Real amplitudes on the unit circle give exact unitary mixing; a nonzero amplitude product and
+parent difference give a nonzero selected Fourier entry. The original witness uses the rational mixer
 
 `[[3/5, -(4/5) * conj χ(k)], [(4/5) * χ(k), 3/5]]`,
 
@@ -28,6 +33,35 @@ reciprocal bases, physical distance, Wannier90 output, DFT execution, disentangl
 eigenvalues, finite-to-continuum limits, or scientific adequacy.  The retained carrier
 `Fin 2 ⊕ Extra` has dimension `2 + card Extra`; “finite rank” here refers to retained-space
 dimension, not algebraic matrix rank or nonsingularity.
+
+## ii. Key results
+
+- `finiteRankCharacterGaugeLocalitySeparation`: the established rational witness.
+- `finiteRankCharacterGaugeLocalitySeparation_of_mixing`: the supplied real-amplitude witness.
+
+## iii. Table of contents
+
+- A. Proof schematic
+
+## iv. References
+
+- Native finite character orthogonality and matrix unitary conjugation at the pinned Mathlib revision.
+- The mixing argument is a local derivation, not a theorem attributed to a Wannier algorithm.
+- Human-readable companion: `BG-FOURIER-GAUGE-THM-029-variable-character-locality.tex`.
+
+## A. Proof schematic
+
+```mermaid
+flowchart TD
+    circle[Real unit-circle amplitudes and unit-modulus character] --> mixer[Unitary two-coordinate mixer extended by identity]
+    mixer --> spectrum[Pointwise complex spectrum as a set is unchanged]
+    mixer --> entry[Selected entry is the mixing product times the parent difference and character]
+    entry --> fourier[Character orthogonality isolates the selected coefficient]
+    fourier --> positive[An omitted nonzero entry gives positive coefficient power]
+    constant[Zero mode retained: constant parent has zero omitted power] --> separation[Same spectrum with different support-dependent omitted power]
+    positive --> separation
+    spectrum --> separation
+```
 -/
 
 @[expose] public section
@@ -346,5 +380,149 @@ theorem finiteRankCharacterGauge_metricShellLocalitySeparation
     simp only [Finset.mem_univ, true_and]
     exact not_le_of_gt hcharacter
   · exact hdistinct
+
+/-- Two-coordinate character mixing with real amplitudes before imposing the unit-circle condition.
+The conjugated character is in the upper-right entry, as in the established rational witness.
+
+Project Koios declaration ID: `BG-FOURIER-GAUGE-DEF-016`. -/
+noncomputable def rankTwoCharacterMixerMatrixOfMixing
+    (character : AddChar G ℂ) (c s : ℝ) (momentum : G) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![(c : ℂ), -(s : ℂ) * conj (character momentum);
+     (s : ℂ) * character momentum, (c : ℂ)]
+
+omit [DecidableEq G] in
+private lemma rankTwoCharacterMixerMatrixOfMixing_unitary
+    (character : AddChar G ℂ) (c s : ℝ) (hcircle : c ^ 2 + s ^ 2 = 1) (momentum : G) :
+    rankTwoCharacterMixerMatrixOfMixing character c s momentum ∈ Matrix.unitaryGroup (Fin 2) ℂ := by
+  rw [Matrix.mem_unitaryGroup_iff]
+  have hc : (c : ℂ) ^ 2 + (s : ℂ) ^ 2 = 1 := by exact_mod_cast hcircle
+  have hcharacter : character momentum ≠ 0 := by
+    intro hzero
+    have hnorm := AddChar.norm_apply character momentum
+    rw [hzero, norm_zero] at hnorm
+    norm_num at hnorm
+  have hχ : conj (character momentum) * character momentum = 1 := by
+    rw [← AddChar.inv_apply_eq_conj]
+    exact inv_mul_cancel₀ hcharacter
+  have hχ' : character momentum * conj (character momentum) = 1 := by
+    rw [mul_comm, hχ]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [rankTwoCharacterMixerMatrixOfMixing, Matrix.mul_apply, Fin.sum_univ_two]
+  all_goals
+    first
+    | linear_combination hc + (s : ℂ) ^ 2 * hχ
+    | linear_combination hc + (s : ℂ) ^ 2 * hχ'
+    | ring
+
+/-- Extend the real unit-circle character mixer by the identity on a finite complement.
+The unit-circle premise ensures unitarity independently of the chosen parent operator.
+
+Project Koios declaration ID: `BG-FOURIER-GAUGE-DEF-017`. -/
+noncomputable def finiteRankCharacterMixerOfMixing
+    {Extra : Type*} [Fintype Extra] [DecidableEq Extra]
+    (character : AddChar G ℂ) (c s : ℝ) (hcircle : c ^ 2 + s ^ 2 = 1) (momentum : G) :
+    Matrix.unitaryGroup (Fin 2 ⊕ Extra) ℂ :=
+  ⟨Matrix.fromBlocks (rankTwoCharacterMixerMatrixOfMixing character c s momentum) 0 0 1, by
+    rw [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose]
+    rw [Matrix.fromBlocks_conjTranspose, Matrix.fromBlocks_multiply]
+    have hunitary := rankTwoCharacterMixerMatrixOfMixing_unitary character c s hcircle momentum
+    rw [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose] at hunitary
+    simp [hunitary, ← Matrix.fromBlocks_one]⟩
+
+/-- Express the established constant block parent in variable character-mixed coordinates.
+This is pointwise right-unitary conjugation, not a change of the selected operator or subspace.
+
+Project Koios declaration ID: `BG-FOURIER-GAUGE-DEF-018`. -/
+noncomputable def finiteRankCharacterGaugedParentFieldOfMixing
+    {Extra : Type*} [Fintype Extra] [DecidableEq Extra]
+    (character : AddChar G ℂ) (c s : ℝ) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (left right : ℂ) (remainder : Matrix Extra Extra ℂ) :
+    G → Matrix (Fin 2 ⊕ Extra) (Fin 2 ⊕ Extra) ℂ :=
+  pointwiseUnitaryConjugation
+    (fun momentum => finiteRankCharacterMixerOfMixing character c s hcircle momentum)
+    (finiteRankCharacterConstantParentField left right remainder)
+
+omit [DecidableEq G] in
+private lemma finiteRankCharacterGaugedParentFieldOfMixing_entry
+    {Extra : Type*} [Fintype Extra] [DecidableEq Extra]
+    (character : AddChar G ℂ) (c s : ℝ) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (left right : ℂ) (remainder : Matrix Extra Extra ℂ) (momentum : G) :
+    finiteRankCharacterGaugedParentFieldOfMixing character c s hcircle
+        left right remainder momentum (Sum.inl 1) (Sum.inl 0) =
+      (c : ℂ) * (s : ℂ) * (right - left) * character momentum := by
+  simp [finiteRankCharacterGaugedParentFieldOfMixing, pointwiseUnitaryConjugation,
+    finiteRankCharacterMixerOfMixing, finiteRankCharacterConstantParentField,
+    finiteRankCharacterParentOperator, Matrix.fromBlocks_conjTranspose,
+    Matrix.fromBlocks_multiply, rankTwoCharacterMixerMatrixOfMixing, rankTwoDiagonalOperator,
+    Matrix.mul_apply, Fin.sum_univ_two]
+  ring
+
+omit [DecidableEq G] in
+/-- The selected Fourier entry is the real mixing product times the parent difference.
+The identity also includes vanishing amplitudes and equal levels; a positive omitted tail needs
+separate nonvanishing and support hypotheses.
+
+Project Koios declaration ID: `BG-FOURIER-GAUGE-LEM-019`. -/
+lemma finiteFourierCoefficient_finiteRankCharacterGaugedParentFieldOfMixing_entry
+    {Extra : Type*} [Fintype Extra] [DecidableEq Extra]
+    (character : AddChar G ℂ) (c s : ℝ) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (left right : ℂ) (remainder : Matrix Extra Extra ℂ) :
+    finiteFourierCoefficient
+        (finiteRankCharacterGaugedParentFieldOfMixing character c s hcircle
+          left right remainder) character (Sum.inl 1) (Sum.inl 0) =
+      (c : ℂ) * (s : ℂ) * (right - left) := by
+  rw [finiteFourierCoefficient_apply]
+  have hfield :
+      (fun momentum => finiteRankCharacterGaugedParentFieldOfMixing character c s hcircle
+          left right remainder momentum (Sum.inl 1) (Sum.inl 0)) =
+      characterPhaseMultiply character (fun _ : G => (c : ℂ) * (s : ℂ) * (right - left)) := by
+    funext momentum
+    rw [finiteRankCharacterGaugedParentFieldOfMixing_entry]
+    simp [characterPhaseMultiply, smul_eq_mul, mul_comm]
+  rw [hfield, finiteFourierCoefficient_characterPhaseMultiply, sub_self,
+    finiteFourierCoefficient_constant]
+  simp
+
+omit [DecidableEq G] in
+/-- Real unit-circle mixing separates finite support locality from pointwise complex spectrum.
+Both amplitudes and the parent difference must be nonzero. The common support keeps zero and omits
+the selected character. Spectrum is a set, not an ordered band list; no continuum hopping decay,
+physical range or runtime gauge selection is established.
+
+Project Koios declaration ID: `BG-FOURIER-GAUGE-THM-029`. -/
+theorem finiteRankCharacterGaugeLocalitySeparation_of_mixing
+    {Extra : Type*} [Fintype Extra] [DecidableEq Extra]
+    (character : AddChar G ℂ) (c s : ℝ) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hc : c ≠ 0) (hs : s ≠ 0)
+    (left right : ℂ) (remainder : Matrix Extra Extra ℂ)
+    (support : Finset (AddChar G ℂ)) (hzero : (0 : AddChar G ℂ) ∈ support)
+    (hcharacter : character ∉ support) (hdistinct : left ≠ right) :
+    (∀ momentum : G,
+      spectrum ℂ
+        (finiteRankCharacterGaugedParentFieldOfMixing character c s hcircle
+          left right remainder momentum) =
+      spectrum ℂ (finiteRankCharacterParentOperator left right remainder)) ∧
+    omittedMatrixFrobeniusPower
+      (finiteFourierCoefficient
+        (finiteRankCharacterConstantParentField (G := G) left right remainder)) support = 0 ∧
+    0 < omittedMatrixFrobeniusPower
+      (finiteFourierCoefficient
+        (finiteRankCharacterGaugedParentFieldOfMixing character c s hcircle
+          left right remainder)) support := by
+  refine ⟨?_, finiteRankCharacterConstantParentField_omittedMatrixFrobeniusPower_eq_zero
+    left right remainder support hzero, ?_⟩
+  · intro momentum
+    simpa [finiteRankCharacterGaugedParentFieldOfMixing, pointwiseUnitaryConjugation,
+      finiteRankCharacterConstantParentField, rightGaugeConjugate] using
+        spectrum_rightGaugeConjugate_unitary
+          (finiteRankCharacterMixerOfMixing character c s hcircle momentum)
+          (finiteRankCharacterParentOperator left right remainder)
+  · apply omittedMatrixFrobeniusPower_pos_of_entry (mode := character)
+        (row := Sum.inl (1 : Fin 2)) (column := Sum.inl (0 : Fin 2))
+    · simpa using hcharacter
+    · rw [finiteFourierCoefficient_finiteRankCharacterGaugedParentFieldOfMixing_entry]
+      exact mul_ne_zero (mul_ne_zero (by exact_mod_cast hc) (by exact_mod_cast hs))
+        (sub_ne_zero.mpr hdistinct.symm)
 
 end ProjectKoios.BandGauge.Fourier.Gauge

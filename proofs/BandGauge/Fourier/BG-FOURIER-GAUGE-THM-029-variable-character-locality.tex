@@ -1,0 +1,152 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Project Koios declaration ID: BG-FOURIER-GAUGE-THM-029
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/BandGauge/Fourier/gauge-locality-sources.bib}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad\texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\StatementID}{\texttt{BG-FOURIER-GAUGE-THM-029}}
+\title{The Same Spectrum with Different Finite Fourier Locality}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}\maketitle
+
+\section{Question and finite model}
+A constant matrix in momentum coordinates has only an onsite Fourier block. Can momentum-dependent changes of its retained coordinates create a nonzero omitted Fourier block without changing its pointwise spectrum? This matters when locality and spectral agreement are separate tests of a reduced representation. The construction below is an exact finite benchmark, not a construction of physical Wannier orbitals or evidence that a material model meets a tolerance.
+
+Let $G$ be a finite abelian additive group, with $N=|G|>0$, and let $\widehat G$ be its complex character group. A character $\chi$ satisfies $\chi(k+q)=\chi(k)\chi(q)$ and $|\chi(k)|=1$. We denote the trivial character by $0$ as in Lean: it has value $1$, not value $0$. For a matrix field $F$, set
+\[
+ \widehat F(\psi)=\frac1N\sum_{k\in G}\overline{\psi(k)}F(k),\qquad
+ F(k)=\sum_{\psi\in\widehat G}\psi(k)\widehat F(\psi).
+\]
+These are the established normalized negative-sign coefficients and positive-sign reconstruction. For a supplied finite support $S\subseteq\widehat G$, its omitted coefficient power is
+\[
+ \mathcal L_S(F)=\sum_{\psi\notin S}\sum_{i,j}|\widehat F(\psi)_{ij}|^2.
+\]
+There is no division by the matrix dimension. The abstract group and support do not specify a real-space distance or a numerical FFT ordering.
+
+\begin{definition}[Parent and variable mixing]
+Fix $a,b\in\mathbb C$, a finite complementary coordinate space $E$, and any matrix $C$ on $E$. Put
+\[
+ A=\operatorname{diag}(a,b)\oplus C,\quad
+ U(k)=\begin{pmatrix}c&-s\overline{\chi(k)}\\s\chi(k)&c\end{pmatrix}\oplus I_E,
+ \quad F(k)=U(k)^\dagger A U(k),
+\]
+where $c,s\in\mathbb R$ and $c^2+s^2=1$. The symbol $\dagger$ denotes conjugate transpose. The parent is constant and the complement is unchanged. The formal proposition permits complex $a,b$ and a non-Hermitian $C$; a Hermitian Hamiltonian interpretation additionally requires real $a,b$ and Hermitian $C$. No new physical parent is inferred from these coordinate data.
+\end{definition}
+
+\section{Proof map and reading aliases}
+\ProofAlias{MIX} establishes unitarity, \ProofAlias{COEFFICIENT} calculates one selected mode, and \ProofAlias{TAIL} detects its omission. Independently, \ProofAlias{SPECTRUM} preserves the spectrum and \ProofAlias{ZERO} captures the constant parent. \ProofAlias{SEPARATE} combines the statements for the same support and the same parent. Appendix~\ref{app:aliases} gives exact declarations, without creating new formal names.
+\iffalse
+```mermaid
+flowchart TD
+    MIX["MIX: unit-circle mixing extended by identity"]
+    COEFFICIENT["COEFFICIENT: exact selected Fourier entry"]
+    TAIL["TAIL: an omitted nonzero entry has positive power"]
+    SPECTRUM["SPECTRUM: unitary conjugation preserves the spectrum"]
+    ZERO["ZERO: support containing zero captures the constant parent"]
+    SEPARATE["SEPARATE: equal spectra and different omitted powers"]
+    MIX --> COEFFICIENT
+    COEFFICIENT --> TAIL
+    MIX --> SPECTRUM
+    TAIL --> SEPARATE
+    SPECTRUM --> SEPARATE
+    ZERO --> SEPARATE
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 10mm,every node/.style={draw,rounded corners,align=center,text width=43mm,font=\small,inner sep=5pt},>={Stealth}]
+\node (MIX) {\ProofAlias{MIX}\\Unit-circle mixing\\extended by identity};
+\node[below=of MIX] (COEFFICIENT) {\ProofAlias{COEFFICIENT}\\Exact selected\\Fourier entry};
+\node[right=of COEFFICIENT] (SPECTRUM) {\ProofAlias{SPECTRUM}\\Unitary conjugation\\preserves the spectrum};
+\node[below=of COEFFICIENT] (TAIL) {\ProofAlias{TAIL}\\An omitted nonzero entry\\has positive power};
+\node[right=of TAIL] (ZERO) {\ProofAlias{ZERO}\\Support containing zero\\captures the constant parent};
+\node[below=of TAIL] (SEPARATE) {\ProofAlias{SEPARATE}\\Equal spectra and\\different omitted powers};
+\draw[->] (MIX) -- (COEFFICIENT);
+\draw[->] (COEFFICIENT) -- (TAIL);
+\draw[->] (MIX.east) -- ++(6mm,0) -| (SPECTRUM.north);
+\draw[->] (TAIL) -- (SEPARATE);
+\draw[->] (SPECTRUM.east) -- ++(6mm,0) |- (SEPARATE.east);
+\draw[->] (ZERO) -- (SEPARATE);
+\end{tikzpicture}
+\end{center}
+
+\section{Exact coefficient and separation}
+\begin{lemma}[The mixer and its selected coefficient]
+For the data above, $U(k)$ is unitary at every $k$, and
+\[
+ \widehat F(\chi)_{10}=cs(b-a).
+\]
+Here $0,1$ are the two distinguished coordinates. The coefficient identity also holds when an amplitude or the level difference vanishes.
+\end{lemma}
+\begin{proof}
+For the two-coordinate block, conjugating its entries and multiplying gives
+\[
+ U_2(k)^\dagger U_2(k)=U_2(k)U_2(k)^\dagger
+ =\begin{pmatrix}c^2+s^2&0\\0&c^2+s^2\end{pmatrix}=I_2.
+\]
+The diagonal entries use $\overline{\chi(k)}\chi(k)=1$; the off-diagonal entries cancel because $c,s$ are real. The identity complement gives unitarity of the entire matrix. These are the native unitary and finite-character conventions, not an assumed numerical orthogonality test.\footcite[\texttt{LinearAlgebra/UnitaryGroup.lean}; \texttt{Analysis/RCLike/Basic.lean}]{MathlibPinnedGaugeLocality}
+
+The lower-left entry of the two-coordinate conjugated parent is
+\[
+ (-s\chi(k))(ac)+c(bs\chi(k))=cs(b-a)\chi(k).
+\]
+No complementary block enters this product. Normalized character orthogonality is the existing finite identity
+\[
+ \frac1N\sum_{k\in G}\overline{\psi(k)}\chi(k)
+ =\begin{cases}1&\psi=\chi,\\0&\psi\ne\chi.\end{cases}
+\]
+Its exact local declaration is included under \ProofAlias{COEFFICIENT} in the appendix. Entrywise coefficient extraction therefore gives
+\[
+ \widehat F(\chi)_{10}
+ =cs(b-a)\frac1N\sum_k\overline{\chi(k)}\chi(k)=cs(b-a).
+\]
+This also proves the stated zero cases without cancelling any amplitude.
+\end{proof}
+
+\begin{theorem}[Spectrum and finite support locality separate]
+Assume $c\ne0$, $s\ne0$, $a\ne b$, $0\in S$, and $\chi\notin S$. Then
+\[
+ \forall k\in G,\quad \operatorname{spec}_{\mathbb C}F(k)=\operatorname{spec}_{\mathbb C}A,
+ \qquad \mathcal L_S(k\mapsto A)=0,
+ \qquad \mathcal L_S(F)>0.
+\]
+The spectral equality is equality of sets, not a statement about ordered or numerically computed levels.
+\end{theorem}
+\begin{proof}
+By \ProofAlias{MIX}, $U(k)^{-1}=U(k)^\dagger$. For every $z\in\mathbb C$,
+\[
+ zI-F(k)=U(k)^\dagger(zI-A)U(k).
+\]
+If $zI-A$ has inverse $B$, the right side has inverse $U(k)^\dagger B U(k)$. Conversely conjugating an inverse of $zI-F(k)$ by $U(k)$ gives an inverse of $zI-A$. Hence the two matrices are invertible for exactly the same $z$, proving \ProofAlias{SPECTRUM}. No invertibility of $A$ itself is required.
+
+For the constant parent, character orthogonality with the trivial character gives $\widehat A(\psi)=A$ for $\psi=0$ and zero otherwise. Since $0\in S$, every omitted coefficient vanishes. This is \ProofAlias{ZERO}.
+
+By \ProofAlias{COEFFICIENT}, the omitted coefficient at $\chi$ has entry $cs(b-a)\ne0$. Its squared magnitude is strictly positive. Every other squared entry in the finite sum defining $\mathcal L_S(F)$ is nonnegative, so the sum is at least this positive term. This is \ProofAlias{TAIL}; together the three conclusions prove \ProofAlias{SEPARATE}.
+\end{proof}
+
+\section{Interpretation and limits}
+The old $3/5,4/5$ mixer is an exact specialization, while $5/13,-12/13$ gives a different signed example. Zero mixing or equal distinguished levels removes this particular nonzero-entry witness. The complement may be empty. If the entire momentum group is trivial, the support hypotheses cannot omit a nontrivial character while retaining zero; no artificial positive tail is inferred.
+
+The construction preserves one parent and changes its representation, not its selected subspace. It shows why spectral agreement alone does not determine a chosen finite coefficient-support error. It does not supply an admissible physical gauge family, Wannier localization, a metric cutoff, ordered-band agreement, an observable bound or a floating-point error certificate. If matrix entries are numerical energies in one fixed unit, $\mathcal L_S$ has that unit squared; no dimensionless tolerance or unit conversion is implied.
+
+\appendix
+\section{Exact declaration crosswalk}\label{app:aliases}
+These are local derivations using the pinned software, not an attribution to an uninspected article equation. Formal status is owned by the root-linked manifest and named Audit; source/checking scope is in \path{docs/audit/} under \texttt{AUD-SRC-078} and \texttt{AUD-VAL-230}. AI-assisted exposition and author rereview are not independent expert or scientific acceptance.
+\begingroup\small\raggedright
+\AliasEntry{MIX}{BG-FOURIER-GAUGE-DEF-016}{ProjectKoios.BandGauge.Fourier.Gauge.rankTwoCharacterMixerMatrixOfMixing}
+\AliasEntry{MIX}{BG-FOURIER-GAUGE-DEF-017}{ProjectKoios.BandGauge.Fourier.Gauge.finiteRankCharacterMixerOfMixing}
+\AliasEntry{MIX}{BG-FOURIER-GAUGE-DEF-018}{ProjectKoios.BandGauge.Fourier.Gauge.finiteRankCharacterGaugedParentFieldOfMixing}
+\AliasEntry{COEFFICIENT}{BG-FOURIER-THM-013}{ProjectKoios.BandGauge.Fourier.FiniteAbelian.finiteCharacterOrthogonality}
+\AliasEntry{COEFFICIENT}{BG-FOURIER-GAUGE-LEM-019}{ProjectKoios.BandGauge.Fourier.Gauge.finiteFourierCoefficient_finiteRankCharacterGaugedParentFieldOfMixing_entry}
+\AliasEntry{TAIL}{BG-FOURIER-GAUGE-LEM-012}{ProjectKoios.BandGauge.Fourier.Gauge.omittedMatrixFrobeniusPower_pos_of_entry}
+\AliasEntry{SPECTRUM}{BG-ALIGNMENT-THM-069}{ProjectKoios.BandGauge.Alignment.spectrum_rightGaugeConjugate_unitary}
+\AliasEntry{ZERO}{BG-FOURIER-GAUGE-THM-017}{ProjectKoios.BandGauge.Fourier.Gauge.finiteRankCharacterConstantParentField_omittedMatrixFrobeniusPower_eq_zero}
+\AliasEntry{SEPARATE}{BG-FOURIER-GAUGE-THM-029}{ProjectKoios.BandGauge.Fourier.Gauge.finiteRankCharacterGaugeLocalitySeparation_of_mixing}
+\endgroup
+\printbibliography
+\end{document}

@@ -1,0 +1,143 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Project Koios declaration ID: BG-FOURIER-GAUGE-THM-031
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/BandGauge/Fourier/gauge-locality-sources.bib}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad\texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\StatementID}{\texttt{BG-FOURIER-GAUGE-THM-031}}
+\title{When Does a Varying Gauge Create an Onsite Fourier Tail?}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}\maketitle
+
+\section{Question, model and normalization}
+A varying choice of retained coordinates need not change the represented operator: rotations inside a degenerate block can leave it fixed. Thus gauge variation alone is not an adequate test of lost onsite locality. We seek an exact condition for a constant parent on a complete finite momentum mesh, without selecting a fitted mixer or assuming a spectral gap.
+
+Let $G$ be a finite abelian additive group with $N=|G|>0$. Its trivial character, denoted $0$, has value $1$. For a finite rectangular matrix field $F$ define
+\[
+ \widehat F(\psi)=\frac1N\sum_{k\in G}\overline{\psi(k)}F(k),\qquad
+ M=\widehat F(0)=\frac1N\sum_k F(k),\qquad
+ \mathcal L_0(F)=\sum_{\psi\ne0}\|\widehat F(\psi)\|_F^2,
+\]
+where $\|X\|_F^2=\sum_{i,j}|X_{ij}|^2$. Matrix entries are not averaged over their indices. The term onsite means precisely the retained trivial-character block, not a metric radius in an authenticated crystal. The finite group supplies a nonempty momentum carrier even when matrix index sets are empty.
+
+For the gauge question fix a square parent $A\in\mathbb C^{r\times r}$ and a supplied unitary $U(k)$ at each $k$. The right-action convention is
+\[
+ F(k)=U(k)^\dagger A U(k).
+\]
+This is a statement about one fixed parent in given finite coordinates. A physical Hamiltonian interpretation needs its own state, energy-unit, Bloch-window and representation binding. Hermiticity is not needed by the following exact algebra.
+
+\section{Proof map and reading aliases}
+\ProofAlias{MEAN} identifies onsite reconstruction, and \ProofAlias{PARSEVAL} converts its residual to omitted coefficient power. Their \ProofAlias{VARIANCE} identity gives \ProofAlias{CONSTANT}. Independently, \ProofAlias{RELATIVE} cancels the unitary factors in the correct order. \ProofAlias{CRITERION} combines these two equivalences; Appendix~\ref{app:aliases} gives exact names and IDs.
+\iffalse
+```mermaid
+flowchart TD
+    MEAN["MEAN: onsite reconstruction is the uniform mean"]
+    PARSEVAL["PARSEVAL: complete finite residual identity"]
+    VARIANCE["VARIANCE: tail is mean squared deviation"]
+    CONSTANT["CONSTANT: zero tail iff the field is constant"]
+    RELATIVE["RELATIVE: equal conjugates iff the relative gauge commutes"]
+    CRITERION["CRITERION: positive tail iff a relative gauge fails to commute"]
+    MEAN --> VARIANCE
+    PARSEVAL --> VARIANCE
+    VARIANCE --> CONSTANT
+    CONSTANT --> CRITERION
+    RELATIVE --> CRITERION
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 10mm,every node/.style={draw,rounded corners,align=center,text width=48mm,font=\small,inner sep=5pt},>={Stealth}]
+\node (MEAN) {\ProofAlias{MEAN}\\Onsite reconstruction\\is the uniform mean};
+\node[right=of MEAN] (PARSEVAL) {\ProofAlias{PARSEVAL}\\Complete finite\\residual identity};
+\node[below=of MEAN] (VARIANCE) {\ProofAlias{VARIANCE}\\Tail is mean\\squared deviation};
+\node[below=of VARIANCE] (CONSTANT) {\ProofAlias{CONSTANT}\\Zero tail iff the\\field is constant};
+\node[right=of CONSTANT] (RELATIVE) {\ProofAlias{RELATIVE}\\Equal conjugates iff the\\relative gauge commutes};
+\node[below=of CONSTANT] (CRITERION) {\ProofAlias{CRITERION}\\Positive tail iff a relative\\gauge fails to commute};
+\draw[->] (MEAN) -- (VARIANCE);
+\draw[->] (PARSEVAL) -- (VARIANCE);
+\draw[->] (VARIANCE) -- (CONSTANT);
+\draw[->] (CONSTANT) -- (CRITERION);
+\draw[->] (RELATIVE) -- (CRITERION);
+\end{tikzpicture}
+\end{center}
+
+\section{Onsite power as a finite variance}
+\begin{lemma}[Variance and constancy]
+For any finite rectangular field and any $k_0\in G$,
+\[
+ \mathcal L_0(F)=\frac1N\sum_k\|F(k)-M\|_F^2,
+ \qquad
+ \mathcal L_0(F)=0\quad\Longleftrightarrow\quad\forall k,\ F(k)=F(k_0).
+\]
+\end{lemma}
+\begin{proof}
+Retaining only the trivial character reconstructs the constant field $M$, since its phase is identically $1$. This is \ProofAlias{MEAN}. Exact finite Fourier inversion gives the residual
+\[
+ R(k)=F(k)-M=\sum_{\psi\ne0}\psi(k)\widehat F(\psi).
+\]
+For each entry, expand the finite sum and its complex conjugate. The finite character identity $\sum_k\psi(k)\overline{\eta(k)}=N\delta_{\psi,\eta}$ (the exact inversion and orthogonality ingredients under \ProofAlias{PARSEVAL} in the appendix) yields
+\begin{align*}
+ \sum_k|R(k)_{ij}|^2
+ &=\sum_{\psi,\eta\ne0}\widehat F(\psi)_{ij}\overline{\widehat F(\eta)_{ij}}
+       \sum_k\psi(k)\overline{\eta(k)}\\
+ &=N\sum_{\psi\ne0}|\widehat F(\psi)_{ij}|^2.
+\end{align*}
+Summing over matrix entries gives the established residual Parseval identity. Dividing by $N>0$ proves \ProofAlias{VARIANCE}. This is an exact identity for the complete finite transform, not an assumption about sampled numerical output.
+
+Each term in the mean squared deviation is nonnegative. A finite sum of these terms is zero precisely when every entry of every $F(k)-M$ is zero. Thus zero tail implies $F(k)=M=F(k_0)$ for every $k$. Conversely, if $F(k)=F(k_0)$ everywhere, its uniform mean is $F(k_0)$ and each deviation vanishes. This proves \ProofAlias{CONSTANT}. If a matrix index set is empty, the sums are empty and the matrices are the unique empty matrices, so both conclusions still hold.
+\end{proof}
+
+\section{The relative gauge and the exact criterion}
+\begin{lemma}[Equality of two conjugates]
+For unitary $U=U(k)$ and $V=U(k_0)$, put $W=UV^\dagger$. Then
+\[
+ U^\dagger A U=V^\dagger A V\quad\Longleftrightarrow\quad WA=AW.
+\]
+\end{lemma}
+\begin{proof}
+Both $UU^\dagger=U^\dagger U=I$ and the corresponding identities for $V$ hold. These are the native two-sided matrix unitary identities.\footcite[\texttt{LinearAlgebra/UnitaryGroup.lean}, \texttt{mem\_unitaryGroup\_iff} and its primed form]{MathlibPinnedGaugeLocality} If the two conjugates are equal, multiply by $U$ on the left and $V^\dagger$ on the right to obtain
+\[
+ AUV^\dagger=UV^\dagger A,
+\]
+which is the claimed commutation relation. Conversely multiply $UV^\dagger A=AUV^\dagger$ on the left by $U^\dagger$ and on the right by $V$. Cancellation gives $V^\dagger AV=U^\dagger AU$. The relative order is therefore $UV^\dagger$, not $V^\dagger U$ in the parent coordinates. No Hermitian or Fourier premise was used in this \ProofAlias{RELATIVE} argument.
+\end{proof}
+
+\begin{theorem}[Positive onsite tail]
+For any base point $k_0$,
+\[
+ \mathcal L_0\bigl(k\mapsto U(k)^\dagger A U(k)\bigr)>0
+ \quad\Longleftrightarrow\quad
+ \exists k\in G:\ [U(k)U(k_0)^\dagger,A]\ne0,
+\]
+where $[X,A]=XA-AX$. This includes zero retained dimension and requires neither a Hermitian parent nor a prescribed mixer.
+\end{theorem}
+\begin{proof}
+Omitted power is a finite sum of squared magnitudes, hence nonnegative. It is strictly positive exactly when it is not zero. By \ProofAlias{CONSTANT}, it is zero exactly when all represented matrices equal the one at $k_0$. By \ProofAlias{RELATIVE}, this is equivalent to all $U(k)U(k_0)^\dagger$ commuting with $A$. Negating the universal statement gives the displayed existential condition. This proves \ProofAlias{CRITERION} for each arbitrarily supplied base point.
+\end{proof}
+
+\section{Interpretation and boundary cases}
+The exact controls use the same genuinely varying coordinate swap on two different constant parents. For $A=\operatorname{diag}(1,1,4)$, swapping the first two coordinates leaves $A$ fixed, so the tail is zero despite a varying gauge and a nonscalar parent. For $A=\operatorname{diag}(1,0,0)$, the same swap changes the represented operator; the tail is positive and the relative-gauge test finds a noncommuting point for every base choice. An arbitrary constant unitary always gives zero tail. These examples explain why variation inside the commutant must be distinguished from actual operator variation.
+
+The result concerns the stipulated zero-mode mask only. It is not a criterion for an arbitrary higher cutoff, a continuum decay theorem, a subspace selector, an ordered-band bound or an authenticated runtime certificate. If $A$ is expressed in one fixed energy unit, its omitted power has energy-squared units; no new unit conversion or normalized scientific error threshold is supplied. For the trivial momentum group or an empty retained carrier, constancy is automatic and the positive-tail condition is false on both sides.
+
+\appendix
+\section{Exact declaration crosswalk}\label{app:aliases}
+The variance is an established principal declaration, used here with its full proof as an ingredient of the criterion. These reading aliases create no new formal declarations. The local source and checking records are \texttt{AUD-SRC-078} and \texttt{AUD-VAL-230}; the root-linked manifest and named Audit own status. AI-assisted exposition and author rereview are not independent, human/source-owner or scientific acceptance.
+\begingroup\small\raggedright
+\AliasEntry{MEAN}{BG-FOURIER-DEF-007}{ProjectKoios.BandGauge.Fourier.FiniteAbelian.finiteFourierCoefficient}
+\AliasEntry{MEAN}{BG-FOURIER-THM-056}{ProjectKoios.BandGauge.Fourier.Gauge.zeroModeFourierTruncation_eq_coefficient}
+\AliasEntry{PARSEVAL}{BG-FOURIER-THM-010}{ProjectKoios.BandGauge.Fourier.FiniteAbelian.finiteFourierReconstruction_coefficients}
+\AliasEntry{PARSEVAL}{BG-FOURIER-THM-013}{ProjectKoios.BandGauge.Fourier.FiniteAbelian.finiteCharacterOrthogonality}
+\AliasEntry{PARSEVAL}{BG-FOURIER-THM-028}{ProjectKoios.BandGauge.Fourier.FiniteAbelian.finiteMatrixFrobeniusTruncationResidual_parseval}
+\AliasEntry{VARIANCE}{BG-FOURIER-GAUGE-THM-030}{ProjectKoios.BandGauge.Fourier.Gauge.omittedMatrixFrobeniusPower_zeroMode_eq_meanSquareDeviation}
+\AliasEntry{CONSTANT}{BG-FOURIER-GAUGE-LEM-020}{ProjectKoios.BandGauge.Fourier.Gauge.omittedMatrixFrobeniusPower_zeroMode_eq_zero_iff}
+\AliasEntry{RELATIVE}{BG-FOURIER-GAUGE-LEM-021}{ProjectKoios.BandGauge.Fourier.Gauge.pointwiseUnitaryConjugation_constant_eq_iff_commute}
+\AliasEntry{CRITERION}{BG-FOURIER-GAUGE-THM-031}{ProjectKoios.BandGauge.Fourier.Gauge.omittedZeroModePower_pointwiseUnitaryConjugation_pos_iff}
+\endgroup
+\printbibliography
+\end{document}

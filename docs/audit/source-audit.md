@@ -101,6 +101,7 @@ claim correspondence. A source record alone establishes neither.
 | `AUD-SRC-075` — Preserved Wannier mixed-input source scope | `current` | source-qualified equation (20) history and equation (21) frozen score; no idempotence or coupled convergence | [`source-literature.md`](source-literature.md#aud-src-075) |
 | `AUD-SRC-076` — Preserved Hermitian Ky Fan source locator | `current` | bounded original maximum/projection-trace observation, rank-zero and range adaptations; canonical identity remains unresolved, no fresh reading acceptance | [`source-literature.md`](source-literature.md#aud-src-076) |
 | `AUD-SRC-077` — Preserved initialization residual derivation | `current` | specific equation (23) frame, exact versus approximate root and independent-overlap premises; no source-attributed error estimate or runtime authentication | [`source-literature.md`](source-literature.md#aud-src-077) |
+| `AUD-SRC-078` — Internal finite gauge-locality derivations | `internal` | preserved variable real mixing and onsite relative-gauge criterion, native finite character/unitary/Parseval reuse; no literature originality, physical/runtime binding or other candidate-stack adoption | [`source-library-provenance.md`](source-library-provenance.md#aud-src-078) |
 
 ## Maintenance
 

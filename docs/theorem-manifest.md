@@ -2801,6 +2801,20 @@ The single owning subject is `ProjectKoios/FiniteMatrix/QuantumMechanics/Infinit
 
 A proved theorem or lemma ID remains bound to its exact Lean proposition. A different proposition receives a new declaration and ID and may use earlier declarations as dependencies.
 
+## Finite Fourier gauge locality
+
+| Statement ID | Lean declaration | Kind | Proof status | Scientific content | Assumptions / authorities |
+|---|---|---|---|---|---|
+| `BG-FOURIER-GAUGE-DEF-016` | `ProjectKoios.BandGauge.Fourier.Gauge.rankTwoCharacterMixerMatrixOfMixing` | noncomputable definition | implemented | the two-coordinate character mixer with free real amplitudes | upper-right coefficient uses the conjugated character; unitarity requires the unit-circle condition |
+| `BG-FOURIER-GAUGE-DEF-017` | `ProjectKoios.BandGauge.Fourier.Gauge.finiteRankCharacterMixerOfMixing` | noncomputable definition | implemented | unitary extension of the real unit-circle mixer by the identity | exact finite complement; no dependence on the parent entries |
+| `BG-FOURIER-GAUGE-DEF-018` | `ProjectKoios.BandGauge.Fourier.Gauge.finiteRankCharacterGaugedParentFieldOfMixing` | noncomputable definition | implemented | right-unitary conjugation of the original constant block parent by the variable mixer | same finite carrier, no runtime gauge selection |
+| `BG-FOURIER-GAUGE-LEM-019` | `ProjectKoios.BandGauge.Fourier.Gauge.finiteFourierCoefficient_finiteRankCharacterGaugedParentFieldOfMixing_entry` | lemma | proved; no admissions | the selected coefficient entry is `c * s * (right - left)` | real unit-circle amplitudes, including vanishing amplitude or parent difference; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `BG-FOURIER-GAUGE-THM-029` | `ProjectKoios.BandGauge.Fourier.Gauge.finiteRankCharacterGaugeLocalitySeparation_of_mixing` | theorem | proved; no admissions | any real unit-circle pair with both amplitudes nonzero yields the same finite spectrum/locality separation for distinct parent entries | support includes zero and omits the selected character; spectrum as a set, no ordered-band, continuum, or scientific claim; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `BG-FOURIER-GAUGE-THM-030` | `ProjectKoios.BandGauge.Fourier.Gauge.omittedMatrixFrobeniusPower_zeroMode_eq_meanSquareDeviation` | theorem | proved; no admissions | power outside the zero mode is the mean squared matrix Frobenius deviation from the momentum average | exact complete finite mesh, uniform weights; arbitrary rectangular matrix field; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `BG-FOURIER-GAUGE-LEM-020` | `ProjectKoios.BandGauge.Fourier.Gauge.omittedMatrixFrobeniusPower_zeroMode_eq_zero_iff` | lemma | proved; no admissions | zero omitted power for the onsite mask is equivalent to pointwise equality to the value at a supplied momentum | exact finite-mesh field constancy; no assumption of Hermiticity; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `BG-FOURIER-GAUGE-LEM-021` | `ProjectKoios.BandGauge.Fourier.Gauge.pointwiseUnitaryConjugation_constant_eq_iff_commute` | lemma | proved; no admissions | two conjugates of one parent coincide exactly when the relative gauge commutes with the parent | right-action convention uses `U(k) * U(base)ᴴ`; no Fourier or eigenvalue premise; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `BG-FOURIER-GAUGE-THM-031` | `ProjectKoios.BandGauge.Fourier.Gauge.omittedZeroModePower_pointwiseUnitaryConjugation_pos_iff` | theorem | proved; no admissions | arbitrary pointwise unitary conjugation of a constant parent gives a positive onsite tail exactly when some relative gauge does not commute with the parent | arbitrary reference momentum and finite retained rank; no condition on a fitted mixer, higher cutoff, or continuum decay; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+
 ## Planning inventory — not Lean declarations
 
 The planning identifiers below organize broader source families. They are not theorem names or claims that an entire family is complete; a status cell may refer to separately listed statement IDs that already exist.
