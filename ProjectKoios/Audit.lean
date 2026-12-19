@@ -107,6 +107,7 @@ import ProjectKoios.BandGauge.Decision.FourStageResidualBudgetSynthesis
 import ProjectKoios.BandGauge.Decision.MandatoryChannelComposition
 import ProjectKoios.BandGauge.Fourier.FiniteAbelian.Reconstruction
 import ProjectKoios.BandGauge.Fourier.Support.IntegerMeshAliasing
+import ProjectKoios.BandGauge.Fourier.Support.WeightedMeshLift
 import ProjectKoios.BandGauge.Fourier.Support.CenteredEvenMesh
 import ProjectKoios.BandGauge.Fourier.Support.MetricShell
 import ProjectKoios.BandGauge.Fourier.Support.LatticeRadius
@@ -817,6 +818,8 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.BandGauge.Fourier.Support.integerLatticePhase_add_period_on_uniformMesh
 #print axioms ProjectKoios.BandGauge.Fourier.Support.uniformMesh_synthesis_eq_of_displacement_shifts
 #print axioms ProjectKoios.BandGauge.Fourier.Support.oneDimensional_uniformMesh_alias_separates_at_halfStep
+#print axioms ProjectKoios.BandGauge.Fourier.Support.weightedLift_synthesis_eq_on_uniformMesh
+#print axioms ProjectKoios.BandGauge.Fourier.Support.weightedIntegerSynthesis_isHermitian_of_inversionPairing
 
 -- Exact lifted equations, Hermitian square defect and invariant spectral evaluation.
 #print axioms ProjectKoios.BandGauge.Projection.lifted_eigenpair_residual_eq

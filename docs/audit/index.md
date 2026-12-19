@@ -69,6 +69,10 @@ The first bounded Fourier successor integrates variable character mixing and the
 
 [Current bounded checking](trusted-base-audit.md#aud-val-232), [internal formal provenance](source-library-provenance.md#aud-src-080) and [qualified original 214](validation-history.md#aud-hist-011) cover only the preserved aliasing owner and two exact controls. The historical numerical reconstruction and weighted lifts remain separate; no current numerical replay or material-validation claim is made.
 
+## Supplied weighted-lift readiness
+
+[Current readiness and bounded checking](trusted-base-audit.md#aud-val-233) and [preserved source identity](source-library-provenance.md#aud-src-081) cover the existing weighted-lift owner, new exact controls and missing audit metadata. No historical validation record is invented. Per-term normalization and explicit adjoint reindexing remain separate premises; no weights, representatives or numerical reconstruction are selected.
+
 ## Maintenance rules
 
 - Keep current dependency identity and adoption decisions in `dependency-audit.md`.

@@ -696,3 +696,6 @@ proofs/BandGauge/Projection/BG-PROJECTION-THM-029-functional-calculus-invariance
 
 # Module: ProjectKoios/BandGauge/Fourier/Support/IntegerMeshAliasing.lean
 proofs/BandGauge/Fourier/BG-FOURIER-ALIAS-THM-002-uniform-mesh-aliasing.tex
+
+# Module: ProjectKoios/BandGauge/Fourier/Support/WeightedMeshLift.lean
+proofs/BandGauge/Fourier/BG-FOURIER-LIFT-THM-002-weighted-mesh-lifts.tex

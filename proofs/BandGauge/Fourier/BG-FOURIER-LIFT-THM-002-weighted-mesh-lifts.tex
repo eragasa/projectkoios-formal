@@ -1,0 +1,137 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Project Koios declaration ID: BG-FOURIER-LIFT-THM-002
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/BandGauge/Fourier/weighted-mesh-lift-sources.bib}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad\texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\PrivateAliasEntry}[2]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad private implementation; no public stable ID\par\noindent\path{#2}\par\smallskip}
+\newcommand{\StatementID}{\texttt{BG-FOURIER-LIFT-THM-002}}
+\title{Two Independent Guarantees for a Supplied Weighted Mesh Lift}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}\maketitle
+
+\section{Question and supplied data}
+A cyclic coefficient can be distributed among several ordinary integer displacements. There are two different questions: does this preserve the original mesh samples, and is the resulting matrix field Hermitian away from those samples? The existing candidate proves sufficient conditions for each, not an algorithm that chooses the lift or makes one condition follow from the other. Its source was already preserved in the initial byte inventory, but no declaration manifest or validation record was located in the bounded candidate-tree inspection; current readiness checks do not invent historical acceptance.\footcite[existing candidate; current checking in AUD-VAL-233]{KoiosWeightedLiftCandidate}
+
+Use the already integrated positive phase in dimensionless fractional reciprocal coordinates,
+\[
+ \chi(k,R)=\exp\!\left(2\pi i\sum_{a\in d}k_aR_a\right),
+ \qquad k\in\mathbb R^d,\quad R\in\mathbb Z^d,
+\]
+where $d$ is a finite coordinate index set. A common positive count $N$ on every axis gives unshifted samples $k=p/N$ with integer $p$. The aliasing lemma, called \ProofAlias{ALIAS}, states $\chi(p/N,R+Nq)=\chi(p/N,R)$. No physical metric, crystal action, runtime order or new phase convention is supplied.
+
+\section{Independent proof map and aliases}
+\ProofAlias{ALIAS} together with a unit weight sum for each original term gives \ProofAlias{NORMALIZE}. Independently, \ProofAlias{CONJUGATE} reverses the displacement when taking the conjugate phase; with the explicitly supplied bijective adjoint reindexing this gives \ProofAlias{HERMITIAN}. There is deliberately no arrow from normalization to Hermiticity. Appendix~\ref{app:aliases} gives public names/IDs and identifies the private implementation helper honestly.
+\iffalse
+```mermaid
+flowchart TD
+    ALIAS["ALIAS: congruent lifts have equal sampled phases"]
+    NORMALIZE["NORMALIZE: per-term unit sums preserve mesh synthesis"]
+    CONJUGATE["CONJUGATE: conjugate phase reverses displacement"]
+    HERMITIAN["HERMITIAN: supplied adjoint reindexing preserves the sum"]
+    ALIAS --> NORMALIZE
+    CONJUGATE --> HERMITIAN
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 10mm,every node/.style={draw,rounded corners,align=center,text width=48mm,font=\small,inner sep=5pt},>={Stealth}]
+\node (ALIAS) {\ProofAlias{ALIAS}\\Congruent lifts have\\equal sampled phases};
+\node[right=of ALIAS] (CONJUGATE) {\ProofAlias{CONJUGATE}\\Conjugate phase\\reverses displacement};
+\node[below=of ALIAS] (NORMALIZE) {\ProofAlias{NORMALIZE}\\Per-term unit sums\\preserve mesh synthesis};
+\node[below=of CONJUGATE] (HERMITIAN) {\ProofAlias{HERMITIAN}\\Supplied adjoint reindexing\\preserves the sum};
+\draw[->] (ALIAS) -- (NORMALIZE);
+\draw[->] (CONJUGATE) -- (HERMITIAN);
+\end{tikzpicture}
+\end{center}
+The nodes use their stated normalization or reindexing assumptions; neither is a lift-selection procedure.
+
+\section{Preserving the construction samples}
+Let $s$ be a finite set of original labels. For each $t\in s$, supply a coefficient $c_t$ in a complex module $V$, an integer displacement $R_t$, a finite lift set $L_t$, integer shifts $q_{tb}$, and real weights $w_{tb}$. Require
+\[
+ \sum_{b\in L_t} w_{tb}=1\qquad(t\in s).
+\]
+This is per active original term, not a single global weight sum. The weights need not be nonnegative, and the lift representatives need not be distinct or shortest.
+
+\begin{theorem}[\ProofAlias{NORMALIZE}: weighted congruent lifts retain the samples]
+For every integer-labelled unshifted sample $p/N$,
+\[
+ \sum_{t\in s}\sum_{b\in L_t}
+   \bigl(w_{tb}\chi(p/N,R_t+Nq_{tb})\bigr)c_t
+ =\sum_{t\in s}\chi(p/N,R_t)c_t.
+\]
+Multiplication by the phase-weight scalar denotes complex scalar action on $V$.
+\end{theorem}
+\begin{proof}
+Fix $t\in s$. By \ProofAlias{ALIAS}, every inner phase equals $\chi(p/N,R_t)$. Finite distributivity and the unit weight sum give
+\begin{align*}
+ \sum_{b\in L_t}\bigl(w_{tb}\chi(p/N,R_t+Nq_{tb})\bigr)c_t
+ &=\left(\left[\sum_{b\in L_t}w_{tb}\right]\chi(p/N,R_t)\right)c_t\\
+ &=\chi(p/N,R_t)c_t.
+\end{align*}
+Summing over the same original labels proves the result. Real weights are embedded into $\mathbb C$ before scalar action; finite sums commute with that embedding. Coincident representatives retain their original contributions, rather than being silently deduplicated. No matrix norm, topology or Hermiticity premise is used.
+\end{proof}
+
+\section{Adjoint pairing at arbitrary fractional momentum}
+The next statement is independent of mesh normalization. Let $I$ be a finite flattened term type. Supply displacements $R_t$, real weights $w_t$, and square complex blocks $C_t$. Their matrix-entry index type $J$ may be arbitrary: $C_t:J\times J\to\mathbb C$. In the finite case these are ordinary finite square matrices; the more general formal conclusion below is entrywise adjoint equality, not a bounded or unbounded operator-realization theorem.
+
+\begin{lemma}[\ProofAlias{CONJUGATE}: reverse the phase displacement]
+For arbitrary real fractional momentum $k$ and integer displacement $R$,
+\[
+ \overline{\chi(k,R)}=\chi(k,-R).
+\]
+\end{lemma}
+\begin{proof}
+The finite pairing $u=\sum_a k_aR_a$ is real. Native conjugation of the complex exponential gives
+\[
+ \overline{\exp(2\pi i u)}
+ =\exp\bigl(\overline{2\pi i u}\bigr)
+ =\exp(-2\pi i u)
+ =\exp\!\left(2\pi i\sum_a k_a(-R_a)\right).
+\]
+This uses the pinned exponential-conjugation API and finite-sum sign identities.\footcite[API: Complex.exp\_conj]{MathlibComplexExp} It is the existing source-local private helper, not a newly exposed public lemma or an invented stable ID.
+\end{proof}
+
+\begin{theorem}[\ProofAlias{HERMITIAN}: a supplied bijective adjoint reindexing]
+Let $e:I\simeq I$ be a supplied bijection such that, for every $t$,
+\[
+ R_{e(t)}=-R_t,\qquad w_{e(t)}=w_t,\qquad C_{e(t)}=C_t^\dagger.
+\]
+Then at each $k\in\mathbb R^d$ the finite synthesis
+\[
+ H(k)=\sum_{t\in I}\bigl(w_t\chi(k,R_t)\bigr)C_t
+\]
+is Hermitian: $H(k)^\dagger=H(k)$.
+\end{theorem}
+\begin{proof}
+Adjoint distributes over the finite sum and conjugates the scalar of each term.\footcite[APIs: conjTranspose\_sum and conjTranspose\_smul]{MathlibMatrixAdjoint} Since each $w_t$ is real, \ProofAlias{CONJUGATE} and the three supplied relations give
+\begin{align*}
+ H(k)^\dagger
+ &=\sum_t w_t\overline{\chi(k,R_t)}C_t^\dagger\\
+ &=\sum_t w_{e(t)}\chi(k,R_{e(t)})C_{e(t)}\\
+ &=\sum_t w_t\chi(k,R_t)C_t
+  =H(k).
+\end{align*}
+The penultimate equality is finite reindexing by the bijection $e$.\footcite[API: Equiv.sum\_comp]{MathlibFiniteReindexing} Involutivity is not required: no step assumes $e(e(t))=t$. A fixed label still has to satisfy all displayed conditions, including equality of its block to its adjoint. No unit weight sum is used in this proof.
+\end{proof}
+
+\section{Interpretation and exact controls}
+The five exact controls exercise balanced and signed normalized lifts on the grid, failure to preserve an original half-step extension, an arbitrary block paired with its adjoint under nonnormalized negative weights, and rejection of a self-paired imaginary one-by-one block. The arbitrary-block control needs no finite matrix-entry type or Hermiticity of each separate block. The source-owned axiom audit includes the private conjugation helper and generated proof constant; none is hidden from the trust check.
+
+A normalized congruent lift does not automatically furnish an adjoint reindexing of its flattened inventory. Conversely, Hermiticity alone does not normalize the original coefficient contributions. The statements do not construct the flattening or a bijection, choose weights or shortest representatives, preserve an independently selected off-mesh extension, authenticate runtime data or a real-space metric, or supply a material-error or scientific certificate. Current readiness, kernel and bounded software evidence belong to \texttt{AUD-VAL-233}; no historical numerical reconstruction is replayed.
+
+\clearpage
+\appendix
+\section{Exact declaration crosswalk}\label{app:aliases}
+\AliasEntry{ALIAS}{BG-FOURIER-ALIAS-LEM-001}{ProjectKoios.BandGauge.Fourier.Support.integerLatticePhase_add_period_on_uniformMesh}
+\AliasEntry{NORMALIZE}{BG-FOURIER-LIFT-THM-001}{ProjectKoios.BandGauge.Fourier.Support.weightedLift_synthesis_eq_on_uniformMesh}
+\PrivateAliasEntry{CONJUGATE}{conj_integerLatticePhase}
+\AliasEntry{HERMITIAN}{BG-FOURIER-LIFT-THM-002}{ProjectKoios.BandGauge.Fourier.Support.weightedIntegerSynthesis_isHermitian_of_inversionPairing}
+The private name is source-local to \path{ProjectKoios/BandGauge/Fourier/Support/WeightedMeshLift.lean}; it is audited through environment metadata, not imported or exposed as a public proof API. Root-linked manifests alone assign public declaration status.
+\printbibliography
+\end{document}
