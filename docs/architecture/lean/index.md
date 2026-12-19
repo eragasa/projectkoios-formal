@@ -52,6 +52,7 @@ A module page documents its source's mathematical/physical role, actual declarat
 | `ProjectKoios/Mathematics/Analysis/Matrix/HermitianFunctionalCalculus.lean` | [Rectangular Hermitian spectral intertwining](ProjectKoios/Mathematics/Analysis/Matrix/HermitianFunctionalCalculus.md) |
 | `ProjectKoios/BandGauge/Projection/CompressionEigenpairs.lean` | [Lifted eigenvalue equations and square defect](ProjectKoios/BandGauge/Projection/CompressionEigenpairs.md) |
 | `ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.lean` | [Invariant compression and spectral functions](ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.md) |
+| `ProjectKoios/BandGauge/Fourier/Support/IntegerMeshAliasing.lean` | [Uniform-mesh integer-displacement aliasing](ProjectKoios/BandGauge/Fourier/Support/IntegerMeshAliasing.md) |
 
 Only the listed modules have mirrored pages from these bounded inspections; this is not complete coverage of the Lean tree. No `Math/`, `Physics/` or per-work Papers source move is performed by documenting a module. When an authorized source path changes, update its mirror with the same exact path mapping and review all inbound links rather than retaining a misleading old-path facade.
 

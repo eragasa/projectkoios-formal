@@ -106,6 +106,7 @@ import ProjectKoios.BandGauge.Decision.FourStageResidualChannels
 import ProjectKoios.BandGauge.Decision.FourStageResidualBudgetSynthesis
 import ProjectKoios.BandGauge.Decision.MandatoryChannelComposition
 import ProjectKoios.BandGauge.Fourier.FiniteAbelian.Reconstruction
+import ProjectKoios.BandGauge.Fourier.Support.IntegerMeshAliasing
 import ProjectKoios.BandGauge.Fourier.Support.CenteredEvenMesh
 import ProjectKoios.BandGauge.Fourier.Support.MetricShell
 import ProjectKoios.BandGauge.Fourier.Support.LatticeRadius
@@ -811,6 +812,11 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.BandGauge.Projection.frameCompressionLeakage_eq_projector_residual
 #print axioms ProjectKoios.BandGauge.Projection.frameCompressionLeakage_eq_zero_iff
 #print axioms ProjectKoios.BandGauge.Projection.frameCompressionLeakage_eq_zero_iff_exists_retained_action
+
+-- Exact uniform-mesh aliases and their distinct ordinary off-mesh extensions.
+#print axioms ProjectKoios.BandGauge.Fourier.Support.integerLatticePhase_add_period_on_uniformMesh
+#print axioms ProjectKoios.BandGauge.Fourier.Support.uniformMesh_synthesis_eq_of_displacement_shifts
+#print axioms ProjectKoios.BandGauge.Fourier.Support.oneDimensional_uniformMesh_alias_separates_at_halfStep
 
 -- Exact lifted equations, Hermitian square defect and invariant spectral evaluation.
 #print axioms ProjectKoios.BandGauge.Projection.lifted_eigenpair_residual_eq

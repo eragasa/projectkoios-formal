@@ -42,6 +42,7 @@ This is the authoritative declaration and proof-status ledger.
 | `ProjectKoios/Mathematics/Analysis/Matrix/HermitianFunctionalCalculus.lean` | [Rectangular Hermitian spectral intertwining](theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/HermitianFunctionalCalculus.md) |
 | `ProjectKoios/BandGauge/Projection/CompressionEigenpairs.lean` | [Lifted eigenvalue equations and square defect](theorem-manifest/ProjectKoios/BandGauge/Projection/CompressionEigenpairs.md) |
 | `ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.lean` | [Invariant compression and spectral functions](theorem-manifest/ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.md) |
+| `ProjectKoios/BandGauge/Fourier/Support/IntegerMeshAliasing.lean` | [Uniform-mesh integer-displacement aliasing](theorem-manifest/ProjectKoios/BandGauge/Fourier/Support/IntegerMeshAliasing.md) |
 
 ## Legacy flat manifest
 

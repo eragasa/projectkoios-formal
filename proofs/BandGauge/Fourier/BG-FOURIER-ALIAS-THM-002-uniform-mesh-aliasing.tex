@@ -1,0 +1,127 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Project Koios declaration ID: BG-FOURIER-ALIAS-THM-002
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/BandGauge/Fourier/mesh-aliasing-sources.bib}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad\texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\StatementID}{\texttt{BG-FOURIER-ALIAS-THM-002}}
+\title{What a Uniform Mesh Does---and Does Not---Determine}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}\maketitle
+
+\section{Question, coordinates and scope}
+Equality at all samples of a finite reciprocal mesh is weaker than equality of an ordinary-lattice extension between those samples. We show exactly how integer displacement representatives can change invisibly on the mesh, then exhibit two phases with identical samples and opposite half-step values. The preserved candidate supplies these finite identities; its separate historical material reconstruction is not replayed or authenticated here.\footcite[uniform-mesh aliasing, original isolated record 214]{KoiosMeshAliasingCandidate}
+
+Let $d$ be a finite coordinate index set. Fractional reciprocal coordinates $k\in\mathbb R^d$ are dimensionless cycles, and $R\in\mathbb Z^d$ is an ordinary integer displacement. No crystal metric or physical units are inferred from these coordinates.
+
+\begin{definition}[\ProofAlias{PHASE}: positive ordinary-lattice phase]
+\[
+ \chi(k,R)=\exp\!\left(2\pi i\sum_{a\in d}k_a R_a\right).
+\]
+The positive sign and factor $2\pi$ are fixed conventions. This is the supplied local phase construction, not a new Fourier-transform normalization.
+\end{definition}
+
+Use one common mesh count $N\in\mathbb N$ with $N>0$ on every axis. Samples have coordinates $k=j/N$, componentwise, with $j\in\mathbb Z^d$. This includes repeated representatives of the usual finite grid; no runtime enumeration is specified. An offset grid or independent axis counts are outside the statements below.
+
+\section{Proof map and reading aliases}
+\ProofAlias{PHASE} and native exponential periodicity give \ProofAlias{PERIOD}. Termwise substitution gives \ProofAlias{SYNTHESIS}. Independently evaluating the same phase at the half-step completes \ProofAlias{SEPARATE}. The exact Lean names and stable IDs are in Appendix~\ref{app:aliases}.
+\iffalse
+```mermaid
+flowchart TD
+    PHASE["PHASE: positive phase in fractional coordinates"]
+    PERIOD["PERIOD: integer-period shifts preserve grid phases"]
+    SYNTHESIS["SYNTHESIS: all supplied terms preserve grid synthesis"]
+    SEPARATE["SEPARATE: same samples and opposite half-step phases"]
+    PHASE --> PERIOD
+    PERIOD --> SYNTHESIS
+    PERIOD --> SEPARATE
+    PHASE --> SEPARATE
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 10mm,every node/.style={draw,rounded corners,align=center,text width=48mm,font=\small,inner sep=5pt},>={Stealth}]
+\node (PHASE) {\ProofAlias{PHASE}\\Positive phase in\\fractional coordinates};
+\node[below=of PHASE] (PERIOD) {\ProofAlias{PERIOD}\\Integer-period shifts\\preserve grid phases};
+\node[below=of PERIOD] (SYNTHESIS) {\ProofAlias{SYNTHESIS}\\Every supplied term\\preserves grid synthesis};
+\node[right=of SYNTHESIS] (SEPARATE) {\ProofAlias{SEPARATE}\\Same samples, opposite\\half-step phases};
+\draw[->] (PHASE) -- (PERIOD);
+\draw[->] (PERIOD) -- (SYNTHESIS);
+\draw[->] (PERIOD) -- (SEPARATE);
+\draw[->] (PHASE.east) -| (SEPARATE.north);
+\end{tikzpicture}
+\end{center}
+All arrows use the positive-count and coordinate assumptions stated above; they do not encode a runtime conversion policy.
+
+\section{Integer periods and finite synthesis}
+\begin{lemma}[\ProofAlias{PERIOD}: invisible displacement changes]
+For $j,R,q\in\mathbb Z^d$,
+\[
+ \chi(j/N,R+Nq)=\chi(j/N,R).
+\]
+\end{lemma}
+\begin{proof}
+Since $N\ne0$, distribute the finite sum and cancel $N$ in each added term:
+\[
+ \sum_a\frac{j_a}{N}(R_a+Nq_a)
+ =\sum_a\frac{j_a}{N}R_a+\sum_a j_aq_a.
+\]
+The second sum is an integer $m$. Therefore
+\[
+ \chi(j/N,R+Nq)
+ =\chi(j/N,R)\exp(2\pi i m)
+ =\chi(j/N,R).
+\]
+The last equality is native complex-exponential periodicity for an integer multiple of $2\pi i$, including negative integers.\footcite[API: Complex.exp\_int\_mul\_two\_pi\_mul\_I]{MathlibComplexPeriodicity} No bound on $j$, $R$ or $q$ is needed.
+\end{proof}
+
+\begin{theorem}[\ProofAlias{SYNTHESIS}: sampled sums are preserved]
+Let $s$ be a finite set of term labels, $c_t$ coefficients in a complex module $V$, and $R_t,q_t\in\mathbb Z^d$. Then at each unshifted mesh sample,
+\[
+ \sum_{t\in s}\chi(j/N,R_t+Nq_t)\,c_t
+ =\sum_{t\in s}\chi(j/N,R_t)\,c_t.
+\]
+Here phase multiplication means scalar action on $V$.
+\end{theorem}
+\begin{proof}
+For each original label $t\in s$, \ProofAlias{PERIOD} identifies its two phase scalars. Acting on the unchanged $c_t$ gives equality of that summand; summing those equalities gives the displayed result. Distinct labels whose displaced representatives coincide still contribute separately. The proof does not deduplicate them or discard their combined contribution. It uses only a finite sum and complex scalar action, not topology, a matrix norm or Hermiticity.
+\end{proof}
+
+\section{An exact off-mesh separation}
+\begin{theorem}[\ProofAlias{SEPARATE}: one-dimensional half-step witness]
+In one dimension, for every positive $N$,
+\[
+ \chi(j/N,N)=\chi(j/N,0)\quad\text{for all }j\in\mathbb Z,
+\]
+while at $k_*=1/(2N)$,
+\[
+ \chi(k_*,N)=-1,\qquad \chi(k_*,0)=1.
+\]
+\end{theorem}
+\begin{proof}
+Apply \ProofAlias{PERIOD} to the zero displacement with period shift $q=1$ to obtain agreement at every integer-labelled mesh sample. For the half-step, positivity gives $N\ne0$ and hence $k_*N=1/2$. The definition therefore reduces to
+\[
+ \chi(k_*,N)=\exp(2\pi i/2)=\exp(\pi i)=-1.
+\]
+The last evaluation is the native half-period identity.\footcite[API: Complex.exp\_pi\_mul\_I]{MathlibComplexPeriodicity} The zero displacement has exponent zero, so $\chi(k_*,0)=\exp(0)=1$. These opposite complex numbers show that identical mesh samples need not determine the same off-mesh phase. A scalar unit coefficient already gives two different extensions; no Hermitian matrix or material-band counterexample is asserted.
+\end{proof}
+
+\section{Controls and limits}
+The two preserved exact controls specialize $N=6$. The displacements $+3$ and $-3$ agree at every $j/6$, since they differ by one period. The zero and period-six displacements disagree at $1/12$. These are symbolic phase controls, not a replay of the historical numerical C6 construction or an authenticated real-space convention.
+
+The period-shift condition is sufficient, not a converse classification of every possible alias. The results do not select shortest representatives, prove a Nyquist conversion, bound interpolation error, preserve a separately chosen off-mesh extension, or authenticate physical crystal states, mesh order or runtime coefficients. Weighted lifts, Hermiticity of a lifted matrix field and material reconstruction remain separate work. Kernel and bounded software checking are recorded in \texttt{AUD-VAL-232}; no scientific or publication certificate follows.
+
+\appendix
+\section{Exact declaration crosswalk}\label{app:aliases}
+\AliasEntry{PHASE}{BG-FOURIER-ALIAS-DEF-001}{ProjectKoios.BandGauge.Fourier.Support.integerLatticePhase}
+\AliasEntry{PERIOD}{BG-FOURIER-ALIAS-LEM-001}{ProjectKoios.BandGauge.Fourier.Support.integerLatticePhase_add_period_on_uniformMesh}
+\AliasEntry{SYNTHESIS}{BG-FOURIER-ALIAS-THM-001}{ProjectKoios.BandGauge.Fourier.Support.uniformMesh_synthesis_eq_of_displacement_shifts}
+\AliasEntry{SEPARATE}{BG-FOURIER-ALIAS-THM-002}{ProjectKoios.BandGauge.Fourier.Support.oneDimensional_uniformMesh_alias_separates_at_halfStep}
+The companion explains the preserved construction and three proof bodies. Repository IDs remain navigation metadata, and the root-linked declaration manifest remains the sole status authority.
+\printbibliography
+\end{document}

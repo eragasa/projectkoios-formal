@@ -65,6 +65,10 @@ The first bounded Fourier successor integrates variable character mixing and the
 
 [Current bounded checking](trusted-base-audit.md#aud-val-231), [internal source provenance](source-library-provenance.md#aud-src-079) and [qualified historical routing](validation-history.md#aud-hist-010) distinguish the existing compression/invariance adoption from its preserved donor and later stacks. The broader wrapper was interrupted, not passed; selected controls and complete named-Audit evidence are recorded separately.
 
+## Uniform-mesh aliasing consolidation
+
+[Current bounded checking](trusted-base-audit.md#aud-val-232), [internal formal provenance](source-library-provenance.md#aud-src-080) and [qualified original 214](validation-history.md#aud-hist-011) cover only the preserved aliasing owner and two exact controls. The historical numerical reconstruction and weighted lifts remain separate; no current numerical replay or material-validation claim is made.
+
 ## Maintenance rules
 
 - Keep current dependency identity and adoption decisions in `dependency-audit.md`.
