@@ -708,3 +708,6 @@ proofs/CondensedMatter/CM-FERMI-THM-002-independent-mode-occupations.tex
 
 # Module: ProjectKoios/CondensedMatter/QuasiLocal/ChemicalPotential.lean
 proofs/CondensedMatter/CM-FERMI-THM-006-finite-chemical-potential.tex
+
+# Module: ProjectKoios/CondensedMatter/Bloch/ThermalDensity.lean
+proofs/CondensedMatter/CM-THERMAL-DENSITY-THM-003-common-chemical-potential.tex

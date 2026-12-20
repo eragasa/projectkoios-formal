@@ -47,6 +47,7 @@ This is the authoritative declaration and proof-status ledger.
 | `ProjectKoios/CondensedMatter/Bloch/BandSpectrum.lean` | [Complete ordered bands under an exact right gauge](theorem-manifest/ProjectKoios/CondensedMatter/Bloch/BandSpectrum.md) |
 | `ProjectKoios/CondensedMatter/QuasiLocal/FermiDirac.lean` | [Independent binary-mode grand-canonical occupations](theorem-manifest/ProjectKoios/CondensedMatter/QuasiLocal/FermiDirac.md) |
 | `ProjectKoios/CondensedMatter/QuasiLocal/ChemicalPotential.lean` | [Finite weighted count and the unique interior chemical potential](theorem-manifest/ProjectKoios/CondensedMatter/QuasiLocal/ChemicalPotential.md) |
+| `ProjectKoios/CondensedMatter/Bloch/ThermalDensity.lean` | [Joint occupation/observable covariance and common count root](theorem-manifest/ProjectKoios/CondensedMatter/Bloch/ThermalDensity.md) |
 
 ## Legacy flat manifest
 

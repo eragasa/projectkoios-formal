@@ -1,0 +1,15 @@
+# Qualified thermal-trace candidate history
+
+This is the unchanged historical projection of original 212 from work/parameterized-character-mixer, HEAD 21b2599fb65dc175fd586e8275839ca49935e144 plus its preserved dirty inventory. IDs/hashes/temporary paths retain their donor-local historical meaning, not reassigned canonical validation IDs or fresh replay results. Current evidence is [AUD-VAL-237](trusted-base-audit.md#aud-val-237), provenance [AUD-SRC-085](source-library-provenance.md#aud-src-085), and history route [AUD-HIST-015](validation-history.md#aud-hist-015).
+
+The original reference to 211 is [donor-local chemical-potential history](chemical-potential-isolated-history.md#chemical-val-211), not canonical validation 211. Its aggregate Audit attempt was interrupted and was not a full axiom replay; the focused five-report result remains separately historical. Original temporary logs are not recovered or reauthenticated. No material owner/data calculation or source-binding repair is performed.
+
+<a id="thermal-val-212"></a>
+
+## `AUD-VAL-212` — Thermal trace covariance and the common chemical potential
+
+On the unchanged branch base, toolchain, and manifest of `AUD-VAL-211`, `ThermalDensity.lean` applies the established spectral intertwining lemma to a right unitary, then uses cyclicity of trace to prove invariance of the paired observable and occupation. `CM-THERMAL-DENSITY-THM-002` gives the finite weighted expectation result. `LEM-002` turns the identity-observable trace into the scalar weighted count with eigenvalue multiplicities; `THM-003` proves that both gauges share the same unique chemical potential at a positive temperature and a common interior target. The density observable and weights are supplied, not inferred from a hopping Hamiltonian; reconstruction, truncation fidelity, and a material response are not proved.
+
+The strict owner target passed (5,646 jobs), and three exact controls passed under warnings as errors: a momentum-dependent paired swap, a matrix trace that changes with an unpaired swap, and a common finite-mesh chemical potential. The aggregate `ProjectKoios.Audit` build did not return a final status before the tool time limit. Extracting the five new named reports directly from `ProjectKoios/Audit.lean` and compiling them against the new owner succeeded, all with only `propext`, `Classical.choice`, and `Quot.sound`. Static manifest coverage recorded 1,871 proved rows and 1,891 named reports; this is not a full axiom replay. Pins, scoped admission marker checks, the new Mermaid schematic, and the diff check passed. No dependency, Git promotion, calculator, or repository-wide build action was performed.
+
+Logs: `/private/tmp/koios-thermal-density.HIN9ul/`. Owner and control SHA-256s: `5669a8ad699d1aeecdfb5dc0ca90ab506e481c5641e261af6103ee62bf03a227` and `4af6b0467f04d61952bd6ac03814e25f15ff55583f9efc0f23afc0c98e7683e3`. Strict and focused axiom log SHA-256s: `abcd381b3d8b6bff8a42b7476e4e9f16233953f27dabe1f5e1a761985683cd02` and `ab1aad953700939a10e80ed3050a7d485883909c8cf51c2f427945c556388e5b`.

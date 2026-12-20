@@ -1,0 +1,205 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Project Koios declaration ID: CM-THERMAL-DENSITY-THM-003
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/CondensedMatter/thermal-density-sources.bib}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad\texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\ReusedAliasEntry}[3]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad reused public API: \texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\NativeAliasEntry}[2]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad pinned native API; no Project Koios ID\par\noindent\path{#2}\par\smallskip}
+\newcommand{\StatementID}{\texttt{CM-THERMAL-DENSITY-THM-003}}
+\title{One Occupation Count in Two Exact Coordinate Gauges}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}\maketitle
+
+\section{Question and represented model}
+Changing coordinates must change both a Hamiltonian and the matrix of the observable being measured. This companion proves occupation-matrix covariance, joint trace invariance, and a common chemical potential for the same finite weighted count. It preserves an existing formal candidate, not a material density calculation.\footcite[formal candidate and original isolated record 212]{KoiosThermalCandidate}
+
+Supply a finite-dimensional Hermitian matrix $H_k$ at each index $k$ in a finite inventory $K$, a complex matrix $D_k$, and an exact square unitary $U_k$. The right-coordinate convention is
+\[
+ H_k^U=U_k^\dagger H_kU_k,\qquad D_k^U=U_k^\dagger D_kU_k.
+\]
+Both describe the same supplied fiber and observable in different coordinates. No retained projector, real-space embedding, interpolant or physical state is selected. There is no topology or smoothness premise on $K$. The matrix-entry index type $n$ is fixed and finite.
+
+At fixed real inverse temperature $\beta$ and chemical potential $\mu$, write
+\[
+ f_{\beta,\mu}(e)=\frac{1}{1+\exp(\beta(e-\mu))}.
+\]
+Energy, chemical potential and inverse temperature use common energy/inverse-energy conventions; no conversion or physical calibration is proved. Arbitrary real mesh weights $w_k$ are permitted for the covariance identities. Nonnegative weights and positive physical temperature enter only the common-root theorem.
+
+\begin{definition}[\ProofAlias{OCCUPATION}, \ProofAlias{EXPECTATION}]
+The one-particle occupation matrix and finite weighted pairing are
+\[
+ R_{\beta,\mu}(H)=f_{\beta,\mu}(H),\qquad
+ \mathcal E_{\beta,\mu}(w;H,D)
+   =\sum_{k\in K}w_k\operatorname{Re}\operatorname{Tr}(R_{\beta,\mu}(H_k)D_k).
+\]
+The first expression is native Hermitian spectral functional calculus. The second definition explicitly takes the real part of a complex trace; it does not infer Hermiticity of the supplied $D_k$.
+\end{definition}
+The occupation matrix is not a trace-one density matrix or the normalized Gibbs state on all binary many-body configurations. The definitions accept arbitrary matrices, but the spectral and covariance results below require Hermitian Hamiltonians. No physical interpretation of the total generic functional calculus outside that premise is asserted. A pointwise or regional real-space density requires its own supplied, physically bound observable.
+
+\section{Conceptual proof map}
+The map separates exact coordinate covariance from scalar count solvability. Its final premise includes nonnegative mesh weights, not only temperature and target. Source, architecture and companion use the same canonical map; TikZ has the same nodes and edges.
+\iffalse
+```mermaid
+flowchart TD
+    U[Unitary change of retained coordinates] --> C[Occupation matrix covariance]
+    F[Finite spectral functional calculus] --> C
+    C --> D[Jointly conjugate the observable and occupation]
+    D --> X[Cyclic trace cancels the gauge]
+    X --> M[Finite weighted density invariance]
+    X --> N[Identity observable gives gauge independent count]
+    E[Weighted count over eigenenergies] --> N
+    N --> K[Same unique chemical potential]
+    V[Nonnegative weights, interior target and positive temperature] --> K
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[node distance=7mm and 9mm,every node/.style={draw,rounded corners,align=center,text width=43mm,font=\small,inner sep=4pt},>={Stealth}]
+\node (U) {Exact unitary coordinates};
+\node[right=of U] (F) {Finite spectral calculus};
+\node[below=of U] (C) {\ProofAlias{COVARIANCE}\\Occupation conjugates};
+\node[below=of C] (D) {Both matrices conjugate};
+\node[below=of D] (X) {\ProofAlias{TRACE}\\Cyclic cancellation};
+\node[below=of X] (M) {\ProofAlias{MESH}\\Weighted invariance};
+\node[right=of M] (N) {\ProofAlias{COUNT}\\Gauge-independent count};
+\node[above=of N] (E) {Weighted spectral count};
+\node[below=of N] (K) {\ProofAlias{COMMON}\\Same unique chemical potential};
+\node[left=of K] (V) {Nonnegative weights\\Interior target\\Positive temperature};
+\draw[->] (U) -- (C);
+\draw[->] (F) -- (C);
+\draw[->] (C) -- (D);
+\draw[->] (D) -- (X);
+\draw[->] (X) -- (M);
+\draw[->] (X) -- (N);
+\draw[->] (E) -- (N);
+\draw[->] (N) -- (K);
+\draw[->] (V) -- (K);
+\end{tikzpicture}
+\end{center}
+
+\section{Covariance and joint trace cancellation}
+\begin{theorem}[\ProofAlias{COVARIANCE}]
+For a Hermitian $H$ and exact square unitary $U$,
+\[
+ R_{\beta,\mu}(U^\dagger HU)=U^\dagger R_{\beta,\mu}(H)U.
+\]
+\end{theorem}
+\begin{proof}
+Put $A=U^\dagger HU$. Hermiticity follows by taking the adjoint, using $H^\dagger=H$. Since $UU^\dagger=I$,
+\[
+ HU=U(U^\dagger HU)=UA.
+\]
+The already adopted rectangular Hermitian intertwining result applies the same real spectral function to both sides: $f(H)U=Uf(A)$.\footcite[reused public API MATH-MATRIX-HERMFC-LEM-001]{KoiosThermalParents} Left multiplication by $U^\dagger$ and $U^\dagger U=I$ give $U^\dagger f(H)U=f(A)$, which is the claimed covariance. No distinct-eigenvalue, gap or eigenvector-tracking premise is needed.
+\end{proof}
+
+\begin{lemma}[\ProofAlias{TRACE}]
+For the same Hermitian $H$, any complex matrix $D$ and exact unitary $U$,
+\[
+ \operatorname{Tr}\!\left(R_{\beta,\mu}(U^\dagger HU)(U^\dagger DU)\right)
+   =\operatorname{Tr}(R_{\beta,\mu}(H)D).
+\]
+\end{lemma}
+\begin{proof}
+Write $R=R_{\beta,\mu}(H)$. By \ProofAlias{COVARIANCE}, the product on the left is
+\[
+ (U^\dagger RU)(U^\dagger DU)
+   =U^\dagger R(UU^\dagger)DU=U^\dagger(RD)U.
+\]
+Cyclicity of the finite complex trace gives
+\[
+ \operatorname{Tr}(U^\dagger(RD)U)
+   =\operatorname{Tr}((UU^\dagger)RD)=\operatorname{Tr}(RD).
+\]
+This is the pinned native cyclic trace identity.\footcite[API: Matrix.trace\_mul\_cycle]{MathlibThermalTrace} The observable need not be Hermitian for this complex equality; both matrices must undergo the stated coordinate change.
+\end{proof}
+
+\begin{theorem}[\ProofAlias{MESH}]
+For a finite field of supplied Hermitian fibers and pointwise exact unitary gauges,
+\[
+ \mathcal E_{\beta,\mu}(w;H^U,D^U)=\mathcal E_{\beta,\mu}(w;H,D).
+\]
+\end{theorem}
+\begin{proof}
+Apply \ProofAlias{TRACE} separately at each $k$. Take the real part, multiply by the same real $w_k$, and sum over the same finite inventory. Every summand agrees. This requires neither nonnegative weights nor positive inverse temperature, and changes no weight, energy zero or chemical potential.
+\end{proof}
+
+\section{Identity observable and capacity with multiplicity}
+Let $\lambda_i(H_k)$ denote the native Hermitian eigenvalues indexed by $n$, including every multiplicity. No global band-ordering or crossing-label convention is needed.
+\begin{lemma}[\ProofAlias{COUNT}]
+The identity-observable pairing is the scalar weighted count on the full product inventory:
+\[
+ \mathcal E_{\beta,\mu}(w;H,I)
+   =\sum_{(k,i)\in K\times n}w_k f_{\beta,\mu}(\lambda_i(H_k)).
+\]
+\end{lemma}
+\begin{proof}
+Fix a fiber. Native finite Hermitian functional calculus gives a unitary spectral representation
+\[
+ f_{\beta,\mu}(H_k)
+   =V_k\operatorname{diag}\!\left(f_{\beta,\mu}(\lambda_i(H_k))\right)V_k^\dagger.
+\]
+This is the exact \texttt{Matrix.IsHermitian.cfc\_eq} and diagonal representation, not an assumption based on numerical diagonalization.\footcite[APIs: Matrix.IsHermitian.cfc\_eq and cfc]{MathlibThermalCalculus} Multiplication by the identity changes nothing. Cyclic trace and $V_k^\dagger V_k=I$ remove the unitary, giving the trace of that diagonal matrix. Each diagonal value is a real scalar embedded in $\mathbb C$, so taking its real part gives $\sum_i f_{\beta,\mu}(\lambda_i(H_k))$. Thus the mesh pairing is
+\[
+ \sum_k w_k\sum_i f_{\beta,\mu}(\lambda_i(H_k))
+   =\sum_{(k,i)\in K\times n}w_k f_{\beta,\mu}(\lambda_i(H_k)).
+\]
+Finite distributivity and the native product-type sum identity prove the last equality. No spin factor or averaging denominator is added.
+\end{proof}
+Each fiber's weight is repeated once per spectral mode. Consequently the scalar count capacity used below is
+\[
+ C=\sum_{(k,i)\in K\times n}w_k,
+\]
+not merely the sum of mesh weights. The identity and covariance remain algebraically valid for empty carriers; an empty product inventory cannot satisfy $0<N<C$ under the final theorem's premises.
+
+\section{One common count-constrained chemical potential}
+\begin{theorem}[\ProofAlias{COMMON}]
+Let $T$ be a supplied Physlib temperature with $T.\mathrm{val}>0$, and $k_{\mathrm B}$ a supplied positive Boltzmann constant. Let all $w_k\geq0$ and let $0<N<C$. At $\beta=(T.\beta(k_{\mathrm B}):\mathbb R)$ there exists exactly one real $\mu$ for which both
+\[
+ \mathcal E_{\beta,\mu}(w;H,I)=N,\qquad
+ \mathcal E_{\beta,\mu}(w;H^U,I)=N
+\]
+ hold for the same supplied data and exact gauges.
+\end{theorem}
+\begin{proof}
+Use the scalar chemical-potential theorem on $K\times n$, with energies $\varepsilon_{(k,i)}=\lambda_i(H_k)$ and weights $\widetilde w_{(k,i)}=w_k$. Nonnegativity is inherited pointwise, and the stated interior premise is exactly its target premise. The reused theorem gives one unique real $\mu_*$ solving the scalar count equation.\footcite[reused public API CM-FERMI-THM-006]{KoiosThermalParents} By \ProofAlias{COUNT}, this is the first displayed equation.
+
+For every real $\nu$, not just $\mu_*$, apply \ProofAlias{MESH} with the observable $I$. Its transformed value is $U_k^\dagger I U_k=I$, so
+\[
+ \mathcal E_{\beta,\nu}(w;H^U,I)=\mathcal E_{\beta,\nu}(w;H,I).
+\]
+Taking $\nu=\mu_*$ gives the second equation without fitting a second chemical potential. If any $\nu$ satisfies both equations, its first equation and \ProofAlias{COUNT} imply the original scalar count equation; uniqueness there gives $\nu=\mu_*$. This proves the formal unique-existence statement for the conjunction. No independently computed root or second energy-reference convention is introduced.
+\end{proof}
+
+\section{Controls and scientific boundary}
+The three unchanged controls check a point-dependent paired swap with supplied weights one and two; an unpaired rank-one-projector trace changing from one to zero; and the common count root for a single fiber with two energies and interior target one. The middle control is an exact matrix-trace counterexample, not a computation of a finite-temperature Fermi occupation matrix or a material thermal response. It illustrates why transforming only one factor is insufficient in general.
+
+This layer supplies neither a real-space density observable nor its embedding, units, momentum normalization, spin convention, retained-space choice, independent interpolant fidelity, truncation error, temperature sweep, numerical root or runtime/scientific certificate. Its occupation matrix and raw count are not trace-normalized many-body Gibbs data. Current kernel/software evidence is recorded in \texttt{AUD-VAL-237}; original 212's interrupted aggregate audit remains qualified history, not a current full replay claim.
+
+\clearpage\appendix
+\section{Current public declaration crosswalk}
+\AliasEntry{OCCUPATION}{CM-THERMAL-DENSITY-DEF-001}{ProjectKoios.CondensedMatter.Bloch.fermiOccupationMatrix}
+\AliasEntry{COVARIANCE}{CM-THERMAL-DENSITY-THM-001}{ProjectKoios.CondensedMatter.Bloch.fermiOccupationMatrix_rightConjugation}
+\AliasEntry{TRACE}{CM-THERMAL-DENSITY-LEM-001}{ProjectKoios.CondensedMatter.Bloch.trace_fermiOccupationMatrix_mul_rightConjugation}
+\AliasEntry{EXPECTATION}{CM-THERMAL-DENSITY-DEF-002}{ProjectKoios.CondensedMatter.Bloch.finiteMeshThermalExpectation}
+\AliasEntry{MESH}{CM-THERMAL-DENSITY-THM-002}{ProjectKoios.CondensedMatter.Bloch.finiteMeshThermalExpectation_rightConjugation}
+\AliasEntry{COUNT}{CM-THERMAL-DENSITY-LEM-002}{ProjectKoios.CondensedMatter.Bloch.finiteMeshThermalExpectation_one_eq_meanOccupationCount}
+\AliasEntry{COMMON}{CM-THERMAL-DENSITY-THM-003}{ProjectKoios.CondensedMatter.Bloch.existsUnique_common_chemicalPotential_atTemperature}
+Root-linked manifests alone assign status. Intended semantic ownership is a proposed finite-model PhyslibAlpha Bloch ThermalDensity file; no upstream contribution or accepted port is claimed.
+
+\section{Reused public and native APIs}
+\ReusedAliasEntry{SCALAR-FERMI}{CM-FERMI-DEF-004}{ProjectKoios.CondensedMatter.QuasiLocal.fermiOccupation}
+\ReusedAliasEntry{INTERTWINE}{MATH-MATRIX-HERMFC-LEM-001}{ProjectKoios.Matrix.IsHermitian.cfc_mul_eq_mul_cfc_of_intertwine}
+\ReusedAliasEntry{SCALAR-COUNT}{CM-FERMI-DEF-005}{ProjectKoios.CondensedMatter.QuasiLocal.meanOccupationCount}
+\ReusedAliasEntry{UNIQUE-ROOT}{CM-FERMI-THM-006}{ProjectKoios.CondensedMatter.QuasiLocal.existsUnique_chemicalPotential_atTemperature}
+\NativeAliasEntry{SPECTRAL}{Matrix.IsHermitian.cfc_eq}
+\NativeAliasEntry{CYCLIC}{Matrix.trace_mul_cycle}
+\NativeAliasEntry{PRODUCT-SUM}{Fintype.sum_prod_type}
+There are no private source helpers in this owner. Compiler-generated proof constants are checked as environment metadata without invented public IDs.
+\printbibliography
+\end{document}

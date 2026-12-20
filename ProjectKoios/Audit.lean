@@ -21,6 +21,7 @@ import ProjectKoios.Numerics.Certificates.SMVInitialization
 import ProjectKoios.OperatorReduction.FrameRepresentation
 import ProjectKoios.CondensedMatter.TightBindingChain.Dispersion
 import ProjectKoios.CondensedMatter.Bloch.BandSpectrum
+import ProjectKoios.CondensedMatter.Bloch.ThermalDensity
 import ProjectKoios.CondensedMatter.QuasiLocal.FermiDirac
 import ProjectKoios.CondensedMatter.QuasiLocal.ChemicalPotential
 import ProjectKoios.BandGauge.Bloch.ScalarHopping
@@ -2147,6 +2148,13 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.Numerics.Blas.DotProduct.Request.check_bounds
 #print axioms ProjectKoios.Numerics.Blas.DotProduct.Request.selectedWords_eq
 #print axioms ProjectKoios.Numerics.Blas.DotProduct.Request.check_sound
+
+-- One-particle occupation, paired trace covariance and common finite-mesh count root.
+#print axioms ProjectKoios.CondensedMatter.Bloch.fermiOccupationMatrix_rightConjugation
+#print axioms ProjectKoios.CondensedMatter.Bloch.trace_fermiOccupationMatrix_mul_rightConjugation
+#print axioms ProjectKoios.CondensedMatter.Bloch.finiteMeshThermalExpectation_rightConjugation
+#print axioms ProjectKoios.CondensedMatter.Bloch.finiteMeshThermalExpectation_one_eq_meanOccupationCount
+#print axioms ProjectKoios.CondensedMatter.Bloch.existsUnique_common_chemicalPotential_atTemperature
 
 -- Weighted finite count: strict increase, open range, unique interior thermal solution.
 #print axioms ProjectKoios.CondensedMatter.QuasiLocal.meanOccupationCount_strictMono

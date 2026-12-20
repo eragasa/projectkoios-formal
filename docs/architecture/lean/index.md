@@ -57,6 +57,7 @@ A module page documents its source's mathematical/physical role, actual declarat
 | `ProjectKoios/CondensedMatter/Bloch/BandSpectrum.lean` | [Complete ordered bands under an exact right gauge](ProjectKoios/CondensedMatter/Bloch/BandSpectrum.md) |
 | `ProjectKoios/CondensedMatter/QuasiLocal/FermiDirac.lean` | [Independent binary-mode grand-canonical occupations](ProjectKoios/CondensedMatter/QuasiLocal/FermiDirac.md) |
 | `ProjectKoios/CondensedMatter/QuasiLocal/ChemicalPotential.lean` | [Finite weighted count and the unique interior chemical potential](ProjectKoios/CondensedMatter/QuasiLocal/ChemicalPotential.md) |
+| `ProjectKoios/CondensedMatter/Bloch/ThermalDensity.lean` | [Joint occupation/observable covariance and common count root](ProjectKoios/CondensedMatter/Bloch/ThermalDensity.md) |
 
 Only the listed modules have mirrored pages from these bounded inspections; this is not complete coverage of the Lean tree. No `Math/`, `Physics/` or per-work Papers source move is performed by documenting a module. When an authorized source path changes, update its mirror with the same exact path mapping and review all inbound links rather than retaining a misleading old-path facade.
 

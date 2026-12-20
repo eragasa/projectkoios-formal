@@ -85,6 +85,10 @@ The first bounded Fourier successor integrates variable character mixing and the
 
 [Current bounded checks](trusted-base-audit.md#aud-val-236), [internal/native provenance](source-library-provenance.md#aud-src-084) and [qualified original 211](validation-history.md#aud-hist-014) cover only ChemicalPotential and five preserved controls. Positive inverse temperature, nonnegative weights and positive capacity give strict increase and the exact open range; an interior target gives one chemical potential at positive absolute temperature. The unit-weight native observable bridge is separate. No numerical root, material normalization, thermal-density covariance or runtime certificate is inferred.
 
+## Joint finite thermal trace covariance
+
+[Current checks](trusted-base-audit.md#aud-val-237), [provenance](source-library-provenance.md#aud-src-085) and [qualified original 212](validation-history.md#aud-hist-015) cover only ThermalDensity and three exact controls. One-particle occupation and supplied observable transform jointly on the same fiber. The identity-observable count repeats each mesh weight over all spectral modes and yields the same unique chemical potential under the stated positive-temperature/interior/nonnegative-weight premises. Neither a real-space density observable nor material/runtime certification is constructed; the unpaired control is only a matrix-trace witness.
+
 ## Maintenance rules
 
 - Keep current dependency identity and adoption decisions in `dependency-audit.md`.

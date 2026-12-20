@@ -82,6 +82,8 @@ lake --no-cache --wfail build ProjectKoios.CondensedMatter.QuasiLocal.FermiDirac
 lake env lean -j 1 -DwarningAsError=true tests/lean/FermiDirac.lean
 lake --no-cache --wfail build ProjectKoios.CondensedMatter.QuasiLocal.ChemicalPotential
 lake env lean -j 1 -DwarningAsError=true tests/lean/ChemicalPotential.lean
+lake --no-cache --wfail build ProjectKoios.CondensedMatter.Bloch.ThermalDensity
+lake env lean -j 1 -DwarningAsError=true tests/lean/ThermalDensity.lean
 lake env lean ProjectKoios/Audit.lean
 
 echo "audit passed: no admitted declaration markers in repository-owned Lean sources"
