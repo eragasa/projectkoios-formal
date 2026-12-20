@@ -46,6 +46,7 @@ This is the authoritative declaration and proof-status ledger.
 | `ProjectKoios/BandGauge/Fourier/Support/WeightedMeshLift.lean` | [Supplied weighted lifts and adjoint pairing](theorem-manifest/ProjectKoios/BandGauge/Fourier/Support/WeightedMeshLift.md) |
 | `ProjectKoios/CondensedMatter/Bloch/BandSpectrum.lean` | [Complete ordered bands under an exact right gauge](theorem-manifest/ProjectKoios/CondensedMatter/Bloch/BandSpectrum.md) |
 | `ProjectKoios/CondensedMatter/QuasiLocal/FermiDirac.lean` | [Independent binary-mode grand-canonical occupations](theorem-manifest/ProjectKoios/CondensedMatter/QuasiLocal/FermiDirac.md) |
+| `ProjectKoios/CondensedMatter/QuasiLocal/ChemicalPotential.lean` | [Finite weighted count and the unique interior chemical potential](theorem-manifest/ProjectKoios/CondensedMatter/QuasiLocal/ChemicalPotential.md) |
 
 ## Legacy flat manifest
 

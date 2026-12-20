@@ -1,0 +1,11 @@
+# `ProjectKoios/CondensedMatter/QuasiLocal/ChemicalPotential.lean`
+
+This page records the exact finite weighted count and chemical-potential existence result. Proof status is not evidence of a numerical root, a material convention for mesh weights, or a silicon model.
+
+| Statement ID | Lean declaration | Kind | Proof status | Mathematical content | Assumptions / authorities |
+|---|---|---|---|---|---|
+| `CM-FERMI-DEF-005` | `ProjectKoios.CondensedMatter.QuasiLocal.meanOccupationCount` | definition | implemented | finite weighted sum of Fermi–Dirac occupations | explicit real energies and weights; no weight normalization built in |
+| `CM-FERMI-LEM-003` | `ProjectKoios.CondensedMatter.QuasiLocal.meanOccupationCount_strictMono` | lemma | proved; no admissions | the count is strictly increasing in chemical potential | positive inverse temperature, nonnegative weights, and positive capacity; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `CM-FERMI-THM-005` | `ProjectKoios.CondensedMatter.QuasiLocal.meanOccupationCount_range` | theorem | proved; no admissions | the range for finite real chemical potentials is the open interval from zero to the sum of weights | finite inventory, positive inverse temperature, nonnegative weights, positive capacity; both endpoints excluded; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `CM-FERMI-THM-006` | `ProjectKoios.CondensedMatter.QuasiLocal.existsUnique_chemicalPotential_atTemperature` | theorem | proved; no admissions | every interior target mean count has exactly one chemical potential at positive absolute temperature | Physlib temperature and Boltzmann constant, finite energies, nonnegative weights, interior target; not a numerical algorithm or zero-temperature statement; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `CM-FERMI-LEM-004` | `ProjectKoios.CondensedMatter.QuasiLocal.grandCanonicalState_totalNumber_eq_meanOccupationCount` | lemma | proved; no admissions | the unit-weight count agrees with the native independent-mode Gibbs expectation | unit-weight specialization only; no claim that an arbitrary weighted count is the expectation of the same total number observable; axioms: `propext`, `Classical.choice`, `Quot.sound` |

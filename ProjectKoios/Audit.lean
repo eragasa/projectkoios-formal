@@ -22,6 +22,7 @@ import ProjectKoios.OperatorReduction.FrameRepresentation
 import ProjectKoios.CondensedMatter.TightBindingChain.Dispersion
 import ProjectKoios.CondensedMatter.Bloch.BandSpectrum
 import ProjectKoios.CondensedMatter.QuasiLocal.FermiDirac
+import ProjectKoios.CondensedMatter.QuasiLocal.ChemicalPotential
 import ProjectKoios.BandGauge.Bloch.ScalarHopping
 import ProjectKoios.Numerics.Blas.DotProduct
 import ProjectKoios.Analysis.UniqueContinuation.Garrigue
@@ -2146,6 +2147,12 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.Numerics.Blas.DotProduct.Request.check_bounds
 #print axioms ProjectKoios.Numerics.Blas.DotProduct.Request.selectedWords_eq
 #print axioms ProjectKoios.Numerics.Blas.DotProduct.Request.check_sound
+
+-- Weighted finite count: strict increase, open range, unique interior thermal solution.
+#print axioms ProjectKoios.CondensedMatter.QuasiLocal.meanOccupationCount_strictMono
+#print axioms ProjectKoios.CondensedMatter.QuasiLocal.meanOccupationCount_range
+#print axioms ProjectKoios.CondensedMatter.QuasiLocal.existsUnique_chemicalPotential_atTemperature
+#print axioms ProjectKoios.CondensedMatter.QuasiLocal.grandCanonicalState_totalNumber_eq_meanOccupationCount
 
 -- Independent binary-mode partition, occupation, temperature convention and finite count.
 #print axioms ProjectKoios.CondensedMatter.QuasiLocal.independentModeEnergy_isHermitian

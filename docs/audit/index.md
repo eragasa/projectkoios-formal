@@ -81,6 +81,10 @@ The first bounded Fourier successor integrates variable character mixing and the
 
 [Current bounded checks](trusted-base-audit.md#aud-val-235), [internal/native provenance](source-library-provenance.md#aud-src-083) and [qualified original 210](validation-history.md#aud-hist-013) cover only the preserved FermiDirac owner and five exact controls. Partition factorization and native expectations use the supplied full binary independent-mode model; the positive-temperature guard does not establish a zero-temperature limit. Chemical-potential existence/uniqueness, thermal-density covariance, material binding and runtime certification remain separate.
 
+## Finite weighted chemical potential
+
+[Current bounded checks](trusted-base-audit.md#aud-val-236), [internal/native provenance](source-library-provenance.md#aud-src-084) and [qualified original 211](validation-history.md#aud-hist-014) cover only ChemicalPotential and five preserved controls. Positive inverse temperature, nonnegative weights and positive capacity give strict increase and the exact open range; an interior target gives one chemical potential at positive absolute temperature. The unit-weight native observable bridge is separate. No numerical root, material normalization, thermal-density covariance or runtime certificate is inferred.
+
 ## Maintenance rules
 
 - Keep current dependency identity and adoption decisions in `dependency-audit.md`.

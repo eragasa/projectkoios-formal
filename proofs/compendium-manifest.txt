@@ -705,3 +705,6 @@ proofs/CondensedMatter/CM-BLOCH-BANDS-THM-001-ordered-gauge-spectrum.tex
 
 # Module: ProjectKoios/CondensedMatter/QuasiLocal/FermiDirac.lean
 proofs/CondensedMatter/CM-FERMI-THM-002-independent-mode-occupations.tex
+
+# Module: ProjectKoios/CondensedMatter/QuasiLocal/ChemicalPotential.lean
+proofs/CondensedMatter/CM-FERMI-THM-006-finite-chemical-potential.tex

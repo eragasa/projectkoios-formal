@@ -1,0 +1,196 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Project Koios declaration ID: CM-FERMI-THM-006
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{proofs/CondensedMatter/chemical-potential-sources.bib}
+\newcommand{\ProofAlias}[1]{\textsf{\textbf{#1}}}
+\newcommand{\AliasEntry}[3]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad\texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\ReusedAliasEntry}[3]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad reused public result: \texttt{#2}\par\noindent\path{#3}\par\smallskip}
+\newcommand{\PrivateAliasEntry}[2]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad private support; no public ID\par\noindent\path{#2}\par\smallskip}
+\newcommand{\NativeAliasEntry}[2]{\Needspace{4\baselineskip}\par\noindent\ProofAlias{#1}\quad pinned native API; no Project Koios ID\par\noindent\path{#2}\par\smallskip}
+\newcommand{\StatementID}{\texttt{CM-FERMI-THM-006}}
+\title{When Does a Finite Occupation Count Determine One Chemical Potential?}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}\maketitle
+
+\section{Question, inventory and normalization}
+In the independent binary-mode model, one supplied chemical potential is common to every mode. At positive temperature, can a prescribed mean count determine that chemical potential uniquely? The preserved candidate answers this exact real existence question for an explicitly weighted finite inventory. It does not compute a numerical root or authenticate material weights.\footcite[formal candidate and original isolated record 211]{KoiosChemicalCandidate}
+
+Let $I$ be a finite inventory with supplied real energies $\varepsilon_i$ and real weights $w_i$. For fixed inverse temperature $\beta$, use the existing scalar Fermi--Dirac occupation
+\[
+ \phi_i(\mu)=\frac{1}{1+\exp(\beta(\varepsilon_i-\mu))}.
+\]
+This comes from the previously adopted independent-mode expectation; the independent binary model itself is assumed rather than derived from interacting physics.\footcite[APIs: fermiOccupation and grandCanonicalState\_totalNumber\_eq]{KoiosIndependentModes} Energies and chemical potential share an energy convention, with inverse temperature in the reciprocal convention. No dimensional conversion is proved here.
+
+\begin{definition}[\ProofAlias{COUNT}: weighted count and capacity]
+Set
+\[
+ F(\mu)=\sum_{i\in I}w_i\phi_i(\mu),\qquad C=\sum_{i\in I}w_i.
+\]
+The API name \texttt{meanOccupationCount} contains no division by $C$. Weights, including any spin or momentum convention, are supplied; no normalization is built in. Unit weights yield an unweighted mode count.
+\end{definition}
+The main range and monotonicity claims assume $\beta>0$, all $w_i\geq0$, and $C>0$. Individual weights may vanish. In the final physical-temperature theorem, an interior target $0<N<C$ supplies positive capacity rather than requiring a separate capacity premise. Neither an empty inventory nor all-zero weights can satisfy that interior condition. A real mean target is not conditioning on a fixed particle-number sector.
+
+\section{Conceptual proof map}
+Node O is the existing occupation formula. M is its private strict-monotonicity argument; L groups scalar continuity and both endpoint limits. W is the nonnegative-weight/positive-capacity premise. S is \ProofAlias{MONO}; C groups the finite weighted limits; R is \ProofAlias{RANGE}; U is \ProofAlias{UNIQUE}; T is the native positive-temperature implication. The explicit W-to-R edge records the premise needed for strict interior bounds, not just for uniqueness.
+\iffalse
+```mermaid
+flowchart TD
+    O[Scalar Fermi Dirac occupation] --> M[Strict monotonicity in chemical potential]
+    O --> L[Continuity and limits zero and one]
+    W[Nonnegative weights and positive capacity] --> S[Strictly increasing weighted count]
+    M --> S
+    L --> C[Weighted count limits zero and capacity]
+    C --> R[Open range by intermediate value]
+    W --> R
+    S --> U[Unique chemical potential in the open range]
+    R --> U
+    T[Positive absolute temperature] --> U
+```
+\fi
+\begin{center}
+\begin{tikzpicture}[node distance=7mm and 12mm,every node/.style={draw,rounded corners,align=center,text width=43mm,font=\small,inner sep=4pt},>={Stealth}]
+\node (O) {Occupation formula};
+\node[below left=of O] (M) {\ProofAlias{SCALAR-MONO}\\Strict increase in $\mu$};
+\node[below right=of O] (L) {\ProofAlias{REGULARITY}\\Continuity and limits $0,1$};
+\node[below=of M] (W) {\ProofAlias{WEIGHTS}\\Nonnegative, positive capacity};
+\node[below=of L] (C) {\ProofAlias{LIMITS}\\Weighted limits $0,C$};
+\node[below=of W] (S) {\ProofAlias{MONO}\\Strictly increasing count};
+\node[below=of C] (R) {\ProofAlias{RANGE}\\Open range by intermediate value};
+\node[below=of S] (U) {\ProofAlias{UNIQUE}\\One interior chemical potential};
+\node[below=of R] (T) {\ProofAlias{TEMPERATURE}\\Positive inverse temperature};
+\draw[->] (O) -- (M);
+\draw[->] (O) -- (L);
+\draw[->] (W) -- (S);
+\draw[->] (M.west) to[bend right=30] (S.west);
+\draw[->] (L) -- (C);
+\draw[->] (C) -- (R);
+\draw[->] (W) -- (R);
+\draw[->] (S) -- (U);
+\draw[->] (R) -- (U);
+\draw[->] (T) -- (U);
+\end{tikzpicture}
+\end{center}
+The unit-weight Gibbs bridge is a separate supporting identity below; arbitrary weighted sums are not silently declared the same total-number observable.
+
+\section{Strict increase and the positive-weight witness}
+For every finite real $\mu$, exponentials are positive, so $0<\phi_i(\mu)<1$. For $\mu<\nu$ and $\beta>0$,
+\[
+ \beta(\varepsilon_i-\nu)<\beta(\varepsilon_i-\mu),\qquad
+ 0<1+e^{\beta(\varepsilon_i-\nu)}<1+e^{\beta(\varepsilon_i-\mu)}.
+\]
+The exponential preserves the first strict inequality and inversion of positive numbers reverses the second. Hence $\phi_i(\mu)<\phi_i(\nu)$. This is the complete private scalar-monotonicity argument; no derivative or energy-ordering premise is used.
+
+Nonnegative weights and $C>0$ give some $p$ with $w_p>0$. Otherwise every weight would be zero, forcing their finite sum to be zero. Equivalently, the native finite-sum positivity criterion gives precisely this witness. It also shows why zero-weight modes are allowed but an entirely zero-weight inventory is not.
+
+\begin{lemma}[\ProofAlias{MONO}: weighted strict monotonicity]
+Under $\beta>0$, $w_i\geq0$ and $C>0$, the function $F$ is strictly increasing on $\mathbb R$.
+\end{lemma}
+\begin{proof}
+Fix $\mu<\nu$. Scalar strict increase gives $w_i\phi_i(\mu)\leq w_i\phi_i(\nu)$ for every $i$, because $w_i\geq0$. At the index $p$ with $w_p>0$, multiplication preserves strictness. Summing finitely many weak inequalities, at least one strict, yields $F(\mu)<F(\nu)$. In particular $F$ is injective.
+\end{proof}
+
+\section{Continuity and the two chemical-potential limits}
+For arbitrary real $\beta$ and arbitrary real weights, each denominator $1+\exp(\beta(\varepsilon_i-\mu))$ is continuous and strictly positive at every $\mu$. Its inverse is therefore continuous. Multiplication by a constant and a finite sum preserve continuity, proving the private count-continuity helper. No weight-positivity hypothesis is needed for this helper.
+
+Now fix $\beta>0$. As $\mu\to-\infty$, the affine expression $\beta\varepsilon_i-\beta\mu$ tends to $+\infty$. The exponential and then the denominator tend to $+\infty$, so
+\[
+ \lim_{\mu\to-\infty}\phi_i(\mu)=0.
+\]
+As $\mu\to+\infty$, the same affine expression tends to $-\infty$, its exponential tends to zero, and its denominator tends to one. Continuity of inversion at one gives
+\[
+ \lim_{\mu\to+\infty}\phi_i(\mu)=1.
+\]
+These are the two private occupation-limit proofs. They reuse the pinned exponential limits and sign-sensitive affine-filter rules.\footcite[APIs: Real.tendsto\_exp\_atTop and Real.tendsto\_exp\_atBot]{MathlibExponentialLimits} Taking finite linear combinations, with the fixed weights unchanged, gives \ProofAlias{LIMITS}:
+\[
+ \lim_{\mu\to-\infty}F(\mu)=0,\qquad
+ \lim_{\mu\to+\infty}F(\mu)=C.
+\]
+The native finite-sum limit theorem is sufficient; no infinite-series exchange, dominated convergence, continuum measure or normalization enters. These are limits in chemical potential at a fixed positive inverse temperature, not zero-temperature limits.
+
+\section{Exact open range}
+\begin{theorem}[\ProofAlias{RANGE}]
+For $\beta>0$, nonnegative weights and positive capacity,
+\[
+ \{F(\mu):\mu\in\mathbb R\}=(0,C).
+\]
+Thus neither endpoint is achieved by any finite real chemical potential.
+\end{theorem}
+\begin{proof}
+First fix a finite $\mu$. Because $0<\phi_i(\mu)<1$ and $w_i\geq0$,
+\[
+ 0\leq w_i\phi_i(\mu)\leq w_i.
+\]
+At an index $p$ with $w_p>0$, both inequalities are strict. Summing gives $0<F(\mu)<C$, proving inclusion of the range in $(0,C)$.
+
+Conversely, fix any target $n$ with $0<n<C$. The lower limit supplies a finite $l$ with $F(l)<n$, and the upper limit supplies a finite $u$ with $n<F(u)$. Since $F$ is continuous on the connected real line, the intermediate value theorem gives
+\[
+ n\in[F(l),F(u)]\subseteq\{F(\mu):\mu\in\mathbb R\}.
+\]
+This is exactly the form of the native \texttt{intermediate\_value\_univ} API.\footcite[API: intermediate\_value\_univ]{MathlibIntermediateValue} The proof needs no supplied ordering of $l,u$ or numerical bounds on either witness. It establishes membership in the global real range, not an implemented bracket-selection procedure or a certified numerical interval for the root. Both inclusions prove the equality.
+\end{proof}
+
+\section{Positive physical temperature and uniqueness}
+\begin{theorem}[\ProofAlias{UNIQUE}]
+Let $k_{\mathrm B}$ be a Physlib Boltzmann constant and $T$ a Physlib temperature with $T.\mathrm{val}>0$. For supplied nonnegative weights and any real target $N$ with $0<N<C$, there exists exactly one real $\mu$ such that
+\[
+ F(\mu)=N,\qquad \beta=\bigl(T.\beta(k_{\mathrm B}):\mathbb R\bigr).
+\]
+\end{theorem}
+\begin{proof}
+The Boltzmann constant has positive real value. Physlib's temperature coercion and positivity theorem give
+\[
+ \beta=\frac{1}{k_{\mathrm B}T}>0.
+\]
+Here the positive-temperature hypothesis is genuinely used to establish positive inverse temperature.\footcite[API: Temperature.beta\_pos]{PhyslibPositiveTemperature} The interior target implies $C>N>0$, supplying the capacity premise. By \ProofAlias{RANGE}, some $\mu$ satisfies $F(\mu)=N$. If another $\nu$ satisfies the same equation, then $F(\nu)=F(\mu)$; injectivity from \ProofAlias{MONO} gives $\nu=\mu$. This proves existence and uniqueness for one common chemical potential at the fixed supplied inventory and temperature.
+\end{proof}
+The theorem is a real existence-and-uniqueness statement. It provides no root algorithm, computable search bound, tolerance, convergence rate or material calibration. The temperature type's total-division value at zero is not a physical $T\to0^+$ limit; that regime is outside this theorem.
+
+\section{Unit weights recover the existing native observable}
+\begin{lemma}[\ProofAlias{GIBBS-BRIDGE}]
+For arbitrary real $\beta,\mu$, the native independent-mode grand-canonical expectation of total number equals the complex embedding of $F(\mu)$ with unit weights:
+\[
+ \omega_{\beta,\mu}(N_{\mathrm{op}})
+   =\left(\sum_{i\in I}1\cdot\phi_i(\mu):\mathbb R\right)_{\mathbb C}.
+\]
+\end{lemma}
+\begin{proof}
+The already adopted independent-mode count theorem gives $\omega_{\beta,\mu}(N_{\mathrm{op}})=\sum_i(\phi_i(\mu))_{\mathbb C}$. The canonical real-to-complex embedding commutes with the finite sum, and each unit weight leaves its factor unchanged. This is precisely the definition of the unit-weight count.\footcite[public result CM-FERMI-THM-004]{KoiosIndependentModes}
+\end{proof}
+This supporting identity needs no positive temperature or positive-capacity premise. It does not identify arbitrary supplied weights with the same native total-number observable. A different weighting convention requires its own observable or material/mesh binding.
+
+\section{Preserved controls and remaining boundaries}
+Five unchanged controls check a two-mode inventory of weights $(2,0)$ at the positively weighted energy, giving count one regardless of the zero-weight mode's energy; uniqueness for that inventory at positive temperature; rejection of target zero at finite chemical potential; rejection of full unit capacity at finite chemical potential; and a weight-two single-mode count equal to one for every $\mu$ at $\beta=0$. The last control exhibits why the positive-inverse-temperature premise cannot simply be dropped from strict increase and uniqueness. It is not an assertion about zero absolute temperature.
+
+The conclusion concerns a mean count on a supplied finite model, not a fixed-number ensemble or a selection of physical states/subspaces. No spin factor, momentum measure, mesh normalization, interacting derivation, thermal-density covariance, numerical solver or runtime/scientific certificate is supplied. Original record 211 remains qualified history; current bounded software/kernel evidence belongs to \texttt{AUD-VAL-236}.
+
+\clearpage\appendix
+\section{Current public declaration crosswalk}
+\AliasEntry{COUNT}{CM-FERMI-DEF-005}{ProjectKoios.CondensedMatter.QuasiLocal.meanOccupationCount}
+\AliasEntry{MONO}{CM-FERMI-LEM-003}{ProjectKoios.CondensedMatter.QuasiLocal.meanOccupationCount_strictMono}
+\AliasEntry{RANGE}{CM-FERMI-THM-005}{ProjectKoios.CondensedMatter.QuasiLocal.meanOccupationCount_range}
+\AliasEntry{UNIQUE}{CM-FERMI-THM-006}{ProjectKoios.CondensedMatter.QuasiLocal.existsUnique_chemicalPotential_atTemperature}
+\AliasEntry{GIBBS-BRIDGE}{CM-FERMI-LEM-004}{ProjectKoios.CondensedMatter.QuasiLocal.grandCanonicalState_totalNumber_eq_meanOccupationCount}
+Root-linked manifests alone assign status. Prospective semantic placement is a local finite independent-mode application of PhyslibAlpha's QuasiLocal Gibbs API, not an upstream contribution, accepted port or publication claim.
+
+\section{Reused, private and native support}
+\ReusedAliasEntry{OCCUPATION}{CM-FERMI-DEF-004}{ProjectKoios.CondensedMatter.QuasiLocal.fermiOccupation}
+\ReusedAliasEntry{GIBBS-COUNT}{CM-FERMI-THM-004}{ProjectKoios.CondensedMatter.QuasiLocal.grandCanonicalState_totalNumber_eq}
+Private source-local helper names below belong to \path{ProjectKoios.CondensedMatter.QuasiLocal} in the ChemicalPotential module. They remain private; their scalar order, positive-weight witness, continuity and two limit derivations are given in full above.
+\PrivateAliasEntry{SCALAR-MONO}{occupation_strictMono}
+\PrivateAliasEntry{CAPACITY}{exists_positive_weight}
+\PrivateAliasEntry{CONTINUITY}{count_continuous}
+\PrivateAliasEntry{LOW-LIMIT}{occupation_atBot}
+\PrivateAliasEntry{HIGH-LIMIT}{occupation_atTop}
+\NativeAliasEntry{INTERMEDIATE-VALUE}{intermediate_value_univ}
+\NativeAliasEntry{EXP-HIGH}{Real.tendsto_exp_atTop}
+\NativeAliasEntry{EXP-LOW}{Real.tendsto_exp_atBot}
+\NativeAliasEntry{FINITE-SUM}{tendsto_finsetSum}
+\NativeAliasEntry{TEMPERATURE}{Temperature.beta_pos}
+\printbibliography
+\end{document}
