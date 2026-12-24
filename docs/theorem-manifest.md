@@ -39,6 +39,7 @@ This is the authoritative declaration and proof-status ledger.
 | `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/InitializationWitness.lean` | [Initialization residual bounds](theorem-manifest/ProjectKoios/Papers/SouzaMarzariVanderbilt2001/InitializationWitness.md) |
 | `ProjectKoios/Numerics/Certificates/ComplexBinary64.lean` | [Complex binary64 matrix words](theorem-manifest/ProjectKoios/Numerics/Certificates/ComplexBinary64.md) |
 | `ProjectKoios/Numerics/Certificates/SMVInitialization.lean` | [Exact- and approximate-root initialization checkers](theorem-manifest/ProjectKoios/Numerics/Certificates/SMVInitialization.md) |
+| `ProjectKoios/Numerics/Certificates/SMVInitializationControls.lean` | [Generic matrix conditions and conditional controls](theorem-manifest/ProjectKoios/Numerics/Certificates/SMVInitializationControls.md) |
 | `ProjectKoios/Numerics/Certificates/FrozenSelection.lean` | [Frozen-window selected-range and score checker](theorem-manifest/ProjectKoios/Numerics/Certificates/FrozenSelection.md) |
 | `ProjectKoios/Mathematics/Analysis/Matrix/HermitianFunctionalCalculus.lean` | [Rectangular Hermitian spectral intertwining](theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/HermitianFunctionalCalculus.md) |
 | `ProjectKoios/BandGauge/Projection/CompressionEigenpairs.lean` | [Lifted eigenvalue equations and square defect](theorem-manifest/ProjectKoios/BandGauge/Projection/CompressionEigenpairs.md) |

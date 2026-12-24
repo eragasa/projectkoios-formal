@@ -18,6 +18,7 @@ import ProjectKoios.Papers.SouzaMarzariVanderbilt2001.Initialization
 import ProjectKoios.Papers.SouzaMarzariVanderbilt2001.InitializationWitness
 import ProjectKoios.Papers.SouzaMarzariVanderbilt2001.MixedOuterWindow
 import ProjectKoios.Numerics.Certificates.SMVInitialization
+import ProjectKoios.Numerics.Certificates.SMVInitializationControls
 import ProjectKoios.Numerics.Certificates.FrozenSelection
 import ProjectKoios.OperatorReduction.FrameRepresentation
 import ProjectKoios.CondensedMatter.TightBindingChain.Dispersion
@@ -2347,6 +2348,17 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.Numerics.Certificates.ComplexBinary64.map_adjoint
 #print axioms ProjectKoios.Numerics.Certificates.ComplexBinary64.map_decode_eq_denote
 #print axioms ProjectKoios.Numerics.Certificates.SMVInitialization.Certificate.check_sound
+#print axioms ProjectKoios.Numerics.Certificates.SMVInitialization.Certificate.check_iff_matrixConditions
+#print axioms ProjectKoios.Numerics.Certificates.SMVInitialization.Certificate.reconstructionPower_eq_norm_sq
+#print axioms ProjectKoios.Numerics.Certificates.SMVInitialization.Certificate.overlap_posDef_of_check
+#print axioms ProjectKoios.Numerics.Certificates.SMVInitialization.Certificate.projected_rank_of_check
+#print axioms ProjectKoios.Numerics.Certificates.SMVInitialization.Certificate.check_false_of_projected_rank_loss
+#print axioms ProjectKoios.Numerics.Certificates.SMVInitialization.Certificate.lowdin_frame_of_check
+#print axioms ProjectKoios.Numerics.Certificates.SMVInitialization.Certificate.check_false_of_zero_budget_wrong_frame
+#print axioms ProjectKoios.Numerics.Certificates.SMVInitialization.Certificate.check_false_of_residual_gt
+#print axioms ProjectKoios.Numerics.Certificates.SMVInitialization.Certificate.check_at_boundary
+#print axioms ProjectKoios.Numerics.Certificates.SMVInitialization.Certificate.check_below_boundary
+#print axioms ProjectKoios.Numerics.Certificates.SMVInitialization.Certificate.check_zero_residual
 #print axioms ProjectKoios.Numerics.Certificates.SMVInitialization.ApproximateRootCertificate.check_sound
 #print axioms ProjectKoios.Matrix.re_trace_mul_nonneg_of_posSemidef
 #print axioms ProjectKoios.Matrix.posSemidef_and_complement_of_isHermitian_idempotent
