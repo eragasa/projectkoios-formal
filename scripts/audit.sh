@@ -32,6 +32,7 @@ lake env lean -j 1 tests/lean/SMVInitializationCertificate.lean
 lake env lean -j 1 tests/lean/SMVInitializationCallReplay.lean
 lake --no-cache --wfail build ProjectKoios.Numerics.Certificates.FrozenSelection
 lake env lean -j 1 -DwarningAsError=true tests/lean/FrozenSelection.lean
+python3 -B -m unittest discover -s tests/native/frozen-selection -p 'test_replay.py' -v
 lake --no-cache --wfail build ProjectKoios.OperatorReduction.FrameRepresentation Physlib.QuantumMechanics.HilbertSpaces.FiniteTarget.Basic
 lake env lean -j 1 tests/lean/OperatorReduction.lean
 # This target inherits the recorded warning in unchanged CenteredDirichlet1D.
