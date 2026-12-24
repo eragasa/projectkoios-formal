@@ -1,0 +1,151 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+% Author: Eugene Joseph M. Ragasa
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usepackage[ragged]{footmisc}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[backend=biber,style=authoryear,sorting=nyt]{biblatex}
+\addbibresource{proofs/Numerics/frozen-selection-sources.bib}
+\title{Checking a frozen-window selector return\\\large Its selected range, raw column geometry and score}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+
+\section{What should a returned frame certify?}
+A frozen-neighbor selection chooses a retained subspace inside a supplied outer window. A numerical routine returns columns in window coordinates, not a proof that those columns are exactly orthonormal or globally optimal. Even an accurate floating-point vector can fail an exact unit-norm equation. We therefore distinguish the raw returned columns from the exact subspace they span. This is a finite, dimensionless score problem; it is not a physical Hamiltonian, coupled update or material-validation claim.
+
+Let $B\in\mathbb C^{d\times m}$ store the supplied outer columns in a common orthonormal ambient basis. Let $N_j\in\mathbb C^{d\times d}$ be frozen neighbor projectors and $w_j\in\mathbb Q$ their supplied nonnegative weights. Define
+\[
+ B^\dagger B=I_m,\qquad N_j^\dagger=N_j=N_j^2,\qquad
+ K=\sum_jw_jN_j,\qquad Z=B^\dagger K B.
+\]
+No normalization of the weight sum is assumed. All products, sums and conjugations below are exact. A runtime must separately bind the basis, order and rational weights to the actual call. The checker recomputes $Z$; a numerical eigenvalue list or a rounded backend operand is not its oracle.
+
+\begin{definition}[Three scores and two geometries]
+Let $C\in\mathbb C^{m\times r}$ denote the actual returned coefficient words. A proposed rational matrix $W\in\mathbb C^{r\times m}$ and a proposed projector $P\in\mathbb C^{m\times m}$ must satisfy
+\[
+ WC=I_r,\qquad CW=P,\qquad P^\dagger=P.
+\]
+The raw column score is $v=\operatorname{Re}\operatorname{tr}(C^\dagger ZC)$; the selected-range score is $L=\operatorname{Re}\operatorname{tr}(PZ)$. The raw Gram defect is $\|C^\dagger C-I_r\|_{\mathrm F}^2$. It is not assumed to vanish. For rational $t$ and proposed rectangular factors $R,S$, the dual identity and bound are
+\[
+ Z=tI_m+R^\dagger R-S^\dagger S,\qquad
+ U=rt+\operatorname{Re}\operatorname{tr}(R^\dagger R).
+\]
+\end{definition}
+
+The Frobenius norm here is unnormalized: its square is the sum of the squared absolute values of all entries. A complex inner product is conjugate-linear in its first argument. Finite cyclic trace, semidefinite congruence and native rank inequalities are used with these matrix shapes.\footcite[\texttt{LinearAlgebra/Matrix/Trace.lean}, cyclic trace; \texttt{LinearAlgebra/Matrix/Rank.lean}, rank-of-product bounds; \texttt{LinearAlgebra/Matrix/PosDef.lean}, positive congruence and trace]{MathlibFrozenSelection}
+
+\section{The mathematical argument}
+\begin{lemma}[Range witness]
+The three equations in the definition imply that $P$ is the orthogonal projector onto $\operatorname{range} C$, has rank $r$ and has trace $r$.
+\end{lemma}
+\begin{proof}
+Associativity gives $P^2=C(WC)W=CW=P$ and $PC=C(WC)=C$. Since $P=CW$, its range lies in that of $C$; since $PC=C$, the reverse inclusion holds. The equation $WC=I_r$ makes $C$ injective: if $C\mathbf{x}=0$, then $\mathbf{x}=WC\mathbf{x}=0$. Its range consequently has dimension $r$. Equivalently, native rank-of-product inequalities give
+\[
+ r=\operatorname{rank}(WC)\le\operatorname{rank}C
+ \le\operatorname{rank}(PC)\le\operatorname{rank}P
+ \le\operatorname{rank}C\le r.
+\]
+Thus $\operatorname{rank}P=r$. Cyclic trace gives $\operatorname{tr}P=\operatorname{tr}(CW)=\operatorname{tr}(WC)=r$. Hermiticity makes an idempotent the orthogonal, rather than merely oblique, range projector. Indeed $P=P^\dagger P\succeq0$, and
+\[
+ (I-P)^\dagger(I-P)=(I-P)^2=I-P\succeq0.
+\]
+These identities prove the required positive contractions without an eigenbasis. The argument also covers $r=0$ and empty coordinate inventories.
+\end{proof}
+
+\begin{lemma}[Positive trace pairing]
+For positive semidefinite complex square matrices $A,D$, $\operatorname{Re}\operatorname{tr}(AD)\ge0$, even when $A$ and $D$ do not commute.
+\end{lemma}
+\begin{proof}
+The native star-square characterization gives $A=T^\dagger T$. Cyclic trace then gives
+\[
+ \operatorname{tr}(AD)=\operatorname{tr}(T^\dagger TD)
+ =\operatorname{tr}(TDT^\dagger).
+\]
+For every vector $\mathbf{x}$, the quadratic form of the last matrix is $\langle T^\dagger\mathbf{x},D T^\dagger\mathbf{x}\rangle\ge0$. It is therefore positive semidefinite and its real trace is nonnegative. This is precisely a semidefinite congruence, not positivity of the generally non-Hermitian product $AD$.\footcite[\texttt{Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean}, \texttt{CStarAlgebra.nonneg\_iff\_eq\_star\_mul\_self}; \texttt{LinearAlgebra/Matrix/PosDef.lean}, \texttt{mul\_mul\_conjTranspose\_same} and \texttt{trace\_nonneg}]{MathlibFrozenSelection}
+\end{proof}
+
+\begin{lemma}[Dual trace bound]
+If $Q^\dagger=Q=Q^2$ and $\operatorname{Re}\operatorname{tr}Q=r$, the dual identity implies $\operatorname{Re}\operatorname{tr}(QZ)\le U$.
+\end{lemma}
+\begin{proof}
+The projector identities make $Q$ and $I-Q$ positive semidefinite. The preceding lemma applied to $Q,S^\dagger S$ and $I-Q,R^\dagger R$ yields
+\[
+ \operatorname{Re}\operatorname{tr}(QS^\dagger S)\ge0,
+ \qquad
+ \operatorname{Re}\operatorname{tr}(QR^\dagger R)
+ \le\operatorname{Re}\operatorname{tr}(R^\dagger R).
+\]
+Expanding the checked dual identity gives
+\begin{align*}
+ \operatorname{Re}\operatorname{tr}(QZ)
+ &=t\operatorname{Re}\operatorname{tr}Q
+   +\operatorname{Re}\operatorname{tr}(QR^\dagger R)
+   -\operatorname{Re}\operatorname{tr}(QS^\dagger S)\\
+ &\le rt+\operatorname{Re}\operatorname{tr}(R^\dagger R)=U.
+\end{align*}
+The shift $t$ need not be positive. No numerical spectrum, ordering or cutoff uniqueness has entered the proof. Applying the same bound to the range projector $P$ gives $L\le U$.
+\end{proof}
+
+\begin{theorem}[Selector-output acceptance]
+Suppose all supplied matrix words are valid finite binary64 words; the input geometry, range and dual equations above hold; $g,\varepsilon\ge0$; and exact rational checks establish
+\[
+ \|C^\dagger C-I_r\|_{\mathrm F}^2\le g,
+ \qquad |v-L|+(U-L)\le\varepsilon.
+\]
+Then the input projectors/outer frame satisfy their checked geometry; $P$ is a rank-$r$ orthogonal projector onto the actual returned-column range; the raw Gram defect is at most $g$; every rank-$r$ orthogonal competitor has score at most $L+\varepsilon$; and $|v-q|\le\varepsilon$ for every $q\in[L,U]$.
+\end{theorem}
+\begin{proof}
+Validity identifies each rational decoded component with the real denotation of the same supplied word. Consequently the exact rational matrix operations denote their complex counterparts. In particular, the recomputed rational score denotes $B^\dagger(\sum_jw_jN_j)B$, not a separately asserted matrix. Finite-word decoding uses the existing FloatLib semantics; no exceptional-value default is licensed for an accepted word.\footcite[\texttt{Floats/Formats/BinaryInterchange/Model/RealSemantics.lean}, finite rational/real correspondence]{FloatLibFrozenSelection}
+
+The range-witness lemma proves every asserted property of $P$, including its trace and rank. Rational component sums give the stated squared Frobenius norm exactly, since $|a+ib|^2=a^2+b^2$; there is no square-root rounding in this check. The dual trace lemma bounds each competing score by $U$. Since $|v-L|\ge0$, the combined check gives $U-L\le\varepsilon$, and hence every competing score is at most $L+\varepsilon$.
+
+Finally, for $L\le q\le U$,
+\[
+ |v-q|\le |v-L|+|L-q|
+ =|v-L|+(q-L)
+ \le |v-L|+(U-L)\le\varepsilon.
+\]
+This is a two-sided raw-score enclosure, not merely an upper-score comparison. The interval is nonempty because $L\le U$. Since $P$ itself is feasible and the native finite Ky Fan maximum is attained whenever the rank fits, the exact optimal score belongs to this interval. The formal contract exposes the interval statement and the universal projector comparison; it does not add a new numerical eigensolver or prove spectral-gap uniqueness.
+\end{proof}
+
+\section{How to read the proof map}
+The aliases are D (decoded data), R (range witness), T (dual trace bound), G (raw Gram bound), B (combined budget) and S (soundness). The two branches express different geometry: R certifies an exact selected subspace, whereas G bounds a defect of the unchanged raw columns. The fenced Mermaid source is the companion \texttt{NUMERICS-FROZEN-SELECTION-THM-001-schematic.md}.
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 12mm, every node/.style={draw,rounded corners,align=center,font=\small,text width=30mm}, >=Stealth]
+\node (D) {D: decoded data};
+\node[below left=of D] (R) {R: range witness};
+\node[below=of D] (T) {T: dual trace bound};
+\node[below right=of D] (G) {G: raw Gram bound};
+\node[below=of T] (B) {B: combined budget};
+\node[below=of B] (S) {S: soundness};
+\draw[->] (D)--(R); \draw[->] (D)--(T); \draw[->] (D)--(G);
+\draw[->] (R)--(B); \draw[->] (T)--(B); \draw[->] (B)--(S); \draw[->] (G)--(S);
+\end{tikzpicture}
+\end{center}
+
+\section{Interpretation and limitations}
+A tied cutoff may admit different optimal projectors. This checker compares score and feasibility; it neither selects a canonical tied basis nor mistakes a floating-point gap for a uniqueness proof. Its raw score is the exact quadratic value of the decoded output, not a bound on a separately rounded trace computation. The returned columns are not silently orthonormalized or replaced by $P$. Their range and their raw Gram defect are distinct certified objects.
+
+The opt-in test calls the external selector on two fixed synthetic inputs with the budgets frozen before capture: $g=2^{-72}$ and $\varepsilon=2^{-36}$. Actual-capture records, word identity, runtime versions, outcome qualification and rejected controls belong in the source/audit packet, not in the hypotheses of this generic theorem. The reusable proof does not certify a physical energy window, a producer, array layout, a coupled mesh iteration or numerical rank estimates. No new scientific-validation claim follows.
+
+\appendix
+\section{Formal crosswalk}
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Reading role & Stable declaration\\\midrule
+Positive trace pairing & \texttt{MATH-MATRIX-TRACE-LEM-001}\\
+Projector and complement & \texttt{MATH-MATRIX-TRACE-LEM-002}\\
+Dual upper bound & \texttt{MATH-MATRIX-TRACE-LEM-003}\\
+Logical data and recomputation & \texttt{NUMERICS-FROZEN-SELECTION-DEF-001/002}\\
+Exact Frobenius power & \texttt{NUMERICS-FROZEN-SELECTION-DEF-005}\\
+Acceptance and postconditions & \texttt{NUMERICS-FROZEN-SELECTION-DEF-003/004}\\
+Soundness & \texttt{NUMERICS-FROZEN-SELECTION-THM-001}\\\bottomrule
+\end{tabularx}
+
+All three generic supporting results retain lemma presentation. The principal theorem is \texttt{Certificate.check\_sound} in \path{ProjectKoios/Numerics/Certificates/FrozenSelection.lean}. Scalar conventions, empty logical inventories and untrusted-witness checking remain explicit. Bibliographic display entries identify the pinned software sources, not canonical References identities or mathematical originality.
+\printbibliography
+\end{document}

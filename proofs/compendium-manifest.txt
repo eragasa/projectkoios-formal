@@ -633,6 +633,9 @@ proofs/SolidState/FiniteLattice/SS-GAUGE-THM-023-projector-loop-phase-gauge-inva
 # Module: ProjectKoios/Numerics/Certificates/DotProduct.lean
 proofs/Numerics/NUMERICS-DOT-CERT-LEM-004-checked-dot.tex
 
+# Module: ProjectKoios/Numerics/Certificates/FrozenSelection.lean
+proofs/Numerics/NUMERICS-FROZEN-SELECTION-THM-001-selector-output.tex
+
 # Module: ProjectKoios/CondensedMatter/Bloch/ScalarDispersion.lean
 proofs/CondensedMatter/CM-BLOCH-SCALAR-THM-001-scalar-curvature.tex
 

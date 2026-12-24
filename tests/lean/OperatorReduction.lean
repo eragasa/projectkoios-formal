@@ -5,6 +5,39 @@ import Physlib.QuantumMechanics.HilbertSpaces.FiniteTarget.Basic
 open scoped InnerProductSpace Matrix ComplexConjugate
 open ProjectKoios.OperatorReduction
 
+-- Public raw-matrix contracts: only the actually contracted labels are finite.
+-- These clients deliberately supply no unused equality, geometry or finiteness instances.
+namespace RawMatrixContracts
+
+open ProjectKoios.BandGauge.Alignment
+
+example {Ambient Retained : Type*} (frame : Matrix Ambient Retained ℂ) :
+    ComplexFrame Ambient Retained := frame
+
+example {Ambient Retained : Type*} [Fintype Retained]
+    (frame : ComplexFrame Ambient Retained) :
+    (frameProjector frame).IsHermitian :=
+  frameProjector_isHermitian frame
+
+example {Ambient Retained : Type*} [Fintype Ambient]
+    (frame : ComplexFrame Ambient Retained) (operator : Matrix Ambient Ambient ℂ)
+    (hoperator : operator.IsHermitian) :
+    (compressOperator frame operator).IsHermitian :=
+  compressOperator_isHermitian frame operator hoperator
+
+example {Ambient Retained : Type*} [Fintype Ambient] [Fintype Retained]
+    (frame : ComplexFrame Ambient Retained) (operator : Matrix Ambient Ambient ℂ) :
+    reconstructCompressedOperator frame operator =
+      frameProjector frame * operator * frameProjector frame :=
+  reconstructCompressedOperator_eq_projector_sandwich frame operator
+
+example {Ambient Retained : Type*} [Fintype Retained] [DecidableEq Retained]
+    (frame : ComplexFrame Ambient Retained) (gauge : Matrix.unitaryGroup Retained ℂ) :
+    frameProjector (rightUnitaryFrame frame gauge) = frameProjector frame :=
+  frameProjector_rightUnitaryFrame frame gauge
+
+end RawMatrixContracts
+
 -- Exact model controls, not retained calculation or runtime evidence.
 private noncomputable def realFrame :
     FiniteRealFrame (⊤ : Submodule ℝ (EuclideanSpace ℝ (Fin 2))) (Fin 2) where

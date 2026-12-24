@@ -26,6 +26,12 @@ For an outer isometry $B\in\mathbb C^{D\times W}$, the range lemma proves $\oper
 
 `re_trace_compression_le_lifted_leadingEigenframe` applies the existing maximum principle to $Z=B^\dagger AB$ and lifts its leading coefficient frame $C_*$ to $BC_*$. The result maximizes the ambient trace over all contained orthonormal competitors. The rank bound is $r\leq W$, not merely $r\leq D$. Neither positivity nor invariance of the outer range under $A$ is required; an ambient eigenvector equation is not concluded. The [complete constrained companion](../../../../../../../../proofs/Mathematics/ForMathlib/Analysis/Matrix/MATH-MATRIX-SPECTRAL-THM-002-outer-range-ky-fan.tex) proves the range/Gram identities and the full reduction, with empty-index cases.
 
+## Projector dual certificates
+
+The final supporting lemmas give a spectrum-free upper bound. If $P^\dagger=P=P^2$, then both $P$ and $I-P$ are positive semidefinite. A native star-square factorization and cyclic trace prove $\operatorname{Re}\operatorname{tr}(AD)\ge0$ for positive semidefinite $A,D$, without commutation. Therefore a supplied decomposition $Z=tI+R^\dagger R-S^\dagger S$ yields $\operatorname{Re}\operatorname{tr}(PZ)\le t\operatorname{Re}\operatorname{tr}P+\operatorname{Re}\operatorname{tr}(R^\dagger R)$.
+
+These are supporting `MATH-MATRIX-TRACE-LEM-001/002/003`, not new eigensolvers or a gap-uniqueness theorem. The real consumer outside staging is the [frozen-window word certificate](../../../../Numerics/Certificates/FrozenSelection.md), which checks the decomposition and a selected range before applying the bound. Its [complete companion](../../../../../../../../proofs/Numerics/NUMERICS-FROZEN-SELECTION-THM-001-selector-output.tex) proves the trace pairing, projector complement and dual argument. The seven earlier public declarations retain their exact types, universes, axiom lists and source-literal bodies; no generic module is moved or new staging path added.
+
 ## Proof dependency and scope
 
 Matrix columns are realized as a finite Euclidean orthonormal family. A trace identity rewrites the compressed trace as the sum of the column quadratic forms, after which the reusable Ky Fan theorem applies. The equality statement uses the same eigenbasis realization. The construction is noncomputable exact spectral data, not an algorithm, numerical diagonalization, rank decision, tolerance policy or authentication of runtime eigenvalue ordering.

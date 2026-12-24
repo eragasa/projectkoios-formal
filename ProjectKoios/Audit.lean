@@ -18,6 +18,7 @@ import ProjectKoios.Papers.SouzaMarzariVanderbilt2001.Initialization
 import ProjectKoios.Papers.SouzaMarzariVanderbilt2001.InitializationWitness
 import ProjectKoios.Papers.SouzaMarzariVanderbilt2001.MixedOuterWindow
 import ProjectKoios.Numerics.Certificates.SMVInitialization
+import ProjectKoios.Numerics.Certificates.FrozenSelection
 import ProjectKoios.OperatorReduction.FrameRepresentation
 import ProjectKoios.CondensedMatter.TightBindingChain.Dispersion
 import ProjectKoios.CondensedMatter.Bloch.BandSpectrum
@@ -2347,3 +2348,7 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.Numerics.Certificates.ComplexBinary64.map_decode_eq_denote
 #print axioms ProjectKoios.Numerics.Certificates.SMVInitialization.Certificate.check_sound
 #print axioms ProjectKoios.Numerics.Certificates.SMVInitialization.ApproximateRootCertificate.check_sound
+#print axioms ProjectKoios.Matrix.re_trace_mul_nonneg_of_posSemidef
+#print axioms ProjectKoios.Matrix.posSemidef_and_complement_of_isHermitian_idempotent
+#print axioms ProjectKoios.Matrix.re_trace_mul_le_of_gram_decomposition
+#print axioms ProjectKoios.Numerics.Certificates.FrozenSelection.Certificate.check_sound

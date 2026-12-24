@@ -7,6 +7,7 @@ Formal proof completed: 2026-12-07
 module
 
 public import Mathlib.Analysis.Matrix.Hermitian
+public import Mathlib.Analysis.Matrix.Order
 public import ProjectKoios.Mathematics.ForMathlib.Analysis.InnerProductSpace.KyFan
 
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
@@ -25,7 +26,10 @@ operator, not by assuming separately compressed neighboring frames remain orthon
 
 The intended Mathlib destination is `Analysis/Matrix/KyFan.lean` in namespace `Matrix`. The staging
 namespace is `ProjectKoios.Matrix`. The module imports Mathlib and the same-staging inner-product
-Ky Fan theorem only; it imports no BandGauge, paper, audit, or application module.
+Ky Fan theorem only; it imports no BandGauge, paper, audit, or application module. The final section
+also gives a dual trace upper bound from a supplied difference of Gram matrices. It does not need
+a numerical spectrum, a cutoff gap, or unique eigenvectors. A logical-word selector certificate is
+its concrete consumer outside mathematical staging.
 
 ## ii. Key results
 
@@ -36,6 +40,7 @@ Ky Fan theorem only; it imports no BandGauge, paper, audit, or application modul
 - `range_mulVecLin_le_iff_projector_mul_eq`: range containment is equivalent to projector fixation.
 - `gram_conjTranspose_mul_of_range_le`: extracting outer coordinates preserves the Gram matrix.
 - `re_trace_compression_le_lifted_leadingEigenframe`: the range-constrained ambient maximum.
+- `re_trace_mul_le_of_gram_decomposition`: a dual upper bound for any orthogonal projector.
 
 ## iii. Table of contents
 
@@ -44,6 +49,7 @@ Ky Fan theorem only; it imports no BandGauge, paper, audit, or application modul
 - C. Leading eigenframe
 - D. Matrix Ky Fan theorem
 - E. Optimization inside an outer range
+- F. Projector dual trace bounds
 
 ## iv. References
 
@@ -58,22 +64,18 @@ Ky Fan theorem only; it imports no BandGauge, paper, audit, or application modul
 ## A. Proof schematic
 
 ```mermaid
+%%{init: {"themeVariables": {"fontSize": "20px"}, "flowchart": {
+  "padding": 8, "nodeSpacing": 18, "rankSpacing": 28, "wrappingWidth": 230
+}}}%%
 flowchart TD
-  Frame["Rectangular frame F with F-star F = I"] --> Columns["Orthonormal Euclidean column family"]
-  Matrix["Hermitian matrix A"] --> Operator["Symmetric Euclidean linear map"]
-  Columns --> Abstract["Inner-product-space Ky Fan theorem"]
-  Operator --> Abstract
-  Trace["Re tr(F-star A F) = summed column quadratic form"] --> Abstract
-  Abstract --> Bound["Re tr(F-star A F) ≤ leading eigenvalue sum"]
-  Eigenbasis["First r decreasing eigenvectors"] --> Leading["leadingEigenframe"]
-  Leading --> Equality["Leading trace = leading eigenvalue sum"]
-  Equality --> Bound
-  Outer["Outer isometry B and contained ambient frame F"] --> Factor["F = B C with C = B-star F and C-star C = I"]
-  Matrix --> Compressed["Hermitian Z = B-star A B"]
-  Outer --> Compressed
-  Compressed --> Bound
-  Factor --> Constrained["MATH-MATRIX-SPECTRAL-THM-002<br/>B times leading frame of Z maximizes ambient trace"]
-  Bound --> Constrained
+  Data["Compatible finite<br/>complex matrix data"]
+  Data --> Spectral["Hermitian; rank fits;<br/>orthonormal columns<br/>Native variational bound"]
+  Spectral --> Maximum["Leading eigenframe<br/>attains the maximum"]
+  Data --> Outer["Outer isometry; rank fits;<br/>contained competitor<br/>Factorization preserves Gram"]
+  Maximum --> Constrained["MATH-MATRIX-SPECTRAL-<br/>THM-002<br/>Outer-range maximum"]
+  Outer --> Constrained
+  Data --> Dual["Orthogonal projector;<br/>checked Gram decomposition<br/>Positive trace pairings"]
+  Dual --> Upper["MATH-MATRIX-TRACE-<br/>LEM-003<br/>Dual score upper bound"]
 ```
 -/
 
@@ -319,5 +321,61 @@ theorem re_trace_compression_le_lifted_leadingEigenframe {rank : ℕ}
   simpa only [Matrix.conjTranspose_mul, Matrix.mul_assoc] using hmax
 
 end OuterRange
+
+/-! ## F. Projector dual trace bounds -/
+
+open scoped ComplexOrder MatrixOrder
+
+/-- The real trace pairing of two positive semidefinite matrices is nonnegative.
+
+Project Koios declaration ID: `MATH-MATRIX-TRACE-LEM-001`.
+
+The product need not be Hermitian. A native star-square factorization and cyclic trace reduce the
+claim to the nonnegative trace of a positive congruence; no commutation is assumed. -/
+lemma re_trace_mul_nonneg_of_posSemidef {A B : Matrix n n ℂ}
+    (hA : A.PosSemidef) (hB : B.PosSemidef) : 0 ≤ (trace (A * B)).re := by
+  obtain ⟨D, hD⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hA.nonneg
+  rw [hD, star_eq_conjTranspose, Matrix.mul_assoc, trace_mul_comm]
+  exact (RCLike.nonneg_iff.mp (hB.mul_mul_conjTranspose_same D).trace_nonneg).1
+
+/-- An orthogonal projector and its complement are positive semidefinite.
+
+Project Koios declaration ID: `MATH-MATRIX-TRACE-LEM-002`.
+
+Hermiticity and idempotence are separate exact hypotheses. Each matrix is its own column Gram;
+there is no supplied eigenbasis, rank or nonempty-label premise. -/
+lemma posSemidef_and_complement_of_isHermitian_idempotent {P : Matrix n n ℂ}
+    (hP : P.IsHermitian) (hPP : P * P = P) : P.PosSemidef ∧ (1 - P).PosSemidef := by
+  constructor
+  · have h : Pᴴ * P = P := by rw [hP.eq, hPP]
+    rw [← h]
+    exact posSemidef_conjTranspose_mul_self P
+  · have h : (1 - P)ᴴ * (1 - P) = 1 - P := by
+      simp [conjTranspose_sub, hP.eq, sub_mul, mul_sub, hPP]
+    rw [← h]
+    exact posSemidef_conjTranspose_mul_self (1 - P)
+
+/-- A supplied difference-of-Grams decomposition bounds the score of every orthogonal projector.
+
+Project Koios declaration ID: `MATH-MATRIX-TRACE-LEM-003`.
+
+For `Z = t I + RᴴR - SᴴS`, positivity of `(I-P)` paired with `RᴴR` and of `P` paired with
+`SᴴS` bounds `Re tr(PZ)` by `t Re tr(P) + Re tr(RᴴR)`. At fixed projector trace this is a
+common dual upper bound. The shift may have either sign; witnesses are arbitrary rectangular
+matrices. Tightness, a numerical decomposition and uniqueness at a spectral cutoff are not assumed. -/
+lemma re_trace_mul_le_of_gram_decomposition {Z P : Matrix n n ℂ}
+    {a b : Type*} [Fintype a] [Fintype b]
+    (R : Matrix a n ℂ) (S : Matrix b n ℂ) (t : ℝ)
+    (hP : P.IsHermitian) (hPP : P * P = P)
+    (hZ : Z = t • (1 : Matrix n n ℂ) + Rᴴ * R - Sᴴ * S) :
+    (trace (P * Z)).re ≤ t * (trace P).re + (trace (Rᴴ * R)).re := by
+  obtain ⟨hp, hc⟩ := posSemidef_and_complement_of_isHermitian_idempotent hP hPP
+  have hn := re_trace_mul_nonneg_of_posSemidef hp (posSemidef_conjTranspose_mul_self S)
+  have hu := re_trace_mul_nonneg_of_posSemidef hc (posSemidef_conjTranspose_mul_self R)
+  rw [sub_mul, one_mul, trace_sub, Complex.sub_re] at hu
+  rw [hZ, Matrix.mul_sub, Matrix.mul_add, Matrix.mul_smul, Matrix.mul_one,
+    trace_sub, trace_add, trace_smul, Complex.sub_re, Complex.add_re,
+    Complex.smul_re, smul_eq_mul]
+  linarith
 
 end ProjectKoios.Matrix
