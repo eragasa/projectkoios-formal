@@ -53,6 +53,8 @@ A module page documents its source's mathematical/physical role, actual declarat
 | `ProjectKoios/BandGauge/Fourier/Gauge/OnsiteLocality.lean` | [Onsite variance and relative-gauge commutation](ProjectKoios/BandGauge/Fourier/Gauge/OnsiteLocality.md) |
 | `ProjectKoios/Mathematics/Analysis/Matrix/HermitianFunctionalCalculus.lean` | [Rectangular Hermitian spectral intertwining](ProjectKoios/Mathematics/Analysis/Matrix/HermitianFunctionalCalculus.md) |
 | `ProjectKoios/BandGauge/Projection/CompressionEigenpairs.lean` | [Lifted eigenvalue equations and square defect](ProjectKoios/BandGauge/Projection/CompressionEigenpairs.md) |
+| `ProjectKoios/Mathematics/Analysis/InnerProductSpace/Projection/NestedResidual.lean` | [Nested projection residuals](ProjectKoios/Mathematics/Analysis/InnerProductSpace/Projection/NestedResidual.md) |
+| `ProjectKoios/BandGauge/Projection/OperatorModelComparison.lean` | [Fixed-frame action models](ProjectKoios/BandGauge/Projection/OperatorModelComparison.md) |
 | `ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.lean` | [Invariant compression and spectral functions](ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.md) |
 | `ProjectKoios/BandGauge/Fourier/Support/IntegerMeshAliasing.lean` | [Uniform-mesh integer-displacement aliasing](ProjectKoios/BandGauge/Fourier/Support/IntegerMeshAliasing.md) |
 | `ProjectKoios/BandGauge/Fourier/Support/WeightedMeshLift.lean` | [Supplied weighted lifts and adjoint pairing](ProjectKoios/BandGauge/Fourier/Support/WeightedMeshLift.md) |

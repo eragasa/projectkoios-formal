@@ -1,0 +1,136 @@
+% Copyright (c) 2026 Eugene Joseph M. Ragasa.
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[backend=biber,style=authoryear,sorting=nyt]{biblatex}
+\addbibresource{proofs/BandGauge/Projection/operator-comparison-sources.bib}
+\newcommand{\StatementID}{BG-MODEL-DESIGN-THM-002}
+\newcommand{\LeanModule}{ProjectKoios.BandGauge.Projection.OperatorModelComparison}
+\title{What does the next orbital-model rung buy?\\\large Fixed embeddings, leakage and training improvement}
+\author{Eugene Joseph M. Ragasa}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Scientific question and notation}
+A finite tight-binding model may include additional orbitals to describe a retained low-energy
+operator. An example is adding five $d$ orbitals on each of two sites to a ten-orbital
+$sp^3s^*$ model. A fit of the compressed block alone can conceal coupling to the omitted
+directions. We ask what should be compared, when its coefficients are identifiable, and what
+can improve merely because more terms are active.
+
+Let $k$ run over a finite training inventory. At each $k$, $H$ acts on the larger model space,
+$B$ acts on the retained reference coordinates, and $F$ is a fixed isometry from the latter
+into the former, so $F^\dagger F=I$. Write $A=F^\dagger H F$ and $L=HF-FA$. Matrices are in
+a common energy unit and reference; no momentum-dependent energy shifts are adjusted here.
+The isometry is supplied, not obtained by fitting or reselection of eigenvectors. The
+ambient comparison is between $HF$ and $FB$, not between lists of ordered eigenvalues.
+
+\begin{center}
+\begin{tikzpicture}[node distance=6mm and 8mm,every node/.style={draw,rounded corners,align=center,font=\small,text width=40mm},>={Stealth}]
+\node (f) {Orthonormal $F$};
+\node[below=of f] (g) {Gram split and off-block witness};
+\node[right=of f] (c) {Fixed action columns $z_c$};
+\node[below=of c] (i) {Injectivity iff columns independent};
+\node[right=of c] (n) {Nested active sets};
+\node[below=of n] (v) {Nested prediction ranges};
+\node[below=of v] (p) {Pythagorean training gain};
+\draw[->] (f)--(g); \draw[->] (c)--(i); \draw[->] (c)--(v); \draw[->] (n)--(v); \draw[->] (v)--(p);
+\end{tikzpicture}
+\end{center}
+The left branch assumes orthonormality; the off-block witness also requires a supplied nonzero discarded action. The two design branches use fixed columns, not orthonormal frames. The last arrow compares orthogonal projections of the same target.
+
+\section{Exact action and discarded coupling}
+\begin{theorem}[Residual Gram; \texttt{BG-PROJECTION-THM-030}]
+For finite complex matrices of the stated dimensions with $F^\dagger F=I$, put $D=A-B$.
+Then $(HF-FB)^\dagger(HF-FB)=D^\dagger D+L^\dagger L$.
+\end{theorem}
+\begin{proof}
+The definition gives $F^\dagger L=A-(F^\dagger F)A=0$. Taking adjoints gives
+$L^\dagger F=0$. Since $HF-FB=FD+L$, expansion gives four terms. The two mixed terms
+vanish by these identities, and $(FD)^\dagger(FD)=D^\dagger(F^\dagger F)D=D^\dagger D$.
+The remaining term is $L^\dagger L$.
+\end{proof}
+Taking the trace gives the squared Frobenius identity
+$\|HF-FB\|_F^2=\|A-B\|_F^2+\|L\|_F^2$ (\texttt{BG-PROJECTION-LEM-022}), since
+$\operatorname{tr}(X^\dagger X)=\sum_{i,j}|X_{ij}|^2$ for any rectangular matrix $X$.
+
+\begin{theorem}[Invisible coupling; \texttt{BG-PROJECTION-THM-031}]
+If $K\ne0$ and $F^\dagger K=0$, there is a Hermitian $H$ with $F^\dagger HF=0$
+and $HF=K\ne0$.
+\end{theorem}
+\begin{proof}
+Set $H=FK^\dagger+KF^\dagger$. Taking the adjoint interchanges the summands. Also
+$K^\dagger F=(F^\dagger K)^\dagger=0$, so $HF=F(K^\dagger F)+K(F^\dagger F)=K$.
+Applying $F^\dagger$ then gives the asserted zero compression.
+\end{proof}
+The witness is unrestricted. It does not assert that a chosen Slater--Koster parameter
+family realizes this particular $H$.
+
+\section{Linear identifiability and the ladder}
+Let $M_c(k)$ be the supplied matrix field of parameter channel $c$. With a common background
+$H_0(k)$ subtracted, a rung with active set $S$ has $H_\theta-H_0=\sum_{c\in S}\theta_c M_c$,
+where the coefficients are real and unrestricted. Let $z_c$ be the vector of real and imaginary
+parts of the entries of $M_c(k)F(k)$ (\texttt{BG-MODEL-DESIGN-DEF-001}). Vectorize the target
+$(FB-H_0F)(k)$ in the same way to obtain $y$. Multiplication on the right by the fixed frame
+distributes over the sum, so the design prediction is $X_S\theta=\sum_{c\in S}\theta_c z_c$
+(\texttt{DEF-002}, \texttt{LEM-003} of the same family). Each complex entry contributes
+$(\operatorname{Re}a)^2+(\operatorname{Im}a)^2=|a|^2$. Thus the Euclidean square is the sum of
+squared Frobenius action norms without averaging (\texttt{BG-MODEL-DESIGN-LEM-002}).
+
+\begin{theorem}[Identifiability; \texttt{BG-MODEL-DESIGN-THM-001}]
+The design $X_S$ is injective exactly when the active columns $z_c$ are linearly independent over
+$\mathbb R$.
+\end{theorem}
+\begin{proof}
+If $X_S\theta=X_S\eta$, linearity gives $\sum_c(\theta_c-\eta_c)z_c=0$; independence then gives
+$\theta=\eta$. Conversely a dependence is a nonzero coefficient vector sent to the same
+prediction as zero, contradicting injectivity.
+\end{proof}
+
+\begin{theorem}[Nested training gain; \texttt{\StatementID}]
+Let $S\subseteq T$ with the same columns on the shared channels and let $U=\operatorname{ran}X_S$,
+$V=\operatorname{ran}X_T$. Let $p_U,p_V$ be the two orthogonal projections of $y$. Then
+\[
+ \inf_{u\in U}\|y-u\|^2=\inf_{v\in V}\|y-v\|^2+\|p_V-p_U\|^2.
+\]
+\end{theorem}
+\begin{proof}
+Extending the coefficients on $S$ by zero gives $U\subseteq V$
+(\texttt{BG-MODEL-DESIGN-LEM-001}). The ranges are finite-dimensional. Their projections give
+closest points, and $y-p_V$ is orthogonal to $V$; these are the projection minimality and
+orthogonality properties used here.\footcite[\texttt{Submodule.dist\_starProjection\_eq\_infDist}
+ and \texttt{Submodule.starProjection\_inner\_eq\_zero}]{MathlibProjectionPinned}
+Both $p_U$ and $p_V$ belong to $V$, hence $p_V-p_U\in V$. Therefore the two terms of
+$y-p_U=(y-p_V)+(p_V-p_U)$ are orthogonal. Squaring and substituting the attained distances
+proves the formula. The Hilbert-space identity prior to the design specialization is
+\texttt{MATH-INNER-PROJ-THM-001}.
+\end{proof}
+
+\section{Use and limits}
+For the proposed two-shell ladder, the common $d$ onsite energy can be the $t_2$ energy and the
+first added onsite column the $e$-sector shift from it. The unsplit rung sets that shift to zero.
+Subsequent rungs activate first-neighbor mixing, then first-neighbor $d$--$d$ hopping, then
+second-neighbor $d$ channels. This realizes the proposed nesting as a choice of coordinates.
+A smaller training residual is automatic under expansion; strict improvement occurs precisely
+when the fitted action prediction moves. It says nothing about tests at different momenta,
+material curvatures, or the size of a perturbation in recovered coefficients. The equations
+supply a criterion for evaluating a measured design, not a rank or conditioning assertion for it.
+
+\appendix
+\section{Lean crosswalk}
+The action owner is \path{ProjectKoios/BandGauge/Projection/OperatorModelComparison.lean}, namespace \path{ProjectKoios.BandGauge.Projection}. The projection owner is \path{ProjectKoios/Mathematics/Analysis/InnerProductSpace/Projection/NestedResidual.lean}, namespace \path{Submodule}.
+\begin{description}
+\item[Gram split and trace] \path{BG-PROJECTION-THM-030}: \path{intertwiningResidual_gram_eq}; \path{BG-PROJECTION-LEM-022}: \path{intertwiningResidual_trace_eq}.
+\item[Off-block witness] \path{BG-PROJECTION-THM-031}: \path{exists_isHermitian_compressOperator_eq_zero_mul_eq}.
+\item[Columns and prediction] \path{BG-MODEL-DESIGN-DEF-001/002}: \path{frameActionColumn} and \path{fixedFrameActionDesign}; \path{BG-MODEL-DESIGN-LEM-002/003}: \path{norm_frameActionColumn_sq} and \path{fixedFrameActionDesign_apply}.
+\item[Identifiability] \path{BG-MODEL-DESIGN-THM-001}: \path{fixedFrameActionDesign_injective_iff}.
+\item[Nesting and gain] \path{BG-MODEL-DESIGN-LEM-001}: \path{fixedFrameActionDesign_range_mono}; \path{MATH-INNER-PROJ-THM-001}: \path{norm_sub_starProjection_sq_eq_of_le}; \path{BG-MODEL-DESIGN-THM-002}: \path{fixedFrameActionDesign_nested_residual_sq}.
+\end{description}
+Working-tree proofs and axioms are recorded in \path{docs/audit/trusted-base-audit.md}.
+No source-owner write, fit, or material-acceptance action is part of this dossier.
+
+\printbibliography
+\end{document}

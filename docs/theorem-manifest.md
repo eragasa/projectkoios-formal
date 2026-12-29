@@ -43,6 +43,8 @@ This is the authoritative declaration and proof-status ledger.
 | `ProjectKoios/Numerics/Certificates/FrozenSelection.lean` | [Frozen-window selected-range and score checker](theorem-manifest/ProjectKoios/Numerics/Certificates/FrozenSelection.md) |
 | `ProjectKoios/Mathematics/Analysis/Matrix/HermitianFunctionalCalculus.lean` | [Rectangular Hermitian spectral intertwining](theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/HermitianFunctionalCalculus.md) |
 | `ProjectKoios/BandGauge/Projection/CompressionEigenpairs.lean` | [Lifted eigenvalue equations and square defect](theorem-manifest/ProjectKoios/BandGauge/Projection/CompressionEigenpairs.md) |
+| `ProjectKoios/Mathematics/Analysis/InnerProductSpace/Projection/NestedResidual.lean` | [Nested projection residuals](theorem-manifest/ProjectKoios/Mathematics/Analysis/InnerProductSpace/Projection/NestedResidual.md) |
+| `ProjectKoios/BandGauge/Projection/OperatorModelComparison.lean` | [Fixed-frame action models](theorem-manifest/ProjectKoios/BandGauge/Projection/OperatorModelComparison.md) |
 | `ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.lean` | [Invariant compression and spectral functions](theorem-manifest/ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.md) |
 | `ProjectKoios/BandGauge/Fourier/Support/IntegerMeshAliasing.lean` | [Uniform-mesh integer-displacement aliasing](theorem-manifest/ProjectKoios/BandGauge/Fourier/Support/IntegerMeshAliasing.md) |
 | `ProjectKoios/BandGauge/Fourier/Support/WeightedMeshLift.lean` | [Supplied weighted lifts and adjoint pairing](theorem-manifest/ProjectKoios/BandGauge/Fourier/Support/WeightedMeshLift.md) |

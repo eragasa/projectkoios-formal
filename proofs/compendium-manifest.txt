@@ -694,6 +694,9 @@ proofs/Papers/SouzaMarzariVanderbilt2001/SMV2001-INITIALIZATION-THM-002-approxim
 
 # Module: ProjectKoios/BandGauge/Projection/CompressionEigenpairs.lean
 proofs/BandGauge/Projection/BG-PROJECTION-THM-028-square-defect-invariance.tex
+# Module: ProjectKoios/BandGauge/Projection/OperatorModelComparison.lean
+proofs/BandGauge/Projection/BG-MODEL-DESIGN-THM-002-fixed-embedding-model-ladder.tex
+
 # Module: ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.lean
 proofs/BandGauge/Projection/BG-PROJECTION-THM-029-functional-calculus-invariance.tex
 
