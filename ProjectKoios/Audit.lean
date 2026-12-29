@@ -9,6 +9,7 @@ import ProjectKoios.Numerics.Pareto.MemoryUse
 import ProjectKoios.Numerics.Pareto.DepthFirstMemory
 import ProjectKoios.Numerics.Pareto.ParallelMemory
 import ProjectKoios.Numerics.Search.ParallelWorkAccounting
+import ProjectKoios.Numerics.Pareto.Certification
 import ProjectKoios.Mathematics.ForMathlib.Analysis.InnerProductSpace.KyFan
 import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.KyFan
 import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.Orthonormalization
@@ -877,6 +878,15 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.Numerics.Search.BoundedParallel.completed_nodup_disjoint_live
 #print axioms ProjectKoios.Numerics.Search.BoundedParallel.completed_le_of_continuation
 #print axioms ProjectKoios.Numerics.Search.BoundedParallel.completed_not_live_after
+#print axioms ProjectKoios.Numerics.Search.CoverRefinement.coveredBy_nil
+#print axioms ProjectKoios.Numerics.Search.CoverRefinement.coveredBy_append
+#print axioms ProjectKoios.Numerics.Search.CoverRefinement.coveredBy_cons
+#print axioms ProjectKoios.Numerics.Search.CoverRefinement.Step.preserves_sound
+#print axioms ProjectKoios.Numerics.Search.CoverRefinement.State.sound_of_reachable
+#print axioms LipschitzOnWith.lower_bound_of_center
+#print axioms ProjectKoios.Numerics.Search.LipschitzRegionBound.sound
+#print axioms ProjectKoios.Numerics.Pareto.fixedCap_prune_of_lipschitz
+#print axioms ProjectKoios.Numerics.Pareto.fixedCap_cover_certificate_sound
 #print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.actionLossSq_eq
 #print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.spectralLoss_eq
 #print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.actionLossSq_eq_floor_add_sq

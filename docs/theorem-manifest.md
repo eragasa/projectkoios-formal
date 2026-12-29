@@ -22,6 +22,10 @@ This is the authoritative declaration and proof-status ledger.
 | `ProjectKoios/Numerics/Resources/PeakMemory.lean` | [Peak charge over a trace](theorem-manifest/ProjectKoios/Numerics/Resources/PeakMemory.md) |
 | `ProjectKoios/Numerics/Search/DepthFirst.lean` | [Guarded depth-first traversal](theorem-manifest/ProjectKoios/Numerics/Search/DepthFirst.md) |
 | `ProjectKoios/Numerics/Search/BoundedParallel.lean` | [Ready records and handoff copies](theorem-manifest/ProjectKoios/Numerics/Search/BoundedParallel.md) |
+| `ProjectKoios/Mathematics/Topology/MetricSpace/Lipschitz/LowerBound.lean` | [Lower estimate from a Lipschitz center](theorem-manifest/ProjectKoios/Mathematics/Topology/MetricSpace/Lipschitz/LowerBound.md) |
+| `ProjectKoios/Numerics/Search/CoverRefinement.lean` | [Cover-or-gap invariant](theorem-manifest/ProjectKoios/Numerics/Search/CoverRefinement.md) |
+| `ProjectKoios/Numerics/Search/LipschitzRegionBounds.lean` | [Regional lower enclosure](theorem-manifest/ProjectKoios/Numerics/Search/LipschitzRegionBounds.md) |
+| `ProjectKoios/Numerics/Pareto/Certification.lean` | [Fixed-cap pruning and closure](theorem-manifest/ProjectKoios/Numerics/Pareto/Certification.md) |
 | `ProjectKoios/Numerics/Search/ParallelWorkAccounting.lean` | [Logical ticket conservation](theorem-manifest/ProjectKoios/Numerics/Search/ParallelWorkAccounting.md) |
 | `ProjectKoios/Numerics/Pareto/ParallelMemory.lean` | [Peak charge during handoff](theorem-manifest/ProjectKoios/Numerics/Pareto/ParallelMemory.md) |
 | `ProjectKoios/Numerics/Pareto/DepthFirstMemory.lean` | [Sequential depth-first memory bound](theorem-manifest/ProjectKoios/Numerics/Pareto/DepthFirstMemory.md) |

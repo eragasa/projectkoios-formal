@@ -21,6 +21,10 @@ A module page documents its source's mathematical/physical role, actual declarat
 | `ProjectKoios/Numerics/Resources/PeakMemory.lean` | [Peak charge over a trace](ProjectKoios/Numerics/Resources/PeakMemory.md) |
 | `ProjectKoios/Numerics/Search/DepthFirst.lean` | [Guarded depth-first traversal](ProjectKoios/Numerics/Search/DepthFirst.md) |
 | `ProjectKoios/Numerics/Search/BoundedParallel.lean` | [Ready records and handoff copies](ProjectKoios/Numerics/Search/BoundedParallel.md) |
+| `ProjectKoios/Mathematics/Topology/MetricSpace/Lipschitz/LowerBound.lean` | [Lower estimate from a Lipschitz center](ProjectKoios/Mathematics/Topology/MetricSpace/Lipschitz/LowerBound.md) |
+| `ProjectKoios/Numerics/Search/CoverRefinement.lean` | [Cover-or-gap invariant](ProjectKoios/Numerics/Search/CoverRefinement.md) |
+| `ProjectKoios/Numerics/Search/LipschitzRegionBounds.lean` | [Regional lower enclosure](ProjectKoios/Numerics/Search/LipschitzRegionBounds.md) |
+| `ProjectKoios/Numerics/Pareto/Certification.lean` | [Fixed-cap pruning and closure](ProjectKoios/Numerics/Pareto/Certification.md) |
 | `ProjectKoios/Numerics/Search/ParallelWorkAccounting.lean` | [Logical ticket conservation](ProjectKoios/Numerics/Search/ParallelWorkAccounting.md) |
 | `ProjectKoios/Numerics/Pareto/ParallelMemory.lean` | [Peak charge during handoff](ProjectKoios/Numerics/Pareto/ParallelMemory.md) |
 | `ProjectKoios/Numerics/Pareto/DepthFirstMemory.lean` | [Sequential depth-first memory bound](ProjectKoios/Numerics/Pareto/DepthFirstMemory.md) |

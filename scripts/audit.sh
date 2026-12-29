@@ -93,6 +93,11 @@ lake --no-cache --wfail build ProjectKoios.Numerics.Search.BoundedParallel Proje
 lake env lean -j 1 -DwarningAsError=true tests/lean/ParetoParallelMemory.lean
 lake --no-cache --wfail build ProjectKoios.Numerics.Search.ParallelWorkAccounting
 lake env lean -j 1 -DwarningAsError=true tests/lean/ParallelWorkAccounting.lean
+lake --no-cache --wfail build ProjectKoios.Mathematics.Topology.MetricSpace.Lipschitz.LowerBound \
+  ProjectKoios.Numerics.Search.CoverRefinement ProjectKoios.Numerics.Search.LipschitzRegionBounds \
+  ProjectKoios.Numerics.Pareto.Certification
+lake env lean -j 1 -DwarningAsError=true tests/lean/ParetoCoverCertification.lean
+lake env lean -j 1 -DwarningAsError=true tests/lean/ParetoLipschitzCertification.lean
 lake --no-cache --wfail build ProjectKoios.BandGauge.Alignment.TrialOverlapWhitening
 lake env lean -j 1 -DwarningAsError=true tests/lean/TrialOverlapWhitening.lean
 lake --no-cache --wfail build ProjectKoios.BandGauge.Fourier.Support.IntegerMeshAliasing

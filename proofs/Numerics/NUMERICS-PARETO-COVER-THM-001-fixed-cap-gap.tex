@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\title{What an exhausted cover proves under a fixed budget}
+\author{Project Koios Formal}
+\date{}
+\begin{document}
+\maketitle
+Retiring a work item does not show that the corresponding points are uncompetitive. To remove a region one must account for its feasible points: either they remain covered, or their losses already satisfy the requested comparison. We describe the evidence that makes this statement persist even when the incumbent changes.
+
+\section{The cover-or-gap invariant}
+Write $F$ for the feasible set, $f$ for the loss with values in a preorder, and $g$ for a monotone allowance on that preorder. A frontier is a finite list of sets; $U$ denotes their union. A point belongs to $U$ precisely when it belongs to one of the listed regions. Consequently the empty list covers nothing, concatenating two lists takes the union of their covers, and prepending a region adds its union with the old cover. None of these identities requires the regions to be disjoint.
+
+\begin{theorem}[Preservation]
+Suppose a state with incumbent $u$ is sound:
+\[
+ u\in F,\qquad \forall x\in F,\quad x\in U\ \text{or}\ f(u)\le g(f(x)).
+\]
+Every guarded split, prune, improvement or permutation preserves soundness. Thus any state reached by a finite sequence of such steps from a feasible incumbent and a full initial cover is sound.
+\end{theorem}
+\begin{proof}
+For a split, a feasible point covered by the old parent belongs to the union of the children by the split hypothesis. The portions of the frontier on either side are unchanged, and previously established comparisons remain true. For a prune, let $l$ bound $f$ from below on the feasible part of the removed region and suppose $f(u)\le g(l)$. A feasible point $x$ in that region now has $f(u)\le g(l)\le g(f(x))$ by monotonicity. Other covered points can retain their coverage; earlier comparisons survive. For an improvement, the replacement $v$ is required to be feasible with $f(v)\le f(u)$, so every comparison valid for $u$ remains valid for $v$ by transitivity. Finally a permutation preserves membership in the union and does not change the incumbent. The initial cover puts every feasible point in the coverage alternative. Induction on the supplied finite path therefore gives soundness at its endpoint.
+\end{proof}
+
+\section{One source of prune evidence}
+\begin{lemma}[Center estimate and regional enclosure]
+Let $f$ be real-valued and $K$-Lipschitz on a domain containing $c$ and $x$. If $a\le f(c)$ and $d(x,c)\le r$, then $a-Kr\le f(x)$. In particular, suppose the feasible part of a region lies in this domain and ball, $|v-f(c)|\le e$, and a reported lower value $l$ satisfies $l\le v-e-Kr$. Then $l$ bounds $f$ below throughout that feasible part.
+\end{lemma}
+\begin{proof}
+The one-sided change $f(c)-f(x)$ is at most its absolute value, which is bounded by $K d(c,x)\le Kr$. Subtracting $Kr$ from the center lower estimate proves the first assertion. For the second, the absolute error implies $v-e\le f(c)$. Apply the first assertion to each point supplied by the covering inclusion, then weaken the resulting lower bound to $l$. Only membership in the Lipschitz domain, not feasibility of $c$, was used at the center.
+\end{proof}
+If the allowance is $g(z)=z+\varepsilon$, and $f(u)\le h\le l+\varepsilon$, the last lemma gives both hypotheses for a prune: a regional lower bound and the required incumbent comparison. The step itself does not establish feasibility of $u$; that comes from the state invariant.
+
+\begin{theorem}[Closed fixed-cap comparison]
+Take $F=\{x:A(x)\le b\}$ for the given operator loss and cap. From a feasible initial incumbent, a full cover, a supplied finite path of valid refinements and an empty final frontier, the final incumbent $u$ satisfies
+\[
+ A(u)\le b,\qquad f(u)\le f(x)+\varepsilon\quad\text{for every }x\text{ with }A(x)\le b.
+\]
+\end{theorem}
+\begin{proof}
+Addition of a fixed real $\varepsilon$ preserves order, so preservation applies. The final incumbent is feasible. No feasible comparison point can belong to the empty frontier's union, leaving only the gap alternative. This compares with every admissible point, not just a minimizer; no minimizer or termination theorem is needed. Conversely, soundness of an intermediate state does not imply that its frontier will ever become empty.
+\end{proof}
+
+\paragraph{An exact enclosure control.} In the supplied rank-ten scalar example the squared action cap $5/8$ gives the feasible interval $[1/4,3/4]$. The center $0$ lies outside it but belongs to the global Lipschitz domain. Use $K=1$, $r=3/4$, $v=21/20$, and $e=1/20$. The lower formula gives $1/4$, which can be weakened to $6/25$. An upper enclosure of $13/50$ at $u=3/4$ gives $h-l=1/50$, so the one-region frontier can be closed at that tolerance. The same two enclosures do not justify $1/100$: this is a limitation of that evidence, not a lower bound on the actual optimality gap. Dropping the error term would give $3/10$, contradicted by the actual loss $1/4$ at $3/4$.
+
+\section{Proof dependencies}
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,align=center,text width=41mm,font=\small},node distance=6mm and 8mm,>={Stealth}]
+\node (l) {Center error, domain and Lipschitz radius};
+\node[below=of l] (p) {Regional lower bound and incumbent comparison};
+\node[right=of p] (i) {Initial feasibility and cover};
+\node[below=of p] (s) {Soundness along guarded steps};
+\node[right=of s] (e) {Empty final frontier};
+\node[below=of s] (g) {Closed fixed-cap comparison};
+\draw[->] (l)--(p); \draw[->] (p)--(s); \draw[->] (i)--(s); \draw[->] (s)--(g); \draw[->] (e)--(g);
+\end{tikzpicture}
+\end{center}
+The enclosure branch discharges one possible pruning guard. Other independently established lower bounds can be used. The final conclusion needs both branches at its last arrow; it does not implement a certificate checker or infer bounds from floating-point samples. The four owners contain Mermaid dependency schematics.
+
+\appendix
+\section{Lean crosswalk}
+\begin{description}
+\item[Frontier and state] In \path{ProjectKoios.Numerics.Search.CoverRefinement}, prefix \path{NUMERICS-COVER}: \path{DEF-001} \path{coveredBy}; \path{LEM-001} \path{coveredBy_nil}; \path{LEM-002} \path{coveredBy_append}; \path{LEM-003} \path{coveredBy_cons}; \path{DEF-002} \path{State}; \path{DEF-003} \path{State.Sound}.
+\item[Preservation] Same namespace and prefix: \path{DEF-004} \path{Step}; \path{THM-001} \path{Step.preserves_sound}; \path{THM-002} \path{State.sound_of_reachable}.
+\item[Center] \path{MATH-METRIC-LIP-LEM-001}: \path{LipschitzOnWith.lower_bound_of_center}, using pinned Mathlib's \path{LipschitzOnWith.dist_le_mul}.
+\item[Enclosure] In \path{ProjectKoios.Numerics.Search}, prefix \path{NUMERICS-REGION-LIP}: \path{DEF-001} \path{LipschitzRegionBound}; \path{THM-001} \path{LipschitzRegionBound.sound}.
+\item[Prune and closure] In \path{ProjectKoios.Numerics.Pareto}, prefix \path{NUMERICS-PARETO-COVER}: \path{LEM-001} \path{fixedCap_prune_of_lipschitz}; \path{THM-001} \path{fixedCap_cover_certificate_sound}.
+\end{description}
+Receiver checks and named axiom reports are recorded in \path{AUD-VAL-251} in \path{docs/audit/trusted-base-audit.md}.
+\end{document}
