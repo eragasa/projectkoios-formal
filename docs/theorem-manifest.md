@@ -22,6 +22,7 @@ This is the authoritative declaration and proof-status ledger.
 | `ProjectKoios/Numerics/Certificates/PositivePartSnapshot.lean` | [Packed spectral-clipping boundary](theorem-manifest/ProjectKoios/Numerics/Certificates/PositivePartSnapshot.md) |
 | `ProjectKoios/Papers/Higham1986/HermitianPolarFactor.lean` | [Higham's Hermitian polar factor](theorem-manifest/ProjectKoios/Papers/Higham1986/HermitianPolarFactor.md) |
 | `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.lean` | [UnitaryProcrustes](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/UnitaryProcrustes.md) |
+| `ProjectKoios/BandGauge/Alignment/TrialOverlapWhitening.lean` | [Whitening and trial-space enlargement](theorem-manifest/ProjectKoios/BandGauge/Alignment/TrialOverlapWhitening.md) |
 | `ProjectKoios/BandGauge/Alignment/UnitaryProcrustes.lean` | [UnitaryProcrustes](theorem-manifest/ProjectKoios/BandGauge/Alignment/UnitaryProcrustes.md) |
 | `ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.lean` | [Inner-product-space Ky Fan](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/InnerProductSpace/KyFan.md) |
 | `ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/KyFan.lean` | [Matrix Ky Fan](theorem-manifest/ProjectKoios/Mathematics/ForMathlib/Analysis/Matrix/KyFan.md) |

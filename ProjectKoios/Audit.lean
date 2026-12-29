@@ -81,6 +81,7 @@ import ProjectKoios.BandGauge.Bloch.PeriodicRankTwo
 import ProjectKoios.BandGauge.Bloch.AlignedDifference
 import ProjectKoios.BandGauge.Bloch.AlignedDifferenceBounds
 import ProjectKoios.BandGauge.Alignment.FiniteFrame
+import ProjectKoios.BandGauge.Alignment.TrialOverlapWhitening
 import ProjectKoios.BandGauge.Alignment.Family
 import ProjectKoios.BandGauge.Alignment.FamilySeparation
 import ProjectKoios.BandGauge.Alignment.UnitaryProcrustes
@@ -1050,6 +1051,11 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.BandGauge.Alignment.reconstructCompressedOperator_eq_projector_sandwich
 #print axioms ProjectKoios.BandGauge.Alignment.reconstructCompressedOperator_rightUnitaryFrame
 #print axioms ProjectKoios.BandGauge.Alignment.frameProjector_mul_frame
+#print axioms ProjectKoios.BandGauge.Alignment.whitenedTrial_overlap_mulVec_eq_zero_iff
+#print axioms ProjectKoios.BandGauge.Alignment.whitenedTrialProjector_mul_of_factor
+#print axioms ProjectKoios.BandGauge.Alignment.whitenedTrialProjector_eq_of_mutual_factor
+#print axioms ProjectKoios.BandGauge.Alignment.trialOverlap_gram_sub_eq_addedAction_gram
+#print axioms ProjectKoios.BandGauge.Alignment.trialOverlap_gram_sub_posSemidef_of_nested
 #print axioms ProjectKoios.BandGauge.Alignment.compressOperator_frameProjector
 #print axioms ProjectKoios.BandGauge.Alignment.constantAlignmentField_mem_globalAlignmentFamily
 #print axioms ProjectKoios.BandGauge.Alignment.identityAlignmentField_mem_globalAlignmentFamily

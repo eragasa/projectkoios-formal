@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\addbibresource{proofs/BandGauge/Alignment/alignment-sources.bib}
+\title{Which reference directions can a trial space see?}
+\author{Project Koios Formal}
+\date{}
+\begin{document}
+\maketitle
+For a trial matrix $T$ and a reference matrix $W$, the vector $T^*Wx$ records the overlaps of a reference combination $Wx$ with the trial columns. A zero vector means that all trial columns miss that combination. Replacing those columns by better coordinates is not the same as supplying another direction. We compare the two operations in a common finite complex inner-product representation; $W$ need not have orthonormal columns.
+
+\section{Change the coordinates, keep the span}
+Write $R_T=(T^*T)^{1/2}$ and $V_T=T R_T^{-1}$ (\emph{whitening}). For positive definite $T^*T$, the local inverse-square-root API gives $V_T^*V_T=I$ and $V_TR_T=T$. Write $P_T=V_TV_T^*$ for the whitened projector. The mathematical argument needs the following two consequences, not a numerical inverse.
+
+\begin{theorem}[Kernel]
+If $T^*T$ is positive definite, $V_T^*Wx=0$ if and only if $T^*Wx=0$.
+\end{theorem}
+\begin{proof}
+From $T=V_TR_T$ we have $T^*Wx=R_T^*V_T^*Wx$, which vanishes if the whitened overlap does. Conversely $V_T^*Wx=(R_T^{-1})^*T^*Wx$, which vanishes if the original overlap does. These are assertions about exact zeros, not the size of nonzero singular values.
+\end{proof}
+
+\begin{lemma}[Fixing columns]
+Suppose $UC=T$ and $U^*U$ is positive definite. Then $P_U V_T=V_T$.
+\end{lemma}
+\begin{proof}
+Since $V_U^*V_U=I$, $P_U V_U=V_U$. Right-multiplying by $R_U$ gives $P_U U=U$, hence $P_U T=T$. Right-multiplying by the factor defining $V_T$ gives the claim. This last step needs no cancellation or invertibility for the smaller matrix: Lean's matrix inverse is total, and no orthonormality of $V_T$ is claimed in this lemma.
+\end{proof}
+
+\begin{theorem}[Equal projectors]
+If $UC=T$, $TD=U$, and both trial Grams are positive definite, then $P_T=P_U$.
+\end{theorem}
+\begin{proof}
+Fixing the columns in each direction and multiplying by their adjoints yields $P_U P_T=P_T$ and $P_T P_U=P_U$. The adjoint of the first equality is $P_T P_U=P_T$ because both projectors are Hermitian. Compare it with the second equality. No equality of the two coordinate matrices is required.
+\end{proof}
+
+\section{Change the span, keep the reference}
+Now let $T,U$ themselves have orthonormal columns. Set $P=TT^*$, $Q=UU^*$, and suppose $QT=T$. Write $E=Q-P$ (\emph{added projector}).
+\begin{theorem}[Gain]
+The difference of overlap Grams at the same reference is exactly the added-action Gram:
+\[
+(U^*W)^*(U^*W)-(T^*W)^*(T^*W)=(EW)^*EW.
+\]
+\end{theorem}
+\begin{proof}
+Right-multiply $QT=T$ by $T^*$ to obtain $QP=P$. Taking adjoints gives $PQ=P$. Since $Q$ and $P$ are Hermitian idempotents, $E^*E=Q^2-QP-PQ+P^2=Q-P=E$. Factoring the common $W$ out of the two overlap Grams now gives $W^*(Q-P)W=W^*E^*EW$, as asserted.
+\end{proof}
+\begin{corollary}[Positivity]
+This difference is positive semidefinite.
+\end{corollary}
+\begin{proof}
+For a reference coefficient vector $x$, its quadratic form is $\|(EW)x\|^2$. Lean applies the finite-matrix Gram positivity lemma in \path{Mathlib/LinearAlgebra/Matrix/PosDef.lean}~\cite{MathlibPinnedOperatorReduction}. There is no strict gain on any $x$ killed by $EW$.
+\end{proof}
+
+\section{How to read the dependencies}
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,align=center,text width=40mm,font=\small},node distance=6mm and 6mm,>={Stealth}]
+\node (w) {Whitening and inverse factorization};
+\node[below=of w] (k) {Kernel};
+\node[right=of w] (f) {Fixing columns};
+\node[below=of f] (p) {Equal projectors};
+\node[right=of f] (n) {Nested orthonormal frames};
+\node[below=of n] (e) {Added projector};
+\node[below=of e] (g) {Gain at fixed reference};
+\node[below=of g] (s) {Positivity};
+\draw[->] (w)--(k); \draw[->] (w)--(f); \draw[->] (f)--(p); \draw[->] (n)--(e); \draw[->] (e)--(g); \draw[->] (g)--(s);
+\end{tikzpicture}
+\end{center}
+The middle branch uses one column factorization for fixing columns and both directions for equal projectors. The right branch starts independently with orthonormal nested frames and uses the same reference on both sides. None of the branches verifies a physical overlap metric or certifies a floating-point rank decision.
+
+\appendix
+\section{Exact Lean crosswalk and audit}
+All five declarations live in \path{ProjectKoios.BandGauge.Alignment}, module \path{TrialOverlapWhitening}. The source module contains the Mermaid dependency schematic.
+\begin{description}
+\item[Kernel] \path{BG-TRIAL-THM-001}: \path{whitenedTrial_overlap_mulVec_eq_zero_iff}.
+\item[Fixing columns] \path{BG-TRIAL-LEM-001}: \path{whitenedTrialProjector_mul_of_factor}.
+\item[Equal projectors] \path{BG-TRIAL-THM-002}: \path{whitenedTrialProjector_eq_of_mutual_factor}.
+\item[Gain] \path{BG-TRIAL-THM-003}: \path{trialOverlap_gram_sub_eq_addedAction_gram}.
+\item[Positivity] \path{BG-TRIAL-LEM-002}: \path{trialOverlap_gram_sub_posSemidef_of_nested}.
+\end{description}
+The root-linked declaration manifest and \path{AUD-VAL-244} in \path{docs/audit/trusted-base-audit.md} record proof and axiom status; the three controls are exact finite examples, not empirical evidence.
+\printbibliography
+\end{document}

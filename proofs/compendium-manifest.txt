@@ -63,6 +63,9 @@ proofs/BandGauge/Alignment/BG-ALIGNMENT-THM-008-reconstruction-right-unitary.tex
 proofs/BandGauge/Alignment/BG-ALIGNMENT-THM-009-projector-fixes-frame.tex
 proofs/BandGauge/Alignment/BG-ALIGNMENT-THM-010-compressed-projector-identity.tex
 
+# Module: ProjectKoios/BandGauge/Alignment/TrialOverlapWhitening.lean
+proofs/BandGauge/Alignment/BG-TRIAL-THM-003-trial-space-enlargement.tex
+
 # Module: ProjectKoios/BandGauge/Alignment/Family.lean
 proofs/BandGauge/Alignment/BG-ALIGNMENT-THM-011-constant-member.tex
 proofs/BandGauge/Alignment/BG-ALIGNMENT-THM-012-identity-member.tex

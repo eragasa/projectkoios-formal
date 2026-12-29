@@ -29,6 +29,7 @@ A module page documents its source's mathematical/physical role, actual declarat
 | `ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Initialization.lean` | [SMV projected-trial initialization](ProjectKoios/Papers/SouzaMarzariVanderbilt2001/Initialization.md) |
 | `ProjectKoios/OperatorReduction/FiniteFrame.lean` | [FiniteFrame — semantic retained states, selected subspace and right gauge](ProjectKoios/OperatorReduction/FiniteFrame.md) |
 | `ProjectKoios/OperatorReduction/FrameRepresentation.lean` | [FrameRepresentation — coordinate binding and matrix right action](ProjectKoios/OperatorReduction/FrameRepresentation.md) |
+| `ProjectKoios/BandGauge/Alignment/TrialOverlapWhitening.lean` | [Whitening and trial-space enlargement](ProjectKoios/BandGauge/Alignment/TrialOverlapWhitening.md) |
 | `ProjectKoios/BandGauge/Alignment/FiniteFrame.lean` | [Legacy frame-coordinate algebra — unchanged public API](ProjectKoios/BandGauge/Alignment/FiniteFrame.md) |
 | `ProjectKoios/Mathematics/Analysis/SpecialFunctions/Trigonometric/Complex.lean` | [Finite trigonometric normalization — actual counting sums](ProjectKoios/Mathematics/Analysis/SpecialFunctions/Trigonometric/Complex.md) |
 | `ProjectKoios/Mathematics/Analysis/InnerProductSpace/PiL2.lean` | [Finite product-vector inner products and geometry](ProjectKoios/Mathematics/Analysis/InnerProductSpace/PiL2.md) |
