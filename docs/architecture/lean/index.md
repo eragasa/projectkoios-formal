@@ -20,6 +20,8 @@ A module page documents its source's mathematical/physical role, actual declarat
 | `ProjectKoios/Numerics/Certificates/PositivePart.lean` | [Word-level spectral-clipping checker](ProjectKoios/Numerics/Certificates/PositivePart.md) |
 | `ProjectKoios/Numerics/Resources/PeakMemory.lean` | [Peak charge over a trace](ProjectKoios/Numerics/Resources/PeakMemory.md) |
 | `ProjectKoios/Numerics/Search/DepthFirst.lean` | [Guarded depth-first traversal](ProjectKoios/Numerics/Search/DepthFirst.md) |
+| `ProjectKoios/Numerics/Search/BoundedParallel.lean` | [Ready records and handoff copies](ProjectKoios/Numerics/Search/BoundedParallel.md) |
+| `ProjectKoios/Numerics/Pareto/ParallelMemory.lean` | [Peak charge during handoff](ProjectKoios/Numerics/Pareto/ParallelMemory.md) |
 | `ProjectKoios/Numerics/Pareto/DepthFirstMemory.lean` | [Sequential depth-first memory bound](ProjectKoios/Numerics/Pareto/DepthFirstMemory.md) |
 | `ProjectKoios/Numerics/Pareto/MemoryUse.lean` | [Pending, scratch and certificate charges](ProjectKoios/Numerics/Pareto/MemoryUse.md) |
 | `ProjectKoios/Numerics/Certificates/PositivePartSnapshot.lean` | [Packed spectral-clipping boundary](ProjectKoios/Numerics/Certificates/PositivePartSnapshot.md) |

@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\title{Counting both live copies during a parallel handoff}
+\author{Project Koios Formal}
+\date{}
+\begin{document}
+\maketitle
+A handoff table can be full before a copy is made and still be full afterwards. Its length did not change, but its storage charge did. The distinction matters even with a single table entry and one worker.
+
+\section{From admission guards to a record bound}
+Fix natural capacities $Q$ for the ready FIFO, $T$ for handoff entries, and $P$ for worker slots. Initially the queue and table are empty and every worker is idle. Write $a$ for the ready length and $t$ for the table length. The \emph{pending count} is $a$ plus the sum of the record counts of the table entries: one per source-only entry and two per copied entry. Items already in worker bundles do not enter this sum.
+
+\begin{theorem}[Reachable counts]
+In every state reachable from the initial state, $a\le Q$, $t\le T$, and the pending count is at most $Q+2T$.
+\end{theorem}
+\begin{proof}
+The length inequalities hold initially. Check their preservation for the five possible steps. Enqueue adds one ready record only if $a<Q$. Dispatch removes the head of a nonempty queue and creates one source entry only if $t<T$. Copy replaces a source entry with a copied entry, so both lengths are unchanged. Delivery removes a copied entry and updates an idle worker, leaving the ready length unchanged. Finally, finish clears a busy slot without changing either list. Induction on a finite path of steps gives both length inequalities. For the third inequality each handoff contributes at most two by the two cases of its definition. Their sum is at most $2t$, and hence the pending count is at most $a+2t\le Q+2T$. This reasoning does not require that all transfers are in the same phase.
+\end{proof}
+
+\section{From record count to peak storage}
+Charge $s$ shared units, $h$ per reserved handoff header, $p$ per pending record, $w$ per reserved worker bundle and $c$ per buffered certificate. The worker reservation includes its current item. Headers are reserved even for unused table slots. The certificate count belongs to the observation rather than the transition system.
+\begin{theorem}[Peak charge]
+Suppose each observation contains a state reachable under the same guards and its certificate count is at most $R$. The modeled peak over the observation list is at most
+\[
+ s+Th+(Q+2T)p+Pw+Rc.
+\]
+\end{theorem}
+\begin{proof}
+Include the $T$ headers in the shared charge, giving $s+Th$. For any observation, the reachable-count theorem bounds the pending class by $Q+2T$; the scratch class is exactly $P$ by reservation; the buffer class is at most $R$ by hypothesis. These are simultaneous bounds at every observation. Applying the three-class peak estimate to their weighted sum proves the result, even for an empty list. The reachability hypothesis is pointwise: it does not claim that successive observations form a single native execution.
+\end{proof}
+
+\paragraph{Boundary control.} Set $Q=T=P=1$, retain two certificate records, and use $(s,h,p,w,c)=(10,5,3,20,2)$. Dispatch one item, then enqueue another. Before copy there are two pending records. During copy there are three; after delivery only the queued item remains pending. The resulting charges are $45$, $48$, and $42$. Thus a cap of $45$ obtained by counting one record per table entry is false for this reachable example. These are modeled units, not measured bytes.
+
+\section{Proof dependencies}
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,align=center,text width=42mm,font=\small},node distance=6mm and 8mm,>={Stealth}]
+\node (i) {Reachable queue and table length limits};
+\node[right=of i] (c) {One or two records per entry};
+\node[below=of i] (q) {Reachable pending count};
+\node[right=of q] (r) {Header and worker reservations; certificate cap};
+\node[below=of q] (p) {Peak charge};
+\draw[->] (i)--(q); \draw[->] (c)--(q); \draw[->] (q)--(p); \draw[->] (r)--(p);
+\end{tikzpicture}
+\end{center}
+The guards bound entries; the phase bound converts entries to copies. Neither establishes fair service, job conservation, host memory usage or speedup. Both Lean owners contain the Mermaid proof schematics.
+
+\appendix
+\section{Lean crosswalk and evidence}
+In \path{ProjectKoios.Numerics.Search.BoundedParallel}, IDs carry prefix \path{NUMERICS-BPAR}:
+\begin{description}
+\item[Transfer phases] \path{DEF-001} \path{Handoff}; \path{DEF-002} \path{Handoff.recordCount}.
+\item[State and pending count] \path{DEF-003} \path{State}; \path{DEF-004} \path{initial}; \path{DEF-005} \path{State.pendingRecordCount}.
+\item[Paths] \path{DEF-006} \path{Step}; \path{DEF-007} \path{Reachable} via Mathlib's \path{Relation.ReflTransGen}.
+\item[Reachable counts] \path{THM-001} \path{reachable_queue_record_bounds}, using \path{List.sum_le_length_nsmul}.
+\end{description}
+In \path{ProjectKoios.Numerics.Pareto}, IDs carry prefix \path{NUMERICS-BPAR-MEM}:
+\begin{description}
+\item[Charged observation] \path{DEF-001} \path{parallelCoverSlots}.
+\item[Peak charge] \path{THM-001} \path{peakUnits_le_of_boundedParallel}, using \path{peakUnits_le_of_cover_limits}.
+\end{description}
+Receiver checks and named axiom reports are recorded in \path{AUD-VAL-249} in \path{docs/audit/trusted-base-audit.md}.
+\end{document}
