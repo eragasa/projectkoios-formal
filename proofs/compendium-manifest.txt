@@ -633,6 +633,9 @@ proofs/SolidState/FiniteLattice/SS-GAUGE-THM-011-wilson-loop-determinant-gauge-i
 proofs/SolidState/FiniteLattice/SS-GAUGE-THM-020-projector-trace-bargmann-crosswalk.tex
 proofs/SolidState/FiniteLattice/SS-GAUGE-THM-023-projector-loop-phase-gauge-invariance.tex
 
+# Module: ProjectKoios/Numerics/Search/ParallelWorkAccounting.lean
+proofs/Numerics/NUMERICS-BPAR-WORK-THM-002-ticket-conservation.tex
+
 # Module: ProjectKoios/Numerics/Pareto/ParallelMemory.lean
 proofs/Numerics/NUMERICS-BPAR-MEM-THM-001-handoff-storage.tex
 

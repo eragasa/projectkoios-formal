@@ -8,6 +8,7 @@ import ProjectKoios.Numerics.Certificates.PositivePartSnapshot
 import ProjectKoios.Numerics.Pareto.MemoryUse
 import ProjectKoios.Numerics.Pareto.DepthFirstMemory
 import ProjectKoios.Numerics.Pareto.ParallelMemory
+import ProjectKoios.Numerics.Search.ParallelWorkAccounting
 import ProjectKoios.Mathematics.ForMathlib.Analysis.InnerProductSpace.KyFan
 import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.KyFan
 import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.Orthonormalization
@@ -869,6 +870,13 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.Numerics.Pareto.peakUnits_le_of_depthFirst
 #print axioms ProjectKoios.Numerics.Search.BoundedParallel.reachable_queue_record_bounds
 #print axioms ProjectKoios.Numerics.Pareto.peakUnits_le_of_boundedParallel
+#print axioms ProjectKoios.Numerics.Search.BoundedParallel.WorkEvent.eq_of_balances
+#print axioms ProjectKoios.Numerics.Search.BoundedParallel.Step.exists_balanced_event
+#print axioms ProjectKoios.Numerics.Search.BoundedParallel.LedgerReachable.scheduler_reachable
+#print axioms ProjectKoios.Numerics.Search.BoundedParallel.ledger_invariant
+#print axioms ProjectKoios.Numerics.Search.BoundedParallel.completed_nodup_disjoint_live
+#print axioms ProjectKoios.Numerics.Search.BoundedParallel.completed_le_of_continuation
+#print axioms ProjectKoios.Numerics.Search.BoundedParallel.completed_not_live_after
 #print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.actionLossSq_eq
 #print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.spectralLoss_eq
 #print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.actionLossSq_eq_floor_add_sq

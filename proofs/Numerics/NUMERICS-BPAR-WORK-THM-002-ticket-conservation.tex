@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\title{One logical ticket across a two-copy handoff}
+\author{Project Koios Formal}
+\date{}
+\begin{document}
+\maketitle
+Fix a map from work items to tickets. We count tickets with multiplicity: if two ready items carry the same ticket, they contribute two occurrences, whether or not their payloads are equal. By contrast, one copied handoff entry accounts for two storage records but contributes just one logical ticket. The distinction separates storage accounting from the question of whether a submission can retire twice.
+
+\section{Local balance does not require freshness}
+Write $L$ for the \emph{live inventory}: the multiset sum of one ticket per ready item, one per in-flight entry, and one per occupied worker. An idle slot contributes nothing. An event is a submission, an internal move or a retirement. Its multiset increments $a,r$ are respectively $(\{i\},0)$, $(0,0)$ or $(0,\{i\})$, where $i$ is the event ticket. A \emph{balanced event} satisfies $L'+r=L+a$.
+\begin{theorem}[Local balance and uniqueness]
+Every modeled scheduler step has a balanced event. Two balanced events for the same before and after inventories are equal.
+\end{theorem}
+\begin{proof}
+Enqueuing adds the incoming ticket to $L$. Dispatch moves a ready ticket into a source-only entry; copying changes its phase but not its ticket. Delivery removes one copied entry and fills an idle worker with the same ticket. All three steps preserve $L$. Finally, finishing removes precisely the ticket at the specified busy worker. In the two worker updates, the summands at every other slot are unchanged. This gives the required event in each case, even when $L$ contains duplicates.
+
+For uniqueness, take multiset cardinalities. The three kinds change the live count by $+1,0,-1$ respectively, so two balanced events cannot have different kinds. In the internal case there is only one event; in a submission or retirement cancel the common inventory from the two balance equations. The remaining singleton multisets are equal, so their tickets are equal as well. This identifies the logical event, not which physical copy or internal transition occurred.
+\end{proof}
+
+\section{Fresh submissions give a per-run invariant}
+A ledger contains a scheduler state and two history multisets: $A$ for all admissions and $C$ for all completions. All inventories start empty. A ledger step must realize an actual scheduler step with a balanced event, require $a$ disjoint from $A$, and update the histories to $A+a,C+r$. Checking freshness against the live inventory alone would allow reuse after retirement.
+\begin{theorem}[Conservation and separation]
+For a reachable ledger, $L+C=A$ and $A$ has no duplicates. In particular $C$ has no duplicates and is disjoint from $L$.
+\end{theorem}
+\begin{proof}
+At the initial state both claims hold for the empty multiset. For the inductive step, commute and reassociate the multiset sums:
+\[
+ L'+(C+r)=(L'+r)+C=(L+a)+C=(L+C)+a=A+a.
+\]
+The old $A$ has no duplicates by induction, the increment $a$ is empty or a singleton, and the freshness guard makes them disjoint. Their sum therefore has no duplicates. Applying the criterion for a duplicate-free sum to $L+C=A$ gives duplicate-free summands and disjointness. In particular no admitted ticket can have two retirement occurrences.
+\end{proof}
+\begin{theorem}[No return after retirement]
+A completed ticket cannot be live later along a continuation of the same reachable ledger.
+\end{theorem}
+\begin{proof}
+Each continuation step adds a multiset $r$ to $C$ and never removes an occurrence. Induction on the finite continuation gives multiset inclusion of the old completion history in the new. Compose the original reachable path and its continuation: the later ledger is reachable, so separation there excludes every completed ticket from its live inventory. The scope is one run, not a different initial ledger.
+\end{proof}
+Forgetting the ledger gives a raw reachable scheduler state: the initial scheduler is unchanged and every ledger step contains its witnessing scheduler transition. Thus the existing storage bound remains available for that scheduler state. The proof does not require an implementation to store unbounded histories, promise that work eventually finishes, or establish exactly-once external effects.
+
+\section{Proof dependencies}
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,align=center,text width=40mm,font=\small},node distance=7mm and 8mm,>={Stealth}]
+\node (b) {Local balance};
+\node[right=of b] (f) {Fresh admissions};
+\node[below=of b] (c) {Conservation};
+\node[below=of f] (n) {Duplicate-free admissions};
+\node[below=of c] (s) {Separation};
+\node[right=of s] (m) {Monotone completions};
+\node[below=of s] (t) {No return};
+\draw[->] (b)--(c); \draw[->] (f)--(n); \draw[->] (c)--(s); \draw[->] (n)--(s); \draw[->] (s)--(t); \draw[->] (m)--(t);
+\end{tikzpicture}
+\end{center}
+Local balance alone is enough for the conservation equality. Freshness supplies separation, and history monotonicity turns separation at a single snapshot into the conclusion about later states. The source module and its architecture page contain Mermaid schematics.
+
+\appendix
+\section{Lean crosswalk and evidence}
+All IDs below use prefix \path{NUMERICS-BPAR-WORK}; all declarations belong to \path{ProjectKoios.Numerics.Search.BoundedParallel}.
+\begin{description}
+\item[Inventory] \path{DEF-010} \path{handoffTicket}; \path{DEF-011} \path{workerTickets}; \path{DEF-001} \path{State.liveTickets}.
+\item[Event] \path{DEF-002} \path{WorkEvent}; \path{DEF-003} \path{WorkEvent.admissions}; \path{DEF-004} \path{WorkEvent.retirements}; \path{DEF-005} \path{WorkEvent.Balances}.
+\item[Local balance and uniqueness] \path{THM-001} \path{Step.exists_balanced_event}; \path{LEM-002} \path{WorkEvent.eq_of_balances}.
+\item[Ledger] \path{DEF-006} \path{LedgerState}; \path{DEF-007} \path{initialLedger}; \path{DEF-008} \path{LedgerStep}; \path{DEF-009} \path{LedgerReachable}; \path{LEM-001} \path{LedgerReachable.scheduler_reachable}.
+\item[Conservation and separation] \path{THM-002} \path{ledger_invariant}; \path{THM-003} \path{completed_nodup_disjoint_live}.
+\item[No return] \path{LEM-003} \path{completed_le_of_continuation}; \path{THM-004} \path{completed_not_live_after}.
+\end{description}
+The owner uses pinned Mathlib multiset cancellation, \path{Multiset.nodup_add}, finite worker sums, and \path{Relation.ReflTransGen}. Receiver checks are recorded in \path{AUD-VAL-250} in \path{docs/audit/trusted-base-audit.md}.
+\end{document}

@@ -22,6 +22,7 @@ This is the authoritative declaration and proof-status ledger.
 | `ProjectKoios/Numerics/Resources/PeakMemory.lean` | [Peak charge over a trace](theorem-manifest/ProjectKoios/Numerics/Resources/PeakMemory.md) |
 | `ProjectKoios/Numerics/Search/DepthFirst.lean` | [Guarded depth-first traversal](theorem-manifest/ProjectKoios/Numerics/Search/DepthFirst.md) |
 | `ProjectKoios/Numerics/Search/BoundedParallel.lean` | [Ready records and handoff copies](theorem-manifest/ProjectKoios/Numerics/Search/BoundedParallel.md) |
+| `ProjectKoios/Numerics/Search/ParallelWorkAccounting.lean` | [Logical ticket conservation](theorem-manifest/ProjectKoios/Numerics/Search/ParallelWorkAccounting.md) |
 | `ProjectKoios/Numerics/Pareto/ParallelMemory.lean` | [Peak charge during handoff](theorem-manifest/ProjectKoios/Numerics/Pareto/ParallelMemory.md) |
 | `ProjectKoios/Numerics/Pareto/DepthFirstMemory.lean` | [Sequential depth-first memory bound](theorem-manifest/ProjectKoios/Numerics/Pareto/DepthFirstMemory.md) |
 | `ProjectKoios/Numerics/Pareto/MemoryUse.lean` | [Pending, scratch and certificate charges](theorem-manifest/ProjectKoios/Numerics/Pareto/MemoryUse.md) |

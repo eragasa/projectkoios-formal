@@ -91,6 +91,8 @@ lake --no-cache --wfail build ProjectKoios.Numerics.Search.DepthFirst ProjectKoi
 lake env lean -j 1 -DwarningAsError=true tests/lean/ParetoDepthFirstMemory.lean
 lake --no-cache --wfail build ProjectKoios.Numerics.Search.BoundedParallel ProjectKoios.Numerics.Pareto.ParallelMemory
 lake env lean -j 1 -DwarningAsError=true tests/lean/ParetoParallelMemory.lean
+lake --no-cache --wfail build ProjectKoios.Numerics.Search.ParallelWorkAccounting
+lake env lean -j 1 -DwarningAsError=true tests/lean/ParallelWorkAccounting.lean
 lake --no-cache --wfail build ProjectKoios.BandGauge.Alignment.TrialOverlapWhitening
 lake env lean -j 1 -DwarningAsError=true tests/lean/TrialOverlapWhitening.lean
 lake --no-cache --wfail build ProjectKoios.BandGauge.Fourier.Support.IntegerMeshAliasing
