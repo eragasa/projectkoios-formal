@@ -156,6 +156,7 @@ import ProjectKoios.BandGauge.Projection.CompressionFunctionalCalculus
 import ProjectKoios.BandGauge.Projection.OperatorModelComparison
 import ProjectKoios.BandGauge.Projection.OrderedSpectralBudget
 import ProjectKoios.BandGauge.Projection.OrderedSpectralLipschitz
+import ProjectKoios.CondensedMatter.Bloch.CartesianHoppingDerivatives
 import ProjectKoios.BandGauge.Projection.ParetoLeakageExample
 import ProjectKoios.BandGauge.Projection.MixedNormCompression
 import ProjectKoios.BandGauge.Projection.OrderedSpectralCompression
@@ -2249,6 +2250,8 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.CondensedMatter.Bloch.hasDerivAt_scalarPhase
 #print axioms ProjectKoios.CondensedMatter.Bloch.hasDerivAt_scalarDispersion
 #print axioms ProjectKoios.CondensedMatter.Bloch.hasDerivAt_scalarSlope
+#print axioms ProjectKoios.CondensedMatter.Bloch.deriv_cartesianHoppingSymbol_entry
+#print axioms ProjectKoios.CondensedMatter.Bloch.deriv_cartesianHoppingSymbol_mixed_entry
 #print axioms ProjectKoios.CondensedMatter.Bloch.deriv_scalarDispersion
 #print axioms ProjectKoios.CondensedMatter.Bloch.deriv_deriv_scalarDispersion
 #print axioms ProjectKoios.CondensedMatter.Bloch.scalarDispersion_curvature_zero

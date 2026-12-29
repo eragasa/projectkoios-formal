@@ -68,6 +68,8 @@ lake --no-cache --wfail build ProjectKoios.Numerics.Blas.DotProduct
 lake env lean -j 1 tests/lean/CheckedDot.lean
 lake --no-cache --wfail build ProjectKoios.CondensedMatter.TightBindingChain.Dispersion ProjectKoios.BandGauge.Bloch.ScalarHopping
 lake env lean -j 1 tests/lean/BlochCurvature.lean
+lake --no-cache --wfail build ProjectKoios.CondensedMatter.Bloch.CartesianHoppingDerivatives
+lake env lean -j 1 -DwarningAsError=true tests/lean/CartesianHoppingDerivatives.lean
 lake --no-cache --wfail build ProjectKoios.BandGauge.Fourier.Gauge.CharacterLocalitySeparation \
   ProjectKoios.BandGauge.Fourier.Gauge.OnsiteLocality
 lake env lean -j 1 -DwarningAsError=true tests/lean/CharacterLocalitySeparation.lean

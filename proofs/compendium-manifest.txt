@@ -654,6 +654,9 @@ proofs/Numerics/NUMERICS-DOT-CERT-LEM-004-checked-dot.tex
 # Module: ProjectKoios/Numerics/Certificates/FrozenSelection.lean
 proofs/Numerics/NUMERICS-FROZEN-SELECTION-THM-001-selector-output.tex
 
+# Module: ProjectKoios/CondensedMatter/Bloch/CartesianHoppingDerivatives.lean
+proofs/CondensedMatter/CM-BLOCH-JET-THM-001-cartesian-entry-derivatives.tex
+
 # Module: ProjectKoios/CondensedMatter/Bloch/ScalarDispersion.lean
 proofs/CondensedMatter/CM-BLOCH-SCALAR-THM-001-scalar-curvature.tex
 

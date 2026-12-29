@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\title{Cartesian entry derivatives of a finite hopping symbol}
+\author{Project Koios Formal}
+\date{}
+\begin{document}
+\maketitle
+Which part of a hopping term changes when momentum moves along one coordinate? Its coefficient block and displacement are fixed; only its complex phase changes. Working entrywise makes the result available even for rectangular blocks, for which a band-energy Hessian would not be defined.
+
+\section{Fixed inputs and phase convention}
+Let $S$ be a finite set of term labels. A term $r$ has a real Cartesian displacement $R_r$ and a complex block $C_r$ with common row and column index types. Write $p_r(k)=\exp(i\sum_a k_a R_{ra})$ and $H(k)=\sum_{r\in S}p_r(k)C_r$, with a finite coordinate index. Labels need not give distinct displacements. Momentum and displacement use a pairing with dimensionless phase; no further $2\pi$ appears in this definition. In contrast the one-dimensional reduced-coordinate scalar symbol uses an explicit $2\pi$. No physical conversion between coordinates is inferred by either entry derivative below.
+
+\begin{lemma}[First entry derivative]
+At any $k$, the derivative at zero of $t\mapsto H(k+te_a)_{ij}$ is $\sum_{r\in S}p_r(k)(iR_{ra})(C_r)_{ij}$.
+\end{lemma}
+\begin{proof}
+Only the $a$-component of momentum is shifted, so the real pairing increases by $tR_{ra}$. The exponential addition law factors the shifted phase into $p_r(k)\exp(itR_{ra})$. Along the real line the derivative of the second factor at zero is $iR_{ra}$ by the exponential chain rule. The entry $(C_r)_{ij}$ is independent of $t$. Finite summation of these differentiable terms gives the claimed formula, without an interchange of an infinite series and a derivative.
+\end{proof}
+
+\begin{theorem}[Mixed entry derivative]
+Differentiate $H(k+t e_b+u e_a)_{ij}$ first in $u$ at zero and then in $t$ at zero. The result is
+\[
+  \sum_{r\in S}p_r(k)(-R_{ra}R_{rb})(C_r)_{ij}.
+\]
+This also applies when $a=b$.
+\end{theorem}
+\begin{proof}
+For each fixed $t$, apply the lemma at the base point $k+t e_b$. The resulting first derivative is an entry of the same finite symbol with new, still constant blocks $(iR_{ra})C_r$. Apply the lemma again, now in coordinate $b$ at $k$. The product of the two weights on term $r$ is $(iR_{rb})(iR_{ra})=-R_{ra}R_{rb}$, proving the claim. There was no use of an equality of mixed partials as a hypothesis, of Hermiticity, or of a spectral gap.
+\end{proof}
+
+\section{Reading the controls}
+At the origin, two displacements $2$ and $-2$ with scalar blocks $1/2$ give value one. The first derivatives cancel, whereas the squared weights add with a minus sign to give $-4$. This diagonal check alone would not detect substituting a squared weight for a mixed product. In two coordinates one unit block with displacement components $2$ and $3$ instead gives mixed derivative $-6$ at the origin.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,align=center,text width=44mm,font=\small},node distance=6mm and 7mm,>={Stealth}]
+\node (s) {Shift momentum along one coordinate};
+\node[below=of s] (p) {Differentiate one phase};
+\node[below=of p] (f) {First entry derivative};
+\node[right=of p] (t) {Finite inventory and fixed coefficients};
+\node[below=of f] (m) {Mixed entry derivative};
+\node[right=of f] (i) {Product of two imaginary units};
+\draw[->] (s)--(p);\draw[->] (p)--(f);\draw[->] (t)--(f);\draw[->] (f)--(m);\draw[->] (i)--(m);
+\end{tikzpicture}
+\end{center}
+The first branch computes a single phase derivative. Finiteness licenses adding the differentiated terms; the last branch fixes the mixed sign. The architecture page retains the diagram as Mermaid source.
+
+\appendix
+\section{Lean crosswalk}
+Namespace \path{ProjectKoios.CondensedMatter.Bloch}, prefix \path{CM-BLOCH-JET}:
+\begin{description}
+\item[Phase and symbol] \path{DEF-001} \path{cartesianHoppingPhase}; \path{DEF-002} \path{cartesianHoppingSymbol}.
+\item[First entry derivative] \path{LEM-001} \path{deriv_cartesianHoppingSymbol_entry}, using the exponential and finite-sum derivative rules in pinned Mathlib.
+\item[Mixed entry derivative] \path{THM-001} \path{deriv_cartesianHoppingSymbol_mixed_entry}, iterating the first lemma along real lines.
+\end{description}
+Receiving-tree axiom checks and control results are recorded in \path{AUD-VAL-253} in \path{docs/audit/trusted-base-audit.md}. No silicon diagnostic, material parameters or numerical Hessian enter this proof.
+\end{document}
