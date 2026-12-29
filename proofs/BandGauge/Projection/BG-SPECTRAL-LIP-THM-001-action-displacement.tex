@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\title{Stability of ordered spectral loss at fixed frames}
+\author{Project Koios Formal}
+\date{}
+\begin{document}
+\maketitle
+How far can a predicted loss move when the sampled actions change? We compare two actions, not two choices of frame or two reference targets. There is no need to track eigenvectors through a crossing.
+
+\section{From observations to ordered levels}
+At sample $k$ let $F_k$ have $n$ orthonormal columns. Unstack the real and imaginary coordinates of the observed action $x$ into the complex rectangular matrix $X_k$. Decode the observation by
+\[
+ C_k(x)=\operatorname{herm}(F_k^* X_k),\qquad \operatorname{herm}(M)=(M+M^*)/2.
+\]
+If $X_k=H_kF_k$ with $H_k=H_k^*$, the decoded matrix is exactly $F_k^*H_kF_k$: this matrix is already Hermitian. Hence its ordered spectrum and its loss against the same reference are unchanged by the decoding. This identity does not itself require orthonormal columns. Arbitrary observations need not be model actions, so dropping the Hermitian-part operation from the general definition would not be justified.
+
+Let $v(x)$ stack all ordered eigenvalues of $C_k(x)$, and let $b$ be the corresponding vector for the fixed Hermitian reference field. With $m$ samples the loss is $L(x)=\|v(x)-b\|_2/\sqrt{mn}$. Indeed the squared Euclidean norm of this difference is exactly the sum of the squared ordered-level differences. Use $m,n>0$ for the ordinary RMS interpretation. The Lean statements require nonempty retained type but do not assume a nonempty mesh: with no samples the sum and totalized division give zero.
+
+\begin{theorem}[Action displacement]
+For any two observations $x,y$ and fixed orthonormal frames, $|L(x)-L(y)|\le \|x-y\|_2/\sqrt{mn}$.
+\end{theorem}
+\begin{proof}
+Write $Z_k=X_k-Y_k$. Unstacking commutes with subtraction and preserves squared norm: $\sum_k\|Z_k\|_F^2=\|x-y\|_2^2$, since each squared entry magnitude is the sum of its squared real and imaginary parts. The Hermitian part is real-linear and satisfies $\|\operatorname{herm}(M)\|_F\le(\|M\|_F+\|M^*\|_F)/2=\|M\|_F$. Orthonormality gives $\|F_k^*\|_{\rm op}\le1$. Consequently
+\[
+ \|C_k(x)-C_k(y)\|_F \le \|F_k^*Z_k\|_F \le \|Z_k\|_F.
+\]
+The ordered Hermitian Hoffman--Wielandt inequality bounds the sum of squared ordered eigenvalue differences at each sample by the square of the left side. Sum over $k$ and take nonnegative square roots to obtain $\|v(x)-v(y)\|_2\le\|x-y\|_2$. The reverse triangle inequality relative to the same $b$ bounds $|\|v(x)-b\|_2-\|v(y)-b\|_2|$ by this spectral displacement. Dividing by the RMS scale finishes the proof. In particular the loss, as a function on the entire action space, is Lipschitz with constant $(\sqrt{mn})^{-1}$.
+\end{proof}
+
+\begin{theorem}[Coefficient displacement]
+Let $D$ be the real-linear sampled action design on active coefficients equipped with their Euclidean norm. The coefficient loss $L\circ D$ has Lipschitz constant at most $\|D\|_{\rm op}/\sqrt{mn}$.
+\end{theorem}
+\begin{proof}
+Changing the coefficient space to Euclidean coordinates does not change its entries: the image of $\theta$ is still the action of the channel sum $\sum_c\theta_c H_{ck}$ on the same frames. Apply the action estimate to $D\theta,D\eta$ and use $\|D\theta-D\eta\|_2\le\|D\|_{\rm op}\|\theta-\eta\|_2$. Only the forward design is used. No injectivity, inverse estimate, or computed design norm follows.
+\end{proof}
+
+\section{Reading the bounds}
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,align=center,text width=43mm,font=\small},node distance=5mm and 5mm,>={Stealth}]
+\node (x) {Action displacement};
+\node[below=of x] (c) {Compression displacement};
+\node[below=of c] (v) {Ordered spectrum displacement};
+\node[below=of v] (l) {Change of normalized loss};
+\node[right=of l] (d) {Euclidean design norm};
+\node[below=of l] (q) {Coefficient loss bound};
+\draw[->] (x)--(c);\draw[->] (c)--(v);\draw[->] (v)--(l);\draw[->] (l)--(q);\draw[->] (d)--(q);
+\end{tikzpicture}
+\end{center}
+The left chain uses, in order, frame contraction, ordered spectral perturbation, and a fixed reference. The right branch is only needed in coefficient coordinates. In one sample of rank one with identity frame and zero reference, moving the scalar action from zero to real one makes the loss move by exactly one. The imaginary unit instead decodes to zero: the extension is not an inverse reconstruction. A center outside the model range may therefore use the same action Lipschitz bound in a regional enclosure, but its evaluation error and the covering radius must still be justified separately.
+
+\appendix
+\section{Declaration crosswalk}
+All names below are in \path{ProjectKoios.BandGauge.Projection}; stable IDs use prefix \path{BG-SPECTRAL-LIP}.
+\begin{description}
+\item[Loss and model agreement] \path{DEF-001} \path{orderedActionSpectralRms}; \path{LEM-002} \path{orderedActionSpectralRms_frameActionColumn}. The model identity uses the earlier \path{spectralCompression_frameActionColumn} (\path{BG-SPECTRAL-BUDGET-LEM-003}).
+\item[Action displacement] \path{THM-001} \path{orderedActionSpectralRms_abs_sub_le}; \path{DEF-002} \path{actionSpectralLipschitzConstant}; \path{LEM-001} \path{lipschitzWith_orderedActionSpectralRms}. The ordered perturbation input is \path{orderedHermitianEigenvalue_sqSum_le_entrywiseFrobenius} in the BandGauge Foundations namespace.
+\item[Coefficient displacement] \path{DEF-003} \path{euclideanFixedFrameActionDesign}; \path{THM-002} \path{lipschitzWith_fixedFrameCoefficientSpectralRms}.
+\end{description}
+The architecture page for the owner contains the Mermaid source of the reading diagram. Receiver validation and named axiom reports: \path{AUD-VAL-252} in \path{docs/audit/trusted-base-audit.md}. These are symbolic finite-dimensional results, not a floating-point spectral certificate.
+\end{document}

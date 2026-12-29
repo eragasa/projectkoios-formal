@@ -715,6 +715,9 @@ proofs/BandGauge/Projection/BG-PROJECTION-THM-028-square-defect-invariance.tex
 # Module: ProjectKoios/BandGauge/Projection/ParetoLeakageExample.lean
 proofs/BandGauge/Projection/BG-PARETO-EXAMPLE-THM-003-joint-caps.tex
 
+# Module: ProjectKoios/BandGauge/Projection/OrderedSpectralLipschitz.lean
+proofs/BandGauge/Projection/BG-SPECTRAL-LIP-THM-001-action-displacement.tex
+
 # Module: ProjectKoios/BandGauge/Projection/OrderedSpectralBudget.lean
 proofs/BandGauge/Projection/BG-SPECTRAL-BUDGET-THM-001-ordered-spectrum-budget.tex
 

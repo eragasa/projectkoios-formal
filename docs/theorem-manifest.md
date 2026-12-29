@@ -58,6 +58,7 @@ This is the authoritative declaration and proof-status ledger.
 | `ProjectKoios/Mathematics/Analysis/InnerProductSpace/Projection/NestedResidual.lean` | [Nested projection residuals](theorem-manifest/ProjectKoios/Mathematics/Analysis/InnerProductSpace/Projection/NestedResidual.md) |
 | `ProjectKoios/Mathematics/Analysis/InnerProductSpace/Projection/Budget.lean` | [Prediction-space distance budgets](theorem-manifest/ProjectKoios/Mathematics/Analysis/InnerProductSpace/Projection/Budget.md) |
 | `ProjectKoios/BandGauge/Projection/ParetoLeakageExample.lean` | [Exact leakage tradeoff](theorem-manifest/ProjectKoios/BandGauge/Projection/ParetoLeakageExample.md) |
+| `ProjectKoios/BandGauge/Projection/OrderedSpectralLipschitz.lean` | [Lipschitz bound for ordered spectral RMS](theorem-manifest/ProjectKoios/BandGauge/Projection/OrderedSpectralLipschitz.md) |
 | `ProjectKoios/BandGauge/Projection/OrderedSpectralBudget.lean` | [Ordered spectrum under an action budget](theorem-manifest/ProjectKoios/BandGauge/Projection/OrderedSpectralBudget.md) |
 | `ProjectKoios/BandGauge/Projection/OperatorModelComparison.lean` | [Fixed-frame action models](theorem-manifest/ProjectKoios/BandGauge/Projection/OperatorModelComparison.md) |
 | `ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.lean` | [Invariant compression and spectral functions](theorem-manifest/ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.md) |
