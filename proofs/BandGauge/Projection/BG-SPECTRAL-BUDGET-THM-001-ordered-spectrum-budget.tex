@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\addbibresource{proofs/BandGauge/Projection/operator-comparison-sources.bib}
+\title{An ordered-spectrum threshold under a fixed action cap}
+\author{Project Koios Formal}
+\date{}
+\begin{document}
+\maketitle
+Can one model satisfy both an action tolerance and a spectral tolerance? The first tolerance restricts the predictions, not necessarily the coefficients. On that restricted set the spectral loss has a smallest value. This is a threshold for existence, not a method for computing it.
+
+\section{Geometry of the action cap}
+Let $U$ be a subspace of a real inner-product space, $y$ the target, and $p$ its orthogonal projection onto $U$. Write $d(x)=\|y-x\|$ and $K=\{x\in U:d(x)\le b\}$ (the \emph{cap}).
+\begin{theorem}[Split and floor]
+For $x\in U$, $d(x)^2=d(p)^2+\|p-x\|^2$. The cap is nonempty if and only if $d(p)\le b$.
+\end{theorem}
+\begin{proof}
+The two terms in $y-x=(y-p)+(p-x)$ are orthogonal because $p-x\in U$. Pythagoras gives the split. The nearest-point property gives $d(p)\le d(x)$ for every feasible $x$; conversely $p$ is feasible once $b\ge d(p)$. At equality the split forces $x=p$. These facts use the existence of the projection, not finite dimension. The Lean feasibility lemma invokes Mathlib's equality of projection distance and infimum distance~\cite{MathlibProjectionPinned}.
+\end{proof}
+\begin{theorem}[Attainment and nearest tie]
+Suppose now the ambient space is finite-dimensional, the cap is nonempty, and $f$ is continuous on $U$. There is an $x\in K$ such that, for every $c$, feasibility of $d(z)\le b,\ f(z)\le c$ in $U$ is equivalent to $f(x)\le c$. If another prediction $z\in U$ has $d(z)\le d(x)$ and $f(z)\le f(x)$, both inequalities must be equalities.
+\end{theorem}
+\begin{proof}
+The subspace is closed, and the closed ball of radius $b$ about $y$ is compact in finite dimension. Their intersection $K$ is therefore compact. Minimize $f$ on $K$, obtaining value $m$. Its level set in $K$ is nonempty and closed relative to $K$, hence compact. Minimize the continuous $d$ on this level set, obtaining $x$. Any feasible pair of tolerances has $m\le f(z)\le c$; if $m\le c$, $x$ itself witnesses feasibility. Finally $d(z)\le d(x)$ puts $z$ in the cap. If also $f(z)\le m$, equality holds by minimality of $m$. Then $z$ lies in the tie set and $d(z)\ge d(x)$ by the tie selection. No uniqueness is needed.
+\end{proof}
+
+\section{Which spectral loss factors through the prediction?}
+At each of finitely many sample points $k$, fix a frame $F_k$, a Hermitian retained reference $B_k$ and Hermitian model channels. A real coefficient vector $\theta$ synthesizes the Hermitian field $H_k(\theta)$. Its \emph{action} $D\theta$ stacks the real and imaginary entries of $H_k(\theta)F_k$; the reference target $y$ stacks the actions of $F_k B_k F_k^*$ on $F_k$. The prediction space is the range of $D$.
+
+\begin{lemma}[Action distance and decoder]
+If $F_k^*F_k=I$ for all $k$, $d(D\theta)^2=\sum_k\|H_k(\theta)F_k-F_kB_k\|_F^2$. For arbitrary fixed $F_k$, the compression $F_k^*H_k(\theta)F_k$ is determined continuously by the action prediction.
+\end{lemma}
+\begin{proof}
+For the first statement the reference action simplifies to $F_k B_k(F_k^*F_k)=F_k B_k$. Real and imaginary squares sum to squared complex modulus entry by entry. For the decoder, pair up the real and imaginary coordinates of any $x$ to form a rectangular matrix $X_k$. Each entry is continuous in $x$. Form the Hermitian part of $F_k^*X_k$, a continuous operation since the frame is fixed. At $x=D\theta$ one has $X_k=H_k(\theta)F_k$, and its left product is already Hermitian. This last argument did not use frame orthonormality and did not recover an ambient Hamiltonian from its action.
+\end{proof}
+
+\begin{theorem}[Ordered threshold]
+If $b$ reaches the least prediction distance, some coefficient vector attains the least ordered spectral RMS under that cap. It can be chosen with least action error among spectral ties. Its loss is the threshold for a single coefficient vector to meet both budgets.
+\end{theorem}
+\begin{proof}
+For a fixed ordered index, the Hermitian Weyl bound controls eigenvalue change by the operator norm of the matrix perturbation, even at a repeated eigenvalue. Compose each ordered eigenvalue with the decoder. Subtract the corresponding ordered eigenvalue of $B_k$, square, sum over all mesh points and all retained levels (including multiplicities), divide by their count and take the square root. This gives a continuous loss $s(x)$ relative to one reference. The RMS interpretation presumes nonempty sample and level sets; the formal expression also uses Lean's total division on empty indices. For every $\theta$, $s(D\theta)$ equals the model loss, by the decoder identity. Apply attainment and nearest tie on $U=\operatorname{range}D$. Its chosen prediction has a coefficient preimage by the definition of range. Conversely every feasible coefficient vector gives a feasible prediction with the same two losses. This transports both the threshold and the no-strict-improvement conclusion. In particular, compactness of a coefficient search box, injectivity of $D$ and convexity of the spectral loss are not assumptions.
+\end{proof}
+
+\section{Reading the dependencies}
+\begin{center}
+\begin{tikzpicture}[node distance=6mm and 8mm,every node/.style={draw,align=center,text width=45mm,font=\small},>={Stealth}]
+\node (p) {Projection floor reached};
+\node[below=of p] (k) {Nonempty compact cap in finite dimension};
+\node[right=of p] (a) {Fixed-frame action decoder};
+\node[below=of a] (s) {Continuous ordered RMS by Weyl};
+\node[below=of k] (m) {Attainment and nearest tie};
+\node[right=of m] (w) {Coefficient witness and joint threshold};
+\draw[->] (p)--(k); \draw[->] (a)--(s); \draw[->] (s)--(m); \draw[->] (k)--(m); \draw[->] (m)--(w);
+\end{tikzpicture}
+\end{center}
+The left branch gives a nonempty compact domain; the right provides a loss on that domain, not just on coefficient vectors. Lifting from the model range accounts for the final arrow. No sample matrix, fitted model or optimization certificate is supplied.
+
+\appendix
+\section{Lean crosswalk}
+In namespace \path{Submodule} the common ID prefix below is \path{MATH-INNER-PROJ}:
+\begin{description}
+\item[Split and floor] \path{THM-002}: \path{norm_sub_sq_eq_projection_residual_add_sq}; \path{LEM-001}: \path{normBudget_nonempty_iff}.
+\item[Attainment and nearest tie] \path{THM-003}: \path{exists_lexicographic_minimum_on_normBudget}.
+\end{description}
+In namespace \path{ProjectKoios.BandGauge.Projection} the prefix is \path{BG-SPECTRAL-BUDGET}:
+\begin{description}
+\item[Loss] \path{DEF-001}: \path{orderedFieldSpectralRms}; \path{LEM-001}: \path{continuous_orderedFieldSpectralRms}.
+\item[Action distance] \path{DEF-002}: \path{fixedFrameActionTarget}; \path{LEM-002}: \path{fixedFrameActionTarget_dist_sq}.
+\item[Decoder] \path{DEF-003}: \path{actionMatrix}; \path{DEF-004}: \path{spectralCompression}; \path{LEM-003}: \path{spectralCompression_frameActionColumn}.
+\item[Ordered threshold] \path{THM-001}: \path{exists_fixedFrame_orderedSpectrum_minimum}.
+\end{description}
+The module schematics give the corresponding Mermaid source dependencies. The root-linked declaration manifests and \path{AUD-VAL-245} in \path{docs/audit/trusted-base-audit.md} record the receiving-tree proof checks. Four synthetic clients include an explicit optimum in a separate rank-two geometry; it is not a formula for the general threshold.
+\printbibliography
+\end{document}

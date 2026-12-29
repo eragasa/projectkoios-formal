@@ -1,0 +1,14 @@
+# `ProjectKoios/BandGauge/Projection/OrderedSpectralBudget.lean`
+
+The threshold concerns one fixed frame field, one action cap and all ordered retained eigenvalues with multiplicity. The existence theorem does not assume orthonormal frames; that premise is used to interpret the action distance as the full intertwining residual.
+
+| Statement ID | Lean declaration | Kind | Proof status | Mathematical content | Assumptions / authorities |
+|---|---|---|---|---|---|
+| `BG-SPECTRAL-BUDGET-DEF-001` | `ProjectKoios.BandGauge.Projection.orderedFieldSpectralRms` | definition | implemented | equal-weight RMS of complete ordered Hermitian spectra | finite common mesh and matrix size; multiplicities retained; nonempty indices for RMS interpretation |
+| `BG-SPECTRAL-BUDGET-LEM-001` | `ProjectKoios.BandGauge.Projection.continuous_orderedFieldSpectralRms` | lemma | proved; no admissions | continuity of the ordered spectral RMS relative to a fixed target | continuous Hermitian field, no simple-spectrum assumption; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `BG-SPECTRAL-BUDGET-DEF-002` | `ProjectKoios.BandGauge.Projection.fixedFrameActionTarget` | definition | implemented | sampled action of the embedded reference | action is `F B` for orthonormal frames |
+| `BG-SPECTRAL-BUDGET-LEM-002` | `ProjectKoios.BandGauge.Projection.fixedFrameActionTarget_dist_sq` | lemma | proved; no admissions | observation-space squared distance equals full action residual power | fixed orthonormal embeddings; summed, not normalized; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `BG-SPECTRAL-BUDGET-DEF-003` | `ProjectKoios.BandGauge.Projection.actionMatrix` | definition | implemented | unstack real/imaginary action coordinates to recover one rectangular observation | same convention as `frameActionColumn`, not an ambient operator reconstruction |
+| `BG-SPECTRAL-BUDGET-DEF-004` | `ProjectKoios.BandGauge.Projection.spectralCompression` | definition | implemented | left frame adjoint followed by the Hermitian part of the decoded action | well-defined even off the model prediction space |
+| `BG-SPECTRAL-BUDGET-LEM-003` | `ProjectKoios.BandGauge.Projection.spectralCompression_frameActionColumn` | lemma | proved; no admissions | decoding a Hermitian model action gives its original compression | fixed frames, no invariant-range or orthonormality assumption; axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| `BG-SPECTRAL-BUDGET-THM-001` | `ProjectKoios.BandGauge.Projection.exists_fixedFrame_orderedSpectrum_minimum` | theorem | proved; no admissions | fixed action budget admits a joint-feasibility threshold and Pareto-efficient ordered-spectrum minimizer | finite Hermitian channel model with fixed frames; cap above or at residual floor; no coefficient injectivity, numerical global optimality, or held-out claim; axioms: `propext`, `Classical.choice`, `Quot.sound` |

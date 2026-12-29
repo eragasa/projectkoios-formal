@@ -149,6 +149,7 @@ import ProjectKoios.BandGauge.Projection.ApproximateCompression
 import ProjectKoios.BandGauge.Projection.CompressionEigenpairs
 import ProjectKoios.BandGauge.Projection.CompressionFunctionalCalculus
 import ProjectKoios.BandGauge.Projection.OperatorModelComparison
+import ProjectKoios.BandGauge.Projection.OrderedSpectralBudget
 import ProjectKoios.BandGauge.Projection.MixedNormCompression
 import ProjectKoios.BandGauge.Projection.OrderedSpectralCompression
 import ProjectKoios.BandGauge.Projection.OrderedSpectralRmsCompression
@@ -854,6 +855,13 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.BandGauge.Projection.frame_opn_le_one
 #print axioms ProjectKoios.BandGauge.Projection.compression_difference_frob_le
 #print axioms ProjectKoios.BandGauge.Projection.compression_rightUnitaryFrame_frob_le
+#print axioms Submodule.norm_sub_sq_eq_projection_residual_add_sq
+#print axioms Submodule.normBudget_nonempty_iff
+#print axioms Submodule.exists_lexicographic_minimum_on_normBudget
+#print axioms ProjectKoios.BandGauge.Projection.continuous_orderedFieldSpectralRms
+#print axioms ProjectKoios.BandGauge.Projection.fixedFrameActionTarget_dist_sq
+#print axioms ProjectKoios.BandGauge.Projection.spectralCompression_frameActionColumn
+#print axioms ProjectKoios.BandGauge.Projection.exists_fixedFrame_orderedSpectrum_minimum
 #print axioms Submodule.norm_sub_starProjection_sq_eq_of_le
 #print axioms ProjectKoios.BandGauge.Projection.intertwiningResidual_gram_eq
 #print axioms ProjectKoios.BandGauge.Projection.intertwiningResidual_trace_eq
