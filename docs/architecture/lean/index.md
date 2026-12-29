@@ -19,6 +19,8 @@ A module page documents its source's mathematical/physical role, actual declarat
 | `ProjectKoios/Mathematics/Analysis/Matrix/PositivePartError.lean` | [Spectral-clipping error bound](ProjectKoios/Mathematics/Analysis/Matrix/PositivePartError.md) |
 | `ProjectKoios/Numerics/Certificates/PositivePart.lean` | [Word-level spectral-clipping checker](ProjectKoios/Numerics/Certificates/PositivePart.md) |
 | `ProjectKoios/Numerics/Resources/PeakMemory.lean` | [Peak charge over a trace](ProjectKoios/Numerics/Resources/PeakMemory.md) |
+| `ProjectKoios/Numerics/Search/DepthFirst.lean` | [Guarded depth-first traversal](ProjectKoios/Numerics/Search/DepthFirst.md) |
+| `ProjectKoios/Numerics/Pareto/DepthFirstMemory.lean` | [Sequential depth-first memory bound](ProjectKoios/Numerics/Pareto/DepthFirstMemory.md) |
 | `ProjectKoios/Numerics/Pareto/MemoryUse.lean` | [Pending, scratch and certificate charges](ProjectKoios/Numerics/Pareto/MemoryUse.md) |
 | `ProjectKoios/Numerics/Certificates/PositivePartSnapshot.lean` | [Packed spectral-clipping boundary](ProjectKoios/Numerics/Certificates/PositivePartSnapshot.md) |
 | `ProjectKoios/Papers/Higham1986/HermitianPolarFactor.lean` | [Higham's Hermitian polar factor](ProjectKoios/Papers/Higham1986/HermitianPolarFactor.md) |

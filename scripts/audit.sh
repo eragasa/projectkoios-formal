@@ -87,6 +87,8 @@ lake --no-cache --wfail build ProjectKoios.BandGauge.Projection.ParetoLeakageExa
 lake env lean -j 1 -DwarningAsError=true tests/lean/ParetoLeakageExample.lean
 lake --no-cache --wfail build ProjectKoios.Numerics.Resources.PeakMemory ProjectKoios.Numerics.Pareto.MemoryUse
 lake env lean -j 1 -DwarningAsError=true tests/lean/ParetoMemoryUse.lean
+lake --no-cache --wfail build ProjectKoios.Numerics.Search.DepthFirst ProjectKoios.Numerics.Pareto.DepthFirstMemory
+lake env lean -j 1 -DwarningAsError=true tests/lean/ParetoDepthFirstMemory.lean
 lake --no-cache --wfail build ProjectKoios.BandGauge.Alignment.TrialOverlapWhitening
 lake env lean -j 1 -DwarningAsError=true tests/lean/TrialOverlapWhitening.lean
 lake --no-cache --wfail build ProjectKoios.BandGauge.Fourier.Support.IntegerMeshAliasing

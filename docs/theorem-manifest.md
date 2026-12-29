@@ -20,6 +20,8 @@ This is the authoritative declaration and proof-status ledger.
 | `ProjectKoios/Mathematics/Analysis/Matrix/PositivePartError.lean` | [Spectral-clipping error bound](theorem-manifest/ProjectKoios/Mathematics/Analysis/Matrix/PositivePartError.md) |
 | `ProjectKoios/Numerics/Certificates/PositivePart.lean` | [Word-level spectral-clipping checker](theorem-manifest/ProjectKoios/Numerics/Certificates/PositivePart.md) |
 | `ProjectKoios/Numerics/Resources/PeakMemory.lean` | [Peak charge over a trace](theorem-manifest/ProjectKoios/Numerics/Resources/PeakMemory.md) |
+| `ProjectKoios/Numerics/Search/DepthFirst.lean` | [Guarded depth-first traversal](theorem-manifest/ProjectKoios/Numerics/Search/DepthFirst.md) |
+| `ProjectKoios/Numerics/Pareto/DepthFirstMemory.lean` | [Sequential depth-first memory bound](theorem-manifest/ProjectKoios/Numerics/Pareto/DepthFirstMemory.md) |
 | `ProjectKoios/Numerics/Pareto/MemoryUse.lean` | [Pending, scratch and certificate charges](theorem-manifest/ProjectKoios/Numerics/Pareto/MemoryUse.md) |
 | `ProjectKoios/Numerics/Certificates/PositivePartSnapshot.lean` | [Packed spectral-clipping boundary](theorem-manifest/ProjectKoios/Numerics/Certificates/PositivePartSnapshot.md) |
 | `ProjectKoios/Papers/Higham1986/HermitianPolarFactor.lean` | [Higham's Hermitian polar factor](theorem-manifest/ProjectKoios/Papers/Higham1986/HermitianPolarFactor.md) |

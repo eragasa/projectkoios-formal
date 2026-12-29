@@ -6,6 +6,7 @@ import ProjectKoios.Papers.Higham1986.HermitianPolarFactor
 import ProjectKoios.Numerics.Certificates.PositivePart
 import ProjectKoios.Numerics.Certificates.PositivePartSnapshot
 import ProjectKoios.Numerics.Pareto.MemoryUse
+import ProjectKoios.Numerics.Pareto.DepthFirstMemory
 import ProjectKoios.Mathematics.ForMathlib.Analysis.InnerProductSpace.KyFan
 import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.KyFan
 import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.Orthonormalization
@@ -863,6 +864,8 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.Numerics.Pareto.coverMemoryProfile_liveUnits
 #print axioms ProjectKoios.Numerics.Pareto.peakUnits_le_of_cover_limits
 #print axioms ProjectKoios.Numerics.Pareto.no_peak_cap_from_worker_limit
+#print axioms ProjectKoios.Numerics.Search.DepthFirst.reachable_depth_deferred_le
+#print axioms ProjectKoios.Numerics.Pareto.peakUnits_le_of_depthFirst
 #print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.actionLossSq_eq
 #print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.spectralLoss_eq
 #print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.actionLossSq_eq_floor_add_sq

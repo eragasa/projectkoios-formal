@@ -633,6 +633,9 @@ proofs/SolidState/FiniteLattice/SS-GAUGE-THM-011-wilson-loop-determinant-gauge-i
 proofs/SolidState/FiniteLattice/SS-GAUGE-THM-020-projector-trace-bargmann-crosswalk.tex
 proofs/SolidState/FiniteLattice/SS-GAUGE-THM-023-projector-loop-phase-gauge-invariance.tex
 
+# Module: ProjectKoios/Numerics/Pareto/DepthFirstMemory.lean
+proofs/Numerics/NUMERICS-DFS-MEM-THM-001-depth-first-storage.tex
+
 # Module: ProjectKoios/Numerics/Pareto/MemoryUse.lean
 proofs/Numerics/NUMERICS-PARETO-MEM-THM-002-peak-charge.tex
 

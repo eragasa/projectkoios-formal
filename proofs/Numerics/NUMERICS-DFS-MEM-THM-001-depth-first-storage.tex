@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\title{Where the pending-record bound comes from in depth-first traversal}
+\author{Project Koios Formal}
+\date{}
+\begin{document}
+\maketitle
+Start with one focused root and an empty stack. Each occupied frame is a list of siblings deferred at the corresponding ancestor. The nearest ancestor is first. An empty frame still occupies depth: removing it is an explicit step, not part of taking its last sibling. The current item is not counted among deferred records.
+
+\section{Derive the stack invariant}
+Let $D$ be the depth limit, $B$ the maximum total number of children at one descent, and $b=\max(B-1,0)$. A state is \emph{reachable} when a finite path of allowed steps leads to it from the initial root; a path of length zero is allowed. Write $k$ for the number of frames and $q$ for the sum of their list lengths.
+\begin{theorem}[Reachable stack]
+Every reachable state has $k\le D$ and $q\le Db$.
+\end{theorem}
+\begin{proof}
+Maintain the stronger invariant that $k\le D$ and every occupied frame contains at most $b$ siblings. It holds at the root because the stack is empty. For the inductive step there are four cases.
+\begin{description}
+\item[Descend.] The old frame count is strictly below $D$, so pushing one frame keeps it at most $D$. The child list is nonempty and its length is at most $B$. One child becomes current immediately; the new frame contains only the remaining children, hence at most $b$. Old frames are unchanged.
+\item[Finish.] Clearing the focus leaves every frame unchanged.
+\item[Resume.] Only a nonempty top frame can be resumed. Its head becomes current, so the frame is shortened without increasing the number of frames. If it has become empty, the length bound still holds.
+\item[Pop.] Popping an empty top frame removes one frame and changes none of the remaining lists.
+\end{description}
+Induction along the path therefore establishes the invariant. Summing at most $k$ lengths bounded by $b$ yields $q\le kb\le Db$. For $B=0$ the descend guard is impossible; for $B=1$ every pushed frame is empty. Neither case requires a positive-limit hypothesis.
+\end{proof}
+
+\section{Turn counts into a modeled charge}
+Let $s,h,p,w,c$ denote charges for shared storage, a frame header, a pending copy, the single reserved worker bundle, and a certificate record. All charges and caps are natural numbers in the same unit. A \emph{charged observation} pairs a state with its certificate count. It reserves $D$ headers, not just the occupied ones; the worker reservation includes the current item and is charged even when the focus is empty.
+\begin{theorem}[Peak over supplied observations]
+If every observed state is reachable from the given root under the same $D,B$, and every certificate count is at most $R$, the modeled peak is at most
+\[
+ s+Dh+Dbp+w+Rc.
+\]
+\end{theorem}
+\begin{proof}
+In the three-class profile take the shared charge to be $s+Dh$. At any observation the pending count is its deferred count, at most $Db$ by the reachable-stack theorem. The scratch count is one by construction and the certificate count is at most $R$ by hypothesis. Apply the existing peak bound for three componentwise limits to the list of charged observations. This bounds the maximum of their simultaneous charges, including the empty-list case. It does not assume the component maxima coincide.
+\end{proof}
+With $D=2$ and $B=3$, two descents can leave two siblings in each of two frames. For $(s,h,p,w,c)=(10,5,3,20,2)$ and two certificate records, this state costs $10+2\cdot5+4\cdot3+20+2\cdot2=56$ units. This is an exact singleton-trace control, not a claim of measured memory use.
+
+\section{Proof dependencies}
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,align=center,text width=41mm,font=\small},node distance=6mm and 7mm,>={Stealth}]
+\node (g) {Root and four guarded transition cases};
+\node[below=of g] (i) {Reachable stack invariant};
+\node[below=of i] (q) {Sum of deferred siblings};
+\node[right=of q] (p) {Peak charge};
+\node[above=of p] (r) {Header and worker reservations; certificate limit};
+\draw[->] (g)--(i); \draw[->] (i)--(q); \draw[->] (q)--(p); \draw[->] (r)--(p);
+\end{tikzpicture}
+\end{center}
+Only the pending count is inferred from sibling lengths. The certificate limit is an independent input. Observations need not be consecutive states; neither physical allocation chronology nor transient child-generation storage is verified. No termination, coverage or pruning guarantee follows. Both source modules include Mermaid schematics.
+
+\appendix
+\section{Lean crosswalk and evidence}
+Under \path{ProjectKoios.Numerics.Search.DepthFirst} use the prefix \path{NUMERICS-DFS}:
+\begin{description}
+\item[State and counts] \path{DEF-001} \path{State}; \path{DEF-002} \path{initial}; \path{DEF-003} \path{State.deferredCount}.
+\item[Steps and finite paths] \path{DEF-004} \path{Step}; \path{DEF-005} \path{Reachable} uses Mathlib's \path{Relation.ReflTransGen}.
+\item[Reachable stack] \path{THM-001} \path{reachable_depth_deferred_le}.
+\end{description}
+Under \path{ProjectKoios.Numerics.Pareto} use the prefix \path{NUMERICS-DFS-MEM}:
+\begin{description}
+\item[Charged observation] \path{DEF-001} \path{depthFirstCoverSlots}.
+\item[Peak] \path{THM-001} \path{peakUnits_le_of_depthFirst}, using \path{peakUnits_le_of_cover_limits}.
+\end{description}
+See \path{AUD-VAL-248} in \path{docs/audit/trusted-base-audit.md} for the receiving-tree checks. No native scheduler or runtime certificate is part of this dossier.
+\end{document}
