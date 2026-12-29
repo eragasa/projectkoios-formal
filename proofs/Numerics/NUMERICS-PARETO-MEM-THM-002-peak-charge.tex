@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\title{Peak storage is the maximum of simultaneous charges}
+\author{Project Koios Formal}
+\date{}
+\begin{document}
+\maketitle
+A limit on allocated worker scratch is not a limit on pending records. Conversely, separate limits on both classes and on buffered certificates can be added after weighting, even if the three limits are never reached together. We distinguish a bound on a supplied list of observations from a claim that an implementation produces only such observations.
+
+\section{Charge the observation before taking the maximum}
+For a finite class set $I$, a profile consists of a shared charge $s$ and a charge $c_i$ for each live slot of class $i$, all in natural numbers and in the same unit. Write $x_i$ for the number of simultaneously live slots in an observation. Its \emph{live charge} is $L(x)=s+\sum_{i\in I} x_i c_i$. The \emph{peak} $M(T)$ of a finite trace $T$ is the maximum of these totals with initial value zero. Thus $M([])=0$, whereas a single observation with all counts zero incurs $s$.
+
+\begin{lemma}[Comparison and peak criterion]
+If $x_i\le a_i$ for all $i$, then $L(x)\le L(a)$. For any natural bound $b$, $M(T)\le b$ if and only if every observation in $T$ has live charge at most $b$.
+\end{lemma}
+\begin{proof}
+Multiplication by the nonnegative $c_i$ preserves each inequality. Sum the weighted inequalities and add $s$ on both sides. For the criterion, every element of the list of totals is at most its maximum with zero. Conversely, when each total is at most $b$, folding the binary maximum cannot exceed $b$: the starting value zero also satisfies the bound. This argument includes the empty trace.
+\end{proof}
+\begin{theorem}[Cap vector]
+If every observation $x$ in $T$ satisfies $x_i\le a_i$ for each class, then $M(T)\le L(a)$.
+\end{theorem}
+\begin{proof}
+Apply comparison to each observation with the same vector $a$ and then use the peak criterion. No observation equal to $a$ is required. In particular the result is an inequality, not a prescription to add class maxima as an exact peak.
+\end{proof}
+
+\section{Three classes and a missing hypothesis}
+The three counts are pending work copies, allocated scratch bundles, and buffered certificate copies. Give them costs $q,p,r$, respectively. The expanded charge is $s+x_q q+x_p p+x_r r$: the finite sum has precisely those three terms. In particular a paused worker's live scratch cannot be dropped merely because it is not executing.
+\begin{theorem}[Three limits]
+If every observed pending, scratch and certificate count is at most $Q,P,R$, respectively, then $M(T)\le s+Qq+Pp+Rr$.
+\end{theorem}
+\begin{proof}
+Use the three limits as a cap vector. Each component of the required pointwise inequality follows from its corresponding hypothesis. Expanding its live charge gives the right-hand side. This does not prove any of the count limits for a real execution.
+\end{proof}
+\begin{theorem}[Worker-only counterexample]
+When $q>0$, no natural bound works for every trace satisfying only the scratch limit $P$.
+\end{theorem}
+\begin{proof}
+Given any proposed $b$, choose the singleton observation $(b+1,0,0)$. Its scratch count is at most $P$, even when $P=0$. Its charge is $s+(b+1)q\ge b+1$, since $q$ is a positive natural number. The peak criterion rules out $b$ for this trace. The universal quantifier here ranges over lists of counts, not over states reachable by any particular scheduler.
+\end{proof}
+For the control profile $(s,q,p,r)=(10,3,20,2)$, the observations $(8,0,0),(0,1,0),(0,0,7)$ have peak $34$. The single observation $(8,1,7)$ has peak $68$. Both traces have the same maximum count in each class. These totals are model units, not measured bytes.
+
+\section{Reading the proof dependencies}
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,align=center,text width=40mm,font=\small},node distance=6mm and 7mm,>={Stealth}]
+\node (c) {Comparison at each observation};
+\node[right=of c] (m) {Peak criterion};
+\node[below=of c] (u) {Cap vector};
+\node[below=of u] (b) {Three limits};
+\node[right=of m] (w) {Positive pending cost and a singleton trace};
+\node[below=of w] (n) {Worker-only counterexample};
+\draw[->] (c)--(u); \draw[->] (m)--(u); \draw[->] (u)--(b); \draw[->] (m)--(n); \draw[->] (w)--(n);
+\end{tikzpicture}
+\end{center}
+The left branch combines count limits; the right branch deliberately lacks a pending limit. The two source modules contain the Mermaid schematics. The inequalities use \path{Finset.sum_le_sum} and the maximum lemmas in \path{Mathlib/Data/List/MinMax.lean} at the pinned Mathlib revision.
+
+\appendix
+\section{Lean crosswalk and evidence}
+Under \path{ProjectKoios.Numerics.Resources}, the prefix is \path{NUMERICS-MEMORY}. The operations and results belong to the \path{MemoryProfile} namespace.
+\begin{description}
+\item[Profile, live charge, peak] \path{DEF-001} \path{MemoryProfile}; \path{DEF-002} \path{liveUnits}; \path{DEF-003} \path{peakUnits}.
+\item[Comparison and peak criterion] \path{LEM-001} \path{liveUnits_mono}; \path{LEM-002} \path{peakUnits_le_iff}.
+\item[Cap vector] \path{THM-001} \path{peakUnits_le_of_slot_bounds}.
+\end{description}
+Under \path{ProjectKoios.Numerics.Pareto} the prefix is \path{NUMERICS-PARETO-MEM}.
+\begin{description}
+\item[Three classes and expansion] \path{DEF-001} \path{CoverSlot}; \path{DEF-002} \path{coverMemoryProfile}; \path{LEM-001} \path{coverMemoryProfile_liveUnits}.
+\item[Three limits] \path{THM-001} \path{peakUnits_le_of_cover_limits}.
+\item[Worker-only counterexample] \path{THM-002} \path{no_peak_cap_from_worker_limit}.
+\end{description}
+See \path{AUD-VAL-247} in \path{docs/audit/trusted-base-audit.md} for the receiver checks. The finite enumeration of the three constructors is an instance, not another mathematical claim.
+\end{document}

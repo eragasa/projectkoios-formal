@@ -5,6 +5,7 @@ import ProjectKoios.Mathematics.Analysis.Matrix.PositivePartError
 import ProjectKoios.Papers.Higham1986.HermitianPolarFactor
 import ProjectKoios.Numerics.Certificates.PositivePart
 import ProjectKoios.Numerics.Certificates.PositivePartSnapshot
+import ProjectKoios.Numerics.Pareto.MemoryUse
 import ProjectKoios.Mathematics.ForMathlib.Analysis.InnerProductSpace.KyFan
 import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.KyFan
 import ProjectKoios.Mathematics.ForMathlib.Analysis.Matrix.Orthonormalization
@@ -856,6 +857,12 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.BandGauge.Projection.frame_opn_le_one
 #print axioms ProjectKoios.BandGauge.Projection.compression_difference_frob_le
 #print axioms ProjectKoios.BandGauge.Projection.compression_rightUnitaryFrame_frob_le
+#print axioms ProjectKoios.Numerics.Resources.MemoryProfile.liveUnits_mono
+#print axioms ProjectKoios.Numerics.Resources.MemoryProfile.peakUnits_le_iff
+#print axioms ProjectKoios.Numerics.Resources.MemoryProfile.peakUnits_le_of_slot_bounds
+#print axioms ProjectKoios.Numerics.Pareto.coverMemoryProfile_liveUnits
+#print axioms ProjectKoios.Numerics.Pareto.peakUnits_le_of_cover_limits
+#print axioms ProjectKoios.Numerics.Pareto.no_peak_cap_from_worker_limit
 #print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.actionLossSq_eq
 #print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.spectralLoss_eq
 #print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.actionLossSq_eq_floor_add_sq
