@@ -83,6 +83,8 @@ lake env lean -j 1 -DwarningAsError=true tests/lean/OperatorModelComparison.lean
 lake --no-cache --wfail build ProjectKoios.Mathematics.Analysis.InnerProductSpace.Projection.Budget \
   ProjectKoios.BandGauge.Projection.OrderedSpectralBudget
 lake env lean -j 1 -DwarningAsError=true tests/lean/OrderedSpectralBudget.lean
+lake --no-cache --wfail build ProjectKoios.BandGauge.Projection.ParetoLeakageExample
+lake env lean -j 1 -DwarningAsError=true tests/lean/ParetoLeakageExample.lean
 lake --no-cache --wfail build ProjectKoios.BandGauge.Alignment.TrialOverlapWhitening
 lake env lean -j 1 -DwarningAsError=true tests/lean/TrialOverlapWhitening.lean
 lake --no-cache --wfail build ProjectKoios.BandGauge.Fourier.Support.IntegerMeshAliasing

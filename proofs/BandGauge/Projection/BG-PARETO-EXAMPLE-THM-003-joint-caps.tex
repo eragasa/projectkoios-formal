@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\input{proofs/dossier-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\title{A perfect compressed spectrum need not minimize action error}
+\author{Project Koios Formal}
+\date{}
+\begin{document}
+\maketitle
+For one sample, fix a positive rank $N$, write $I=I_N$, and compare to the retained identity. In the doubled ambient space choose the frame and candidate
+\[
+ F=\binom I0,\qquad H(t)=\begin{pmatrix}tI&tI\\tI&0\end{pmatrix},\qquad t\in\mathbb R.
+\]
+The coupling is not independent of the retained fit: both use the same $t$. This constraint, rather than eigenvalue sorting or a rotation of the frame, causes the tradeoff.
+
+\section{Reduce the matrix objectives}
+\begin{lemma}[Action and spectrum]
+The per-mode squared action error and complete ordered spectral RMS are respectively
+\[
+ A(t)=(t-1)^2+t^2,\qquad L(t)=|t-1|.
+\]
+\end{lemma}
+\begin{proof}
+The frame satisfies $F^*F=I$, and $H(t)$ is Hermitian. Its first block column gives $H(t)F=\binom{tI}{tI}$, whereas the target action is $FI=\binom I0$. The squared Frobenius norm of their difference is $N(t-1)^2+Nt^2$; divide by $N>0$ to obtain $A$. The compression $F^*H(t)F=tI$ acts by $t$ on every member of an orthonormal eigenbasis. Thus each of its $N$ ordered eigenvalues differs by $t-1$ from its matched identity eigenvalue. Averaging these squared differences and taking the nonnegative square root gives $L$. All multiplicities are counted. At $t=1$ the spectrum is exact but the second block still contributes one unit of squared error per mode.
+\end{proof}
+
+\section{Which amplitudes are efficient?}
+\begin{theorem}[Pareto interval]
+No other amplitude weakly improves both objectives and strictly improves one exactly when $t\in[1/2,1]$.
+\end{theorem}
+\begin{proof}
+Completing the square yields $A(t)=1/2+2(t-1/2)^2$. It has its unique minimum at $1/2$ and increases strictly to its right. The spectral loss strictly decreases up to $1$, where it reaches zero. Any $t<1/2$ is therefore dominated by $1/2$, and any $t>1$ by $1$. For $t$ between the endpoints, a larger competing amplitude strictly worsens $A$ and a smaller one strictly worsens $L$. The identical amplitude cannot strictly improve an objective. This proves both directions over the entire real line, not just among the tested amplitudes.
+\end{proof}
+
+\section{Meet two caps with the same amplitude}
+\begin{theorem}[Admissible interval and clipped optimum]
+For a cap $B$ on $A$, no amplitude is feasible if $B<1/2$. Otherwise let $r=\sqrt{(B-1/2)/2}$. The admissible interval is $[1/2-r,1/2+r]$. On it the amplitude $t_* = \min(1,1/2+r)$ attains spectral loss $L_* = \max(0,1/2-r)$. Thus the two inequalities $A(t)\le B$ and $L(t)\le S$ are jointly feasible precisely when $B\ge1/2$ and $S\ge L_*$ (with $L_*$ evaluated for a feasible action cap).
+\end{theorem}
+\begin{proof}
+The completed square proves the floor and, above or at the floor, makes $A(t)\le B$ equivalent to $|t-1/2|\le r$. The lower endpoint never exceeds $1$. If the upper endpoint is below $1$, the distance to $1$ is smallest there, with value $1-(1/2+r)$. Otherwise $1$ is admissible and gives zero. The two cases give the displayed minimum, including the singleton interval when $r=0$. Any joint witness must lie in that interval and cannot beat its minimum; conversely the explicit $t_*$ meets both caps when $S\ge L_*$. For instance $B=5/8$ gives $r=1/4$, $t_*=3/4$ and $L_*=1/4$, so tightening just the spectral cap to $1/5$ is impossible.
+\end{proof}
+
+\section{Proof dependencies}
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,align=center,text width=43mm,font=\small},node distance=6mm and 8mm,>={Stealth}]
+\node (h) {Tied blocks and fixed frame};
+\node[below left=of h] (a) {Action $A$: mismatch and leakage};
+\node[below right=of h] (s) {Spectrum $L$: distance to one};
+\node[below=of a] (i) {Interval from completed square};
+\node[below=of s] (p) {Pareto interval};
+\node[below=of i] (c) {Clipped optimum};
+\node[right=of c] (j) {Joint caps};
+\draw[->] (h)--(a); \draw[->] (h)--(s); \draw[->] (a)--(i); \draw[->] (a)--(p); \draw[->] (s)--(p); \draw[->] (s)--(c); \draw[->] (i)--(c); \draw[->] (c)--(j);
+\end{tikzpicture}
+\end{center}
+Both branches require positive rank to normalize the losses. Opposite strict monotonicities identify the Pareto interval; the separate joint-cap branch needs the actual sublevel interval, not just efficient amplitudes. The module contains the Mermaid source schematic.
+
+\appendix
+\section{Lean crosswalk and evidence}
+All IDs below carry prefix \path{BG-PARETO-EXAMPLE}, and the declarations live in \path{ProjectKoios.BandGauge.Projection.ParetoLeakageExample}.
+\begin{description}
+\item[Input] \path{DEF-001} \path{frame}; \path{DEF-002} \path{model}.
+\item[Action and spectrum] \path{DEF-003} \path{actionLossSq}; \path{DEF-004} \path{spectralLoss}; \path{DEF-005} \path{objectives}; \path{LEM-001} \path{actionLossSq_eq}; \path{LEM-002} \path{spectralLoss_eq}.
+\item[Centers and cap] \path{DEF-006} \path{actionCenter}; \path{DEF-007} \path{actionFloorSq}; \path{DEF-008} \path{spectralCenter}; \path{DEF-009} \path{actionCapRadius}; \path{DEF-010} \path{actionAdmissibleAmplitudes}; \path{LEM-003} \path{actionLossSq_eq_floor_add_sq}; \path{LEM-004} \path{actionAdmissibleAmplitudes_eq_Icc}.
+\item[Pareto interval] \path{THM-001} \path{paretoEfficient_iff}.
+\item[Clipped optimum and joint caps] \path{DEF-011} \path{budgetOptimalAmplitude}; \path{LEM-005} \path{budgetOptimalAmplitude_spec}; \path{THM-002} \path{exists_spectral_minimum_of_action_cap}; \path{THM-003} \path{jointly_feasible_iff}.
+\end{description}
+Formal sources: the action identity and ordered RMS convention in \path{ProjectKoios.BandGauge.Projection.OrderedSpectralBudget}, dominance in \path{ProjectKoios.BandGauge.Decision.FinitePareto}, and block products in \path{Mathlib/Data/Matrix/ColumnRowPartitioned.lean} at the pinned revision. The receiving-tree check is \path{AUD-VAL-246} in \path{docs/audit/trusted-base-audit.md}. The synthetic witness is not a material fit or a numerical optimizer certificate.
+\end{document}

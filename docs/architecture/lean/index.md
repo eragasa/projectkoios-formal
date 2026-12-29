@@ -56,6 +56,7 @@ A module page documents its source's mathematical/physical role, actual declarat
 | `ProjectKoios/BandGauge/Projection/CompressionEigenpairs.lean` | [Lifted eigenvalue equations and square defect](ProjectKoios/BandGauge/Projection/CompressionEigenpairs.md) |
 | `ProjectKoios/Mathematics/Analysis/InnerProductSpace/Projection/NestedResidual.lean` | [Nested projection residuals](ProjectKoios/Mathematics/Analysis/InnerProductSpace/Projection/NestedResidual.md) |
 | `ProjectKoios/Mathematics/Analysis/InnerProductSpace/Projection/Budget.lean` | [Prediction-space distance budgets](ProjectKoios/Mathematics/Analysis/InnerProductSpace/Projection/Budget.md) |
+| `ProjectKoios/BandGauge/Projection/ParetoLeakageExample.lean` | [Exact leakage tradeoff](ProjectKoios/BandGauge/Projection/ParetoLeakageExample.md) |
 | `ProjectKoios/BandGauge/Projection/OrderedSpectralBudget.lean` | [Ordered spectrum under an action budget](ProjectKoios/BandGauge/Projection/OrderedSpectralBudget.md) |
 | `ProjectKoios/BandGauge/Projection/OperatorModelComparison.lean` | [Fixed-frame action models](ProjectKoios/BandGauge/Projection/OperatorModelComparison.md) |
 | `ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.lean` | [Invariant compression and spectral functions](ProjectKoios/BandGauge/Projection/CompressionFunctionalCalculus.md) |

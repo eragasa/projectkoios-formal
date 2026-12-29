@@ -150,6 +150,7 @@ import ProjectKoios.BandGauge.Projection.CompressionEigenpairs
 import ProjectKoios.BandGauge.Projection.CompressionFunctionalCalculus
 import ProjectKoios.BandGauge.Projection.OperatorModelComparison
 import ProjectKoios.BandGauge.Projection.OrderedSpectralBudget
+import ProjectKoios.BandGauge.Projection.ParetoLeakageExample
 import ProjectKoios.BandGauge.Projection.MixedNormCompression
 import ProjectKoios.BandGauge.Projection.OrderedSpectralCompression
 import ProjectKoios.BandGauge.Projection.OrderedSpectralRmsCompression
@@ -855,6 +856,14 @@ import ProjectKoios.QuantumMechanics.HarmonicOscillator.SpectralEvolution
 #print axioms ProjectKoios.BandGauge.Projection.frame_opn_le_one
 #print axioms ProjectKoios.BandGauge.Projection.compression_difference_frob_le
 #print axioms ProjectKoios.BandGauge.Projection.compression_rightUnitaryFrame_frob_le
+#print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.actionLossSq_eq
+#print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.spectralLoss_eq
+#print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.actionLossSq_eq_floor_add_sq
+#print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.actionAdmissibleAmplitudes_eq_Icc
+#print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.budgetOptimalAmplitude_spec
+#print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.paretoEfficient_iff
+#print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.exists_spectral_minimum_of_action_cap
+#print axioms ProjectKoios.BandGauge.Projection.ParetoLeakageExample.jointly_feasible_iff
 #print axioms Submodule.norm_sub_sq_eq_projection_residual_add_sq
 #print axioms Submodule.normBudget_nonempty_iff
 #print axioms Submodule.exists_lexicographic_minimum_on_normBudget
